@@ -1,0 +1,11 @@
+.venv/
+.env
+pruebas/videos/
+pruebas/modelos/
+*.pt
+*.torchscript
+*.mp4
+*.mov
+preparacion-jorge/
+app/*/salida/
+__pycache__/

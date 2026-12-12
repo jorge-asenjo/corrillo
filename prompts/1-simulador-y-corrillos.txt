@@ -1,0 +1,18 @@
+Hackathon Claude × Nova, proyecto Corrillo. Carpeta C:\Users\jorge\proyectos\hackathons\claude-nova-networking. Lee primero arquitectura.md (sobre todo «Los formatos» y «El detector de corrillos») e ideas.md («Bajado a tierra con el kit»).
+
+Tarea. En app/simulador/, la sala simulada y el detector de corrillos.
+- El simulador mueve a las 48 personas de Madrid del kit (kit/csv) por una sala de unos 10 × 6 m durante una hora de evento. Cada una tiende a irse con quien ya conoce (relaciones.csv), con algo de azar, corrillos que se forman y se deshacen y gente que cambia de corrillo. Emite posiciones con el formato de arquitectura.md, unas 5 por segundo, y guarda aparte la verdad (quién estuvo con quién y cuánto).
+- El detector parte de pruebas/minimo_grupos.py. Lee posiciones sin saber si vienen del simulador o de la cámara y saca encuentros con el formato de arquitectura.md.
+- Una comparación del detector con la verdad del simulador, por parejas (cuántas acierta, cuántas se inventa, cuántas se le escapan).
+- Las cifras para el informe del organizador, en agregado (parejas nuevas frente a parejas que ya se conocían, tiempo con conocidos, gente que no conoció a nadie nuevo).
+
+Listo cuando
+- una sola orden genera el evento, pasa el detector y escribe encuentros.json, la comparación y las cifras;
+- el evento se parece a un evento de verdad (la mayoría del tiempo con conocidos) y lo dices con números;
+- el caso de Ignacio (R066) y Andrés (R051) se puede seguir en el resultado.
+
+Reglas
+- Entorno .venv de la carpeta. No instales nada pesado.
+- No toques otras carpetas de app/ ni cambies los formatos. Si hace falta un cambio, apúntalo en app/simulador/NOTAS.md.
+- Sin git. Nada que diga que el código lo ha escrito una IA.
+- Al acabar, 5 líneas con qué hay, cómo se ejecuta y las cifras.

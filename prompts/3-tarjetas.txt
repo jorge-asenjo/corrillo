@@ -1,0 +1,16 @@
+Hackathon Claude × Nova, proyecto Corrillo. Carpeta C:\Users\jorge\proyectos\hackathons\claude-nova-networking. Lee investigacion/herramientas-identidad-captura.md (tarjetas y punto de registro) y la parte de identidad de arquitectura.md.
+
+Tarea. En app/tarjetas/, las tarjetas para imprimir y colgar del cuello.
+- Cada tarjeta lleva un número grande (el ID de la persona) y un marcador ArUco DICT_5X5_50 de 12 cm con ese mismo ID, con su margen blanco.
+- Un PDF en A4 para imprimir a tamaño real. Primero 10 tarjetas (IDs 1 a 10) para la demo.
+- Un script de prueba que abre la webcam del portátil o un vídeo y dibuja el ID de cada marcador que lee. No guarda imágenes.
+
+Listo cuando
+- el PDF existe, 12 cm salen 12 cm al imprimir a tamaño real, y OpenCV lee cada marcador en la imagen generada;
+- el script de prueba lee una tarjeta en pantalla o impresa con la webcam.
+
+Reglas
+- Entorno .venv de la carpeta (cv2.aruco ya está). No toques otras carpetas de app/.
+- En las tarjetas, solo el número, sin nombres.
+- Sin git. Nada que diga que el código lo ha escrito una IA.
+- Al acabar, 3 líneas con dónde está el PDF y cómo se prueba.
