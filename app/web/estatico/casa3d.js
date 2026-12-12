@@ -35,6 +35,15 @@ const CASA3D = (() => {
     const n = p.length / 2;
     if (n < 3) return;
     if (n === 3) { out.push(0, 1, 2); return; }
+    if (n === 4) {                                            // cuadriláteros (caras, baldosas, paredes): si es convexo, en abanico
+      let pos = 0, neg = 0;
+      for (let i = 0; i < 4; i++) {
+        const a = i * 2, b = ((i + 1) % 4) * 2, c = ((i + 2) % 4) * 2;
+        const z = (p[b] - p[a]) * (p[c + 1] - p[b + 1]) - (p[b + 1] - p[a + 1]) * (p[c] - p[b]);
+        if (z > 0) pos++; else if (z < 0) neg++;
+      }
+      if (!pos || !neg) { out.push(0, 1, 2, 0, 2, 3); return; }
+    }
     let area = 0;
     for (let i = 0, j = n - 1; i < n; j = i++) area += p[j * 2] * p[i * 2 + 1] - p[i * 2] * p[j * 2 + 1];
     const idx = []; for (let i = 0; i < n; i++) idx.push(area > 0 ? i : n - 1 - i);
