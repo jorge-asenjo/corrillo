@@ -8,7 +8,7 @@
 // hasta el minuto, que es cuando cuenta como encuentro, y más intensa cuanto más rato llevan).
 
 const ESCENA = (() => {
-  const CORTE = 0.32, GR = Math.PI / 180, DUR = 1300;
+  const CORTE = 0.32, GR = Math.PI / 180;
   const VISTAS = {
     iso: { az: -45 * GR, el: 32 * GR, fov: 30 * GR, margen: 28 },      // desde la esquina de la tele hacia la puerta
     plano: { az: 90 * GR, el: 90 * GR, fov: 0, margen: 46 },           // cenital y sin perspectiva; el pavés, abajo
@@ -25,7 +25,8 @@ const ESCENA = (() => {
   // Lo que se anima: qué trozo de la casa se encuadra, desde dónde se mira y cuánta perspectiva hay.
   // La escala y el centro salen de encajar ese trozo en el lienzo en cada fotograma.
   const cam = { enc: null, az: 0, el: 0, fov: 0, margen: 28 };
-  let desde = null, hacia = null, t0 = 0;
+  let desde = null, hacia = null, t0 = 0, dur = 1600, AHORA = 0;
+  const reloj = () => AHORA || performance.now();
   let S = 40, ox = 0, oy = 0, kap = 0, tx = 0, ty = 0;
   let rx = 0, ry = 0, ux = 0, uy = 0, uz = 0, fx = 0, fy = 0, fz = 0;
   let X = 0, Y = 0, Q = 1;                  // el último punto proyectado y su escala (píxeles por metro)
@@ -41,13 +42,17 @@ const ESCENA = (() => {
     const v = VISTAS[vista] || VISTAS.iso;
     hacia = { ...v, enc: (G.casa.encuadres[encuadre] || G.casa.encuadres.zona).slice() };
     if (ya || !cam.enc) { Object.assign(cam, hacia); hacia = null; return; }
-    desde = { ...cam, enc: cam.enc.slice() }; t0 = performance.now();
+    // Alejarse a la casa entera es un plano largo; subir a la vista en plano, algo más corto.
+    const lejos = Math.abs(hacia.enc[3] - cam.enc[3]) > 3;
+    dur = lejos ? 2400 : 1700;
+    desde = { ...cam, enc: cam.enc.slice() }; t0 = reloj();
   }
 
   function moverCamara(w, h) {
     const seMueve = !!hacia;
     if (hacia) {
-      const t = Math.min(1, (performance.now() - t0) / DUR), e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      // Arranca y frena sin aceleraciones bruscas (curva de quinto grado: velocidad y aceleración nulas en los extremos).
+      const t = Math.min(1, (reloj() - t0) / dur), e = t * t * t * (t * (t * 6 - 15) + 10);
       for (const k of ["az", "el", "fov", "margen"]) cam[k] = desde[k] + (hacia[k] - desde[k]) * e;
       cam.enc = desde.enc.map((v, i) => v + (hacia.enc[i] - v) * e);
       if (t >= 1) hacia = null;
@@ -60,7 +65,12 @@ const ESCENA = (() => {
     const [x0, y0, x1, y1] = cam.enc, pts = [x0, y0, 0, x1, y0, 0, x1, y1, 0, x0, y1, 0];
     for (const m of G.muros) {
       m.hA = m.bajo ? m.tope : CORTE + (m.tope - CORTE) * suave(-0.1, 0.3, -(ca * m.n[0] + sa * m.n[1]));
-      for (const [x, y] of m.muestras) if (x >= x0 && x <= x1 && y >= y0 && y <= y1) pts.push(x, y, Math.min(m.hA, 2.4));      // lo más alto de las paredes puede salirse
+      // Lo más alto de las paredes puede salirse. Lo que queda fuera del encuadre cuenta menos cuanto más fuera
+      // está, en vez de entrar o salir de golpe: así, al cambiar de encuadre, la escala no da saltos.
+      for (const [x, y] of m.muestras) {
+        const fuera = Math.hypot(Math.max(x0 - x, 0, x - x1), Math.max(y0 - y, 0, y - y1)), k = 1 - suave(0, 0.6, fuera);
+        if (k > 0) pts.push(entre(x, x0, x1), entre(y, y0, y1), Math.min(m.hA, 2.4) * k);
+      }
     }
     // Encajar: la escala y el centro con los que el encuadre cabe en el lienzo.
     const mg = cam.margen;
@@ -171,7 +181,8 @@ const ESCENA = (() => {
 
     G = { casa, muros, numeros, tapas: tapas.map((t) => new Float32Array(t)), hormigon };
     for (const k in b) G[k] = new Float32Array(b[k]);
-    cam.enc = null; fondoDe = "";
+    CAM = casa.camara ? geoCamara(casa.camara) : null;
+    cam.enc = null; fondoDe = ""; claveGL = "";
   }
 
   // ---------- Dibujo de la casa ----------
@@ -286,13 +297,11 @@ const ESCENA = (() => {
     const casa = G.casa, ev = casa.evento, cm = casa.camara;
     const T = (x, y) => [ev.esquina[0] + x * ev.eje_x[0] + y * ev.eje_y[0], ev.esquina[1] + x * ev.eje_x[1] + y * ev.eje_y[1]];
     const esquinas = [T(0, 0), T(ev.ancho, 0), T(ev.ancho, ev.alto), T(0, ev.alto)];
-    if (cm) {
-      const R = 16, a0 = (cm.rumbo - cm.fov / 2) * GR, a1 = (cm.rumbo + cm.fov / 2) * GR, abanico = [[cm.x, cm.y]];
-      for (let i = 0; i <= 12; i++) { const a = a0 + ((a1 - a0) * i) / 12; abanico.push([cm.x + R * Math.cos(a), cm.y + R * Math.sin(a)]); }
+    if (CAM) {                                                 // el suelo que ve la cámara, siempre a media luz
       c.save(); camino(c, G.hormigon); c.clip();
-      camino(c, abanico); c.fillStyle = `rgba(111,195,178,${(0.03 + 0.04 * plano).toFixed(3)})`; c.fill();
+      camino(c, CAM.huella); c.fillStyle = `rgba(111,195,178,${(0.03 + 0.04 * plano).toFixed(3)})`; c.fill();
       c.setLineDash([3, 6]); c.strokeStyle = `rgba(111,195,178,${(0.22 + 0.25 * plano).toFixed(3)})`; c.lineWidth = 1;
-      for (const i of [1, 13]) { pr(cm.x, cm.y, 0); const x = X, y = Y; pr(abanico[i][0], abanico[i][1], 0); linea(c, x, y, X, Y); }
+      camino(c, CAM.huella); c.stroke();
       c.setLineDash([]); c.restore();
     }
     c.setLineDash([10, 8]); c.strokeStyle = `rgba(${AMBAR},0.5)`; c.lineWidth = 1.4;
@@ -305,8 +314,15 @@ const ESCENA = (() => {
     c.font = `500 11px ${mono}`; c.textAlign = "center"; c.textBaseline = "alphabetic"; c.fillStyle = `rgba(${AMBAR},0.75)`;
     c.fillText(s.sim ? `NOCHE SIMULADA · ${ev.ancho} × ${ev.alto} m` : "ZONA CON CÁMARA", abajo[0], abajo[1] + 16);
     if (cm) {
-      pr(cm.x, cm.y, cm.z * (1 - plano)); const px = X, py = Y;
+      const zc = cm.z * (1 - plano), r = cm.rumbo * GR, dx = Math.cos(r), dy = Math.sin(r);
+      pr(cm.x, cm.y, zc); const px = X, py = Y;
       pr(cm.x, cm.y, 0); c.strokeStyle = "rgba(111,195,178,0.35)"; c.lineWidth = 1; linea(c, X, Y, px, py);
+      // El cuerpo de la cámara, apuntando adonde apunta, y su brazo hasta el techo.
+      c.strokeStyle = "rgba(150,230,215,0.9)"; c.lineWidth = 1.2;
+      if (plano < 0.9) { pr(cm.x - dx * 0.04, cm.y - dy * 0.04, G.casa.techo * (1 - plano)); linea(c, X, Y, px, py); }
+      const v8 = [];
+      for (const [u, v, w] of [[-0.07, -0.06, -0.05], [0.1, -0.06, -0.05], [0.1, 0.06, -0.05], [-0.07, 0.06, -0.05], [-0.07, -0.06, 0.05], [0.1, -0.06, 0.05], [0.1, 0.06, 0.05], [-0.07, 0.06, 0.05]]) { pr(cm.x + dx * u - dy * v, cm.y + dy * u + dx * v, zc + w); v8.push(X, Y); }
+      for (const [i, j] of [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]]) linea(c, v8[i * 2], v8[i * 2 + 1], v8[j * 2], v8[j * 2 + 1]);
       c.fillStyle = "#6fc3b2"; c.beginPath(); c.arc(px, py, 4.5, 0, 7); c.fill();
       c.textAlign = "right"; c.fillText("CÁMARA", px - 10, py - 7);
     }
@@ -339,7 +355,8 @@ const ESCENA = (() => {
   // Una persona: un cuerpo sencillo en 3D (cabeza, hombros, tronco, brazos y piernas), así que se ve
   // bien desde cualquier altura de la cámara; desde arriba quedan la cabeza y los hombros.
   const J = new Float32Array(18);
-  function figura(c, a, t, color, fuerza, gesto) {
+  // Dónde cae en pantalla cada articulación (J) y a qué escala (devuelve los píxeles por metro de la cabeza).
+  function pose(a, t, gesto) {
     const co = Math.cos(a.ang), si = Math.sin(a.ang), lx = -si, ly = co, h = a.h;
     const anda = Math.min(1, (a.vel || 0) / 0.9), calma = 1 - anda;
     // Quien está quieto no se congela: cambia el peso de pierna, respira y gira un poco el cuerpo.
@@ -360,6 +377,10 @@ const ESCENA = (() => {
     pon(6, bx + hx * (ancho + 0.04) - co * zan * 0.6 + co * 0.24 * g, by + hy * (ancho + 0.04) - si * zan * 0.6 + si * 0.24 * g, (0.97 + 0.38 * g) * talla + bote);   // manos
     pon(7, bx - hx * (ancho + 0.04) + co * zan * 0.6, by - hy * (ancho + 0.04) + si * zan * 0.6, 0.97 * talla + bote);
     pon(8, bx + co * 0.02, by + si * 0.02, zk);                                                       // cabeza
+    return Q;
+  }
+  function figura(c, a, t, color, fuerza, gesto) {
+    pose(a, t, gesto);
     const q = Q, al = a.alfa * fuerza;
     c.strokeStyle = color; c.fillStyle = color;
     c.globalAlpha = al * 0.5; c.lineWidth = Math.max(1.5, 0.1 * q);                                   // piernas, más tenues: la figura se apaga hacia el suelo
@@ -378,6 +399,232 @@ const ESCENA = (() => {
     c.globalAlpha = al; c.beginPath(); c.arc(J[16], J[17], 0.115 * q, 0, 7); c.fill();                // cabeza
     c.globalAlpha = 1;
   }
+
+  // ---------- Las personas como las ve la cámara ----------
+  // Antes del escaneo, cada uno es una persona: piel, pelo y ropa. No sale de ninguna imagen de nadie:
+  // el aspecto lo ponen el kit (género, edad, área y cargo) y un sorteo fijo por persona. Sin cara.
+  const ROPA = {
+    "Tecnología": "#3d6a8c", "Salud": "#7fb0a6", "Finanzas y seguros": "#34425a", "Derecho y consultoría": "#56606b",
+    "Cultura, medios y diseño": "#c0603f", "Retail y moda": "#d0a447", "Construcción e inmobiliaria": "#8a6c4c",
+    "Marketing y RR. HH.": "#9a5578", "Sector público y tercer sector": "#6a8a50", "Ciencia e investigación": "#e2dccd", "Industria y energía": "#467a6b",
+  };
+  const ROPA_SUELTA = ["#56606b", "#3d6a8c", "#8a6c4c", "#6a8a50", "#9a5578", "#c0603f", "#e2dccd", "#34425a"];
+  const PIEL = ["#f2cba8", "#e3b08a", "#c98f66", "#a66d48", "#7b4c2f"];
+  const PELO = ["#1d1815", "#36271d", "#573b27", "#86663f", "#a8743f"];
+  const PANTALON = ["#262a33", "#3a3934", "#46505e", "#2d3d55", "#6d6453", "#1f2024"];
+  const CHAQUETA = new Set(["C-level", "Director/a", "Mánager"]);
+  const mezcla = (a, b, t) => {
+    const n = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), x = n(a), y = n(b);
+    return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join("");
+  };
+  const aspectos = new Map();
+  function aspecto(a, f) {
+    const k = a.h + (f ? "f" : "");
+    let r = aspectos.get(k);
+    if (r) return r;
+    const h = a.h, mujer = f ? f.genero === "Mujer" : h % 2 === 0, edad = f?.edad || "";
+    let pelo = PELO[(h >>> 3) % PELO.length];
+    if (edad === "55+") pelo = "#d3d0ca"; else if (edad === "45-54" && h % 3 === 0) pelo = "#a9a59e";
+    const ropa = f ? ROPA[f.area] || "#5b6470" : ROPA_SUELTA[(h >>> 9) % ROPA_SUELTA.length], chaqueta = !!f && CHAQUETA.has(f.seniority);
+    const torso = chaqueta ? mezcla(ropa, "#16181c", 0.6) : ropa, piel = PIEL[h % PIEL.length];
+    r = { piel, cuello: mezcla(piel, "#000000", 0.15), pelo, torso, sombra: mezcla(torso, "#000000", 0.32), luz: mezcla(torso, "#ffffff", 0.18),
+      camisa: mezcla(ropa, "#ffffff", 0.78), pant: PANTALON[(h >>> 5) % PANTALON.length], chaqueta,
+      largo: mujer ? h % 4 !== 0 : h % 9 === 0, falda: mujer && (h >>> 7) % 3 === 0 };
+    aspectos.set(k, r);
+    return r;
+  }
+
+  function humano(c, a, t, f, gesto) {
+    const q = pose(a, t, gesto), p = aspecto(a, f), al = a.alfa;
+    // Sombra en el suelo.
+    c.globalAlpha = al * (0.45 - 0.25 * plano); c.fillStyle = "#000"; elipse(c, a.x, a.y, 0.3); c.fill();
+    c.globalAlpha = al;
+    // ¿Mira hacia la cámara de la escena? Decide qué se ve de la cabeza y si el pelo largo va detrás.
+    const fh = Math.hypot(fx, fy), deCara = fh > 0.05 ? -(Math.cos(a.ang) * fx + Math.sin(a.ang) * fy) / fh : -1;
+    const sx = (J[8] + J[10]) / 2, sy = (J[9] + J[11]) / 2, cx = (J[0] + J[2]) / 2, cy = (J[1] + J[3]) / 2, largo = Math.hypot(cx - sx, cy - sy);
+    // Piernas y zapatos.
+    c.strokeStyle = p.pant; c.lineWidth = 0.12 * q;
+    linea(c, J[0], J[1], J[4], J[5]); linea(c, J[2], J[3], J[6], J[7]);
+    // Zapatos: un trazo corto y grueso al final de cada pierna (más barato que un relleno).
+    c.strokeStyle = "#17140f"; c.lineWidth = 0.13 * q;
+    linea(c, J[4], J[5] - 0.05 * q, J[4], J[5] + 0.02 * q); linea(c, J[6], J[7] - 0.05 * q, J[6], J[7] + 0.02 * q);
+    if (p.falda) { c.strokeStyle = p.sombra; c.lineWidth = 0.34 * q; linea(c, cx, cy - 0.04 * q, cx + ((J[4] + J[6]) / 2 - cx) * 0.42, cy + ((J[5] + J[7]) / 2 - cy) * 0.42); }
+    // Pelo largo por detrás, si mira hacia aquí.
+    if (p.largo && deCara > 0) { c.strokeStyle = p.pelo; c.lineWidth = 0.21 * q; linea(c, J[16], J[17], J[16] + (sx - J[16]) * 1.25, J[17] + (sy - J[17]) * 1.25); }
+    // Tronco, con un lado en sombra y otro con luz.
+    if (largo > 1) {
+      const at = Math.max(0.24 * q, (Math.abs((cx - sx) * (J[11] - J[9]) - (cy - sy) * (J[10] - J[8])) / largo) * 1.02);
+      const nx = -(cy - sy) / largo, ny = (cx - sx) / largo;
+      c.strokeStyle = p.torso; c.lineWidth = at; linea(c, sx, sy, cx, cy);
+      c.strokeStyle = p.sombra; c.lineWidth = at * 0.3; linea(c, sx + nx * at * 0.35, sy + ny * at * 0.35, cx + nx * at * 0.35, cy + ny * at * 0.35);
+      c.strokeStyle = p.luz; c.lineWidth = at * 0.14; linea(c, sx - nx * at * 0.38, sy - ny * at * 0.38, cx - nx * at * 0.38, cy - ny * at * 0.38);
+      if (p.chaqueta && deCara > 0.2) { c.strokeStyle = p.camisa; c.lineWidth = at * 0.22; linea(c, sx, sy, sx + (cx - sx) * 0.42, sy + (cy - sy) * 0.42); }
+    }
+    c.lineWidth = 0.17 * q; c.strokeStyle = p.torso; linea(c, J[8], J[9], J[10], J[11]);        // hombros (desde arriba, lo que se ve del cuerpo)
+    // Brazos y manos.
+    c.strokeStyle = p.torso; c.lineWidth = 0.088 * q;
+    linea(c, J[8], J[9], J[12], J[13]); linea(c, J[10], J[11], J[14], J[15]);
+    c.fillStyle = p.piel; const m = 0.085 * q;
+    c.fillRect(J[12] - m / 2, J[13] - m / 2, m, m); c.fillRect(J[14] - m / 2, J[15] - m / 2, m, m);
+    // Cuello y cabeza: de cara se ve la piel con el pelo arriba; de espaldas, el pelo.
+    c.strokeStyle = p.cuello; c.lineWidth = 0.075 * q; linea(c, sx, sy, J[16], J[17]);
+    const rc = 0.112 * q;
+    if (deCara > 0.15) {
+      c.fillStyle = p.pelo; c.beginPath(); c.arc(J[16], J[17] - rc * 0.16, rc * 1.06, 0, 7); c.fill();
+      c.fillStyle = p.piel; c.beginPath(); c.arc(J[16], J[17] + rc * 0.14, rc * 0.86, 0, 7); c.fill();
+    } else {
+      c.fillStyle = p.piel; c.beginPath(); c.arc(J[16], J[17], rc, 0, 7); c.fill();
+      c.fillStyle = p.pelo; c.beginPath(); c.arc(J[16], J[17] - rc * 0.06, rc * 1.03, 0, 7); c.fill();
+      if (p.largo) { c.strokeStyle = p.pelo; c.lineWidth = 0.2 * q; linea(c, J[16], J[17], J[16] + (sx - J[16]) * 1.2, J[17] + (sy - J[17]) * 1.2); }
+    }
+    c.globalAlpha = 1;
+  }
+
+  // ---------- La cámara del techo y el paso de personas a datos ----------
+  // La cámara de verdad está en casa.json (posición, rumbo, picado y ángulos de visión). De ahí sale su
+  // campo de visión: los cuatro rayos de las esquinas de la imagen y el trozo de suelo que ve.
+  let CAM = null;
+  function geoCamara(cm) {
+    const r = cm.rumbo * GR, p = cm.picado * GR, th = Math.tan((cm.fov * GR) / 2), tv = Math.tan(((cm.fov_vertical || 45) * GR) / 2);
+    const F = [Math.cos(r) * Math.cos(p), Math.sin(r) * Math.cos(p), -Math.sin(p)], D = [Math.sin(r), -Math.cos(r), 0], U = [Math.cos(r) * Math.sin(p), Math.sin(r) * Math.sin(p), Math.cos(p)];
+    const dir = (sx, sy) => [0, 1, 2].map((i) => F[i] + D[i] * sx * th + U[i] * sy * tv);
+    const rayos = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([sx, sy]) => {
+      const d = dir(sx, sy);
+      if (d[2] < -1e-3) { const t = -cm.z / d[2]; return [cm.x + d[0] * t, cm.y + d[1] * t, 0]; }
+      const L = 11 / Math.hypot(d[0], d[1]); return [cm.x + d[0] * L, cm.y + d[1] * L, cm.z + d[2] * L];
+    });
+    // El suelo que ve: del borde de abajo de la imagen hacia fuera. Si el borde de arriba no llega al suelo
+    // (está por encima del horizonte), los lados siguen hasta las paredes.
+    let huella;
+    if (rayos[2][2] === 0 && rayos[3][2] === 0) huella = [rayos[0], rayos[1], rayos[2], rayos[3]].map((v) => [v[0], v[1]]);
+    else {
+      const sy0 = Math.min(1, Math.sin(p) / (Math.cos(p) * tv)), lejos = 14;
+      const lado = (sx, cerca) => { const d = dir(sx, sy0), L = Math.hypot(d[0], d[1]); return [cerca[0] + (d[0] / L) * lejos, cerca[1] + (d[1] / L) * lejos]; };
+      const a = lado(-1, rayos[0]), b = lado(1, rayos[1]);
+      huella = [[rayos[0][0], rayos[0][1]], a];
+      const a0 = Math.atan2(a[1] - cm.y, a[0] - cm.x), a1 = Math.atan2(b[1] - cm.y, b[0] - cm.x);
+      for (let i = 1; i < 8; i++) { const an = a0 + ((a1 - a0) * i) / 8; huella.push([cm.x + Math.cos(an) * lejos, cm.y + Math.sin(an) * lejos]); }
+      huella.push(b, [rayos[1][0], rayos[1][1]]);
+    }
+    return { cm, lente: [cm.x, cm.y, cm.z], rayos, huella, abre: [r - (cm.fov * GR) / 2, r + (cm.fov * GR) / 2] };
+  }
+
+  // El efecto: la cámara se enciende, abre su campo de visión y una onda recorre la sala desde ella. A
+  // quien toca la onda, la cámara lo escanea de la cabeza a los pies y de la persona solo queda lo que
+  // el sistema guarda: un punto en el suelo con sus coordenadas. Con la misma tecla, el camino contrario.
+  const EF = { modo: 0, t0: -1e9, R: 14 };
+  const ENCIENDE = 1.1, VELO = 4.4, ESCANEO = 0.8, RESTO = 2.8;
+  let ultimaGente = [];
+  const duraEfecto = () => ENCIENDE + EF.R / VELO + ESCANEO + RESTO;
+  const avance = (a, t) => entre((t - EF.t0 - ENCIENDE - Math.hypot(a.x - CAM.cm.x, a.y - CAM.cm.y) / VELO) / ESCANEO, 0, 1);
+  const datoDe = (a, t) => (!CAM ? EF.modo : EF.modo ? avance(a, t) : 1 - avance(a, t));
+  function cambiarModo() {
+    const t = reloj() / 1000;
+    if (!CAM || t - EF.t0 < ENCIENDE + EF.R / VELO + ESCANEO) return null;          // a mitad de un escaneo no se cambia
+    EF.modo ^= 1; EF.t0 = t;
+    EF.R = Math.max(4, ...ultimaGente.map((a) => Math.hypot(a.x - CAM.cm.x, a.y - CAM.cm.y))) + 0.6;
+    return { modo: EF.modo, cambio: ENCIENDE + (EF.R / VELO) * 0.45, fin: ENCIENDE + EF.R / VELO + ESCANEO };
+  }
+
+  // Un arco en el suelo alrededor de la cámara, de radio r, entre dos ángulos.
+  function arco(c, r, a0, a1) {
+    c.beginPath();
+    for (let i = 0; i <= 40; i++) { const an = a0 + ((a1 - a0) * i) / 40; pr(CAM.cm.x + Math.cos(an) * r, CAM.cm.y + Math.sin(an) * r, 0.02); i ? c.lineTo(X, Y) : c.moveTo(X, Y); }
+  }
+
+  // Lo del efecto que va en el suelo, debajo de la gente: el campo de visión y la onda.
+  function efectoSuelo(c, t) {
+    const te = t - EF.t0, fin = duraEfecto();
+    if (!CAM || te > fin) return;
+    const vis = suave(0.45, 1.05, te) * (1 - suave(fin - 2.2, fin, te));
+    c.save(); camino(c, G.hormigon); c.clip();
+    // El trozo de suelo que ve la cámara: se enciende y lo recorren líneas de exploración.
+    camino(c, CAM.huella); c.fillStyle = `rgba(111,195,178,${(0.085 * vis).toFixed(3)})`; c.fill();
+    c.save(); c.clip();
+    const [ab0, ab1] = CAM.abre;
+    c.lineWidth = 1;
+    for (let r = 1; r < 22; r += 1) {
+      const fase = ((r - te * 1.6) % 3 + 3) % 3, al = 0.05 + 0.13 * suave(2.2, 3, fase);
+      c.strokeStyle = `rgba(111,195,178,${(al * vis).toFixed(3)})`; arco(c, r, ab0, ab1); c.stroke();
+    }
+    c.restore();
+    c.strokeStyle = `rgba(111,195,178,${(0.75 * vis).toFixed(3)})`; c.lineWidth = 1.4; camino(c, CAM.huella); c.stroke();
+    // La onda: sale de la cámara y recorre la sala a 4,4 m/s.
+    const r = (te - ENCIENDE) * VELO;
+    if (r > 0 && r < EF.R + 1.5) {
+      const ap = 1 - suave(EF.R - 0.5, EF.R + 1.5, r), a0 = -25 * GR, a1 = 115 * GR;
+      for (let k = 6; k >= 1; k--) { c.strokeStyle = `rgba(150,230,215,${(0.16 * (1 - k / 7) * ap).toFixed(3)})`; c.lineWidth = 2; arco(c, Math.max(0.05, r - k * 0.22), a0, a1); c.stroke(); }
+      c.strokeStyle = `rgba(150,230,215,${(0.2 * ap).toFixed(3)})`; c.lineWidth = 12; arco(c, r, a0, a1); c.stroke();
+      c.strokeStyle = `rgba(225,255,248,${(0.95 * ap).toFixed(3)})`; c.lineWidth = 2.4; arco(c, r, a0, a1); c.stroke();
+    }
+    c.restore();
+  }
+
+  // Lo del efecto que va en el aire, encima de la gente: la cámara encendida y los rayos de su campo de visión.
+  function efectoAire(c, t, mono) {
+    const te = t - EF.t0, fin = duraEfecto();
+    if (!CAM || te > fin) return;
+    const vis = 1 - suave(fin - 2.2, fin, te), crece = suave(0.15, 0.95, te);
+    pr(...CAM.lente); const lx = X, ly = Y;
+    // Rayos de las cuatro esquinas de la imagen, que salen de la lente.
+    for (const [ancho, al] of [[8, 0.13], [1.6, 0.85]]) {
+      c.lineWidth = ancho; c.strokeStyle = `rgba(150,230,215,${(al * vis).toFixed(3)})`;
+      for (const f of CAM.rayos) { pr(CAM.lente[0] + (f[0] - CAM.lente[0]) * crece, CAM.lente[1] + (f[1] - CAM.lente[1]) * crece, CAM.lente[2] + (f[2] - CAM.lente[2]) * crece); linea(c, lx, ly, X, Y); }
+    }
+    // Pulsos en la lente mientras trabaja.
+    for (let k = 0; k < 3; k++) {
+      const f = ((te * 1.2 - k / 3) % 1 + 1) % 1, al = (1 - f) * 0.8 * vis * suave(0, 0.2, te);
+      c.strokeStyle = `rgba(150,230,215,${al.toFixed(3)})`; c.lineWidth = 1.5; c.beginPath(); c.arc(lx, ly, 6 + f * 42, 0, 7); c.stroke();
+    }
+    c.globalAlpha = vis; c.fillStyle = "#e9fffa"; c.beginPath(); c.arc(lx, ly, 3.5 + 1.5 * Math.sin(te * 9), 0, 7); c.fill();
+    const cm = CAM.cm, izq = lx > ANCHO - 300;                // cerca del borde derecho, el rótulo va a la izquierda
+    c.font = `600 12px ${mono}`; c.textAlign = izq ? "right" : "left"; c.textBaseline = "alphabetic"; c.fillStyle = "rgba(170,240,225,0.95)";
+    c.fillText(`CÁMARA · ${String(cm.z).replace(".", ",")} m · ${cm.fov}° × ${cm.fov_vertical || 45}°`, lx + (izq ? -16 : 16), ly - 14);
+    c.globalAlpha = 1;
+  }
+
+  // El escaneo de cada persona: una franja que baja de la cabeza a los pies; por encima ya es dato.
+  // De vuelta (haciaDatos falso), por encima de la franja ya es persona otra vez.
+  function escaneo(c, a, t, p, color, f, gesto, fuerza, haciaDatos) {
+    const zs = 1.95 * (1 - p);
+    pr(a.x, a.y, zs); const ys = Y;
+    const dato = () => figura(c, a, t, color, fuerza, gesto), persona = () => humano(c, a, t, f, gesto);
+    c.save(); c.beginPath(); c.rect(0, 0, ANCHO, ys); c.clip();
+    (haciaDatos ? dato : persona)();
+    c.restore();
+    c.save(); c.beginPath(); c.rect(0, ys, ANCHO, ALTO - ys); c.clip();
+    (haciaDatos ? persona : dato)();
+    c.restore();
+    // La franja de luz y lo que se desprende de ella.
+    pr(a.x, a.y, zs); const q = Q;
+    c.globalAlpha = a.alfa;
+    c.beginPath(); c.ellipse(X, Y, 0.36 * q, Math.max(1, 0.36 * q * Math.abs(fz)), 0, 0, 6.2832);
+    c.strokeStyle = "rgba(150,230,215,0.25)"; c.lineWidth = 7; c.stroke();
+    c.strokeStyle = "rgba(225,255,248,0.95)"; c.lineWidth = 1.6; c.stroke();
+    c.fillStyle = "rgba(190,250,236,0.9)";
+    for (let i = 0; i < 9; i++) {
+      const sube = ((t * 1.4 + i * 0.137 + (a.h % 97) / 97) % 1), an = (a.h % 13) + i * 2.4;
+      pr(a.x + Math.cos(an) * 0.28 * (1 - sube * 0.4), a.y + Math.sin(an) * 0.28 * (1 - sube * 0.4), zs + sube * 0.55);
+      c.globalAlpha = a.alfa * (1 - sube); c.fillRect(X - 1.5, Y - 1.5, 3, 3);
+    }
+    c.globalAlpha = 1;
+  }
+
+  // Al acabar su escaneo, cada uno enseña durante un momento lo único que se guarda de él.
+  function coordenadas(c, a, t, mono, casaXY) {
+    if (!EF.modo || !CAM) return;
+    const hecho = t - EF.t0 - ENCIENDE - Math.hypot(a.x - CAM.cm.x, a.y - CAM.cm.y) / VELO - ESCANEO;
+    if (hecho < 0 || hecho > 3.2) return;
+    const al = a.alfa * suave(0, 0.25, hecho) * (1 - suave(2.4, 3.2, hecho));
+    pr(a.x, a.y, 0.02);
+    c.globalAlpha = al; c.strokeStyle = "rgba(170,240,225,0.95)"; c.lineWidth = 1.2;
+    linea(c, X - 9, Y, X - 3, Y); linea(c, X + 3, Y, X + 9, Y); linea(c, X, Y - 6, X, Y - 2); linea(c, X, Y + 2, X, Y + 6);
+    const [xx, yy] = casaXY(a);
+    c.font = `500 11px ${mono}`; c.textAlign = "left"; c.textBaseline = "middle"; c.fillStyle = "rgba(170,240,225,0.95)";
+    c.fillText(`x ${xx} · y ${yy}`, X + 12, Y);
+    c.globalAlpha = 1;
+  }
+  const casaXY = (a) => [a.x.toFixed(2).replace(".", ","), a.y.toFixed(2).replace(".", ",")];
 
   const anchos = new Map();
   function etiqueta(c, a, f, color, grande, letra, al = 1) {
@@ -422,19 +669,22 @@ const ESCENA = (() => {
     rotulos(c, mono);
   }
 
-  // Todo lo que se mueve: corrillos, líneas, estelas y gente.
+  // Todo lo que se mueve: corrillos, líneas, estelas y gente. Lo que calcula el sistema (corrillos, líneas,
+  // estelas, marcas en el suelo) solo aparece cuando la persona ya es dato (a.dato, de 0 a 1).
   function loVivo(c, s, orden) {
+    efectoSuelo(c, s.t);
     // Corrillos: una mancha de luz en el suelo y una línea entre cada dos que están juntos.
     for (const g of s.grupos) {
       const ms = g.miembros.filter((a) => a.llegada > 0.5);
       if (ms.length < 2) continue;
       const cx = ms.reduce((t, a) => t + a.x, 0) / ms.length, cy = ms.reduce((t, a) => t + a.y, 0) / ms.length;
-      const al = Math.min(...ms.map((a) => a.llegada * a.alfa)), r = Math.max(...ms.map((a) => Math.hypot(a.x - cx, a.y - cy))) + 0.36;
+      const al = Math.min(...ms.map((a) => a.llegada * a.alfa * a.dato)), r = Math.max(...ms.map((a) => Math.hypot(a.x - cx, a.y - cy))) + 0.36;
+      if (al < 0.01) continue;
       elipse(c, cx, cy, r); c.fillStyle = `rgba(${AMBAR},${((g.conAB ? 0.1 : 0.06) * al).toFixed(3)})`; c.fill();
       c.strokeStyle = `rgba(${AMBAR},${((g.conAB ? 0.6 : 0.22) * al).toFixed(3)})`; c.lineWidth = g.conAB ? 1.6 : 1; c.stroke();
     }
     for (const p of s.pares) {
-      const al = p.al * Math.min(p.a.llegada * p.a.alfa, p.b.llegada * p.b.alfa);
+      const al = p.al * Math.min(p.a.llegada * p.a.alfa * p.a.dato, p.b.llegada * p.b.alfa * p.b.dato);
       if (al < 0.02) continue;
       const cuenta = p.seg >= 60, f = cuenta ? Math.min(1, (p.seg - 60) / 420) : 0;      // de 1 a 8 minutos
       pr(p.a.x, p.a.y, 0.02); const x0 = X, y0 = Y; pr(p.b.x, p.b.y, 0.02);
@@ -446,27 +696,38 @@ const ESCENA = (() => {
     c.setLineDash([]);
 
     // Por dónde han ido los dos que seguimos y la estela corta de quien anda.
-    for (const [id, rgb] of [[s.A, AMBAR], [s.B, "111,195,178"]]) rastroSuelo(c, s.rastro[id] || [], rgb, 2.2, 0.5, s.gente.find((a) => a.persona === id), 48);
-    for (const a of s.gente) if (a.estela.length > 1) rastroSuelo(c, a.estela, a.persona === s.A ? AMBAR : a.persona === s.B ? "111,195,178" : a.persona ? "228,240,245" : "127,136,142", 2.6, 0.55 * a.alfa, a, 5);
+    for (const [id, rgb] of [[s.A, AMBAR], [s.B, "111,195,178"]]) {
+      const a = s.gente.find((a) => a.persona === id);
+      rastroSuelo(c, s.rastro[id] || [], rgb, 2.2, 0.5 * (a ? a.dato : 1), a, 48);
+    }
+    for (const a of s.gente) if (a.estela.length > 1 && a.dato > 0.01) rastroSuelo(c, a.estela, a.persona === s.A ? AMBAR : a.persona === s.B ? "111,195,178" : a.persona ? "228,240,245" : "127,136,142", 2.6, 0.55 * a.alfa * a.dato, a, 5);
 
-    // En el suelo: dónde está cada uno (lo que sabe el sistema) y una marca hacia donde mira.
+    // En el suelo: dónde está cada uno (lo que sabe el sistema) y una marca hacia donde mira. A los dos que
+    // seguimos se les marca siempre.
     for (const a of orden) {
       const seguido = a.persona === s.A || a.persona === s.B;
       c.fillStyle = c.strokeStyle = colorDe(a, s);
-      elipse(c, a.x, a.y, seguido ? 0.42 : 0.3); c.globalAlpha = a.alfa * (seguido ? 0.2 : a.persona ? 0.1 : 0.05); c.fill();
+      elipse(c, a.x, a.y, seguido ? 0.42 : 0.3); c.globalAlpha = a.alfa * a.dato * (seguido ? 0.2 : a.persona ? 0.1 : 0.05); c.fill();
       if (seguido) { c.globalAlpha = a.alfa * 0.16; c.lineWidth = 9; c.stroke(); c.globalAlpha = a.alfa * 0.9; c.lineWidth = 2.4; c.stroke(); }
     }
     c.lineWidth = 2;
     for (const a of orden) {
+      if (a.dato < 0.01) continue;
       const co = Math.cos(a.ang), si = Math.sin(a.ang);
-      c.strokeStyle = colorDe(a, s); c.globalAlpha = a.alfa * 0.9;
+      c.strokeStyle = colorDe(a, s); c.globalAlpha = a.alfa * a.dato * 0.9;
       pr(a.x + co * 0.3, a.y + si * 0.3, 0.02); const x = X, y = Y; pr(a.x + co * 0.48, a.y + si * 0.48, 0.02); linea(c, x, y, X, Y);
     }
     c.globalAlpha = 1;
+    // La gente: persona, dato o, mientras la escanean, las dos cosas.
     for (const a of orden) {
       const gesto = a.enGrupo && a.quieto ? Math.min(1, Math.max(0, Math.sin(s.t / 0.9 + (a.h % 100)) - 0.55) * 2.2) : 0;
-      figura(c, a, s.t, colorDe(a, s), a.persona ? 1 : 0.5, gesto);
+      const f = a.persona ? s.figuras[a.persona] : null, color = colorDe(a, s), fuerza = a.persona ? 1 : 0.5;
+      if (a.dato >= 0.999) figura(c, a, s.t, color, fuerza, gesto);
+      else if (a.dato <= 0.001) humano(c, a, s.t, f, gesto);
+      else escaneo(c, a, s.t, EF.modo ? a.dato : 1 - a.dato, color, f, gesto, fuerza, EF.modo);
     }
+    for (const a of orden) coordenadas(c, a, s.t, mono, casaXY);
+    efectoAire(c, s.t, mono);
   }
   const colorDe = (a, s) => (a.persona === s.A ? COLOR.A : a.persona === s.B ? COLOR.B : a.persona ? COLOR.gente : COLOR.sinNombre);
 
@@ -474,38 +735,55 @@ const ESCENA = (() => {
   // c es el lienzo que se ve. cb, si se da, es uno pequeño para el resplandor de la sala: recibe la casa
   // una sola vez, con la cámara quieta, y la página lo desenfoca y lo suma encima; mientras la cámara se
   // mueve, se apaga. Pintar en él en cada fotograma, o copiar un lienzo en otro, cuesta más que la escena entera.
-  function pintar(c, w, h, s, cb) {
+  // gl, si se da, es la casa en WebGL (casa3d.js), en un lienzo debajo de c: la casa solo se vuelve a pintar
+  // cuando se mueve la cámara, y la pinta la tarjeta gráfica. Sin gl, como antes: la casa en el lienzo 2D,
+  // guardada en una imagen mientras la cámara está quieta, y el resplandor en cb.
+  let claveGL = "";
+  function pintar(c, w, h, s, cb, gl) {
+    AHORA = s.t * 1000;
     if (!G || G.casa !== s.casa) montar(s.casa);
     if (!cam.enc) ir(s.vista, s.encuadre, true);
     if (!letra) { const cs = getComputedStyle(document.body); letra = cs.getPropertyValue("--letra") || "sans-serif"; mono = cs.getPropertyValue("--mono") || "monospace"; }
     ANCHO = w; ALTO = h;
     const seMueve = moverCamara(w, h);
     plano = suave(55 * GR, 88 * GR, cam.el);
+    for (const a of s.gente) a.dato = datoDe(a, s.t);
+    ultimaGente = s.gente;
     const orden = s.gente.slice().sort((u, v) => (v.x - u.x) * fx + (v.y - u.y) * fy);      // de atrás hacia delante
 
-    // La casa solo cambia cuando se mueve la cámara: con la cámara quieta se pinta una vez y se copia.
     const clave = [c.canvas.width, c.canvas.height, w, h, s.sim].join();
-    if (!seMueve && fondoDe !== clave) {
-      fondo ||= document.createElement("canvas");
-      fondo.width = c.canvas.width; fondo.height = c.canvas.height;
-      const cf = fondo.getContext("2d"); cf.setTransform(fondo.width / w, 0, 0, fondo.height / h, 0, 0);
-      casaEntera(cf, s); fondoDe = clave;
-      if (cb) { cb.clearRect(0, 0, w, h); cb.lineCap = "butt"; cb.setLineDash([]); cb.globalAlpha = 1; casaEntera(cb, s); cb.canvas.style.opacity = ""; }
+    if (gl && !gl.perdido()) {
+      if (seMueve || claveGL !== clave) { gl.empezar(w, h); casaEntera(gl.rec, s); gl.pintar(); claveGL = seMueve ? "" : clave; }
+      c.clearRect(0, 0, w, h); c.lineCap = "butt"; c.setLineDash([]); c.globalAlpha = 1;
+      gl.textos(c);
+    } else {
+      // La casa solo cambia cuando se mueve la cámara: con la cámara quieta se pinta una vez y se copia.
+      if (!seMueve && fondoDe !== clave) {
+        fondo ||= document.createElement("canvas");
+        fondo.width = c.canvas.width; fondo.height = c.canvas.height;
+        const cf = fondo.getContext("2d"); cf.setTransform(fondo.width / w, 0, 0, fondo.height / h, 0, 0);
+        casaEntera(cf, s); fondoDe = clave;
+        if (cb) { cb.clearRect(0, 0, w, h); cb.lineCap = "butt"; cb.setLineDash([]); cb.globalAlpha = 1; casaEntera(cb, s); cb.canvas.style.opacity = ""; }
+      }
+      if (seMueve && fondoDe) { fondoDe = ""; if (cb) cb.canvas.style.opacity = 0; }
+      c.clearRect(0, 0, w, h); c.lineCap = "butt"; c.setLineDash([]); c.globalAlpha = 1;
+      if (seMueve) casaEntera(c, s); else c.drawImage(fondo, 0, 0, w, h);
     }
-    if (seMueve && fondoDe) { fondoDe = ""; if (cb) cb.canvas.style.opacity = 0; }
-    c.clearRect(0, 0, w, h); c.lineCap = "butt"; c.setLineDash([]); c.globalAlpha = 1;
-    if (seMueve) casaEntera(c, s); else c.drawImage(fondo, 0, 0, w, h);
     loVivo(c, s, orden);
 
-    // Nombres encima de todo, para que se lean. Con la casa entera, solo los de los dos que seguimos.
+    // Nombres encima de todo, para que se lean. Con la casa entera, solo los de los dos que seguimos. Los
+    // demás salen cuando la persona ya es dato: el nombre lo pone su tarjeta, no la cámara.
     const cerca = 1 - suave(11, 20, cam.enc[3] - cam.enc[1]), dest = [];
     for (const a of orden) {
       if (!a.persona) continue;
       if (a.persona === s.A || a.persona === s.B) { dest.push(a); continue; }
-      if (cerca > 0.02) etiqueta(c, a, s.figuras[a.persona], null, false, letra, cerca);
+      if (cerca * a.dato > 0.02) etiqueta(c, a, s.figuras[a.persona], null, false, letra, cerca * a.dato);
     }
     for (const a of dest) etiqueta(c, a, s.figuras[a.persona], a.persona === s.A ? COLOR.A : COLOR.B, true, letra);
   }
 
-  return { pintar, ir };
+  // Al cargar, la gente puede empezar ya como datos (/?modo=datos).
+  const empezarEn = (m) => { EF.modo = m === "datos" ? 1 : 0; EF.t0 = -1e9; };
+
+  return { pintar, ir, cambiarModo, empezarEn };
 })();

@@ -21,13 +21,26 @@ Si falta `posiciones.jsonl`, el servidor la genera al arrancar (menos de un minu
 | Organizador | `/organizador` | 3 |
 | La del móvil de verdad (la abre el QR de la sala) | `http://<IP del portátil>:8000/movil?p=R066` | |
 
-En la sala: **espacio** pausa, **R** vuelve a las 19:00, **+ / −** cambia la velocidad, **V** pasa al plano y **C** enseña la casa entera. Opciones del servidor: `--vel 50` (por defecto: la hora en 72 s), `--vel 1` (tiempo real), `--puerto 8000` y `--camara`.
+En la sala: **D** convierte a las personas en datos (y otra vez D, al revés), **espacio** pausa, **R** vuelve a las 19:00, **+ / −** cambia la velocidad, **V** pasa al plano, **C** enseña la casa entera y **F** enseña el medidor de fluidez. Con `/?modo=datos` la sala arranca ya en datos y con `/?gl=no`, sin WebGL. Opciones del servidor: `--vel 50` (por defecto: la hora en 72 s), `--vel 1` (tiempo real), `--puerto 8000` y `--camara`.
 
 Para seguir a otra pareja: `/?a=R066&b=R051`. Para el resumen de otra persona: `/movil?p=R004`.
 
 ## La vista de la sala
 
-Es el panel de un sistema de visión: la Nova House en líneas de luz sobre fondo oscuro, dibujada a partir de `casa.json` (`escena.js`, canvas 2D sin librerías ni imágenes). Se mira desde la esquina de la tele hacia la puerta, así que al fondo quedan la pared de pavés, la entrada (con la marca de Nova) y la pared verde. Las paredes que quedarían delante se bajan para ver dentro.
+### En la demo, en este orden
+
+1. **Abrir la sala** (`/`). La gente sale como personas: piel, pelo y ropa (de color según su área en el kit, con chaqueta si es mánager o más). Arriba a la izquierda: «Lo que ve la cámara». Dejar que se vea un momento cómo se mueven y se juntan.
+2. **D.** La cámara de la esquina se enciende, abre sus cuatro rayos y una onda sale de ella y recorre la sala. A cada persona que toca, una franja de luz la recorre de la cabeza a los pies y la deja en lo que se guarda: una figura de luz, un punto en el suelo y, un momento, sus coordenadas («x 4,21 · y 3,80»). El rótulo cambia a «Lo que se guarda: un punto por persona… Ni caras ni imágenes». Después aparecen los corrillos y las líneas entre quienes coinciden. Unos 6 s en total.
+3. **Contar a Ignacio y Andrés** (siempre marcados, en ámbar y verde) mientras la noche avanza.
+4. **C.** La cámara se aleja hasta la casa entera en un plano de 2,4 s. **C** otra vez para volver.
+5. **V.** Vista desde arriba (1,7 s). Otra **V** para volver.
+6. **2** (pantalla de Ignacio al salir) y **3** (organizador).
+
+Si hace falta repetirlo, otra **D** devuelve la piel a todos con la misma onda, y **R** vuelve a las 19:00.
+
+### Lo que se ve
+
+Es el panel de un sistema de visión: la Nova House en líneas de luz sobre fondo oscuro, dibujada a partir de `casa.json` (`escena.js`, la casa en WebGL con `casa3d.js` y lo demás en canvas 2D, sin librerías ni imágenes). Se mira desde la esquina de la tele hacia la puerta, así que al fondo quedan la pared de pavés, la entrada (con la marca de Nova) y la pared verde. Las paredes que quedarían delante se bajan para ver dentro.
 
 Cada efecto dice algo:
 
@@ -54,14 +67,27 @@ Comprobado con la noche entera a ×50: nadie pasa de 1,4 m/s, ningún salto de p
 
 Es una sola escena en 3D con una cámara que se mueve. **V** la sube y la gira hasta quedar cenital mientras la perspectiva se aplana, en 1,3 s; al volver, lo contrario. **C** la aleja hasta la casa entera (mesas de trabajo, patio, baños, comedor, cocina y salas) o la acerca a la zona de entrada, igual de seguido. Nunca hay corte. Con `/?vista=plano` arranca en plano y con `/?encuadre=casa`, con la casa entera. En plano salen además los rótulos y el origen. De la mitad del fondo solo hay fotos sueltas, así que su reparto es aproximado.
 
+### De personas a datos (tecla D)
+
+- Las personas no salen de ninguna imagen ni foto: el aspecto lo ponen el kit (género, edad, área y cargo, de `/api/figuras`) y un sorteo fijo por persona. Sin cara. Quien no tiene nombre también sale como persona, porque la cámara lo ve, y después como figura gris sin etiqueta.
+- La cámara es la de `casa.json` → `camara`: posición, rumbo, picado y ángulos de visión. De ahí salen los cuatro rayos de las esquinas de la imagen y el suelo que ve (del borde de abajo de la imagen hacia fuera; el de arriba queda sobre el horizonte, así que los lados siguen hasta 14 m). Ese suelo queda marcado siempre, a media luz. El cuerpo de la cámara se dibuja en su sitio, apuntando adonde apunta.
+- La onda avanza a 4,4 m/s desde la cámara. El escaneo de cada uno dura 0,8 s. Mientras dura la onda, la tecla D no hace nada (no se puede cortar a medias).
+- Antes del escaneo no se ve nada de lo que calcula el sistema (corrillos, líneas, marcas en el suelo, nombres pequeños): aparece en cada persona cuando ya es dato. Los dos que se siguen llevan su nombre y su aro siempre.
+- Solo cambia el dibujo: el servidor, el detector y las cifras no se enteran.
+
 ### Rendimiento
 
-Medido en el portátil de Jorge (pantalla de 120 Hz) con las 48 personas: 118 fps con la cámara quieta y unos 60 durante las transiciones. Lo que lo sostiene, por si se toca el dibujo:
+**La casa va en WebGL** (`casa3d.js`). En canvas 2D, cada línea es una orden de dibujo y la casa tiene miles: con la cámara quieta se copiaba de una imagen, pero en cada fotograma de una transición había que trazarla entera, y en el portátil de Jorge eso la bajaba a unos 60 fps (los tirones de C). Ahora se dibuja con el mismo código sobre un «grabador» con la interfaz de un contexto 2D: cada línea son dos triángulos, cada relleno los suyos, y todo va a la tarjeta gráfica de una vez. Los textos de la casa se repintan en el lienzo 2D. Con la cámara quieta no se repinta. Si el navegador no tiene WebGL, se usa el camino de antes (canvas 2D con `#brillo`), y lo mismo con `/?gl=no`.
+
+**Además, el encuadre ya no da saltos.** Al alejarse, las paredes entraban o salían de golpe de la cuenta del encuadre y la escala saltaba. Ahora lo que queda fuera cuenta menos cuanto más fuera está. Las transiciones van con una curva de quinto grado (sin acelerones al empezar ni al acabar) y al ritmo del reloj de `requestAnimationFrame`.
+
+**Medido** en un Mac con pantalla de 120 Hz, a 1920×1080 y con las 48 personas. JavaScript tarda por fotograma 0,4-1 ms de mediana y menos de 3,5 ms en el peor caso, también durante C, V y D. La mediana entre fotogramas es de 8,3 ms (120 fps) en todos los casos. Con la casa entera quieta, el medidor marca 120 fps, con un percentil 95 de 9,3 ms y 1 salto de 360 fotogramas. En esta máquina la versión anterior también iba a 120 fps; la diferencia de la de WebGL está en los equipos con menos tarjeta gráfica, como el de Jorge. **Falta medirlo en el portátil de Jorge y con el proyector:** pulsar **F** y lanzar C, V y D. Se ven los fps, el percentil 95 del tiempo entre fotogramas y los saltos (fotogramas que tardan más de 1,5 veces lo normal) de los últimos 3 s.
+
+Lo que sigue valiendo para lo que se pinta en 2D (la gente, los corrillos y el efecto):
 
 - Cada línea va en su propio trazo (`linea()`). Un camino con cientos de tramos largos baja a 8 fps.
 - Lo que se mueve se pinta con líneas rectas, círculos y rectángulos, que cuestan 1 µs cada uno. Un polígono relleno o un extremo redondeado cuestan 8.
-- La casa se pinta una vez en un lienzo aparte y se copia mientras la cámara está quieta.
-- El resplandor de la sala es un segundo lienzo a un cuarto de tamaño, que el CSS desenfoca y suma encima (`#brillo`). Se pinta una vez, con la cámara quieta, y se apaga durante las transiciones. Pintarlo en cada fotograma, o copiar un lienzo en otro, cuesta más que la escena entera. El de la gente son trazos anchos y tenues debajo de cada figura.
+- Sin WebGL, la casa se pinta una vez en un lienzo aparte y se copia mientras la cámara está quieta, y el resplandor de la sala es un segundo lienzo a un cuarto de tamaño, que el CSS desenfoca y suma encima (`#brillo`). Se pinta una vez, con la cámara quieta, y se apaga durante las transiciones. Pintarlo en cada fotograma, o copiar un lienzo en otro, cuesta más que la escena entera. El de la gente son trazos anchos y tenues debajo de cada figura.
 
 ## El plano de la Nova House
 

@@ -4,6 +4,16 @@ const A = q.get("a") || "R066", B = q.get("b") || "R051";
 
 const lienzo = document.getElementById("lienzo"), ctx = lienzo.getContext("2d");
 const brillo = document.getElementById("brillo"), bctx = brillo.getContext("2d");
+// La casa, en WebGL si se puede (casa3d.js); si no, en el lienzo 2D como siempre. Con WebGL, el resplandor va en la propia casa.
+const lienzo3d = document.getElementById("casa3d"), gl = q.get("gl") === "no" ? null : CASA3D.crear(lienzo3d);
+if (gl) brillo.style.display = "none"; else lienzo3d.style.display = "none";
+ESCENA.empezarEn(q.get("modo"));
+// El rótulo de arriba: lo que ve la cámara o lo que se guarda.
+function rotulo(datos) {
+  document.getElementById("hud-ve").classList.toggle("fuera", datos);
+  document.getElementById("hud-guarda").classList.toggle("fuera", !datos);
+}
+rotulo(q.get("modo") === "datos");
 let casa = null;             // el plano de la casa, en metros (casa.json)
 let actual = null;           // la última foto de los datos
 const rastro = { [A]: [], [B]: [] };
@@ -50,6 +60,8 @@ const orden = (o) => ws?.readyState === 1 && ws.send(JSON.stringify(o));
 addEventListener("keydown", (e) => {
   if (e.key === " ") { e.preventDefault(); orden({ orden: "pausa" }); }
   else if (e.key === "r" || e.key === "R") orden({ orden: "reiniciar" });
+  else if (e.key === "f" || e.key === "F") medidor.style.display = medidor.style.display === "block" ? "" : "block";
+  else if (e.key === "d" || e.key === "D") { const m = ESCENA.cambiarModo(); if (m) setTimeout(() => rotulo(m.modo === 1), m.cambio * 1000); }
   else if (e.key === "v" || e.key === "V") ESCENA.ir((vista = vista === "iso" ? "plano" : "iso"), encuadre);
   else if (e.key === "c" || e.key === "C") ESCENA.ir(vista, (encuadre = encuadre === "zona" ? "casa" : "zona"));
   else if ((e.key === "+" || e.key === "=") && actual) orden({ orden: "vel", valor: actual.vel * 1.5 });
@@ -87,6 +99,7 @@ function medidas() {
     lienzo.width = Math.round(w * dpr); lienzo.height = Math.round(h * dpr);
     brillo.width = Math.round(w / 4); brillo.height = Math.round(h / 4);
   }
+  if (gl && (lienzo3d.width !== lienzo.width || lienzo3d.height !== lienzo.height)) { lienzo3d.width = lienzo.width; lienzo3d.height = lienzo.height; }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   bctx.setTransform(brillo.width / w, 0, 0, brillo.height / h, 0, 0);
   return { w, h };
@@ -100,11 +113,27 @@ function apuntarRastro(gente) {
   }
 }
 
+// Medidor (tecla F): fotogramas por segundo de los últimos 3 s, el percentil 95 del tiempo entre
+// fotogramas y cuántos han tardado más de 1,5 veces lo normal (un salto que se nota).
+const medidor = document.getElementById("medidor"), tiempos = [];
+let ultimoMedidor = 0;
+function medir(dt, ahora) {
+  tiempos.push(dt * 1000);
+  if (tiempos.length > 600) tiempos.shift();
+  if (medidor.style.display !== "block" || ahora - ultimoMedidor < 0.25) return;
+  ultimoMedidor = ahora;
+  const ord = tiempos.slice(-360).sort((a, b) => a - b), med = ord[ord.length >> 1], p95 = ord[Math.floor(ord.length * 0.95)];
+  const saltos = ord.filter((t) => t > med * 1.5).length;
+  medidor.textContent = `${Math.round(1000 / med)} fps · p95 ${p95.toFixed(1)} ms\nsaltos ${saltos} de ${ord.length} · ${gl ? "WebGL" : "2D"}`;
+}
+
 let antes = performance.now() / 1000;
-function dibujar() {
+function dibujar(ms) {
   requestAnimationFrame(dibujar);
-  const ahora = performance.now() / 1000, dt = Math.min(0.1, ahora - antes);
+  // El reloj de la pantalla (el de requestAnimationFrame) marca el ritmo: los movimientos no tiemblan aunque el código tarde más o menos.
+  const ahora = (ms ?? performance.now()) / 1000, dt = Math.min(0.1, Math.max(0, ahora - antes));
   antes = ahora;
+  medir(dt, ahora);
   if (!casa || !actual) return;
   const { w, h } = medidas();
   for (let r = dt; r > 1e-4; r -= 0.034) GENTE.paso(Math.min(r, 0.034), ahora);
@@ -121,6 +150,6 @@ function dibujar() {
     if (a && b) lineas.push({ a, b, seg: p.seg, al: Math.min(1, (ahora - p.nace) / 0.4) * (p.fin ? Math.max(0, 1 - (ahora - p.fin) / 0.4) : 1) });
   }
   // El segundo lienzo es el resplandor de la sala: la casa en pequeño, que la página desenfoca y suma encima (sala.html).
-  ESCENA.pintar(ctx, w, h, { casa, vista, encuadre, gente, grupos, pares: lineas, A, B, rastro, figuras, sim: actual.fuente !== "camara", t: ahora }, bctx);
+  ESCENA.pintar(ctx, w, h, { casa, vista, encuadre, gente, grupos, pares: lineas, A, B, rastro, figuras, sim: actual.fuente !== "camara", t: ahora }, gl ? null : bctx, gl);
 }
 requestAnimationFrame(dibujar);

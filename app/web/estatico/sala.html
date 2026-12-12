@@ -13,7 +13,20 @@
   header nav { margin-left: auto; }
   main { display: grid; grid-template-columns: 1fr 440px; min-height: 0; }
   .mapa { position: relative; min-height: 0; }
-  #lienzo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #lienzo, #casa3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  /* Qué se está viendo: lo que ve la cámara o lo que se guarda. Cambia a la vez que la onda pasa. */
+  .hud { position: absolute; left: 0; top: 0; width: 760px; height: 150px; padding: 30px 36px; pointer-events: none; background: radial-gradient(120% 100% at 0 0, rgba(13,15,16,0.92) 40%, rgba(13,15,16,0) 100%); }
+  .hud > div { left: 36px !important; top: 30px !important; }
+  .hud div { position: absolute; left: 0; top: 0; width: 640px; transition: opacity 0.9s ease, transform 0.9s ease; }
+  .hud div.fuera { opacity: 0; transform: translateY(-8px); }
+  .hud b { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 15px; font-weight: 600; letter-spacing: 0.14em; }
+  .hud b i { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+  .hud .ve b { color: #f0eee6; } .hud .ve b i { background: #e5484d; box-shadow: 0 0 10px #e5484d; animation: grabando 1.6s ease-in-out infinite; }
+  .hud .guarda b { color: #aaf0e1; } .hud .guarda b i { background: #6fc3b2; box-shadow: 0 0 10px #6fc3b2; }
+  .hud span { display: block; margin-top: 8px; font-size: 18px; line-height: 1.4; color: var(--suave); max-width: 36em; }
+  @keyframes grabando { 50% { opacity: 0.35; } }
+  /* Medidor de fluidez (tecla F), para comprobarlo en el portátil y en el proyector. */
+  #medidor { position: absolute; right: 20px; top: 16px; font-family: var(--mono); font-size: 13px; color: #aaf0e1; background: rgba(13,15,16,0.85); padding: 8px 12px; display: none; white-space: pre; }
   /* El resplandor de lo que tiene luz: un lienzo a un cuarto de tamaño, desenfocado en pequeño (barato) y ampliado. */
   #brillo { position: absolute; left: 0; top: 0; width: 25%; height: 25%; transform: scale(4); transform-origin: 0 0; filter: blur(2.2px); mix-blend-mode: screen; opacity: 0.7; transition: opacity 0.4s ease; pointer-events: none; }
   aside { border-left: 1px solid var(--linea); padding: 32px 36px; display: flex; flex-direction: column; gap: 28px; }
@@ -46,7 +59,14 @@
   <nav class="pantallas"></nav>
 </header>
 <main>
-  <div class="mapa"><canvas id="lienzo"></canvas><canvas id="brillo"></canvas></div>
+  <div class="mapa">
+    <canvas id="casa3d"></canvas><canvas id="lienzo"></canvas><canvas id="brillo"></canvas>
+    <div id="medidor"></div>
+    <div class="hud">
+      <div class="ve" id="hud-ve"><b><i></i>LO QUE VE LA CÁMARA</b><span>La imagen se analiza en el portátil, al momento, y no se guarda.</span></div>
+      <div class="guarda fuera" id="hud-guarda"><b><i></i>LO QUE SE GUARDA</b><span>Un punto por persona: dónde está, 12 veces por segundo. Ni caras ni imágenes. El nombre, solo si enseña su tarjeta.</span></div>
+    </div>
+  </div>
   <aside>
     <div>
       <div class="reloj" id="reloj">--:--</div>
@@ -74,10 +94,11 @@
   <div class="barra"><div id="progreso" style="width:0"></div></div>
   <span class="etiqueta">20:00</span>
   <span class="etiqueta" id="vel"></span>
-  <span class="etiqueta"><b>espacio</b> pausa · <b>R</b> empezar · <b>V</b> plano · <b>C</b> casa entera · <b>+ −</b> velocidad</span>
+  <span class="etiqueta"><b>D</b> personas ↔ datos · <b>espacio</b> pausa · <b>R</b> empezar · <b>V</b> plano · <b>C</b> casa entera · <b>+ −</b> velocidad</span>
 </footer>
 <script src="/estatico/comun.js"></script>
 <script src="/estatico/gente.js"></script>
+<script src="/estatico/casa3d.js"></script>
 <script src="/estatico/escena.js"></script>
 <script src="/estatico/sala.js"></script>
 </body>
