@@ -262,3 +262,18 @@ Arriba, el número del pitch: de las conversaciones que valían la pena, cuánta
 - **Motor:** el número de «nuevas» y «ya conocías» del móvil lo cuento con `coincidiste[].ya_os_conociais`. Si `personas_nuevas` y `personas_conocidas` dicen lo mismo, mejor leer esos campos.
 - **Simulador:** dejar escrita la versión de numpy y scipy con la que se generó la noche del repo, o subir un `posiciones.jsonl.gz` (unos 5 MB), para que todos reproduzcan la misma.
 - **Organizador:** las dos cifras de cómo es un corrillo (duración mediana y tamaño) salen de `cifras.json` → `evento`, que es la verdad del simulador. Con la cámara habría que sacarlas del detector.
+
+## Con el dominio público (demo.vision-network.space)
+
+Para que el QR del móvil funcione desde cualquier red, no solo desde la wifi del portátil. Dos terminales:
+
+```
+.venv\Scripts\python app\web\servidor.py --publica https://demo.vision-network.space
+"C:\Program Files (x86)\cloudflared\cloudflared.exe" tunnel run vision-network-demo
+```
+
+El túnel (`vision-network-demo`) está en la cuenta de Cloudflare de Jorge; su configuración y credenciales viven en `C:\Users\jorge\.cloudflared\`, fuera del repo. Solo funciona en el portátil de Jorge.
+
+Si la red bloquea Cloudflare (en España pasa durante los partidos de LaLiga), arrancar sin `--publica`: el QR vuelve a la IP del portátil y hay que estar en la misma wifi.
+
+La web de la marca (`web-marca/`) está en https://vision-network.space. Se publica con `npx wrangler deploy` desde esa carpeta.
