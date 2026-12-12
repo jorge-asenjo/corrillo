@@ -11,6 +11,7 @@ se para y manda la cámara. La web no cambia.
 import argparse
 import asyncio
 import json
+import math
 import socket
 import subprocess
 import sys
@@ -32,7 +33,6 @@ SIM = RAIZ / "app" / "simulador" / "salida"
 MOTOR = RAIZ / "app" / "motor" / "salida"
 WEB = Path(__file__).resolve().parent / "estatico"
 FPS = 12                     # fotogramas por segundo hacia la web
-SALA = {"ancho": 10.0, "alto": 6.0, "puerta": [0.35, 3.0], "barra": [6.6, 9.4, 5.3]}
 
 
 def leer(ruta: Path, defecto=None):
@@ -40,6 +40,63 @@ def leer(ruta: Path, defecto=None):
         return json.loads(ruta.read_text(encoding="utf-8"))
     except FileNotFoundError:
         return defecto
+
+
+# El plano de la Nova House, en metros (NOTAS.md explica el origen y los ejes). La cámara manda
+# posiciones sobre ese plano. La noche simulada vive en su zona de 10 × 6 m y se coloca dentro.
+RUTA_CASA = Path(__file__).resolve().parent / "casa.json"
+HOLGURA = 0.2                # lo que ocupa una persona alrededor de su punto, al dibujarla
+CASA: dict = {}
+PILARES: list[tuple[float, float, float]] = []
+PAREDES: list[tuple[list[float], list[float]]] = []
+
+
+def cargar_casa():
+    """Lee el plano. Se llama también cada vez que la web lo pide, así que para probar una medida
+    basta con cambiarla en casa.json y recargar la página."""
+    global CASA, PILARES, PAREDES
+    try:
+        casa = json.loads(RUTA_CASA.read_text(encoding="utf-8"))
+    except ValueError as e:
+        if not CASA:
+            raise
+        print(f"casa.json no se puede leer ({e}); sigo con el plano anterior")
+        return
+    CASA = casa
+    PILARES = [(p["x"], p["y"], math.hypot(p.get("w", 0.45), p.get("d", 0.45)) / 2 + HOLGURA)
+               for p in casa["pilares"] if not p.get("bajo")]
+    PAREDES = [(m["de"], m["a"]) for m in casa["muros"] if m.get("fondo")]
+
+
+cargar_casa()
+
+
+def a_casa(x: float, y: float) -> tuple[float, float]:
+    """De la zona del simulador al plano de la casa: un giro y un traslado, así que las distancias
+    no cambian. Después, solo para el dibujo, aparta a quien caería dentro de un pilar o al otro
+    lado de una pared. El detector trabaja siempre con las posiciones originales."""
+    ev = CASA["evento"]
+    hx = ev["esquina"][0] + x * ev["eje_x"][0] + y * ev["eje_y"][0]
+    hy = ev["esquina"][1] + x * ev["eje_x"][1] + y * ev["eje_y"][1]
+    for px, py, r0 in PILARES:                      # el disco de radio R se encoge al anillo r0..R
+        R = r0 + 0.35
+        dx, dy = hx - px, hy - py
+        d = math.hypot(dx, dy)
+        if d < R:
+            if d < 1e-6:
+                dx, dy, d = 1.0, 0.0, 1.0
+                nd = r0
+            else:
+                nd = r0 + d * (R - r0) / R
+            hx, hy = px + dx / d * nd, py + dy / d * nd
+    for (x0, y0), (x1, y1) in PAREDES:              # nadie a menos de un palmo de la pared, ni detrás
+        largo = math.hypot(x1 - x0, y1 - y0)
+        ux, uy = (x1 - x0) / largo, (y1 - y0) / largo
+        s = (hx - x0) * ux + (hy - y0) * uy
+        dentro = (hy - y0) * ux - (hx - x0) * uy    # distancia a la pared, positiva hacia el interior
+        if -0.3 < s < largo + 0.3 and -2.0 < dentro < 0.3:
+            hx, hy = hx - uy * (0.3 - dentro), hy + ux * (0.3 - dentro)
+    return round(hx, 3), round(hy, 3)
 
 
 class Noche:
@@ -97,7 +154,8 @@ class Noche:
         if self.ultimo:
             for p in self.ultimo["puntos"]:
                 persona = self.det.nombre.get(int(p["pista"]))
-                d = {"pista": p["pista"], "x": p["x"], "y": p["y"]}
+                x, y = (p["x"], p["y"]) if self.camara else a_casa(p["x"], p["y"])
+                d = {"pista": p["pista"], "x": x, "y": y}
                 if persona:                                   # solo quien ha enseñado su tarjeta
                     d["persona"] = persona
                     d["nombre"] = self.nombres.get(persona, persona)
@@ -187,7 +245,8 @@ async def ws_fuente(ws: WebSocket):
 @app.get("/api/sala")
 def api_sala(a: str = "R066", b: str = "R051"):
     noche.seguir = (a, b)
-    return {**SALA, "url_movil": f"http://{ip_local()}:{PUERTO}/movil?p={a}",
+    cargar_casa()
+    return {"casa": CASA, "url_movil": f"http://{ip_local()}:{PUERTO}/movil?p={a}",
             "nombres": {x: noche.nombres.get(x, x) for x in (a, b)}}
 
 
