@@ -2,7 +2,7 @@
 
 - Empareja con el húngaro por distancia a donde debería estar cada pista; la puerta crece con el tiempo sin verla.
 - Dos pasadas: primero las detecciones seguras y después las dudosas, solo para pistas que ya existen.
-- Una pista nueva necesita verse 3 veces seguidas antes de salir.
+- Una pista nueva necesita verse 4 veces seguidas, con confianza media de 0,45, antes de salir.
 - Si alguien queda tapado (pilar, lámpara, otra persona), su pista sigue saliendo quieta donde se le vio
   durante unos segundos y la recupera si reaparece cerca. Si sale por un borde de la imagen, se borra antes.
 """
@@ -18,6 +18,7 @@ class Pista:
         self.t = self.t_alta = t
         self.vistas = 1
         self.alturas = [altura] if altura else []
+        self.confs = []
         self.borde = False
 
     def prevista(self, t):
@@ -29,7 +30,7 @@ class Pista:
 
 
 class Seguidor:
-    def __init__(self, puerta=0.9, vel_max=2.0, confirmar=3, tapado_s=6.0, borde_s=1.0, conf_alta=0.4):
+    def __init__(self, puerta=0.9, vel_max=2.0, confirmar=4, tapado_s=6.0, borde_s=1.0, conf_alta=0.4):
         self.puerta, self.vel_max, self.confirmar = puerta, vel_max, confirmar
         self.tapado_s, self.borde_s, self.conf_alta = tapado_s, borde_s, conf_alta
         self.pistas: list[Pista] = []
@@ -68,6 +69,7 @@ class Seguidor:
         p.t = t
         p.vistas += 1
         p.borde = d.get("borde", False)
+        p.confs.append(d["conf"])
         if d.get("altura"):
             p.alturas.append(d["altura"])
 
@@ -94,7 +96,9 @@ class Seguidor:
             # No abrir una pista encima de otra que existe (una persona partida en dos cajas).
             if any(np.hypot(*(d["pos"] - p.prevista(t))) < 0.45 for p in self.pistas):
                 continue
-            self.pistas.append(Pista(0, d["pos"], t, d.get("altura")))
+            nueva = Pista(0, d["pos"], t, d.get("altura"))
+            nueva.confs.append(d["conf"])
+            self.pistas.append(nueva)
         # Limpiar: las que empiezan y fallan, las que salen por el borde y las tapadas demasiado tiempo.
         vivas = []
         for p in self.pistas:
@@ -108,6 +112,8 @@ class Seguidor:
         salen = []
         for p in self.pistas:
             if p.vistas >= self.confirmar:
+                if p.k == 0 and np.mean(p.confs[-self.confirmar:]) < 0.45:
+                    continue                          # algo que parece persona a ratos (un perchero): no sale
                 if p.k == 0:
                     p.k, self.siguiente = self.siguiente, self.siguiente + 1
                 salen.append(p)
