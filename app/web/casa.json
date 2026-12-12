@@ -25,7 +25,7 @@
 
   "suelos": [
     { "tipo": "hormigon", "pol": [[0, 0], [8.1, 0], [11.5, 2.8], [11.5, 13.6], [12.3, 13.6], [12.3, 24], [0, 24], [0, 19.7], [4.4, 19.7], [4.4, 7.4], [0, 7.4]] },
-    { "tipo": "damero", "pol": [[9.1, 9.4], [11.5, 9.4], [11.5, 13.6], [10.2, 13.6], [10.2, 17.2], [9.1, 17.2]] },
+    { "tipo": "damero", "pol": [[5.5, 18.75], [9.1, 18.75], [9.1, 21.0], [6.4, 21.0], [6.4, 19.85], [5.5, 19.85]] },
     { "tipo": "patio", "pol": [[0, 7.56], [4.24, 7.56], [4.24, 19.54], [0, 19.54]] }
   ],
 
@@ -61,34 +61,38 @@
       { "t": "ventana", "s": [9.0, 11.8], "z": [0.4, 3.2] }
     ] },
 
-    { "id": "pasillo_banos", "de": [9.1, 17.2], "a": [9.1, 9.4], "mat": "blanco", "nota": "pasillo de los baños, de la puerta de la cocina al almacén; da a las mesas por el arco del cartel de «sin salida»", "adornos": [
-      { "t": "paso", "s": [4.7, 5.9], "z": [0, 2.35] },
-      { "t": "sin_salida", "s": 5.3, "z": 2.62 }
-    ] },
-    { "id": "banos_sur", "de": [11.5, 9.4], "a": [9.1, 9.4], "mat": "blanco", "fondo": true },
-    { "id": "este_banos", "de": [11.5, 9.4], "a": [11.5, 13.6], "mat": "blanco", "fondo": true },
-    { "id": "almacen", "de": [11.5, 10.35], "a": [9.1, 10.35], "mat": "blanco", "adornos": [
-      { "t": "puerta", "s": [1.42, 2.28], "z": [0, 2.1], "corredera": 0.62, "nota": "corredera blanca, entreabierta, al fondo del pasillo: el almacén" }
-    ] },
-    { "id": "aseos", "de": [10.2, 13.6], "a": [10.2, 10.35], "mat": "blanco", "adornos": [
-      { "t": "puerta", "s": [0.68, 1.4], "z": [0, 2.05], "aseo": "hombre" },
-      { "t": "puerta", "s": [1.98, 2.7], "z": [0, 2.05], "aseo": "mujer" }
-    ] },
-    { "id": "aseos_medio", "de": [11.5, 12.0], "a": [10.2, 12.0], "mat": "blanco" },
-
-    { "id": "comedor_pasillo", "de": [10.2, 17.2], "a": [10.2, 13.6], "mat": "cristal", "base": 1.05, "alto": 3.0, "nota": "cristalera con perfil negro sobre un murete blanco" },
-    { "id": "comedor_sur", "de": [12.3, 13.6], "a": [10.2, 13.6], "mat": "blanco", "fondo": true },
+    { "id": "este_fondo", "de": [11.5, 9.4], "a": [11.5, 13.6], "mat": "blanco", "fondo": true },
+    { "id": "comedor_sur", "de": [11.5, 13.6], "a": [9.1, 13.6], "mat": "cristal", "base": 0.95, "alto": 3.0, "nota": "cristalera de perfil negro sobre murete blanco, hacia las mesas" },
+    { "id": "comedor_oeste", "de": [9.1, 17.2], "a": [9.1, 13.6], "mat": "cristal", "base": 0.95, "alto": 3.0 },
+    { "id": "retranqueo", "de": [11.5, 13.6], "a": [12.3, 13.6], "mat": "blanco", "fondo": true },
     { "id": "comedor_este", "de": [12.3, 13.6], "a": [12.3, 17.2], "mat": "ladrillo", "fondo": true },
-    { "id": "cocina_sur", "de": [10.9, 17.2], "a": [9.1, 17.2], "mat": "blanco", "nota": "la puerta del pasillo de los baños, con el cartel de SALIDA, y el tabique de los cubos", "adornos": [
-      { "t": "paso", "s": [0.82, 1.7], "z": [0, 2.1] },
-      { "t": "salida", "s": 1.26, "z": 2.4 }
-    ] },
+    { "id": "cocina_comedor", "de": [10.6, 17.2], "a": [9.1, 17.2], "mat": "blanco", "nota": "tabique entre cocina y comedor: los cubos de un lado y la estantería del otro; el resto, abierto" },
     { "id": "cocina_este", "de": [12.3, 17.2], "a": [12.3, 21.0], "mat": "blanco", "fondo": true, "adornos": [
       { "t": "extintor", "s": 0.3, "z": 0.95 },
       { "t": "bombillas", "s": [0.75, 3.05], "z": 2.15, "n": 3, "nota": "tira de bombillas de filamento sobre la barra" }
     ] },
-    { "id": "cocina_oeste", "de": [9.1, 21.0], "a": [9.1, 17.2], "mat": "azulejo" },
+    { "id": "cocina_oeste", "de": [9.1, 21.0], "a": [9.1, 17.2], "mat": "azulejo", "nota": "la puerta del pasillo de los baños, junto a las neveras, con el cartel de SALIDA", "adornos": [
+      { "t": "paso", "s": [1.25, 2.15], "z": [0, 2.1] },
+      { "t": "salida", "s": 1.7, "z": 2.4 }
+    ] },
     { "id": "cocina_norte", "de": [12.3, 21.0], "a": [9.1, 21.0], "mat": "azulejo" },
+
+    { "id": "pasillo_sur", "de": [9.1, 18.75], "a": [5.5, 18.75], "mat": "blanco", "nota": "pasillo de los baños, de la puerta de la cocina al almacén; da a las mesas por el arco del cartel de «sin salida»", "adornos": [
+      { "t": "paso", "s": [1.2, 2.4], "z": [0, 2.35] },
+      { "t": "sin_salida", "s": 1.8, "z": 2.62 }
+    ] },
+    { "id": "aseos", "de": [9.1, 19.85], "a": [6.4, 19.85], "mat": "blanco", "adornos": [
+      { "t": "puerta", "s": [0.5, 1.25], "z": [0, 2.05], "aseo": "hombre" },
+      { "t": "puerta", "s": [1.75, 2.5], "z": [0, 2.05], "aseo": "mujer" }
+    ] },
+    { "id": "aseos_medio", "de": [7.75, 21.0], "a": [7.75, 19.85], "mat": "blanco" },
+    { "id": "aseos_norte", "de": [9.1, 21.0], "a": [6.4, 21.0], "mat": "blanco" },
+    { "id": "aseos_oeste", "de": [6.4, 21.0], "a": [6.4, 19.85], "mat": "blanco" },
+    { "id": "almacen", "de": [6.4, 18.75], "a": [6.4, 19.85], "mat": "blanco", "adornos": [
+      { "t": "puerta", "s": [0.12, 0.98], "z": [0, 2.1], "corredera": 0.62, "nota": "corredera blanca, entreabierta, al fondo del pasillo: el almacén" }
+    ] },
+    { "id": "almacen_oeste", "de": [5.5, 19.85], "a": [5.5, 18.75], "mat": "blanco" },
+    { "id": "almacen_norte", "de": [6.4, 19.85], "a": [5.5, 19.85], "mat": "blanco" },
     { "id": "sala_ne_este", "de": [12.3, 21.0], "a": [12.3, 24], "mat": "blanco", "fondo": true },
     { "id": "sala_ne_oeste", "de": [9.1, 24], "a": [9.1, 21.0], "mat": "cristal", "base": 0, "alto": 3.0 },
 
@@ -124,7 +128,7 @@
 
   "lamparas": [
     [2.45, 1.2], [6.0, 1.2], [1.2, 3.1], [1.2, 5.7],
-    [11.25, 15.4], [10.65, 18.5], [10.65, 19.7]
+    [10.7, 15.4], [10.65, 18.5], [10.65, 19.7]
   ],
 
   "muebles": [
@@ -150,26 +154,25 @@
     { "t": "banco", "r": [4.75, 8.6, 7.95, 10.2] },
     { "t": "banco", "r": [4.75, 11.6, 7.95, 13.2] },
     { "t": "banco", "r": [4.75, 14.6, 7.95, 16.2] },
-    { "t": "banco", "r": [4.75, 17.4, 7.95, 19.0] },
+    { "t": "banco", "r": [9.3, 10.6, 11.3, 12.2] },
     { "t": "banco", "r": [9.1, 8.2, 10.9, 9.1] },
-    { "t": "banco", "r": [5.0, 20.4, 8.0, 22.0], "madera": true },
+    { "t": "banco", "r": [4.9, 21.75, 7.9, 23.15], "madera": true },
 
-    { "t": "cabina", "r": [8.15, 13.45, 9.0, 14.3], "col": "#8e9092", "nota": "cabina de fieltro gris, junto al arco de los baños" },
+    { "t": "cabina", "r": [5.4, 17.75, 6.3, 18.6], "col": "#8e9092", "nota": "cabina de fieltro gris, junto al arco de los baños" },
 
-    { "t": "mesa", "r": [10.85, 13.95, 11.65, 16.85], "alto": 0.75, "col": "#dcc49a", "sillas": "#f2c230", "portatiles": false, "nota": "dos mesas de fresno juntas, con sillas amarillas" },
-    { "t": "estanteria", "r": [10.28, 16.84, 10.88, 17.16], "mira": "S", "libros": true, "nota": "estantería metálica con libros y el botiquín" },
+    { "t": "mesa", "r": [10.3, 14.0, 11.1, 16.8], "alto": 0.75, "col": "#dcc49a", "sillas": "#f2c230", "portatiles": false, "nota": "dos mesas de fresno juntas, con sillas amarillas" },
+    { "t": "estanteria", "r": [9.3, 16.84, 9.9, 17.16], "mira": "S", "libros": true, "nota": "estantería metálica con libros y el botiquín" },
     { "t": "barra", "r": [11.88, 17.85, 12.3, 20.3], "mira": "O", "alto": 1.05, "taburetes": 4, "nota": "barra de madera pegada a la pared, con taburetes de metal" },
-    { "t": "encimera", "r": [9.1, 20.42, 11.75, 21.0], "mira": "S", "cosas": [["microondas", 0.4], ["microondas", 0.98], ["cafetera", 1.6], ["vinoteca", 1.98], ["hervidor", 2.42]], "nota": "muebles blancos con encimera de madera y azulejo de metro" },
-    { "t": "encimera", "r": [9.1, 19.22, 9.68, 20.42], "mira": "E", "cosas": [["fregadero", 0.6], ["hervidor", 1.05]] },
-    { "t": "nevera", "r": [9.1, 17.98, 9.78, 19.18], "mira": "E", "puertas": 2, "nota": "dos neveras de acero (una Beko), junto a la puerta del pasillo de los baños" },
-    { "t": "basura", "x": 10.42, "y": 17.5, "nota": "bidón azul, cubo de pedal y bolsas, contra el tabique" },
+    { "t": "encimera", "r": [9.8, 20.42, 12.3, 21.0], "mira": "S", "cosas": [["fregadero", 0.3], ["hervidor", 0.65], ["microondas", 1.0], ["microondas", 1.55], ["cafetera", 1.99], ["vinoteca", 2.32]], "nota": "muebles blancos con encimera de madera y azulejo de metro" },
+    { "t": "nevera", "r": [9.1, 19.82, 9.78, 21.0], "mira": "E", "puertas": 2, "nota": "dos neveras de acero (una Beko), junto a la puerta del pasillo de los baños" },
+    { "t": "basura", "x": 9.45, "y": 18.25, "nota": "bidón azul, cubo de pedal y bolsas, al otro lado de la puerta" },
 
-    { "t": "inodoro", "x": 11.24, "y": 12.6, "mira": "O" },
-    { "t": "lavabo", "r": [10.3, 13.16, 11.0, 13.56], "mira": "S", "nota": "encimera de madera con lavabo" },
-    { "t": "inodoro", "x": 11.24, "y": 11.0, "mira": "O" },
-    { "t": "lavabo", "r": [10.3, 11.58, 11.0, 11.96], "mira": "S" },
-    { "t": "carrito", "r": [10.3, 10.42, 10.7, 10.8], "nota": "carrito blanco de cajones" },
-    { "t": "estanteria", "r": [9.2, 9.46, 10.95, 9.86], "mira": "N", "nota": "el almacén" },
+    { "t": "inodoro", "x": 8.75, "y": 20.68, "mira": "S" },
+    { "t": "lavabo", "r": [7.85, 20.5, 8.4, 20.97], "mira": "S", "nota": "encimera de madera con lavabo" },
+    { "t": "carrito", "r": [8.7, 19.93, 9.05, 20.28], "nota": "carrito blanco de cajones" },
+    { "t": "inodoro", "x": 7.3, "y": 20.68, "mira": "S" },
+    { "t": "lavabo", "r": [6.5, 20.5, 7.05, 20.97], "mira": "S" },
+    { "t": "estanteria", "r": [5.58, 18.85, 5.95, 19.75], "mira": "E", "nota": "el almacén" },
     { "t": "mesa", "r": [1.1, 21.3, 3.5, 22.4], "alto": 0.75, "col": "#b5713d", "sillas": "#26282b" },
     { "t": "mesa", "r": [10.0, 22.0, 11.6, 23.0], "alto": 0.75, "col": "#e8e6e1", "sillas": "#26282b" }
   ],
@@ -181,9 +184,9 @@
     { "t": "TELE", "x": 2.1, "y": 7.75 },
     { "t": "PATIO", "x": 2.1, "y": 13.5 },
     { "t": "MESAS", "x": 6.4, "y": 13.9 },
-    { "t": "BAÑOS", "x": 10.85, "y": 12.0 },
-    { "t": "CABINA", "x": 8.58, "y": 13.2 },
-    { "t": "COMEDOR", "x": 11.25, "y": 14.1 },
+    { "t": "BAÑOS", "x": 7.75, "y": 20.35 },
+    { "t": "CABINA", "x": 5.85, "y": 17.5 },
+    { "t": "COMEDOR", "x": 10.7, "y": 13.85 },
     { "t": "COCINA", "x": 10.65, "y": 19.1 },
     { "t": "SALA", "x": 2.2, "y": 21.85 },
     { "t": "SALA", "x": 10.7, "y": 22.5 }
