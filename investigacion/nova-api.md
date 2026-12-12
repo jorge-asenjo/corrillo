@@ -152,3 +152,12 @@ Curated Matching, en piloto
 5. ¿Se puede probar con los asistentes del evento? ¿Con qué consentimiento? (ver `eventos-conferencias.md`, E3: RGPD y lista de asistentes)
 
 Fuentes no enlazadas arriba: [novarecruiter.ai](https://www.novarecruiter.ai/), [página de membresía de Nova](https://novatalent.notion.site/A-Membership-that-Changes-Lives-34679ac114a14b94922f9a7adbec18ef) y [novedades de Nova Recruiter](https://help-recruiter.novatalent.com/en/updates-new-features).
+
+## El MCP, conectado (12-dic-2026, noche)
+
+- Cuenta de staging de Jorge, empresa «Vision Network» (web vision-network.space), plan Growth con la tarjeta de prueba de Stripe. No se cobra.
+- URL del servidor MCP: https://staging-parallax.preview.novatalent.com/recruiter/mcp. Está en Claude Code como `nova-recruiter`, en local, en centro y en esta carpeta. Se inicia sesión con `/mcp`.
+- Tiene muchas más herramientas que las 10 de la web: búsquedas, listas cortas, campañas, conversaciones, ATS (vacantes, candidatos, pipeline), CRM, contexto de empresa y créditos.
+- Prueba: «AI engineers en Madrid, 2-6 años, Python, startups» da 500 perfiles. Vienen anonimizados (id `anon-…` y nombre con inicial, p. ej. «Fabián U.») con puesto, empresa, formación y un % de encaje.
+- En Configuración › API se pueden crear claves para llamar a Nova sin MCP.
+- Con el MCP no se lanzan campañas ni se mandan mensajes: LinkedIn y el correo no están conectados, y así se quedan.
