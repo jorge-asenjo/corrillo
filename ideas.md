@@ -276,3 +276,8 @@ En las 48 de Madrid: 30 tienen a alguien de una empresa objetivo a quien no cono
   - Montaje *plug and play*: entras, te sientas y funciona.
 - **Lo que quedó pendiente:** bajar a tierra qué datos se cogen y cómo se convierten en dinero. Respuesta en `pitch/pizarra.md`.
 - **La vista de la sala de Kenet** es una primera versión: el equipo la quiere en 3D, con figuras de persona en vez de puntos.
+
+### Charla con un juez y un embajador de Anthropic (12-dic, tarde)
+
+- Dos vías de dinero que salen de la charla. Una, que los expositores y patrocinadores repitan: cada año se va entre el 25 y el 35 %. Otra, un premium para el asistente con más datos. Detalle en `pitch/negocio.md`.
+- El embajador apunta que en EE. UU. la ley es menos estricta que el RGPD. No hemos atado el producto a España ni a Europa.
