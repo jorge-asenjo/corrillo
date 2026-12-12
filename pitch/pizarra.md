@@ -2,6 +2,19 @@
 
 12-dic, después de la charla con el mentor de Karumi. Lo que nos pidió: **«dame un número»**. Que el organizador vea en qué se traduce en dinero, y que en la demo se vea un plano con gente moviéndose y el número subiendo, como la bolsa.
 
+## Para copiar en la pizarra
+
+| | |
+|---|---|
+| **Cámara** | Puntos, corrillos, minutos y zonas. Sin caras, sin audio, sin vídeo |
+| **Inscripción** | Qué busca y qué ofrece cada uno |
+| **Claude, antes** | Qué conversaciones valen la pena y por qué |
+| **El número** | Pasaron 41 de las 135 que valían la pena (30 %) |
+| **Asistente** | A quién le faltó conocer: 4 de media. Gratis |
+| **Organizador** | El número y el mapa de la sala. Paga |
+| **Expositor** | Informe de su stand; nombres solo con el sí de cada uno. Se lo vende el organizador |
+| **Dinero** | Los stands son el 60 % de lo que ingresa una feria y cada año se va un 25-35 % de las empresas. En el foro de la UC3M, que se queden 5 de 158 son 15.000 € |
+
 ---
 
 ## 1. Lo que coge la cámara (y nada más)
