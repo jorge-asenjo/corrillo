@@ -81,6 +81,7 @@ class Detector:
         self.veces: dict[tuple[str, str], int] = defaultdict(int)
         self.grupo_max: dict[tuple[str, str], int] = defaultdict(int)
         self.mensajes = 0
+        self.ultimo: dict[int, int] = {}               # pista -> grupo en el último paso (-1 = suelto)
 
     def anclar(self, a: dict) -> None:
         """Une una pista con una persona. Si esa persona tenía otra pista, la vieja se queda sin nombre."""
@@ -128,6 +129,7 @@ class Detector:
             et = self._seguir(pistas, pos, vel)
         else:
             et = grupos(pos, vel < self.vel_max, self.diametro)
+        self.ultimo = dict(zip(pistas, et.tolist()))
         if not dt:
             return
         for g in set(et.tolist()) - {-1}:
@@ -140,6 +142,14 @@ class Detector:
                 self.vez_actual[c] += dt
                 self.ultima_vez[c] = t
                 self.grupo_max[c] = max(self.grupo_max[c], len(miembros))
+
+    def corrillos_ahora(self) -> list[list[int]]:
+        """Los corrillos del último paso, como listas de pistas. Solo lee: no cambia nada."""
+        por: dict[int, list[int]] = defaultdict(list)
+        for k, g in self.ultimo.items():
+            if g != -1:
+                por[g].append(k)
+        return [v for v in por.values() if len(v) >= 2]
 
     def _seguir(self, pistas: list[int], pos: np.ndarray, vel: np.ndarray) -> np.ndarray:
         """Corrillos que duran: quien está en uno sigue en él mientras no se vaya andando o se aleje
