@@ -44,6 +44,8 @@ fetch("/api/persona/" + encodeURIComponent(pid))
         </li>`).join("") || `<li>Esta vez no hay nadie claro. Has coincidido con mucha gente.</li>`}
       </ol>
 
+      <section id="nova"></section>
+
       <h2 class="etiqueta">Coincidiste con</h2>
       <p>En el mismo corrillo un minuto o más. Si no es así, quítalo.</p>
       <ul class="visto">${(r.coincidiste || []).map((c) => `
@@ -56,6 +58,7 @@ fetch("/api/persona/" + encodeURIComponent(pid))
       </ul>
 
       <p class="pie">Corrillo solo sabe dónde estaba cada uno, no lo que se dijo. Nada de vídeo ni de fotos: la cámara da puntos y tu nombre aparece porque enseñaste tu tarjeta. Nadie recibe un mensaje tuyo si no lo envías tú.</p>`;
+    pintarNova();
     hoja.querySelectorAll("ul.visto button").forEach((b) => b.addEventListener("click", () => {
       const li = b.closest("li"), p = li.dataset.p;
       quitados.has(p) ? quitados.delete(p) : quitados.add(p);
@@ -65,3 +68,25 @@ fetch("/api/persona/" + encodeURIComponent(pid))
     }));
   })
   .catch(() => { hoja.innerHTML = `<p class="error">No hay resumen para ${esc(pid)}.</p>`; });
+
+// Lo que no estaba en la sala, en Nova Recruiter (lo busca Claude con el MCP de Nova).
+function pintarNova() {
+  const caja = document.getElementById("nova");
+  fetch("/api/nova/" + encodeURIComponent(pid) + (q.get("nova") === "nueva" ? "?nueva=1" : ""))
+    .then((r) => (r.ok ? r.json() : Promise.reject()))
+    .then((n) => {
+      if (!n.perfiles?.length) return;
+      caja.innerHTML = `
+        <h2 class="etiqueta">Lo que no estaba en la sala</h2>
+        <p class="nova-falto">${esc(n.falto)} En Nova sí hay.</p>
+        <ol class="nova">${n.perfiles.map((x) => `
+          <li>
+            <h3>${esc(x.nombre)}</h3>
+            <div class="rol">${esc(x.puesto)}${x.empresa ? ` · ${esc(x.empresa)}` : ""}${x.ciudad ? ` · ${esc(x.ciudad)}` : ""}</div>
+            <p>${esc(x.por_que)}</p>
+          </li>`).join("")}
+        </ol>
+        <p class="nova-pie">${Number(n.total).toLocaleString("es-ES")}${n.total >= 500 ? "+" : ""} perfiles así en Nova Recruiter. Los elige Claude entre los que encontró Nova.</p>`;
+    })
+    .catch(() => {});
+}

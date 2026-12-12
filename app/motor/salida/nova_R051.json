@@ -1,0 +1,80 @@
+{
+ "persona": "R051",
+ "falto": "No hablaste con ningún médico que haya pasado a farma o a salud digital.",
+ "pedido_a_nova": "Medical advisors, medical science liaisons or physicians in digital health startups in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Rosa D.",
+   "puesto": "Medical advisor- Medical Science Liaison",
+   "empresa": "Theramex",
+   "ciudad": "Madrid",
+   "por_que": "Médica internista que pasó a Medical Advisor en Theramex; puede contarte el salto clínico-farma."
+  },
+  {
+   "nombre": "Elisa S.",
+   "puesto": "Medical Director, International and Strategy",
+   "empresa": "HeliosX Group",
+   "ciudad": "Madrid",
+   "por_que": "Directora médica en salud digital (HeliosX), con colegiación en medicina de familia anglosajona."
+  },
+  {
+   "nombre": "Leandro J.",
+   "puesto": "Associate Medical Director",
+   "empresa": "Solventum",
+   "ciudad": "Pozuelo de Alarcón",
+   "por_que": "Intensivista que dejó la clínica por Associate Medical Director en Solventum; buen posible mentor."
+  }
+ ],
+ "search_id": 4380,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Medical Advisor",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Medical Science Liaison",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Physician",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Medical Director",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Clinical Advisor",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 75,
+ "uso": [
+  {
+   "entrada": 1078,
+   "salida": 76
+  },
+  {
+   "entrada": 3744,
+   "salida": 297
+  }
+ ]
+}
