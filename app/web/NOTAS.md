@@ -81,7 +81,9 @@ La misma casa, con sus colores, en vez del panel de líneas de luz. En 1,4 s pas
 Además:
 - **La luz sigue la hora de la noche.** A las 19:00 entra el atardecer por las ventanas y el pavés, en naranja. A las 20:00 el cristal es azul de noche, la sala está más oscura y las lámparas del techo están encendidas, con su luz en el suelo.
 - **Sombras.** Cada mueble y cada pilar echa una sombra en diagonal, más larga cuanto más alto es, y donde la pared toca el suelo hay menos luz.
-- **Detalle.** Sillas con asiento y respaldo, las pantallas de los bancos, cojines en los sofás, las paelleras con arroz en la mesa de la comida, la mesa redonda, el puf y las sillas mariposa. La pared verde es un jardín vertical con hojas, y el ladrillo lleva juntas.
+- **Puestos de trabajo.** En los bancos, cada silla tiene delante su monitor (con pie, base y pantalla encendida de un color distinto), su teclado y su ratón. En las mesas de reuniones, algunos portátiles abiertos.
+- **La gente se sienta.** Quien se queda quieto más de un segundo junto a un asiento libre (sofá, sillón, silla, puf, silla mariposa o silla de escritorio) se sienta en él: caderas en el asiento, rodillas delante y pies en el suelo. En un escritorio, con las manos en el teclado; en un sofá, algo echado hacia atrás y con las manos en las piernas. Si echa a andar, se levanta. Así nadie queda dibujado encima de un sofá. Es solo el dibujo: el punto de cada persona, los corrillos y las cifras siguen saliendo de su posición real.
+- **Detalle.** Sillas con asiento y respaldo, cojines en los sofás, las paelleras con arroz en la mesa de la comida, la mesa redonda, el puf y las sillas mariposa. La pared verde es un jardín vertical con hojas, y el ladrillo lleva juntas.
 
 Funciona con C y con V, y se puede combinar con D: la gente sigue igual. Las paredes y los muebles se pintan de atrás hacia delante, con las caras que dan a la cámara, en la misma capa WebGL. La casa se repinta cuando se mueve la cámara y 30 veces a lo largo de la noche, para seguir la luz.
 
@@ -89,7 +91,11 @@ Funciona con C y con V, y se puede combinar con D: la gente sigue igual. Las par
 
 La cámara se balancea sola alrededor de la vista, unos 40° a cada lado y algo arriba y abajo, con una vuelta cada 46 s. Arranca y para poco a poco (2,5 s). Se suma a la cámara de siempre, así que C, V y D siguen funcionando con ella en marcha. En la vista desde arriba se queda quieta.
 
-**Medido** (vista real y cámara de cine en marcha, 1920×1080, 48 personas): JavaScript tarda 2-2,5 ms por fotograma de mediana y menos de 9 ms en el p95, también durante C, D y N. Sin la cámara de cine, con la cámara quieta, baja a menos de 1 ms. Los fps no los he podido medir, porque con la ventana oculta el navegador limita la página a 30 fps: hay que comprobarlos con **F** en el portátil de Jorge y en el proyector.
+**Medido** en un Mac con pantalla de 120 Hz, a 1920×1080, con la vista real, la gente sentada y los puestos de trabajo:
+- Con la cámara quieta: 120 fps, 0 saltos en 360 fotogramas y 0,5 ms de JavaScript por fotograma.
+- Con la cámara de cine, y durante C con ella en marcha: 120 fps, con 0-2 saltos en 360 fotogramas y unos 3 ms de JavaScript por fotograma.
+
+Falta comprobarlo con **F** en el portátil de Jorge y en el proyector.
 
 ### De personas a datos (tecla D)
 
