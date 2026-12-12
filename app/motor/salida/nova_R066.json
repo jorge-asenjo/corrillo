@@ -1,0 +1,88 @@
+{
+ "persona": "R066",
+ "falto": "Viniste a buscar sanitarios que te derivaran y socios de consulta, y no había ninguno.",
+ "pedido_a_nova": "Psychiatrists, family doctors or pediatricians in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Ismael B.",
+   "puesto": "Psiquiatra",
+   "empresa": "Hospital Universitario Ramón y Cajal",
+   "ciudad": "Madrid",
+   "por_que": "Psiquiatra en el Ramón y Cajal, Madrid: fuente directa de derivaciones para tu consulta."
+  },
+  {
+   "nombre": "Joaquín O.",
+   "puesto": "Clinical Lead Psychiatrist",
+   "empresa": "Sanitas",
+   "ciudad": "Madrid",
+   "por_que": "Psiquiatra y psicoterapeuta líder clínico en Sanitas Madrid: posible derivador o socio."
+  },
+  {
+   "nombre": "Fernando M.",
+   "puesto": "Médico de familia",
+   "empresa": "Servicio madrileño de salud (SERMAS)",
+   "ciudad": "Madrid",
+   "por_que": "Médico de familia y puericultor en SERMAS: te puede derivar casos infantiles y familiares."
+  }
+ ],
+ "search_id": 4379,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Psychiatrist",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Family Doctor",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "General Practitioner",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Pediatrician",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Médico de Familia",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Pediatra",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Psiquiatra",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 53,
+ "uso": [
+  {
+   "entrada": 1059,
+   "salida": 78
+  },
+  {
+   "entrada": 3678,
+   "salida": 343
+  }
+ ]
+}

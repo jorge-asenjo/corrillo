@@ -27,6 +27,7 @@ from fastapi.staticfiles import StaticFiles
 
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ / "app" / "simulador"))
+sys.path.insert(0, str(RAIZ))
 from detector import SEG_MIN, VEZ_MIN, Detector, leer_jsonl  # noqa: E402
 
 SIM = RAIZ / "app" / "simulador" / "salida"
@@ -311,6 +312,23 @@ def api_persona(pid: str):
         r["nombre"], r["rol"] = p.get("nombre", r["persona"]), p.get("rol", "")
         r["en_comun_nombres"] = [perfiles.get(x, {}).get("nombre", x) for x in r.get("en_comun", [])]
     return {"resumen": resumen, "recomendaciones": recs}
+
+
+@app.get("/api/nova/{pid}")
+def api_nova(pid: str, nueva: bool = False):
+    """Lo que vino a buscar y no estaba en la sala, en Nova Recruiter. Con ?nueva=1 lo busca otra vez
+    (Claude + el MCP de Nova, ~1 min); si no, devuelve lo último que se buscó."""
+    ruta = MOTOR / f"nova_{pid}.json"
+    if nueva:
+        try:
+            from app.nova.buscar import buscar
+            return buscar(pid)
+        except Exception as e:  # sin conexión con Nova o con Claude: se queda lo último
+            if not ruta.exists():
+                return JSONResponse({"error": str(e)[:200]}, 503)
+    if not ruta.exists():
+        return JSONResponse({"error": "sin buscar"}, 404)
+    return leer(ruta, {})
 
 
 @app.get("/api/organizador")

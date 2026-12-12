@@ -277,3 +277,15 @@ El túnel (`vision-network-demo`) está en la cuenta de Cloudflare de Jorge; su 
 Si la red bloquea Cloudflare (en España pasa durante los partidos de LaLiga), arrancar sin `--publica`: el QR vuelve a la IP del portátil y hay que estar en la misma wifi.
 
 La web de la marca (`web-marca/`) está en https://vision-network.space. Se publica con `npx wrangler deploy` desde esa carpeta.
+
+## Lo que no estaba en la sala (Nova Recruiter)
+
+En el móvil, debajo de «Te faltó conocer»: lo que la persona vino a buscar y no había en la sala, buscado en Nova Recruiter.
+
+1. Claude lee lo que buscaba (P11) y con quién coincidió, y escribe la búsqueda («Psychiatrists, family doctors or pediatricians in Madrid») y la frase de lo que faltó.
+2. El servidor se la pasa al MCP de Nova (`agent_search_criteria`, `search_update` y `search_execute`; deja solo puestos y ciudad).
+3. Claude elige los 3 que mejor encajan de los 15 primeros y dice por qué.
+
+Tarda ~1 min, así que se guarda en `app/motor/salida/nova_<id>.json` y el móvil enseña lo guardado. Para buscar otra vez: `.venv\Scripts\python -m app.nova.buscar R066`, o abrir el móvil con `&nova=nueva`. Ya están R066 (Ignacio) y R051 (Andrés).
+
+Solo se usan herramientas de búsqueda: nada de listas, campañas ni mensajes. El acceso a Nova se da una vez con `.venv\Scripts\python -m app.nova.conectar` (cuenta de staging de Jorge) y se guarda en `.env`, que no se sube. Solo funciona en su portátil.
