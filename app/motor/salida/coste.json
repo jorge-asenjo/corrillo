@@ -1,5 +1,5 @@
 {
- "pasada": "20261212-105331",
+ "pasada": "20261212-111317",
  "modelo": "claude-opus-5-5",
  "precio_por_millon": {
   "entrada": 4.0,
@@ -8,16 +8,34 @@
   "cache_lectura": 0.2
  },
  "pasos": {
+  "recomendaciones": {
+   "entrada": 81905,
+   "salida": 131730,
+   "cache_escritura": 41873,
+   "cache_lectura": 2135523,
+   "llamadas": 52,
+   "reintentos": 4,
+   "dolares": 3.5987
+  },
+  "resumenes": {
+   "entrada": 61472,
+   "salida": 4349,
+   "cache_escritura": 0,
+   "cache_lectura": 0,
+   "llamadas": 50,
+   "reintentos": 2,
+   "dolares": 0.3329
+  },
   "informe": {
-   "entrada": 1217,
-   "salida": 1787,
+   "entrada": 1218,
+   "salida": 1559,
    "cache_escritura": 0,
    "cache_lectura": 0,
    "llamadas": 1,
    "reintentos": 0,
-   "dolares": 0.0406
+   "dolares": 0.0361
   }
  },
- "total_dolares": 0.0406,
- "segundos": 16
+ "total_dolares": 3.9677,
+ "segundos": 281
 }

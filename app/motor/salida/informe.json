@@ -1,18 +1,18 @@
 {
  "cifras": {
   "Asistentes": "48",
-  "Parejas que coincidieron un minuto o más": "676",
-  "Parejas que ya se conocían antes del evento": "115",
-  "Parejas nuevas": "561",
-  "Parte del tiempo de coincidencia que fue con conocidos": "24 %",
+  "Parejas que coincidieron un minuto o más": "397",
+  "Parejas que ya se conocían antes del evento": "92",
+  "Parejas nuevas": "305",
+  "Parte del tiempo de coincidencia que fue con conocidos": "35 %",
   "Personas que no coincidieron con nadie nuevo": "0 de 48",
   "Personas que coincidieron con 3 o más personas nuevas": "48 de 48",
   "Personas que tenían en la sala a alguien de una empresa donde quieren entrar, sin conocerlo": "30 de 48",
-  "De esas, las que coincidieron con esa persona": "17 de 30",
-  "Recomendaciones de «te faltó conocer» en total": "86",
+  "De esas, las que coincidieron con esa persona": "13 de 30",
+  "Recomendaciones de «te faltó conocer» en total": "103",
   "Personas que recibieron alguna recomendación": "más de 43 de 48",
-  "Personas que recibieron 4 o 5 recomendaciones (el máximo es 5)": "menos de 5",
-  "Parejas en las que la recomendación va en los dos sentidos": "20",
+  "Personas que recibieron 4 o 5 recomendaciones (el máximo es 5)": "9 de 48",
+  "Parejas en las que la recomendación va en los dos sentidos": "14",
   "Venían a: cambiar de trabajo": "25 de 48",
   "Venían a: encontrar mentor/a": "21 de 48",
   "Venían a: preparar entrevistas con alguien de dentro": "19 de 48",
@@ -24,15 +24,15 @@
   "Venían a: contratar talento": "5 de 48"
  },
  "lineas": [
-  "La gente se mezcló mucho: de las 676 parejas que coincidieron un minuto o más, 561 eran nuevas y 115 ya se conocían antes del evento.",
-  "El tiempo de coincidencia con conocidos fue el 24 % del total, así que la mayor parte se pasó con gente nueva.",
-  "Nadie se quedó sin coincidir con alguien nuevo (0 de 48), y 48 de 48 personas coincidieron con 3 o más personas nuevas.",
-  "30 de 48 personas tenían en la sala a alguien de una empresa donde quieren entrar sin conocerlo, y de esas, 17 de 30 llegaron a coincidir con esa persona.",
-  "Al salir se repartieron 86 recomendaciones de «te faltó conocer», y más de 43 de 48 personas recibieron alguna.",
-  "Menos de 5 personas recibieron 4 o 5 recomendaciones, así que los encuentros pendientes estaban repartidos entre casi toda la sala y no concentrados en unos pocos.",
-  "En 20 parejas la recomendación va en los dos sentidos, es decir, eran encuentros que interesaban a ambas partes y no llegaron a producirse.",
-  "Los motivos más frecuentes para venir eran cambiar de trabajo (25 de 48), encontrar mentor/a (21 de 48) y preparar entrevistas con alguien de dentro (19 de 48), mientras que solo 5 de 48 venían a contratar talento.",
-  "Para el próximo evento, podrías poner más fácil que se encuentren quienes quieren entrar en una empresa y quienes trabajan en ella, por ejemplo mostrando la empresa en la acreditación, ya que solo 17 de 30 lo consiguieron por su cuenta.",
-  "También podría compensar invitar a más perfiles que contraten o puedan hacer de mentor, porque quienes buscaban cambiar de trabajo (25 de 48) o mentoría (21 de 48) superan con mucho a quienes venían a contratar (5 de 48)."
+  "De las 397 parejas que coincidieron un minuto o más, 305 eran parejas nuevas y 92 ya se conocían antes del evento.",
+  "Aun así, el 35 % del tiempo de coincidencia fue con conocidos, así que los grupos de siempre se llevaron una parte notable de la jornada.",
+  "La mezcla llegó a todo el mundo: 48 de 48 personas coincidieron con 3 o más personas nuevas y 0 de 48 se fueron sin coincidir con nadie nuevo.",
+  "30 de 48 personas tenían en la sala a alguien de una empresa donde quieren entrar sin conocerlo, pero solo 13 de 30 llegaron a coincidir con esa persona.",
+  "Ese hueco importa porque el motivo más repetido era cambiar de trabajo (25 de 48), y 19 de 48 venían a preparar entrevistas con alguien de dentro.",
+  "Les siguen encontrar mentor/a (21 de 48), aprender de gente de su sector (18 de 48) y cambiar de sector (12 de 48), mientras que ganar visibilidad (10 de 48), conocer gente en su ciudad (7 de 48), conseguir clientes (7 de 48) y contratar talento (5 de 48) fueron motivos menos frecuentes.",
+  "Al salir se enviaron 103 recomendaciones de «te faltó conocer» en total, y más de 43 de 48 personas recibieron alguna.",
+  "9 de 48 personas recibieron 4 o 5 recomendaciones, siendo 5 el máximo, y en 14 parejas la recomendación va en los dos sentidos.",
+  "Para el próximo evento, conviene facilitar el encuentro con las empresas objetivo, por ejemplo con mesas o momentos por empresa, y atraer a más gente que venga a contratar, porque solo 5 de 48 venían a eso frente a 25 de 48 que buscan cambiar de trabajo.",
+  "Para reducir ese 35 % del tiempo con conocidos, también podría probar rondas guiadas que rompan los grupos de siempre en la primera parte del evento."
  ]
 }
