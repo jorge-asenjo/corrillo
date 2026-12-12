@@ -12,6 +12,7 @@ pista. No se guarda vídeo ni fotogramas; nada sale del portátil salvo los punt
 """
 import argparse
 import json
+import sys
 import time
 
 import cv2
@@ -23,6 +24,7 @@ from .geometria import AQUI, CALIB, Camara, casa
 from .seguidor import Seguidor
 
 MODELO = AQUI.parent.parent / "pruebas" / "modelos" / "yolo11n.pt"
+MODELO_OV = AQUI.parent.parent / "pruebas" / "modelos" / "yolo11n_openvino_model"
 ALTURA_TIPO = 1.72          # lo alto de la caja de una persona de pie (pelo incluido) si aún no se le ha medido
 
 
@@ -63,12 +65,12 @@ class Situador:
             if not opciones:
                 continue
             pos = opciones[0]
-            if len(opciones) == 2 and pistas:
-                prev = [p.prevista(t) for p in pistas]
-                dmin = [min(np.hypot(*(o - q)) for q in prev) for o in opciones]
-                pos = opciones[int(np.argmin(dmin))]
-                if pos is opciones[1]:
-                    altura = None
+            if len(opciones) == 2 and len(dets_previas := [p.prevista(t) for p in pistas]):
+                # Los pies mandan. La cabeza, solo si encaja con una pista y los pies no encajan con ninguna.
+                d_pies = min(np.hypot(*(opciones[0] - q)) for q in dets_previas)
+                d_cab = min(np.hypot(*(opciones[1] - q)) for q in dets_previas)
+                if d_cab < 0.6 and d_pies > 1.0:
+                    pos, altura = opciones[1], None
             if altura is not None and not (0.9 < altura < 2.25):
                 altura_ok = None
             else:
@@ -88,12 +90,37 @@ class Situador:
         return finales
 
 
+class Detector:
+    """YOLO (clase persona). En la gráfica Intel con OpenVINO si está exportado (unos 50 ms); si no, en la CPU."""
+
+    def __init__(self, imgsz=960, conf=0.2, cpu=False):
+        from ultralytics import YOLO
+        self.imgsz, self.conf, self.dev = imgsz, conf, None
+        if MODELO_OV.exists() and not cpu:
+            try:
+                import openvino  # noqa: F401
+                self.modelo, self.dev = YOLO(str(MODELO_OV), task="detect"), "intel:gpu"
+            except ImportError:
+                pass
+        if self.dev is None:
+            self.modelo = YOLO(str(MODELO))
+        print("Detector:", self.dev or "torch en la CPU")
+
+    def __call__(self, img):
+        # Se reduce antes (mucho más barato que dejárselo a YOLO con 2880 px) y se vuelve a la escala original.
+        esc = 1280 / img.shape[1]
+        peq = cv2.resize(img, (1280, int(img.shape[0] * esc)), interpolation=cv2.INTER_AREA)
+        kw = {"device": self.dev} if self.dev else {}
+        r = self.modelo.predict(peq, imgsz=self.imgsz, classes=[0], conf=self.conf, verbose=False, **kw)[0]
+        return r.boxes.xyxy.cpu().numpy() / esc, r.boxes.conf.cpu().numpy()
+
+
 def zona_por_defecto():
     if CALIB.exists():
         z = json.loads(CALIB.read_text(encoding="utf-8")).get("zona")
         if z:
             return z
-    return [[0.3, 0.2], [11.4, 0.2], [11.4, 7.3], [0.3, 7.3]]
+    return [[0.3, 0.2], [11.4, 0.2], [11.4, 6.8], [0.3, 6.8]]      # sin las mesas de trabajo del fondo
 
 
 class Envio:
@@ -106,7 +133,7 @@ class Envio:
         if self.ws is None and time.time() >= self.proximo:
             try:
                 from websockets.sync.client import connect
-                self.ws = connect(self.dir, open_timeout=1)
+                self.ws = connect(self.dir, open_timeout=3)
                 print("Conectado a", self.dir)
             except Exception as e:  # noqa: BLE001
                 print("Sin servidor en", self.dir, f"({type(e).__name__}); reintento en 3 s")
@@ -119,8 +146,12 @@ class Envio:
                 self.proximo = time.time() + 1
 
 
-def dibujar(img, cam, plano_casa, dets, salen, fps):
+def dibujar(img, cam, plano_casa, dets, salen, fps, zona=None):
     vista.plano(img, cam, plano_casa)
+    if zona is not None:                           # lo que vigila la cámara, en amarillo
+        for i in range(len(zona)):
+            a, b = zona[i], zona[(i + 1) % len(zona)]
+            vista._linea3d(img, cam, [a[0], a[1], 0], [b[0], b[1], 0], (0, 220, 255), 3)
     for d in dets:
         x1, y1, x2, y2 = map(int, d["caja"])
         cv2.rectangle(img, (x1, y1), (x2, y2), (200, 200, 200), 2)
@@ -140,19 +171,22 @@ def dibujar(img, cam, plano_casa, dets, salen, fps):
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--ip", default=IP)
     ap.add_argument("--fuente", help="otra fuente (un vídeo de prueba) en vez de la cámara")
-    ap.add_argument("--servidor", default="ws://localhost:8000/ws/fuente")
+    ap.add_argument("--servidor", default="ws://127.0.0.1:8000/ws/fuente")
     ap.add_argument("--sin-ws", action="store_true")
     ap.add_argument("--web", action="store_true", help="enseñar lo que ve en http://localhost:8001/")
     ap.add_argument("--ventana", action="store_true", help="enseñarlo en una ventana")
     ap.add_argument("--imgsz", type=int, default=960)
     ap.add_argument("--conf", type=float, default=0.2)
+    ap.add_argument("--marcas", help="JSON con puntos numerados que pintar en la vista")
+    ap.add_argument("--cpu", action="store_true", help="detectar en la CPU aunque haya OpenVINO")
+    ap.add_argument("--registro", action="store_true", help="escribir las pistas cada segundo (solo números)")
     a = ap.parse_args()
 
-    from ultralytics import YOLO
-    modelo = YOLO(str(MODELO))
+    detector = Detector(a.imgsz, a.conf, a.cpu)
     lector = Lector(a.fuente or url(a.ip))
     lector.start()
     img, _, n = lector.esperar(0, tope=15)
@@ -165,27 +199,31 @@ def main():
     envio = None if a.sin_ws else Envio(a.servidor)
     escaparate = vista.Escaparate() if a.web else None
     plano_casa = casa()
-    fps, t_ant, t_vista = 0.0, time.time(), 0.0
+    fps, t_ant, t_vista, t_reg = 0.0, time.time(), 0.0, 0.0
 
     while True:
         img, t, n = lector.esperar(n)
         if img is None:
             continue
-        r = modelo.predict(img, imgsz=a.imgsz, classes=[0], conf=a.conf, verbose=False)[0]
-        cajas = r.boxes.xyxy.cpu().numpy()
-        confs = r.boxes.conf.cpu().numpy()
+        cajas, confs = detector(img)
         dets = situador.candidatos(cajas, confs, seguidor.pistas, t)
         salen = seguidor.paso(dets, t)
         puntos = [{"pista": p.k, "x": round(float(p.pos[0]), 2), "y": round(float(p.pos[1]), 2)} for p in salen]
         if envio:
             envio.mandar({"t": round(t, 2), "fuente": "camara", "puntos": puntos})
         ahora = time.time()
+        if a.registro and ahora - t_reg > 1.0:
+            t_reg = ahora
+            print(time.strftime("%H:%M:%S"), f"{fps:.1f}/s",
+                  " ".join(f"#{p['pista']}({p['x']:.2f},{p['y']:.2f})" for p in puntos), flush=True)
         fps = 0.9 * fps + 0.1 / max(ahora - t_ant, 1e-3)
         t_ant = ahora
         if (escaparate or a.ventana) and ahora - t_vista > 0.2:
             t_vista = ahora
             ver = img.copy()
-            dibujar(ver, cam, plano_casa, dets, salen, fps)
+            dibujar(ver, cam, plano_casa, dets, salen, fps, situador.zona)
+            if a.marcas:
+                vista.marcas(ver, a.marcas)
             if escaparate:
                 escaparate.poner(ver)
             if a.ventana:

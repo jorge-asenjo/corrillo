@@ -34,7 +34,7 @@ def plano(img, cam, casa):
     for m in casa["muros"][:6]:
         a, b = m["de"] + [0], m["a"] + [0]
         _linea3d(img, cam, a, b, (255, 255, 255), 2)
-    for p in casa["pilares"][:4]:
+    for p in [p for p in casa["pilares"] if p.get("medido")]:
         w, d = p.get("w", 0.45) / 2, p.get("d", 0.45) / 2
         esq = [(p["x"] - w, p["y"] - d), (p["x"] + w, p["y"] - d), (p["x"] + w, p["y"] + d), (p["x"] - w, p["y"] + d)]
         for i in range(4):
@@ -47,6 +47,26 @@ def plano(img, cam, casa):
             if not np.isnan(uv).any() and 0 <= uv[0] < img.shape[1] and 0 <= uv[1] < img.shape[0]:
                 cv2.putText(img, f"{x},{y}", (int(uv[0]) + 4, int(uv[1]) - 4), cv2.FONT_HERSHEY_SIMPLEX, 0.9,
                             COL_PLANO, 2, cv2.LINE_AA)
+
+
+COLORES = {"rojo": (0, 0, 255), "azul": (255, 80, 0), "amarillo": (0, 255, 255), "verde": (0, 220, 0),
+           "rosa": (255, 0, 255), "blanco": (255, 255, 255), "cian": (255, 255, 0)}
+
+
+def marcas(img, ruta):
+    """Puntos numerados (en píxeles de la imagen) para decir a alguien dónde ponerse."""
+    import json
+    try:
+        mk = json.loads(open(ruta, encoding="utf-8").read())
+    except Exception:  # noqa: BLE001
+        return
+    for m in mk.get("puntos", []):
+        c = COLORES[m["color"]]
+        u, v = int(m["u"]), int(m["v"])
+        cv2.circle(img, (u, v), 26, (0, 0, 0), -1)
+        cv2.circle(img, (u, v), 21, c, -1)
+        cv2.putText(img, m.get("txt", ""), (u + 30, v - 14), cv2.FONT_HERSHEY_SIMPLEX, 2.0, (0, 0, 0), 10)
+        cv2.putText(img, m.get("txt", ""), (u + 30, v - 14), cv2.FONT_HERSHEY_SIMPLEX, 2.0, c, 4)
 
 
 def color(k):
