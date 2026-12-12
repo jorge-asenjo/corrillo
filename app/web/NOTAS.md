@@ -83,7 +83,14 @@ Además:
 - **Sombras.** Cada mueble y cada pilar echa una sombra en diagonal, más larga cuanto más alto es, y donde la pared toca el suelo hay menos luz.
 - **Puestos de trabajo.** En los bancos, cada silla tiene delante su monitor (con pie, base y pantalla encendida de un color distinto), su teclado y su ratón. En las mesas de reuniones, algunos portátiles abiertos.
 - **La gente se sienta.** Quien se queda quieto más de un segundo junto a un asiento libre (sofá, sillón, silla, puf, silla mariposa o silla de escritorio) se sienta en él: caderas en el asiento, rodillas delante y pies en el suelo. En un escritorio, con las manos en el teclado; en un sofá, algo echado hacia atrás y con las manos en las piernas. Si echa a andar, se levanta. Así nadie queda dibujado encima de un sofá. Es solo el dibujo: el punto de cada persona, los corrillos y las cifras siguen saliendo de su posición real.
-- **Cocina y baños, como en las fotos.** La cocina es un frente de muebles blancos con encimera de madera sobre la pared de azulejo blanco de metro, con fregadero, microondas, cafetera y hervidor, y al final las dos neveras de acero juntas. El comedor tiene la mesa de madera y las sillas amarillas (los colores de mesas y sillas salen de `col` y `sillas` en `casa.json`). Los baños son un pasillo de baldosa pequeña en damero blanco y negro, al que se entra por el arco del cartel de «sin salida». A un lado y a otro está la puerta de cada aseo (hombres y mujeres), con su inodoro y su lavabo, y al fondo, la del almacén. Las paredes de la vista real tienen grosor, así que desde arriba se leen como en un plano.
+- **Cocina, comedor y baños, sacados de 6 fotos y 4 vídeos del sitio** (12-dic):
+  - **Cocina.** Suelo de hormigón pulido y dos lámparas industriales negras. Al fondo, una L de muebles blancos de cajones con encimera de madera y azulejo blanco de metro hasta 1,6 m. Encima, dos microondas, la cafetera negra con pantalla, la vinoteca, el hervidor y el fregadero con su grifo. Después vienen las dos neveras de acero y la puerta del pasillo de los baños, abierta y con el cartel verde de SALIDA. Contra el tabique, el bidón azul, el cubo de pedal y las bolsas. En la pared de enfrente, la barra de madera con cuatro taburetes de metal, la tira de bombillas de filamento encima y el extintor.
+  - **Comedor.** La pared de ladrillo visto y el conducto de chapa por el techo, que sigue hasta la cocina. Una mesa larga de fresno (dos juntas) con ocho sillas amarillas, la estantería metálica con libros y botiquín, y la cristalera de perfil negro sobre un murete blanco, que da al pasillo.
+  - **Pasillo de los baños.** Baldosa pequeña de cemento en damero gris claro y gris pardo, y paredes blancas hasta el techo. Va de la puerta de la cocina a la corredera blanca entreabierta del almacén (dentro, una estantería con cajas). A un lado, las puertas de los dos aseos; al otro, el arco del cartel de «sin salida», que da a las mesas y a la cabina de fieltro gris.
+  - **Aseos.** Inodoro blanco cuadrado con cisterna, encimera de madera con lavabo y, en uno, el carrito blanco de cajones.
+  - **Distribución.** Es la de las fotos, salvo un punto. En el sitio, el pasillo sale de lado desde la cocina y el ladrillo y la barra quedan del lado contrario a como están en `casa.json`. Para no mover la pared este ni las mesas de trabajo, aquí el pasillo baja junto al comedor hasta los aseos. Si alguien lo mide, basta con cambiar `casa.json`.
+  - **Dibujo.** Las paredes interiores van de forma que en la vista de siempre se bajen, porque los muebles se pintan encima de las paredes. Los pasos abiertos (`paso`) ya no se rellenan de pared. Las cristaleras llevan sus montantes negros y, con `base`, el murete. Los conductos con `"real": true` se ven en la vista real.
+  - Las paredes de la vista real tienen grosor, así que desde arriba se leen como en un plano.
 - **Detalle.** Sillas con asiento y respaldo, cojines en los sofás, las paelleras con arroz en la mesa de la comida, la mesa redonda, el puf y las sillas mariposa. La pared verde es un jardín vertical con hojas, y el ladrillo lleva juntas.
 
 Funciona con C y con V, y se puede combinar con D: la gente sigue igual. Las paredes y los muebles se pintan de atrás hacia delante, con las caras que dan a la cámara, en la misma capa WebGL. La casa se repinta cuando se mueve la cámara y 30 veces a lo largo de la noche, para seguir la luz.
@@ -95,6 +102,19 @@ La cámara se balancea sola alrededor de la vista, unos 40° a cada lado y algo 
 **Medido** en un Mac con pantalla de 120 Hz, a 1920×1080, con la vista real, la gente sentada y los puestos de trabajo:
 - Con la cámara quieta: 120 fps, 0 saltos en 360 fotogramas y 0,5 ms de JavaScript por fotograma.
 - Con la cámara de cine, y durante C con ella en marcha: 120 fps, con 0-2 saltos en 360 fotogramas y unos 3 ms de JavaScript por fotograma.
+
+Con la cocina, el comedor y los baños nuevos (12-dic) se midió en Chrome sin ventana, a 1920×1080 y 60 Hz, contra la versión anterior servida aparte. JavaScript por fotograma, en mediana, con la vista real:
+
+| | Antes | Ahora |
+|---|---|---|
+| Durante C | 3,3-3,6 ms | 3,0-3,3 ms |
+| Con la cámara de cine | 3,1-3,4 ms | 3,1-3,3 ms |
+| Con la cámara quieta | 0,3-0,6 ms | 0,3-0,6 ms |
+
+En los dos casos, 60 fps y sin saltos durante C y V. No ha subido porque:
+- Las caras de cuatro lados se triangulan directamente (`casa3d.js`).
+- El damero va en un solo relleno, y de lejos o fuera de la pantalla no se dibuja baldosa a baldosa.
+- Lo que no toca el suelo y lo muy fino (patas, postes, libros, lo de encima de las mesas) no echa sombra.
 
 Falta comprobarlo con **F** en el portátil de Jorge y en el proyector.
 

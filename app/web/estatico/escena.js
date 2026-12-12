@@ -22,9 +22,9 @@ const ESCENA = (() => {
   const mz = (o, r, k = real) => `rgba(${Math.round(o[0] + (r[0] - o[0]) * k)},${Math.round(o[1] + (r[1] - o[1]) * k)},${Math.round(o[2] + (r[2] - o[2]) * k)},${(o[3] + (r[3] - o[3]) * k).toFixed(3)})`;
   const tono = (c, f, a = c[3] ?? 1) => `rgba(${Math.round(c[0] * f)},${Math.round(c[1] * f)},${Math.round(c[2] * f)},${a})`;
   const LIN = [150, 186, 204];
-  const MAT = { blanco: [228, 224, 216, 1], zocalo: [214, 208, 198, 1], azulejo: [206, 216, 212, 1], ladrillo: [170, 96, 70, 1], verde: [70, 132, 66, 1], cristal: [170, 205, 220, 0.4] };
+  const MAT = { blanco: [228, 224, 216, 1], zocalo: [214, 208, 198, 1], azulejo: [228, 224, 216, 1], ladrillo: [170, 96, 70, 1], verde: [70, 132, 66, 1], cristal: [170, 205, 220, 0.4] };
   const OSC = { blanco: [150, 180, 200, 0.045], zocalo: [150, 180, 200, 0.045], azulejo: [170, 195, 205, 0.06], ladrillo: [205, 125, 95, 0.07], verde: [95, 175, 85, 0.15], cristal: [140, 200, 220, 0.05] };
-  const SUELO = { hormigon: [[20, 23, 26, 1], [124, 120, 112, 1]], damero: [[27, 31, 35, 1], [214, 209, 198, 1]], patio: [[16, 18, 20, 1], [96, 104, 92, 1]] };
+  const SUELO = { hormigon: [[20, 23, 26, 1], [124, 120, 112, 1]], damero: [[27, 31, 35, 1], [168, 160, 148, 1]], patio: [[16, 18, 20, 1], [96, 104, 92, 1]] };
   // La hora de la noche, de 0 (19:00, atardecer) a 1 (20:00, noche cerrada), en pasos pequeños para que la
   // casa no se repinte en cada fotograma. AMB oscurece la casa a medida que cae la noche.
   let NOCHE = 0.5, AMB = 1;
@@ -223,9 +223,13 @@ const ESCENA = (() => {
       const tramos = [];
       let s = 0;
       for (const hu of [...huecos, { s: [L, L] }]) { if (hu.s[0] - s > 0.02) tramos.push([s, hu.s[0]]); s = Math.max(s, hu.s[1]); }
+      // Lo que se rellena de pared en la vista real: todo menos los pasos abiertos (la puerta de Nova pinta la suya).
+      const pasos = (m.adornos || []).filter((a) => a.t === "paso").sort((p, q) => p.s[0] - q.s[0]), macizo = [];
+      s = 0;
+      for (const pa of [...pasos, { s: [L, L], z: [0, 0] }]) { if (pa.s[0] - s > 0.02) macizo.push([s, pa.s[0], 0]); if (pa.z[1] > 0) macizo.push([pa.s[0], pa.s[1], pa.z[1]]); s = Math.max(s, pa.s[1]); }
       const muestras = [];
       for (let t = 0; t <= L; t += 0.5) muestras.push([m.de[0] + u[0] * t, m.de[1] + u[1] * t]);
-      return { ...m, L, u, n: [-u[1], u[0]], tope: m.alto ?? casa.techo, bajo: (m.alto ?? 9) <= 1.5, tramos, huecos, muestras, hA: CORTE };
+      return { ...m, L, u, n: [-u[1], u[0]], tope: m.alto ?? casa.techo, bajo: (m.alto ?? 9) <= 1.5, tramos, huecos, macizo, muestras, hA: CORTE };
     });
 
     // Pilares, con el número que llevan pintado.
@@ -297,47 +301,114 @@ const ESCENA = (() => {
           } else if (m.sillas) for (const lado of [0, 1]) {
             const n = alX ? [0, lado ? 1 : -1] : [lado ? 1 : -1, 0], borde = alX ? [p, lado ? r[3] : r[1]] : [lado ? r[2] : r[0], p];
             alX ? sillaDe(p, lado ? r[3] + sep : r[1] - sep, 0, n[1], alto) : sillaDe(lado ? r[2] + sep : r[0] - sep, p, n[0], 0, alto);
-            if (azar(r.join() + j + lado + "l") < 0.55) portatil(borde[0], borde[1], n, alto);
+            if (m.portatiles !== false && azar(r.join() + j + lado + "l") < 0.55) portatil(borde[0], borde[1], n, alto);
           }
           else if (m.taburetes) aro(b.tenue, r[0] - 0.3, p, 0.7, 0.16, 8);
         }
       } else if (m.t === "cabina") caja(b.mueble, ...r, 0, 2.2, true);
       else if (m.t === "encimera") {
-        // Muebles blancos con encimera de madera; encima, fregadero, microondas, cafetera y hervidor.
-        caja(b.muebleC, ...r, 0, 0.9, false); rect(b.muebleC, ...r, 0.9);
+        // Muebles blancos de cajones con encimera de madera. Encima, lo que diga «cosas» ([qué, metros desde el
+        // principio]): microondas, cafetera, la vinoteca negra, el hervidor y el fregadero.
+        caja(b.muebleC, ...r, 0, 0.9, false);
         const n = { N: [0, 1], S: [0, -1], E: [1, 0], O: [-1, 0] }[m.mira] || (alX ? [0, 1] : [-1, 0]);
         const largo = alX ? r[2] - r[0] : r[3] - r[1], u0 = alX ? r[0] : r[1], fondo = alX ? r[3] - r[1] : r[2] - r[0];
         const c0 = alX ? (r[1] + r[3]) / 2 : (r[0] + r[2]) / 2;
         const en = (u, f) => (alX ? [u, c0 + n[1] * f] : [c0 + n[0] * f, u]);
-        solido(...r, 0.1, 0.86, [238, 238, 234]);
+        solido(...r, 0, 0.1, [196, 196, 192]);                                         // zócalo
+        const fr = 0.01, fz = 0.86;                                                    // el frente, un poco hacia dentro
+        alX ? solido(r[0], r[1] + (n[1] < 0 ? fr : 0), r[2], r[3] - (n[1] > 0 ? fr : 0), 0.1, fz, [242, 242, 238]) : solido(r[0] + (n[0] < 0 ? fr : 0), r[1], r[2] - (n[0] > 0 ? fr : 0), r[3], 0.1, fz, [242, 242, 238]);
         const z = 0.86, k = 0.03;
-        solido(r[0] - (n[0] < 0 ? k : 0), r[1] - (n[1] < 0 ? k : 0), r[2] + (n[0] > 0 ? k : 0), r[3] + (n[1] > 0 ? k : 0), z, z + 0.04, [176, 130, 82]);
+        solido(r[0] - (n[0] < 0 ? k : 0), r[1] - (n[1] < 0 ? k : 0), r[2] + (n[0] > 0 ? k : 0), r[3] + (n[1] > 0 ? k : 0), z, z + 0.04, [184, 128, 70]);
         const pz = (u, a, f, z0, z1, col, df = 0) => { const [x, y] = en(u0 + u, df); alX ? solido(x - a, y - f, x + a, y + f, z0, z1, col) : solido(x - f, y - a, x + f, y + a, z0, z1, col); };
-        pz(largo * 0.18, 0.26, 0.19, z + 0.04, z + 0.34, [42, 44, 48], -0.05);        // microondas
-        pz(largo * 0.38, 0.13, 0.16, z + 0.04, z + 0.42, [26, 26, 28], -0.08);        // cafetera
-        pz(largo * 0.62, 0.3, fondo * 0.3, z + 0.035, z + 0.042, [150, 156, 160]);     // fregadero
-        pz(largo * 0.84, 0.08, 0.08, z + 0.04, z + 0.25, [30, 30, 32], -0.1);         // hervidor
-        for (let i = 1; i < Math.round(largo / 0.6); i++) { const [x, y] = en(u0 + (largo * i) / Math.round(largo / 0.6), fondo / 2 + 0.002); lin(b.tenue, x, y, 0.12, x, y, 0.84); }
+        const Z = z + 0.04;
+        for (const [q, u] of m.cosas || [["microondas", largo * 0.18], ["cafetera", largo * 0.38], ["fregadero", largo * 0.62], ["hervidor", largo * 0.84]]) {
+          if (q === "microondas") { pz(u, 0.25, 0.18, Z, Z + 0.3, [232, 232, 228], -0.06); pz(u - 0.05, 0.15, 0.005, Z + 0.05, Z + 0.25, [34, 36, 40], -0.06 + 0.18); }
+          else if (q === "cafetera") { pz(u, 0.17, 0.2, Z, Z + 0.46, [24, 24, 26], -0.06); pz(u, 0.07, 0.005, Z + 0.26, Z + 0.38, [70, 150, 220], -0.06 + 0.2); }
+          else if (q === "vinoteca") { pz(u, 0.15, 0.2, Z, Z + 0.42, [22, 22, 24], -0.06); pz(u, 0.1, 0.005, Z + 0.06, Z + 0.36, [120, 170, 210], -0.06 + 0.2); }
+          else if (q === "hervidor") { const [x, y] = en(u0 + u, -0.12); cilindro(x, y, 0.08, Z, Z + 0.24, [32, 32, 34]); }
+          else if (q === "fregadero") { pz(u, 0.24, fondo * 0.3, Z - 0.005, Z + 0.003, [150, 156, 160]); const [x, y] = en(u0 + u, -fondo * 0.38); cilindro(x, y, 0.018, Z, Z + 0.3, [170, 174, 178]); }
+        }
+        // Los cajones: una raya de luz en el panel y en la vista real.
+        const nc = Math.max(1, Math.round(largo / 0.6));
+        for (let i = 1; i < nc; i++) { const [x, y] = en(u0 + (largo * i) / nc, fondo / 2 + 0.002); lin(b.tenue, x, y, 0.12, x, y, 0.84); }
+        for (const zc of [0.5]) { const [xa, ya] = en(u0, fondo / 2 + 0.002), [xb, yb] = en(u0 + largo, fondo / 2 + 0.002); lin(b.tenue, xa, ya, zc, xb, yb, zc); }
       } else if (m.t === "nevera") {
-        // Dos neveras de acero juntas, cada una con su puerta y su tirador.
-        caja(b.muebleC, ...r, 0, 1.9, false); rect(b.muebleC, ...r, 1.9);
+        // Dos neveras de acero juntas, cada una con su nevera arriba, el congelador abajo y los tiradores.
+        caja(b.muebleC, ...r, 0, 1.9, false);
         const np = m.puertas || 1, largo = alX ? r[2] - r[0] : r[3] - r[1];
+        const fuera = { N: [0, 1], S: [0, -1], E: [1, 0], O: [-1, 0] }[m.mira] || [1, 0];
         for (let i = 0; i < np; i++) {
-          const a = (alX ? r[0] : r[1]) + (largo * i) / np + 0.01, b2 = (alX ? r[0] : r[1]) + (largo * (i + 1)) / np - 0.01;
-          alX ? solido(a, r[1], b2, r[3], 0, 1.9, [184, 188, 192]) : solido(r[0], a, r[2], b2, 0, 1.9, [184, 188, 192]);
+          const a = (alX ? r[0] : r[1]) + (largo * i) / np + 0.01, b2 = (alX ? r[0] : r[1]) + (largo * (i + 1)) / np - 0.01, alto = i ? 1.85 : 1.9;
+          alX ? solido(a, r[1], b2, r[3], 0, alto, [178, 182, 186]) : solido(r[0], a, r[2], b2, 0, alto, [178, 182, 186]);
           const t = alX ? [a + 0.06, (m.mira === "N" ? r[3] : r[1])] : [(m.mira === "O" ? r[0] : r[2]), a + 0.06];
-          lin(b.muebleC, t[0], t[1], 0.9, t[0], t[1], 1.5); solido(t[0] - 0.012, t[1] - 0.012, t[0] + 0.012, t[1] + 0.012, 0.9, 1.5, [90, 92, 96]);
+          const pared = (z0, z1, col, d = 0.004) => (alX ? solido(a, t[1] - (fuera[1] > 0 ? 0 : d), b2, t[1] + (fuera[1] > 0 ? d : 0), z0, z1, col) : solido(t[0] - (fuera[0] > 0 ? 0 : d), a, t[0] + (fuera[0] > 0 ? d : 0), b2, z0, z1, col));
+          pared(0.72, 0.735, [86, 88, 92]);                                            // la junta entre nevera y congelador
+          lin(b.muebleC, t[0], t[1], 0.72, alX ? b2 : t[0], alX ? t[1] : b2, 0.72);
+          lin(b.muebleC, t[0], t[1], 0.9, t[0], t[1], 1.5); solido(t[0] - 0.012, t[1] - 0.012, t[0] + 0.012, t[1] + 0.012, 0.9, 1.5, [70, 72, 76]);
+          solido(t[0] - 0.012, t[1] - 0.012, t[0] + 0.012, t[1] + 0.012, 0.45, 0.66, [70, 72, 76]);
+          if (!i) { const c = alX ? [(a + b2) / 2, t[1]] : [t[0], (a + b2) / 2]; solido(c[0] - 0.06, c[1] - 0.06, c[0] + 0.06, c[1] + 0.06, 1.42, 1.5, [24, 26, 30]); }   // la pantalla de la Beko
         }
       } else if (m.t === "inodoro") {
-        const d = { N: [0, -1], S: [0, 1], E: [-1, 0], O: [1, 0] }[m.mira] || [1, 0];      // la cisterna, contra la pared de atrás
-        aro(b.muebleC, m.x, m.y, 0.42, 0.19, 10);
-        cilindro(m.x - d[0] * 0.04, m.y - d[1] * 0.04, 0.19, 0, 0.42, [244, 244, 240]);
-        solido(m.x + d[0] * 0.2 - 0.18 * Math.abs(d[1]) - 0.09 * Math.abs(d[0]), m.y + d[1] * 0.2 - 0.18 * Math.abs(d[0]) - 0.09 * Math.abs(d[1]), m.x + d[0] * 0.2 + 0.18 * Math.abs(d[1]) + 0.09 * Math.abs(d[0]), m.y + d[1] * 0.2 + 0.18 * Math.abs(d[0]) + 0.09 * Math.abs(d[1]), 0.4, 0.82, [244, 244, 240]);
+        // Inodoro cuadrado, blanco, con la cisterna contra la pared de atrás.
+        const d = { N: [0, -1], S: [0, 1], E: [-1, 0], O: [1, 0] }[m.mira] || [1, 0];
+        // Una caja que va de f0 a f1 hacia la pared y ±a de lado.
+        const bx = (f0, f1, a) => { const p = [m.x + d[0] * f0, m.y + d[1] * f0], q = [m.x + d[0] * f1, m.y + d[1] * f1], ax = Math.abs(d[1]) * a, ay = Math.abs(d[0]) * a;
+          return [Math.min(p[0], q[0]) - ax, Math.min(p[1], q[1]) - ay, Math.max(p[0], q[0]) + ax, Math.max(p[1], q[1]) + ay]; };
+        const taza = bx(-0.32, 0.18, 0.18), cis = bx(0.16, 0.32, 0.19);
+        caja(b.muebleC, ...taza, 0, 0.42, false); caja(b.muebleC, ...cis, 0.3, 0.8, false);
+        solido(...taza, 0, 0.4, [238, 238, 234]); solido(taza[0] + 0.02, taza[1] + 0.02, taza[2] - 0.02, taza[3] - 0.02, 0.4, 0.43, [248, 248, 246]);
+        solido(...cis, 0.3, 0.8, [244, 244, 240]);
       } else if (m.t === "lavabo") {
-        rect(b.muebleC, m.x - 0.25, m.y - 0.2, m.x + 0.25, m.y + 0.2, 0.85);
-        solido(m.x - 0.05, m.y - 0.05, m.x + 0.05, m.y + 0.05, 0, 0.8, [236, 236, 232]);
-        solido(m.x - 0.25, m.y - 0.2, m.x + 0.25, m.y + 0.2, 0.8, 0.86, [244, 244, 240]);
-        solido(m.x - 0.18, m.y - 0.13, m.x + 0.18, m.y + 0.13, 0.86, 0.865, [196, 204, 208]);
+        // Encimera de madera con un lavabo blanco encima, como en los aseos.
+        const rr = r || [m.x - 0.25, m.y - 0.2, m.x + 0.25, m.y + 0.2], cx = (rr[0] + rr[2]) / 2, cy = (rr[1] + rr[3]) / 2;
+        caja(b.muebleC, ...rr, 0.8, 0.85, false); patas(b.muebleC, ...rr, 0.8, 0.04);
+        solido(...rr, 0.8, 0.85, [176, 124, 72]);
+        solido(cx - 0.2, cy - 0.14, cx + 0.2, cy + 0.14, 0.85, 0.97, [246, 246, 244]); solido(cx - 0.16, cy - 0.1, cx + 0.16, cy + 0.1, 0.97, 0.972, [200, 208, 212]);
+        rect(b.muebleC, cx - 0.2, cy - 0.14, cx + 0.2, cy + 0.14, 0.97);
+      } else if (m.t === "carrito") {
+        // Carrito blanco de cajones, con ruedas.
+        caja(b.muebleC, ...r, 0.05, 0.78, false); solido(...r, 0.05, 0.78, [236, 236, 232]);
+        for (const zc of [0.3, 0.54]) { lin(b.tenue, r[0], r[1] - 0.002, zc, r[2], r[1] - 0.002, zc); lin(b.tenue, r[0] - 0.002, r[1], zc, r[0] - 0.002, r[3], zc); }
+      } else if (m.t === "estanteria") {
+        // Estantería metálica de ángulo ranurado: cuatro postes, baldas grises y, si las tiene, libros y una caja.
+        const z1 = 1.9, baldas = [0.12, 0.6, 1.08, 1.56, 1.88];
+        for (const [x, y] of [[r[0], r[1]], [r[2], r[1]], [r[2], r[3]], [r[0], r[3]]]) { lin(b.muebleC, x, y, 0, x, y, z1); solido(x - 0.015, y - 0.015, x + 0.015, y + 0.015, 0, z1, [40, 44, 52]); }
+        for (const zb of baldas) { rect(b.muebleC, ...r, zb); solido(r[0] + 0.01, r[1] + 0.01, r[2] - 0.01, r[3] - 0.01, zb - 0.02, zb, [176, 180, 182]); }
+        const alX2 = r[2] - r[0] >= r[3] - r[1], L2 = alX2 ? r[2] - r[0] : r[3] - r[1], LIB = [[176, 52, 44], [40, 70, 120], [222, 206, 170], [60, 110, 80], [200, 150, 60], [90, 60, 110]];
+        for (const [k, zb] of baldas.slice(0, 4).entries()) {
+          if (m.libros ? k === 0 : k === 3) continue;
+          let u = 0.04 + azar(r.join() + k) * 0.1;
+          while (u < L2 * (m.libros ? 0.62 : 0.85)) {
+            const w = m.libros ? 0.025 + azar(r.join() + k + u) * 0.03 : 0.2 + azar(r.join() + k + u) * 0.12, h = m.libros ? 0.18 + azar(u + k) * 0.08 : 0.16 + azar(u * 3) * 0.14;
+            const col = m.libros ? LIB[Math.floor(azar(k + "l" + u) * LIB.length)] : [196, 170, 128];
+            const a = (alX2 ? r[0] : r[1]) + u;
+            alX2 ? solido(a, r[1] + 0.05, a + w, r[3] - 0.05, zb, zb + h, col) : solido(r[0] + 0.05, a, r[2] - 0.05, a + w, zb, zb + h, col);
+            u += w + (m.libros ? 0.004 : 0.05);
+          }
+        }
+        if (m.libros) { const a = (alX2 ? r[0] : r[1]) + L2 * 0.72; alX2 ? solido(a, r[1] + 0.05, a + 0.24, r[3] - 0.05, 0.6, 0.76, [240, 240, 238]) : solido(r[0] + 0.05, a, r[2] - 0.05, a + 0.24, 0.6, 0.76, [240, 240, 238]); }   // el botiquín
+      } else if (m.t === "barra") {
+        // Barra de madera pegada a la pared, con dos patas de acero y taburetes de metal delante.
+        const alto = m.alto || 1.05, n = { N: [0, 1], S: [0, -1], E: [1, 0], O: [-1, 0] }[m.mira] || [-1, 0];
+        caja(b.muebleC, ...r, alto - 0.05, alto, false); solido(...r, alto - 0.05, alto, [184, 128, 70]);
+        const largo = alX ? r[2] - r[0] : r[3] - r[1], fr = n[0] < 0 ? r[0] + 0.06 : n[0] > 0 ? r[2] - 0.06 : 0, fy = n[1] < 0 ? r[1] + 0.06 : n[1] > 0 ? r[3] - 0.06 : 0;
+        for (const t of [0.12, 0.88]) {
+          const [x, y] = alX ? [r[0] + largo * t, fy] : [fr, r[1] + largo * t];
+          lin(b.muebleC, x, y, 0, x, y, alto - 0.05); solido(x - 0.02, y - 0.02, x + 0.02, y + 0.02, 0, alto - 0.05, [150, 154, 158]);
+        }
+        const nt = m.taburetes || 0, metal = [128, 132, 136];
+        for (let i = 0; i < nt; i++) {
+          const u = largo * (i + 0.5) / nt, sx = alX ? r[0] + u : (n[0] < 0 ? r[0] - 0.3 : r[2] + 0.3), sy = alX ? (n[1] < 0 ? r[1] - 0.3 : r[3] + 0.3) : r[1] + u;
+          caja(b.mueble, sx - 0.17, sy - 0.17, sx + 0.17, sy + 0.17, 0.7, 0.74, false);
+          for (const [dx, dy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { lin(b.mueble, sx + dx * 0.22, sy + dy * 0.22, 0, sx + dx * 0.16, sy + dy * 0.16, 0.7); solido(sx + dx * 0.19 - 0.015, sy + dy * 0.19 - 0.015, sx + dx * 0.19 + 0.015, sy + dy * 0.19 + 0.015, 0, 0.7, metal); }
+          solido(sx - 0.17, sy - 0.17, sx + 0.17, sy + 0.17, 0.7, 0.74, metal);
+        }
+      } else if (m.t === "basura") {
+        // Junto al tabique: el bidón azul, el cubo de pedal de acero y unas bolsas negras.
+        aro(b.muebleC, m.x, m.y, 0.84, 0.24, 12); aro(b.muebleC, m.x + 0.36, m.y - 0.02, 0.44, 0.14, 10);
+        cilindro(m.x, m.y, 0.24, 0, 0.84, [40, 84, 176]); cilindro(m.x, m.y, 0.17, 0.84, 0.88, [30, 30, 32]);
+        cilindro(m.x + 0.36, m.y - 0.02, 0.14, 0, 0.44, [176, 180, 184]);
+        cilindro(m.x - 0.12, m.y + 0.34, 0.2, 0, 0.32, [28, 28, 30]); cilindro(m.x + 0.22, m.y + 0.36, 0.17, 0, 0.26, [36, 36, 38]);
       }
     }
 
@@ -379,12 +450,22 @@ const ESCENA = (() => {
       // El damero de baldosas y la luz que dejan las lámparas en el suelo.
       const d = G.casa.suelos.find((s) => s.tipo === "damero");
       if (d) {
-        const xs = d.pol.map((p) => p[0]), ys = d.pol.map((p) => p[1]), L = 0.22;
-        c.save(); camino(c, d.pol); c.clip(); c.fillStyle = `rgba(46,44,42,${(0.92 * real).toFixed(3)})`;
-        for (let x = Math.min(...xs), i = 0; x < Math.max(...xs); x += L, i++) for (let y = Math.min(...ys), j = 0; y < Math.max(...ys); y += L, j++) if ((i + j) % 2) {
-          c.beginPath(); pr(x, y, 0); c.moveTo(X, Y); pr(x + L, y, 0); c.lineTo(X, Y); pr(x + L, y + L, 0); c.lineTo(X, Y); pr(x, y + L, 0); c.lineTo(X, Y); c.closePath(); c.fill();
+        // Baldosa pequeña de cemento en damero: gris claro y gris pardo, como en el pasillo de los baños.
+        const xs = d.pol.map((p) => p[0]), ys = d.pol.map((p) => p[1]), L = 0.16, x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+        const tinta = luzCasa([86, 78, 70]).slice(0, 3).map(Math.round);
+        let fuera = 0;                                          // si cae entero fuera de la pantalla, no se dibuja
+        for (const [x, y] of [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]) { pr(x, y, 0); fuera |= 1 << (X < 0 ? 0 : X > ANCHO ? 1 : Y < 0 ? 2 : Y > ALTO ? 3 : 4); }
+        if (fuera & 16 || [1, 2, 4, 8].filter((b) => fuera & b).length > 1) {
+          if (Q * L < 2.5) { camino(c, d.pol); c.fillStyle = `rgba(${tinta},${(0.45 * real).toFixed(3)})`; c.fill(); }   // de lejos, su tono medio
+          else {
+            c.save(); camino(c, d.pol); c.clip(); c.fillStyle = `rgba(${tinta},${(0.9 * real).toFixed(3)})`;
+            c.beginPath();                                      // todas las baldosas oscuras en un solo relleno
+            for (let x = x0, i = 0; x < x1; x += L, i++) for (let y = y0, j = 0; y < y1; y += L, j++) if ((i + j) % 2) {
+              pr(x, y, 0); c.moveTo(X, Y); pr(x + L, y, 0); c.lineTo(X, Y); pr(x + L, y + L, 0); c.lineTo(X, Y); pr(x, y + L, 0); c.lineTo(X, Y); c.closePath();
+            }
+            c.fill(); c.restore();
+          }
         }
-        c.restore();
       }
       c.save(); camino(c, G.hormigon); c.clip();
       const fuerza = 0.5 + 1.3 * NOCHE;
@@ -417,15 +498,23 @@ const ESCENA = (() => {
     const lista = real > 0.01 ? G.muros.slice().sort((p, q) => ((q.de[0] + q.a[0]) * fx + (q.de[1] + q.a[1]) * fy) - ((p.de[0] + p.a[0]) * fx + (p.de[1] + p.a[1]) * fy)) : G.muros;
     for (const m of lista) {
       const luz = 0.8 + 0.2 * Math.abs(m.n[0] * 0.55 - m.n[1] * 0.83), mat = MAT[m.mat] || MAT.blanco;
-      cuadro(c, m, 0, m.L, 0, m.hA); c.fillStyle = mz(OSC[m.mat] || OSC.blanco, luzCasa([mat[0] * luz, mat[1] * luz, mat[2] * luz, mat[3]])); c.fill();
+      c.fillStyle = mz(OSC[m.mat] || OSC.blanco, luzCasa([mat[0] * luz, mat[1] * luz, mat[2] * luz, mat[3]]));
+      for (const [s0, s1, z0] of m.macizo) if (m.hA > z0) { cuadro(c, m, s0, s1, z0, m.hA); c.fill(); }   // los pasos quedan abiertos
+      if (real > 0.01 && m.mat === "cristal") cristalera(c, m, luz);
       if (real > 0.01 && m.hA > 0.15) textura(c, m, luz);
       if (real > 0.01) {                                       // el canto de la pared, con su grosor: desde arriba se ve como en un plano
         const g = m.bajo ? 0.05 : 0.075, nx = m.n[0] * g, ny = m.n[1] * g, z = m.hA;
-        c.beginPath(); pr(m.de[0] + nx, m.de[1] + ny, z); c.moveTo(X, Y); pr(m.a[0] + nx, m.a[1] + ny, z); c.lineTo(X, Y);
-        pr(m.a[0] - nx, m.a[1] - ny, z); c.lineTo(X, Y); pr(m.de[0] - nx, m.de[1] - ny, z); c.lineTo(X, Y); c.closePath();
-        c.fillStyle = m.mat === "cristal" ? `rgba(30,32,34,${real.toFixed(3)})` : `rgba(${luzCasa(mat).slice(0, 3).map((v) => Math.round(v * 0.72))},${real.toFixed(3)})`; c.fill();
+        c.fillStyle = m.mat === "cristal" ? `rgba(30,32,34,${real.toFixed(3)})` : `rgba(${luzCasa(m.mat === "azulejo" ? MAT.blanco : mat).slice(0, 3).map((v) => Math.round(v * 0.72))},${real.toFixed(3)})`;
+        for (const [s0, s1, z0] of m.macizo) if (z > z0) {
+          const p0 = [m.de[0] + m.u[0] * s0, m.de[1] + m.u[1] * s0], p1 = [m.de[0] + m.u[0] * s1, m.de[1] + m.u[1] * s1];
+          c.beginPath(); pr(p0[0] + nx, p0[1] + ny, z); c.moveTo(X, Y); pr(p1[0] + nx, p1[1] + ny, z); c.lineTo(X, Y);
+          pr(p1[0] - nx, p1[1] - ny, z); c.lineTo(X, Y); pr(p0[0] - nx, p0[1] - ny, z); c.lineTo(X, Y); c.closePath(); c.fill();
+        }
       }
-      if (real > 0.01 && m.hA > 0.15) { cuadro(c, m, 0, m.L, 0, Math.min(0.1, m.hA)); c.fillStyle = `rgba(70,64,58,${(0.6 * real).toFixed(3)})`; c.fill(); }   // rodapié
+      if (real > 0.01 && m.hA > 0.15) {                       // rodapié, menos en los pasos
+        c.fillStyle = `rgba(70,64,58,${(0.6 * real).toFixed(3)})`;
+        for (const [s0, s1, z0] of m.macizo) if (!z0) { cuadro(c, m, s0, s1, 0, Math.min(0.1, m.hA)); c.fill(); }
+      }
     }
     // Arriba y a los lados, tenue; a ras de suelo, la línea de luz que dibuja la sala.
     c.strokeStyle = mz([...LIN, 0.3], [70, 64, 58, 0.5]); c.lineWidth = 1;
@@ -445,7 +534,23 @@ const ESCENA = (() => {
 
     // Lo que hay en cada pared, si la pared está levantada hasta ahí.
     for (const m of G.muros) for (const a of m.adornos || []) {
-      if (!Array.isArray(a.z)) { if (a.t === "logo_nova") logoNova(c, m, a); continue; }
+      if (!Array.isArray(a.z)) {
+        if (a.t === "logo_nova") logoNova(c, m, a);
+        else if (real > 0.01 && Array.isArray(a.s) && a.t === "bombillas" && m.hA > a.z + 0.1) {
+          // La tira de bombillas de filamento: una barra fina y, en cada bombilla, su luz cálida.
+          c.strokeStyle = `rgba(40,38,36,${(0.9 * real).toFixed(3)})`; c.lineWidth = 1.5; raya(c, m, a.s[0], a.z, a.s[1], a.z);
+          for (let i = 0; i < (a.n || 3); i++) {
+            const sv = a.s[0] + ((a.s[1] - a.s[0]) * (i + 0.5)) / (a.n || 3);
+            enMuro(m, sv, a.z - 0.06);
+            for (const [r, al] of [[0.3, 0.08], [0.15, 0.16], [0.05, 0.9]]) { c.beginPath(); c.arc(X, Y, Math.max(1.2, r * Q), 0, 6.2832); c.fillStyle = `rgba(255,${r < 0.1 ? 214 : 176},${r < 0.1 ? 140 : 80},${(al * real * (r < 0.1 ? 1 : 0.5 + 0.5 * NOCHE)).toFixed(3)})`; c.fill(); }
+          }
+        } else if (real > 0.01 && !Array.isArray(a.s) && m.hA > a.z + 0.2) {
+          if (a.t === "salida") cartel(c, m, a.s, a.z, 0.36, 0.13, `rgba(30,140,80,${real.toFixed(3)})`, `rgba(240,250,240,${(0.9 * real).toFixed(3)})`);
+          else if (a.t === "sin_salida") cartel(c, m, a.s, a.z, 0.4, 0.12, `rgba(196,44,40,${real.toFixed(3)})`, `rgba(250,236,232,${(0.9 * real).toFixed(3)})`);
+          else if (a.t === "extintor") { cuadro(c, m, a.s - 0.08, a.s + 0.08, a.z - 0.45, a.z + 0.1); c.fillStyle = `rgba(190,30,30,${real.toFixed(3)})`; c.fill(); cartel(c, m, a.s, a.z + 0.28, 0.16, 0.22, `rgba(200,40,36,${real.toFixed(3)})`, `rgba(250,236,232,${(0.8 * real).toFixed(3)})`); }
+        }
+        continue;
+      }
       const [s0, s1] = a.s, z0 = a.z[0], z1 = Math.min(a.z[1], m.hA);
       if (z1 < z0 + 0.08) continue;
       c.lineWidth = 1;
@@ -462,9 +567,19 @@ const ESCENA = (() => {
       } else if (a.t === "puerta") {
         // Puerta blanca con marco, tirador y, en los aseos, el cartel.
         cuadro(c, m, s0, s1, z0, z1); c.fillStyle = mz([150, 186, 204, 0.06], luzCasa([240, 238, 232, 1])); c.fill();
+        if (a.corredera && real > 0.01) {                      // corredera entreabierta: el hueco oscuro del cuarto
+          const sa = s0 + (s1 - s0) * a.corredera;
+          cuadro(c, m, sa, s1, z0, z1); c.fillStyle = `rgba(28,26,26,${real.toFixed(3)})`; c.fill();
+          c.strokeStyle = `rgba(150,154,158,${(0.8 * real).toFixed(3)})`; c.lineWidth = 1;   // la estantería que se ve dentro
+          for (const zz of [0.5, 0.95, 1.4]) if (zz < z1) raya(c, m, sa + 0.02, zz, s1 - 0.02, zz);
+          raya(c, m, sa, z0, sa, z1);
+        }
         c.strokeStyle = mz([...LIN, 0.5], [176, 172, 164, 1]); c.lineWidth = 1.2; marco(c, m, s0, s1, z0, z1);
-        if (z1 > 1.1) { c.strokeStyle = mz([...LIN, 0.6], [70, 70, 74, 1]); c.lineWidth = 2; raya(c, m, s1 - 0.08, 1.0, s1 - 0.17, 1.0); }
+        if (z1 > 1.1 && !a.corredera) { c.strokeStyle = mz([...LIN, 0.6], [70, 70, 74, 1]); c.lineWidth = 2; raya(c, m, s1 - 0.08, 1.0, s1 - 0.17, 1.0); }
         if (a.aseo && z1 > 1.7 && real > 0.01) { c.fillStyle = `rgba(30,30,32,${real.toFixed(3)})`; cuadro(c, m, (s0 + s1) / 2 - 0.05, (s0 + s1) / 2 + 0.05, 1.5, 1.66); c.fill(); }
+      } else if (a.t === "paso" && real > 0.01) {             // el marco blanco del paso abierto
+        c.strokeStyle = `rgba(${luzCasa([214, 210, 202]).slice(0, 3).map(Math.round)},${real.toFixed(3)})`; c.lineWidth = 2.5;
+        raya(c, m, s0, 0, s0, z1); raya(c, m, s1, 0, s1, z1); if (z1 >= a.z[1]) raya(c, m, s0, z1, s1, z1);
       } else if (a.t === "tele") {
         cuadro(c, m, s0, s1, z0, z1); c.fillStyle = mz([228, 240, 245, 0.14], [22, 26, 30, 1]); c.fill();
         c.strokeStyle = mz([228, 240, 245, 0.7], [10, 10, 12, 1]); c.lineWidth = 1.2; marco(c, m, s0, s1, z0, z1);
@@ -500,11 +615,15 @@ const ESCENA = (() => {
       }
       c.globalAlpha = 1;
     } else if (m.mat === "azulejo") {
-      // Azulejo blanco de metro, con su junta gris, como en la cocina.
-      c.strokeStyle = `rgba(150,150,146,${(0.45 * real).toFixed(3)})`; c.lineWidth = 1;
-      if (Q * 0.075 > 4) for (let z = 0.9, f = 0; z < m.hA; z += 0.075, f++) {
-        raya(c, m, 0, z, m.L, z);
-        for (let sv = (f % 2) * 0.075; sv < m.L; sv += 0.15) raya(c, m, sv, z, sv, Math.min(z + 0.075, m.hA));
+      // Azulejo blanco de metro, brillante, de la encimera a 1,6 m, con su junta gris; encima, pared blanca.
+      const z1 = Math.min(m.hA, 1.62);
+      if (z1 > 0.9) {
+        cuadro(c, m, 0, m.L, 0.9, z1); c.fillStyle = `rgba(${luzCasa([246, 246, 242]).slice(0, 3).map((v) => Math.round(v * luz))},${real.toFixed(3)})`; c.fill();
+        c.strokeStyle = `rgba(150,150,146,${(0.5 * real).toFixed(3)})`; c.lineWidth = 1;
+        for (let z = 0.9, f = 0; z < z1; z += 0.075, f++) {
+          raya(c, m, 0, z, m.L, z);
+          if (Q * 0.075 > 4) for (let sv = (f % 2) * 0.075; sv < m.L; sv += 0.15) raya(c, m, sv, z, sv, Math.min(z + 0.075, z1));
+        }
       }
     } else if (m.mat === "ladrillo") {
       c.strokeStyle = `rgba(232,200,180,${(0.28 * real).toFixed(3)})`; c.lineWidth = 1;
@@ -513,6 +632,22 @@ const ESCENA = (() => {
         if (Q * 0.075 > 5) for (let sv = (f % 2) * 0.12; sv < m.L; sv += 0.24) raya(c, m, sv, z - 0.075, sv, z);
       }
     }
+  }
+
+  // Cristalera de perfil negro: el murete blanco de abajo (si tiene «base») y los montantes y el travesaño negros.
+  function cristalera(c, m, luz) {
+    const base = Math.min(m.base || 0, m.hA);
+    if (base > 0.02) { cuadro(c, m, 0, m.L, 0, base); c.fillStyle = `rgba(${luzCasa(MAT.blanco).slice(0, 3).map((v) => Math.round(v * luz))},${real.toFixed(3)})`; c.fill(); }
+    c.strokeStyle = `rgba(22,22,24,${(0.92 * real).toFixed(3)})`; c.lineWidth = 1.6;
+    const n = Math.max(1, Math.round(m.L / 1.05));
+    for (let i = 0; i <= n; i++) raya(c, m, (m.L * i) / n, base, (m.L * i) / n, m.hA);
+    for (const z of [base, 2.1, m.hA - 0.01]) if (z > base - 0.01 && z <= m.hA) raya(c, m, 0, z, m.L, z);
+  }
+
+  // Un cartel pequeño en la pared, centrado en s y con la base a z: verde de salida o rojo de «sin salida».
+  function cartel(c, m, s, z, an, al, fondo, letra) {
+    cuadro(c, m, s - an / 2, s + an / 2, z, z + al); c.fillStyle = fondo; c.fill();
+    c.strokeStyle = letra; c.lineWidth = 1; raya(c, m, s - an * 0.32, z + al / 2, s + an * 0.32, z + al / 2);
   }
 
   // El rótulo de la pared verde, escrito sobre la pared.
@@ -561,6 +696,18 @@ const ESCENA = (() => {
   // Las lámparas del techo: pantalla, cable y, a medida que cae la noche, su luz.
   function lamparas(c) {
     const techo = G.casa.techo;
+    // Los conductos de chapa que se ven en las fotos (los marcados con «real»): un tubo plateado con sus juntas.
+    // Desde arriba se esconden, para no tapar lo que hay debajo.
+    if (plano < 0.98) for (const d of G.casa.conductos) if (d.real) {
+      c.globalAlpha = real * (1 - plano);
+      const L = Math.hypot(d.a[0] - d.de[0], d.a[1] - d.de[1]);
+      pr(d.de[0], d.de[1], d.z); const x0 = X, y0 = Y; pr(d.a[0], d.a[1], d.z);
+      c.lineWidth = 2 * d.r * Q; c.strokeStyle = `rgba(${luzCasa([150, 156, 162]).slice(0, 3).map(Math.round)},1)`; linea(c, x0, y0, X, Y);
+      pr(d.de[0], d.de[1], d.z + d.r * 0.45); const x1 = X, y1 = Y; pr(d.a[0], d.a[1], d.z + d.r * 0.45);
+      c.lineWidth = 0.5 * d.r * Q; c.strokeStyle = `rgba(${luzCasa([214, 220, 224]).slice(0, 3).map(Math.round)},1)`; linea(c, x1, y1, X, Y);
+      c.lineWidth = 1; c.strokeStyle = "rgba(90,94,98,0.7)";
+      for (let t = 0.6; t < L; t += 1.2) { const k = t / L, x = d.de[0] + (d.a[0] - d.de[0]) * k, y = d.de[1] + (d.a[1] - d.de[1]) * k; pr(x, y, d.z - d.r); const xa = X, ya = Y; pr(x, y, d.z + d.r); linea(c, xa, ya, X, Y); }
+    }
     c.globalAlpha = real;
     for (const [x, y] of G.casa.lamparas) {
       if (plano < 0.98) { c.strokeStyle = "rgba(40,38,36,0.7)"; c.lineWidth = 1; pr(x, y, techo); const a = X, b = Y; pr(x, y, 2.55); linea(c, a, b, X, Y); }
@@ -580,6 +727,9 @@ const ESCENA = (() => {
     // Sombras: la luz entra en diagonal, así que cada mueble echa una sombra más larga cuanto más alto es.
     const SX = 0.32, SY = 0.22, som = 0.16 + 0.08 * (1 - NOCHE);
     for (const k of G.cajas) {
+      // Lo que no toca el suelo (lo de encima de mesas y encimeras, los libros) y lo muy fino (patas, postes) no se nota
+      // en el suelo: sin sombra, que son cientos y cada una cuesta.
+      if (k.z0 > 0.5 || (k.x1 - k.x0) * (k.y1 - k.y0) < 0.006) continue;
       const a = Math.min(k.z0, 3.2), b = Math.min(k.z1, 3.2);
       for (const [d, al] of [[0.1, 0.45], [0, 1]]) {
         if (k.cil) { disco(c, k.x + SX * (a + b) / 2, k.y + SY * (a + b) / 2, 0.004, k.r + d + 0.05 * (b - a)); c.fillStyle = `rgba(0,0,0,${(som * al).toFixed(3)})`; c.fill(); continue; }
