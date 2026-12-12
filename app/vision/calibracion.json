@@ -1,0 +1,16 @@
+{
+  "ancho": 2880,
+  "alto": 1620,
+  "parametros": {
+    "x": -0.49455,
+    "y": 1.0948,
+    "z": 2.58934,
+    "rumbo": 29.1962,
+    "picado": 19.58265,
+    "giro": -4.40886,
+    "f": 2317.59913,
+    "k1": -0.3946,
+    "k2": -1e-05
+  },
+  "nota": "Ajustado con app/vision/puntos.json (python -m app.vision.calibrar)"
+}
