@@ -1,22 +1,23 @@
 navegacion("1");
 const q = new URLSearchParams(location.search);
 const A = q.get("a") || "R066", B = q.get("b") || "R051";
-const COL = { fondo: "#111210", suelo: "#161714", linea: "#2c2d29", texto: "#ecebe4", suave: "#8f8e86", tenue: "#5a5a54", acento: "#f2b134", otro: "#6fc3b2" };
 
-const lienzo = document.getElementById("lienzo");
-const ctx = lienzo.getContext("2d");
+const lienzo = document.getElementById("lienzo"), ctx = lienzo.getContext("2d");
+const brillo = document.getElementById("brillo"), bctx = brillo.getContext("2d");
 let casa = null;             // el plano de la casa, en metros (casa.json)
-let previa = null, actual = null, llegada = 0, intervalo = 1000 / 12;
+let actual = null;           // la última foto de los datos
 const rastro = { [A]: [], [B]: [] };
-const edadCorrillo = new Map();
+const pares = new Map();     // cada dos que están en el mismo corrillo, y cuánto llevan (segundos de la noche)
 let ws;
-let modo = q.get("vista") === "plano" ? "plano" : "iso";
+let vista = q.get("vista") === "plano" ? "plano" : "iso";
 let encuadre = q.get("encuadre") === "casa" ? "casa" : "zona";      // la zona de entrada o la casa entera
 let figuras = {};
 fetch("/api/figuras").then((r) => r.json()).then((f) => (figuras = f));
 
 fetch(`/api/sala?a=${A}&b=${B}`).then((r) => r.json()).then((s) => {
   casa = s.casa;
+  GENTE.preparar(casa);
+  if (actual) GENTE.foto(actual, performance.now() / 1000);
   const url = s.url_movil;
   document.getElementById("qr").src = "/qr.svg?texto=" + encodeURIComponent(url);
   document.getElementById("url").textContent = url.replace(/^https?:\/\//, "");
@@ -27,11 +28,19 @@ fetch(`/api/sala?a=${A}&b=${B}`).then((r) => r.json()).then((s) => {
 function conectar() {
   ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws/sala`);
   ws.onmessage = (e) => {
-    const f = JSON.parse(e.data);
-    const ahora = performance.now();
-    if (actual) intervalo = intervalo * 0.8 + Math.min(250, ahora - llegada) * 0.2;
-    previa = actual; actual = f; llegada = ahora;
-    if (previa && f.t < previa.t) { rastro[A] = []; rastro[B] = []; }   // reinicio
+    const f = JSON.parse(e.data), ahora = performance.now() / 1000;
+    if (actual && f.t < actual.t) { GENTE.reiniciar(); rastro[A] = []; rastro[B] = []; pares.clear(); }   // reinicio
+    const dt = actual ? Math.min(30, Math.max(0, f.t - actual.t)) : 0;
+    actual = f;
+    if (casa) GENTE.foto(f, ahora);
+    const vivos = new Set();
+    for (const c of f.corrillos) for (let i = 0; i < c.length; i++) for (let j = i + 1; j < c.length; j++) {
+      const k = c[i] < c[j] ? c[i] + "-" + c[j] : c[j] + "-" + c[i];
+      vivos.add(k);
+      if (!pares.has(k)) pares.set(k, { a: c[i], b: c[j], seg: 0, nace: ahora, fin: 0 });
+      const p = pares.get(k); p.seg += dt; p.fin = 0;
+    }
+    for (const [k, p] of pares) if (!vivos.has(k)) { if (!p.fin) p.fin = ahora; else if (ahora - p.fin > 0.4) pares.delete(k); }
     panel(f);
   };
   ws.onclose = () => { document.getElementById("estado").textContent = "Sin conexión con el servidor…"; setTimeout(conectar, 1000); };
@@ -41,8 +50,8 @@ const orden = (o) => ws?.readyState === 1 && ws.send(JSON.stringify(o));
 addEventListener("keydown", (e) => {
   if (e.key === " ") { e.preventDefault(); orden({ orden: "pausa" }); }
   else if (e.key === "r" || e.key === "R") orden({ orden: "reiniciar" });
-  else if (e.key === "v" || e.key === "V") modo = modo === "iso" ? "plano" : "iso";
-  else if (e.key === "c" || e.key === "C") encuadre = encuadre === "zona" ? "casa" : "zona";
+  else if (e.key === "v" || e.key === "V") ESCENA.ir((vista = vista === "iso" ? "plano" : "iso"), encuadre);
+  else if (e.key === "c" || e.key === "C") ESCENA.ir(vista, (encuadre = encuadre === "zona" ? "casa" : "zona"));
   else if ((e.key === "+" || e.key === "=") && actual) orden({ orden: "vel", valor: actual.vel * 1.5 });
   else if (e.key === "-" && actual) orden({ orden: "vel", valor: actual.vel / 1.5 });
 });
@@ -69,110 +78,49 @@ function panel(f) {
   }
 }
 
-// Dibujo: se interpola entre las dos últimas fotos para que el movimiento sea continuo.
+// Dibujo. La gente no se pinta donde dicen los datos en cada instante, sino andando hacia allí
+// (gente.js); la casa, los corrillos y la cámara los pone escena.js.
 function medidas() {
-  const dpr = devicePixelRatio || 1;
+  const dpr = Math.min(2, devicePixelRatio || 1);
   const w = lienzo.clientWidth, h = lienzo.clientHeight;
-  if (lienzo.width !== Math.round(w * dpr)) { lienzo.width = Math.round(w * dpr); lienzo.height = Math.round(h * dpr); }
+  if (lienzo.width !== Math.round(w * dpr) || lienzo.height !== Math.round(h * dpr)) {
+    lienzo.width = Math.round(w * dpr); lienzo.height = Math.round(h * dpr);
+    brillo.width = Math.round(w / 4); brillo.height = Math.round(h / 4);
+  }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  bctx.setTransform(brillo.width / w, 0, 0, brillo.height / h, 0, 0);
   return { w, h };
 }
 
-function puntosAhora() {
-  if (!actual) return [];
-  const a = Math.min(1, (performance.now() - llegada) / intervalo);
-  const antes = new Map((previa?.puntos || []).map((p) => [p.pista, p]));
-  return actual.puntos.map((p) => {
-    const o = antes.get(p.pista);
-    if (!o || Math.hypot(o.x - p.x, o.y - p.y) >= 1.5) return { ...p, vel: 0 };
-    const dt = Math.max(0.05, actual.t - previa.t), dx = p.x - o.x, dy = p.y - o.y;
-    return { ...p, x: o.x + dx * a, y: o.y + dy * a, dx, dy, vel: Math.hypot(dx, dy) / dt };
-  });
-}
-
-function gruposAhora(pts) {
-  const porPista = new Map(pts.map((p) => [p.pista, p]));
-  const ahora = performance.now(), vivos = new Set(), out = [];
-  for (const c of actual?.corrillos || []) {
-    const miembros = c.map((k) => porPista.get(k)).filter(Boolean);
-    if (miembros.length < 2) continue;
-    const clave = c.slice().sort().join("-");
-    vivos.add(clave);
-    if (!edadCorrillo.has(clave)) edadCorrillo.set(clave, ahora);
-    out.push({ miembros, al: Math.min(1, (ahora - edadCorrillo.get(clave)) / 500),
-               conAB: miembros.some((p) => p.persona === A || p.persona === B) });
-  }
-  for (const k of edadCorrillo.keys()) if (!vivos.has(k)) edadCorrillo.delete(k);
-  return out;
-}
-
-function apuntarRastro(pts) {
+function apuntarRastro(gente) {
   for (const id of [A, B]) {
-    const p = pts.find((p) => p.persona === id), r = rastro[id];
-    if (p && actual && (!r.length || r[r.length - 1].t < actual.t - 2)) r.push({ x: p.x, y: p.y, t: actual.t });
-    while (r.length > 220) r.shift();
+    const a = gente.find((a) => a.persona === id && a.viva), r = rastro[id], u = r[r.length - 1];
+    if (a && (!u || Math.hypot(a.x - u.x, a.y - u.y) > 0.15)) r.push({ x: a.x, y: a.y, t: actual.t });
+    while (r.length > 400 || (r.length && r[0].t < actual.t - 450)) r.shift();      // unos 7 minutos de la noche
   }
 }
 
+let antes = performance.now() / 1000;
 function dibujar() {
   requestAnimationFrame(dibujar);
-  if (!casa) return;
+  const ahora = performance.now() / 1000, dt = Math.min(0.1, ahora - antes);
+  antes = ahora;
+  if (!casa || !actual) return;
   const { w, h } = medidas();
-  const pts = puntosAhora();
-  apuntarRastro(pts);
-  const grupos = gruposAhora(pts);
-  if (modo === "iso") return ISO.pintar(ctx, w, h, { casa, encuadre, pts, grupos, A, B, rastro, figuras, dpr: devicePixelRatio || 1 });
-
-  const { X, Y, esc } = PLANO.pintar(ctx, w, h, casa, encuadre, actual?.fuente !== "camara");
-
-  // Corrillos: un círculo alrededor de quienes lo forman; aparece poco a poco.
-  for (const g of grupos) {
-    const ms = g.miembros, al = g.al;
-    const cx = ms.reduce((s, p) => s + p.x, 0) / ms.length, cy = ms.reduce((s, p) => s + p.y, 0) / ms.length;
-    const r = Math.max(...ms.map((p) => Math.hypot(p.x - cx, p.y - cy))) + 0.24;
-    ctx.beginPath(); ctx.arc(X(cx), Y(cy), r * esc, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(242,177,52,${(g.conAB ? 0.16 : 0.1) * al})`; ctx.fill();
-    ctx.strokeStyle = `rgba(242,177,52,${(g.conAB ? 0.95 : 0.6) * al})`; ctx.lineWidth = g.conAB ? 3.5 : 2.5; ctx.stroke();
-    ctx.strokeStyle = `rgba(242,177,52,${0.35 * al})`; ctx.lineWidth = 1.5; ctx.beginPath();
-    for (const p of ms) { ctx.moveTo(X(cx), Y(cy)); ctx.lineTo(X(p.x), Y(p.y)); }
-    ctx.stroke();
-    ctx.beginPath(); ctx.arc(X(cx), Y(cy), 3, 0, Math.PI * 2); ctx.fillStyle = `rgba(242,177,52,${0.8 * al})`; ctx.fill();
+  for (let r = dt; r > 1e-4; r -= 0.034) GENTE.paso(Math.min(r, 0.034), ahora);
+  const gente = GENTE.todos();
+  apuntarRastro(gente);
+  const grupos = [];
+  for (const c of actual.corrillos) {
+    const miembros = c.map((k) => GENTE.de(k)).filter(Boolean);
+    if (miembros.length > 1) grupos.push({ miembros, conAB: miembros.some((a) => a.persona === A || a.persona === B) });
   }
-
-  // Rastro de los dos que seguimos.
-  for (const id of [A, B]) {
-    const r = rastro[id];
-    ctx.lineWidth = 2;
-    for (let i = 1; i < r.length; i++) {
-      ctx.strokeStyle = (id === A ? "rgba(242,177,52," : "rgba(111,195,178,") + (0.04 + 0.4 * (i / r.length)) + ")";
-      ctx.beginPath(); ctx.moveTo(X(r[i - 1].x), Y(r[i - 1].y)); ctx.lineTo(X(r[i].x), Y(r[i].y)); ctx.stroke();
-    }
+  const lineas = [];
+  for (const p of pares.values()) {
+    const a = GENTE.de(p.a), b = GENTE.de(p.b);
+    if (a && b) lineas.push({ a, b, seg: p.seg, al: Math.min(1, (ahora - p.nace) / 0.4) * (p.fin ? Math.max(0, 1 - (ahora - p.fin) / 0.4) : 1) });
   }
-
-  // Personas: punto con nombre solo si ha enseñado su tarjeta. Con la casa entera, puntos pequeños
-  // y solo los nombres de los dos que seguimos.
-  const fuente = getComputedStyle(document.body).getPropertyValue("--letra");
-  const cerca = encuadre !== "casa";
-  ctx.textAlign = "center";
-  const destacados = [];
-  for (const p of pts) {
-    if (p.persona === A || p.persona === B) { destacados.push(p); continue; }
-    ctx.beginPath(); ctx.arc(X(p.x), Y(p.y), cerca ? (p.persona ? 7 : 6) : 3.5, 0, Math.PI * 2);
-    if (p.persona) { ctx.fillStyle = COL.texto; ctx.fill(); }
-    else { ctx.strokeStyle = COL.suave; ctx.lineWidth = cerca ? 2 : 1.5; ctx.stroke(); }
-    if (p.persona && cerca) {
-      ctx.font = "500 16px " + fuente; ctx.fillStyle = "#b9b8af";
-      ctx.fillText(p.nombre, X(p.x), Y(p.y) + 24);
-    }
-  }
-  for (const p of destacados) {
-    const col = p.persona === A ? COL.acento : COL.otro;
-    ctx.beginPath(); ctx.arc(X(p.x), Y(p.y), 15, 0, Math.PI * 2); ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.stroke();
-    ctx.beginPath(); ctx.arc(X(p.x), Y(p.y), 9, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill();
-    ctx.font = "600 19px " + fuente;
-    const tw = ctx.measureText(p.nombre).width;
-    ctx.fillStyle = COL.fondo; ctx.fillRect(X(p.x) - tw / 2 - 6, Y(p.y) + 20, tw + 12, 26);
-    ctx.fillStyle = col; ctx.fillText(p.nombre, X(p.x), Y(p.y) + 39);
-  }
+  // El segundo lienzo es el resplandor de la sala: la casa en pequeño, que la página desenfoca y suma encima (sala.html).
+  ESCENA.pintar(ctx, w, h, { casa, vista, encuadre, gente, grupos, pares: lineas, A, B, rastro, figuras, sim: actual.fuente !== "camara", t: ahora }, bctx);
 }
 requestAnimationFrame(dibujar);

@@ -1,0 +1,511 @@
+// La sala como la enseñaría un sistema de visión: la Nova House en líneas de luz sobre fondo oscuro,
+// sacada del plano de casa.json (metros), y la gente como figuras de luz. Es una sola escena en 3D
+// con una cámara que se mueve: el plano es la misma escena vista desde arriba y sin perspectiva, así
+// que pasar de una vista a otra, o de la entrada a la casa entera, es un movimiento de cámara y
+// nunca un corte. Canvas 2D, sin librerías ni imágenes.
+// Qué significa cada cosa: figura blanca, alguien con nombre; figura hueca y gris, alguien sin él;
+// estela, por dónde acaba de pasar; línea ámbar entre dos, están en el mismo corrillo (de puntos
+// hasta el minuto, que es cuando cuenta como encuentro, y más intensa cuanto más rato llevan).
+
+const ESCENA = (() => {
+  const CORTE = 0.32, GR = Math.PI / 180, DUR = 1300;
+  const VISTAS = {
+    iso: { az: -45 * GR, el: 32 * GR, fov: 30 * GR, margen: 28 },      // desde la esquina de la tele hacia la puerta
+    plano: { az: 90 * GR, el: 90 * GR, fov: 0, margen: 46 },           // cenital y sin perspectiva; el pavés, abajo
+  };
+  const LINEA = "150,186,204", AMBAR = "242,177,52";
+  const COLOR = { gente: "#e4f0f5", sinNombre: "#7f888e", A: "#f2b134", B: "#6fc3b2" };
+  const CARA = { blanco: "150,180,200,0.045", zocalo: "150,180,200,0.045", azulejo: "170,195,205,0.06", ladrillo: "205,125,95,0.07", verde: "95,175,85,0.15", cristal: "140,200,220,0.05" };
+
+  const entre = (v, a, b) => Math.min(b, Math.max(a, v));
+  const suave = (a, b, v) => { const t = entre((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+
+  // ---------- Cámara ----------
+
+  // Lo que se anima: qué trozo de la casa se encuadra, desde dónde se mira y cuánta perspectiva hay.
+  // La escala y el centro salen de encajar ese trozo en el lienzo en cada fotograma.
+  const cam = { enc: null, az: 0, el: 0, fov: 0, margen: 28 };
+  let desde = null, hacia = null, t0 = 0;
+  let S = 40, ox = 0, oy = 0, kap = 0, tx = 0, ty = 0;
+  let rx = 0, ry = 0, ux = 0, uy = 0, uz = 0, fx = 0, fy = 0, fz = 0;
+  let X = 0, Y = 0, Q = 1;                  // el último punto proyectado y su escala (píxeles por metro)
+
+  function pr(x, y, z) {
+    const dx = x - tx, dy = y - ty, w = 1 + kap * (dx * fx + dy * fy + z * fz);
+    Q = S / (w > 0.05 ? w : 0.05);
+    X = ox + (dx * rx + dy * ry) * Q; Y = oy - (dx * ux + dy * uy + z * uz) * Q;
+  }
+
+  function ir(vista, encuadre, ya) {
+    if (!G) return;
+    const v = VISTAS[vista] || VISTAS.iso;
+    hacia = { ...v, enc: (G.casa.encuadres[encuadre] || G.casa.encuadres.zona).slice() };
+    if (ya || !cam.enc) { Object.assign(cam, hacia); hacia = null; return; }
+    desde = { ...cam, enc: cam.enc.slice() }; t0 = performance.now();
+  }
+
+  function moverCamara(w, h) {
+    const seMueve = !!hacia;
+    if (hacia) {
+      const t = Math.min(1, (performance.now() - t0) / DUR), e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      for (const k of ["az", "el", "fov", "margen"]) cam[k] = desde[k] + (hacia[k] - desde[k]) * e;
+      cam.enc = desde.enc.map((v, i) => v + (hacia.enc[i] - v) * e);
+      if (t >= 1) hacia = null;
+    }
+    const ca = Math.cos(cam.az), sa = Math.sin(cam.az), ce = Math.cos(cam.el), se = Math.sin(cam.el);
+    rx = sa; ry = -ca; ux = ca * se; uy = sa * se; uz = ce; fx = ca * ce; fy = sa * ce; fz = -se;
+    tx = (cam.enc[0] + cam.enc[2]) / 2; ty = (cam.enc[1] + cam.enc[3]) / 2;
+
+    // Las paredes que quedarían delante se bajan para ver dentro.
+    const [x0, y0, x1, y1] = cam.enc, pts = [x0, y0, 0, x1, y0, 0, x1, y1, 0, x0, y1, 0];
+    for (const m of G.muros) {
+      m.hA = m.bajo ? m.tope : CORTE + (m.tope - CORTE) * suave(-0.1, 0.3, -(ca * m.n[0] + sa * m.n[1]));
+      for (const [x, y] of m.muestras) if (x >= x0 && x <= x1 && y >= y0 && y <= y1) pts.push(x, y, Math.min(m.hA, 2.4));      // lo más alto de las paredes puede salirse
+    }
+    // Encajar: la escala y el centro con los que el encuadre cabe en el lienzo.
+    const mg = cam.margen;
+    for (let i = 0; i < 4; i++) {
+      kap = (2 * S * Math.tan(cam.fov / 2)) / h;
+      let a = Infinity, b = -Infinity, c = Infinity, d = -Infinity;
+      for (let k = 0; k < pts.length; k += 3) { pr(pts[k], pts[k + 1], pts[k + 2]); a = Math.min(a, X); b = Math.max(b, X); c = Math.min(c, Y); d = Math.max(d, Y); }
+      const f = Math.min((w - 2 * mg) / (b - a), (h - 2 * mg) / (d - c));
+      ox += w / 2 - (ox + ((a + b) / 2 - ox) * f); oy += h / 2 - (oy + ((c + d) / 2 - oy) * f); S *= f;
+    }
+    kap = (2 * S * Math.tan(cam.fov / 2)) / h;
+    return seMueve;
+  }
+
+  // ---------- La casa: se prepara una vez ----------
+
+  let G = null;
+
+  function montar(casa) {
+    const b = { rejilla: [], mueble: [], tenue: [], pilar: [], techo: [], comida: [], alfombra: [] }, tapas = [];
+    const lin = (v, x0, y0, z0, x1, y1, z1) => v.push(x0, y0, z0, x1, y1, z1);
+    const rect = (v, x0, y0, x1, y1, z) => { lin(v, x0, y0, z, x1, y0, z); lin(v, x1, y0, z, x1, y1, z); lin(v, x1, y1, z, x0, y1, z); lin(v, x0, y1, z, x0, y0, z); };
+    const caja = (v, x0, y0, x1, y1, z0, z1, tapa) => {
+      rect(v, x0, y0, x1, y1, z1);
+      if (z0 > 0.2) rect(v, x0, y0, x1, y1, z0);
+      for (const [x, y] of [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]) lin(v, x, y, z0, x, y, z1);
+      if (tapa) tapas.push([x0, y0, z1, x1, y0, z1, x1, y1, z1, x0, y1, z1]);
+    };
+    const aro = (v, x, y, z, r, n = 16) => { for (let i = 0; i < n; i++) { const a = (i / n) * 2 * Math.PI, c = ((i + 1) / n) * 2 * Math.PI; lin(v, x + Math.cos(a) * r, y + Math.sin(a) * r, z, x + Math.cos(c) * r, y + Math.sin(c) * r, z); } };
+    const patas = (v, x0, y0, x1, y1, z, d = 0.06) => { for (const [x, y] of [[x0 + d, y0 + d], [x1 - d, y0 + d], [x1 - d, y1 - d], [x0 + d, y1 - d]]) lin(v, x, y, 0, x, y, z); };
+    const azar = (s) => { let h = 2166136261; for (const ch of String(s)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return ((h >>> 0) % 100000) / 100000; };
+
+    // Rejilla de un metro, solo sobre el suelo de hormigón.
+    const hormigon = casa.suelos.find((s) => s.tipo === "hormigon").pol;
+    const cortes = (fijo, eje) => {                            // por dónde cruza el suelo una línea de la rejilla
+      const out = [];
+      for (let i = 0; i < hormigon.length; i++) {
+        const p = hormigon[i], q = hormigon[(i + 1) % hormigon.length], a = p[eje], c = q[eje];
+        if (a > fijo !== c > fijo) out.push(p[1 - eje] + ((fijo - a) / (c - a)) * (q[1 - eje] - p[1 - eje]));
+      }
+      return out.sort((u, v) => u - v);
+    };
+    for (let x = 1; x < 13; x++) { const c = cortes(x + 1e-4, 0); for (let i = 0; i + 1 < c.length; i += 2) lin(b.rejilla, x, c[i], 0, x, c[i + 1], 0); }
+    for (let y = 1; y < 24; y++) { const c = cortes(y + 1e-4, 1); for (let i = 0; i + 1 < c.length; i += 2) lin(b.rejilla, c[i], y, 0, c[i + 1], y, 0); }
+
+    // Paredes: medidas, puertas y por dónde encajar el encuadre.
+    const muros = casa.muros.map((m) => {
+      const dx = m.a[0] - m.de[0], dy = m.a[1] - m.de[1], L = Math.hypot(dx, dy), u = [dx / L, dy / L];
+      const huecos = (m.adornos || []).filter((a) => a.t === "paso" || a.t === "puerta_nova").map((a) => ({ s: a.s, z: a.t === "paso" ? a.z[1] : a.montante || a.z[1] })).sort((p, q) => p.s[0] - q.s[0]);
+      const tramos = [];
+      let s = 0;
+      for (const hu of [...huecos, { s: [L, L] }]) { if (hu.s[0] - s > 0.02) tramos.push([s, hu.s[0]]); s = Math.max(s, hu.s[1]); }
+      const muestras = [];
+      for (let t = 0; t <= L; t += 0.5) muestras.push([m.de[0] + u[0] * t, m.de[1] + u[1] * t]);
+      return { ...m, L, u, n: [-u[1], u[0]], tope: m.alto ?? casa.techo, bajo: (m.alto ?? 9) <= 1.5, tramos, huecos, muestras, hA: CORTE };
+    });
+
+    // Pilares, con el número que llevan pintado.
+    const numeros = [];
+    for (const p of casa.pilares) {
+      const w = (p.w ?? 0.45) / 2, d = (p.d ?? 0.45) / 2, h = p.bajo ? CORTE : casa.techo;
+      caja(b.pilar, p.x - w, p.y - d, p.x + w, p.y + d, 0, h, true);
+      if (p.n) numeros.push({ t: p.n, x: p.x, y: p.y, z: Math.min(2.05, h) });
+    }
+
+    // Muebles, en alambre.
+    const respaldo = (r, mira, g = 0.22) => ({ N: [r[0], r[1], r[2], r[1] + g], S: [r[0], r[3] - g, r[2], r[3]], E: [r[0], r[1], r[0] + g, r[3]], O: [r[2] - g, r[1], r[2], r[3]] }[mira]);
+    const sofa = (r, mira) => { caja(b.mueble, ...r, 0.13, 0.44, true); caja(b.mueble, ...respaldo(r, mira), 0.44, 0.84); };
+    const sillaDe = (x, y) => rect(b.tenue, x - 0.2, y - 0.2, x + 0.2, y + 0.2, 0.45);
+    for (const m of casa.muebles) {
+      const r = m.r, alX = r && r[2] - r[0] >= r[3] - r[1];
+      if (m.t === "alfombra") { rect(b.alfombra, ...r, 0.005); tapas.push([r[0], r[1], 0, r[2], r[1], 0, r[2], r[3], 0, r[0], r[3], 0]); }
+      else if (m.t === "sofa") sofa(r, m.mira);
+      else if (m.t === "sillon") sofa([m.x - 0.38, m.y - 0.38, m.x + 0.38, m.y + 0.38], m.mira);
+      else if (m.t === "silla") { caja(b.mueble, m.x - 0.21, m.y - 0.21, m.x + 0.21, m.y + 0.21, 0.42, 0.47); patas(b.mueble, m.x - 0.21, m.y - 0.21, m.x + 0.21, m.y + 0.21, 0.42, 0.03); caja(b.mueble, ...respaldo([m.x - 0.21, m.y - 0.21, m.x + 0.21, m.y + 0.21], m.mira, 0.04), 0.47, 0.86); }
+      else if (m.t === "mariposa") { aro(b.mueble, m.x, m.y, 0.42, 0.28, 10); for (const [dx, dy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) lin(b.mueble, m.x + dx * 0.25, m.y + dy * 0.25, 0, m.x - dx * 0.12, m.y - dy * 0.12, 0.85); }
+      else if (m.t === "perchero") { aro(b.mueble, m.x, m.y, 0, 0.17, 10); lin(b.mueble, m.x, m.y, 0, m.x, m.y, 1.78); for (const [d, z] of [[0.14, 1.25], [-0.14, 1.4], [0.12, 1.55]]) lin(b.mueble, m.x, m.y, z, m.x + d, m.y - d, z + 0.18); }
+      else if (m.t === "puf") { aro(b.mueble, m.x, m.y, 0, 0.42); aro(b.mueble, m.x, m.y, 0.3, 0.34); }
+      else if (m.t === "mesa_redonda") { const ra = m.radio || 0.45; aro(b.mueble, m.x, m.y, 0.72, ra); for (const a of [0.5, 2.6, 4.7]) lin(b.mueble, m.x, m.y, 0.7, m.x + Math.cos(a) * ra * 0.75, m.y + Math.sin(a) * ra * 0.75, 0); }
+      else if (m.t === "mesa_pales") caja(b.mueble, ...r, 0.07, 0.36, true);
+      else if (m.t === "mesa_comida") {                        // la mesa de las paellas, donde el simulador pone la barra
+        caja(b.comida, ...r, 0.87, 0.92, true); patas(b.comida, ...r, 0.87);
+        const largo = alX ? r[2] - r[0] : r[3] - r[1], n = Math.ceil(largo / 0.7), ra = Math.min(0.23, (alX ? r[3] - r[1] : r[2] - r[0]) * 0.46);
+        for (let i = 0; i < n; i += 2) { const t = (i + 0.5) / n; aro(b.comida, alX ? r[0] + largo * t : (r[0] + r[2]) / 2, alX ? (r[1] + r[3]) / 2 : r[1] + largo * t, 0.93, ra, 12); }
+      } else if (m.t === "banco" || m.t === "mesa") {
+        const alto = m.t === "banco" ? 0.75 : m.alto, sep = m.t === "banco" ? 0.32 : 0.25;
+        caja(b.mueble, ...r, alto - 0.04, alto, true); patas(b.mueble, ...r, alto - 0.04);
+        const largo = alX ? r[2] - r[0] : r[3] - r[1], n = Math.max(1, Math.round(largo / (m.t === "banco" ? 0.8 : 0.75)));
+        for (let j = 0; j < n; j++) {
+          const p = (alX ? r[0] : r[1]) + (largo * (j + 0.5)) / n, cx = (r[0] + r[2]) / 2, cy = (r[1] + r[3]) / 2;
+          if (m.t === "banco") {                               // pantallas en el centro y sillas a los dos lados
+            alX ? caja(b.tenue, p - 0.27, cy - 0.02, p + 0.27, cy + 0.02, 0.86, 1.2) : caja(b.tenue, cx - 0.02, p - 0.27, cx + 0.02, p + 0.27, 0.86, 1.2);
+            for (const lado of [0, 1]) if (azar(r.join() + j + lado) < 0.8) alX ? sillaDe(p, lado ? r[3] + sep : r[1] - sep) : sillaDe(lado ? r[2] + sep : r[0] - sep, p);
+          } else if (m.sillas) for (const lado of [0, 1]) alX ? sillaDe(p, lado ? r[3] + sep : r[1] - sep) : sillaDe(lado ? r[2] + sep : r[0] - sep, p);
+          else if (m.taburetes) aro(b.tenue, r[0] - 0.3, p, 0.7, 0.16, 8);
+        }
+      } else if (m.t === "cabina") caja(b.mueble, ...r, 0, 2.2, true);
+      else if (m.t === "encimera") caja(b.mueble, ...r, 0, 0.9, true);
+      else if (m.t === "nevera") caja(b.mueble, ...r, 0, 1.85, true);
+    }
+
+    // Lo que cuelga del techo: lámparas y conductos, apenas marcados.
+    for (const [x, y] of casa.lamparas) { lin(b.techo, x, y, casa.techo, x, y, 2.65); aro(b.techo, x, y, 2.45, 0.24, 12); }
+    for (const d of casa.conductos) for (const [dz, dl] of [[d.r, 0], [-d.r, 0], [0, d.r], [0, -d.r]]) {
+      const L = Math.hypot(d.a[0] - d.de[0], d.a[1] - d.de[1]), nx = -(d.a[1] - d.de[1]) / L, ny = (d.a[0] - d.de[0]) / L;
+      lin(b.techo, d.de[0] + nx * dl, d.de[1] + ny * dl, d.z + dz, d.a[0] + nx * dl, d.a[1] + ny * dl, d.z + dz);
+    }
+
+    G = { casa, muros, numeros, tapas: tapas.map((t) => new Float32Array(t)), hormigon };
+    for (const k in b) G[k] = new Float32Array(b[k]);
+    cam.enc = null; fondoDe = "";
+  }
+
+  // ---------- Dibujo de la casa ----------
+  // Cada línea se traza suelta: en el lienzo acelerado, un trazo con muchas líneas a la vez va por
+  // el camino lento (se pinta en la CPU) y sueltas van unas quince veces más deprisa.
+
+  let ANCHO = 0, ALTO = 0;
+  function linea(c, x0, y0, x1, y1) {
+    if ((x0 < 0 && x1 < 0) || (y0 < 0 && y1 < 0) || (x0 > ANCHO && x1 > ANCHO) || (y0 > ALTO && y1 > ALTO)) return;      // fuera del lienzo
+    c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke();
+  }
+  function trazos(c, v, color, ancho) {
+    c.strokeStyle = color; c.lineWidth = ancho;
+    for (let i = 0; i < v.length; i += 6) { pr(v[i], v[i + 1], v[i + 2]); const x = X, y = Y; pr(v[i + 3], v[i + 4], v[i + 5]); linea(c, x, y, X, Y); }
+  }
+  function camino(c, pol, z = 0) { c.beginPath(); pol.forEach(([x, y], i) => { pr(x, y, z); i ? c.lineTo(X, Y) : c.moveTo(X, Y); }); c.closePath(); }
+  const enMuro = (m, s, z) => pr(m.de[0] + m.u[0] * s, m.de[1] + m.u[1] * s, z);
+  function cuadro(c, m, s0, s1, z0, z1) { c.beginPath(); enMuro(m, s0, z0); c.moveTo(X, Y); enMuro(m, s1, z0); c.lineTo(X, Y); enMuro(m, s1, z1); c.lineTo(X, Y); enMuro(m, s0, z1); c.lineTo(X, Y); c.closePath(); }
+  function raya(c, m, s0, z0, s1, z1) { enMuro(m, s0, z0); const x = X, y = Y; enMuro(m, s1, z1); linea(c, x, y, X, Y); }
+  function marco(c, m, s0, s1, z0, z1) { raya(c, m, s0, z0, s1, z0); raya(c, m, s1, z0, s1, z1); raya(c, m, s1, z1, s0, z1); raya(c, m, s0, z1, s0, z0); }
+
+  function suelos(c) {
+    for (const s of G.casa.suelos) { camino(c, s.pol); c.fillStyle = s.tipo === "patio" ? "#101214" : s.tipo === "damero" ? "#1b1f23" : "#14171a"; c.fill(); }
+    trazos(c, G.rejilla, `rgba(${LINEA},0.075)`, 1);
+    c.fillStyle = `rgba(${LINEA},0.035)`;
+    for (const t of G.tapas) if (t[2] === 0) { c.beginPath(); for (let i = 0; i < t.length; i += 3) { pr(t[i], t[i + 1], t[i + 2]); i ? c.lineTo(X, Y) : c.moveTo(X, Y); } c.fill(); }
+    trazos(c, G.alfombra, `rgba(${LINEA},0.16)`, 1);
+  }
+
+  function paredes(c) {
+    for (const m of G.muros) { cuadro(c, m, 0, m.L, 0, m.hA); c.fillStyle = `rgba(${CARA[m.mat] || CARA.blanco})`; c.fill(); }
+    // Arriba y a los lados, tenue; a ras de suelo, la línea de luz que dibuja la sala.
+    c.strokeStyle = `rgba(${LINEA},0.3)`; c.lineWidth = 1;
+    for (const m of G.muros) {
+      raya(c, m, 0, m.hA, m.L, m.hA); raya(c, m, 0, 0, 0, m.hA); raya(c, m, m.L, 0, m.L, m.hA);
+      for (const hu of m.huecos) {
+        const z = Math.min(hu.z, m.hA);
+        raya(c, m, hu.s[0], 0, hu.s[0], z); raya(c, m, hu.s[1], 0, hu.s[1], z);
+        if (m.hA >= hu.z) raya(c, m, hu.s[0], hu.z, hu.s[1], hu.z);
+      }
+    }
+    for (const m of G.muros) {
+      const verde = m.mat === "verde";
+      c.strokeStyle = verde ? "rgba(120,205,105,0.95)" : `rgba(${LINEA},0.9)`; c.lineWidth = verde ? 2.5 : 1.7;
+      for (const [a, b] of m.tramos) raya(c, m, a, 0, b, 0);
+    }
+
+    // Lo que hay en cada pared, si la pared está levantada hasta ahí.
+    for (const m of G.muros) for (const a of m.adornos || []) {
+      if (!Array.isArray(a.z)) { if (a.t === "logo_nova") logoNova(c, m, a); continue; }
+      const [s0, s1] = a.s, z0 = a.z[0], z1 = Math.min(a.z[1], m.hA);
+      if (z1 < z0 + 0.08) continue;
+      c.lineWidth = 1;
+      if (a.t === "paves") {
+        cuadro(c, m, s0, s1, z0, z1); c.fillStyle = "rgba(190,226,242,0.1)"; c.fill();
+        c.strokeStyle = "rgba(190,226,242,0.2)";
+        for (let i = 1; i < a.cols; i++) raya(c, m, s0 + ((s1 - s0) * i) / a.cols, z0, s0 + ((s1 - s0) * i) / a.cols, z1);
+        for (let j = 1; j < a.filas; j++) { const z = z0 + ((a.z[1] - z0) * j) / a.filas; if (z < z1) raya(c, m, s0, z, s1, z); }
+        c.strokeStyle = "rgba(190,226,242,0.55)"; marco(c, m, s0, s1, z0, z1);
+      } else if (a.t === "ventana") {
+        cuadro(c, m, s0, s1, z0, z1); c.fillStyle = "rgba(120,160,205,0.07)"; c.fill();
+        c.strokeStyle = `rgba(${LINEA},0.45)`; marco(c, m, s0, s1, z0, z1); raya(c, m, (s0 + s1) / 2, z0, (s0 + s1) / 2, z1);
+      } else if (a.t === "tele") {
+        cuadro(c, m, s0, s1, z0, z1); c.fillStyle = "rgba(228,240,245,0.14)"; c.fill();
+        c.strokeStyle = "rgba(228,240,245,0.7)"; c.lineWidth = 1.2; marco(c, m, s0, s1, z0, z1);
+      } else if (a.t === "puerta_nova") {
+        // La puerta: marco, dos hojas y la marca de Nova en la de la izquierda.
+        const medio = (s0 + s1) / 2;
+        cuadro(c, m, s0, s1, 0, z1); c.fillStyle = "rgba(58,165,143,0.1)"; c.fill();
+        c.strokeStyle = "rgba(80,205,178,0.95)"; raya(c, m, medio, 0, medio, z1);
+        c.lineWidth = 1.8; marco(c, m, s0, s1, 0, z1);
+        if (m.hA > 1.75) {
+          const an = (medio - s0) * 0.62, sa = s0 + (medio - s0 - an) / 2, mk = (u, v) => enMuro(m, sa + an * u, 1.72 - 0.86 * v);
+          for (const [x2, al] of [[0, 0.95], [1, 0.55]]) {
+            c.beginPath(); mk(0.5, 0); c.moveTo(X, Y); mk(x2, 1); c.lineTo(X, Y); mk(0.5, 0.66); c.lineTo(X, Y); c.closePath();
+            c.fillStyle = `rgba(80,205,178,${al})`; c.fill();
+          }
+        }
+      }
+    }
+  }
+
+  // El rótulo de la pared verde, escrito sobre la pared.
+  function logoNova(c, m, a) {
+    if (m.hA < a.z + 0.4) return;
+    enMuro(m, a.s - 0.78, a.z); let p0 = [X, Y]; enMuro(m, a.s + 0.78, a.z); let p1 = [X, Y];
+    if (p1[0] < p0[0]) [p0, p1] = [p1, p0];
+    enMuro(m, a.s, a.z); const bx = X, by = Y; enMuro(m, a.s, a.z + 1); const zx = X - bx, zy = Y - by;
+    const ax = (p1[0] - p0[0]) / 1.56, ay = (p1[1] - p0[1]) / 1.56;
+    if (Math.abs(ax * zy - ay * zx) < 40) return;             // de canto no se lee
+    c.save(); c.transform(ax, ay, -zx, -zy, p0[0], p0[1]);    // a partir de aquí, metros sobre la pared
+    c.fillStyle = "rgba(235,248,235,0.92)";
+    c.beginPath(); c.moveTo(0.18, -0.25); c.lineTo(0, 0.25); c.lineTo(0.18, 0.08); c.closePath(); c.fill();
+    c.globalAlpha = 0.6; c.beginPath(); c.moveTo(0.18, -0.25); c.lineTo(0.36, 0.25); c.lineTo(0.18, 0.08); c.closePath(); c.fill(); c.globalAlpha = 1;
+    c.scale(0.01, 0.01); c.font = "700 46px Arial, Helvetica, sans-serif"; c.textAlign = "left"; c.textBaseline = "alphabetic";
+    const ancho = c.measureText("NOVA").width; c.translate(46, 22); c.scale(110 / ancho, 1); c.fillText("NOVA", 0, 0);
+    c.restore();
+  }
+
+  function muebles(c) {
+    c.fillStyle = `rgba(${LINEA},0.06)`;
+    for (const t of G.tapas) if (t[2] > 0) { c.beginPath(); for (let i = 0; i < t.length; i += 3) { pr(t[i], t[i + 1], t[i + 2]); i ? c.lineTo(X, Y) : c.moveTo(X, Y); } c.fill(); }
+    trazos(c, G.tenue, `rgba(${LINEA},0.17)`, 1);
+    trazos(c, G.mueble, `rgba(${LINEA},0.42)`, 1);
+    trazos(c, G.comida, "rgba(226,180,110,0.6)", 1.1);
+    trazos(c, G.pilar, "rgba(196,212,222,0.6)", 1.2);
+    if (plano < 0.98) trazos(c, G.techo, `rgba(${LINEA},${(0.16 * (1 - plano)).toFixed(3)})`, 1);
+  }
+
+  // La zona que cubre la cámara (o donde se ha colocado la noche simulada) y lo que la cámara ve.
+  function zona(c, s, mono) {
+    const casa = G.casa, ev = casa.evento, cm = casa.camara;
+    const T = (x, y) => [ev.esquina[0] + x * ev.eje_x[0] + y * ev.eje_y[0], ev.esquina[1] + x * ev.eje_x[1] + y * ev.eje_y[1]];
+    const esquinas = [T(0, 0), T(ev.ancho, 0), T(ev.ancho, ev.alto), T(0, ev.alto)];
+    if (cm) {
+      const R = 16, a0 = (cm.rumbo - cm.fov / 2) * GR, a1 = (cm.rumbo + cm.fov / 2) * GR, abanico = [[cm.x, cm.y]];
+      for (let i = 0; i <= 12; i++) { const a = a0 + ((a1 - a0) * i) / 12; abanico.push([cm.x + R * Math.cos(a), cm.y + R * Math.sin(a)]); }
+      c.save(); camino(c, G.hormigon); c.clip();
+      camino(c, abanico); c.fillStyle = `rgba(111,195,178,${(0.03 + 0.04 * plano).toFixed(3)})`; c.fill();
+      c.setLineDash([3, 6]); c.strokeStyle = `rgba(111,195,178,${(0.22 + 0.25 * plano).toFixed(3)})`; c.lineWidth = 1;
+      for (const i of [1, 13]) { pr(cm.x, cm.y, 0); const x = X, y = Y; pr(abanico[i][0], abanico[i][1], 0); linea(c, x, y, X, Y); }
+      c.setLineDash([]); c.restore();
+    }
+    c.setLineDash([10, 8]); c.strokeStyle = `rgba(${AMBAR},0.5)`; c.lineWidth = 1.4;
+    let abajo = null;                                          // el rótulo, en la esquina que quede más abajo en pantalla
+    for (let i = 0; i < 4; i++) {
+      pr(esquinas[i][0], esquinas[i][1], 0); const x = X, y = Y; if (!abajo || y > abajo[1]) abajo = [x, y];
+      pr(esquinas[(i + 1) % 4][0], esquinas[(i + 1) % 4][1], 0); linea(c, x, y, X, Y);
+    }
+    c.setLineDash([]);
+    c.font = `500 11px ${mono}`; c.textAlign = "center"; c.textBaseline = "alphabetic"; c.fillStyle = `rgba(${AMBAR},0.75)`;
+    c.fillText(s.sim ? `NOCHE SIMULADA · ${ev.ancho} × ${ev.alto} m` : "ZONA CON CÁMARA", abajo[0], abajo[1] + 16);
+    if (cm) {
+      pr(cm.x, cm.y, cm.z * (1 - plano)); const px = X, py = Y;
+      pr(cm.x, cm.y, 0); c.strokeStyle = "rgba(111,195,178,0.35)"; c.lineWidth = 1; linea(c, X, Y, px, py);
+      c.fillStyle = "#6fc3b2"; c.beginPath(); c.arc(px, py, 4.5, 0, 7); c.fill();
+      c.textAlign = "right"; c.fillText("CÁMARA", px - 10, py - 7);
+    }
+  }
+
+  // Lo que solo se lee bien desde arriba: nombres de las zonas, el origen y la escala.
+  function rotulos(c, mono) {
+    if (plano < 0.02) return;
+    c.globalAlpha = plano; c.fillStyle = "#6f7880"; c.textAlign = "center"; c.textBaseline = "alphabetic"; c.font = `500 12px ${mono}`;
+    for (const r of G.casa.rotulos || []) {
+      pr(r.x, r.y, 0);
+      if (!r.gira) { c.fillText(r.t, X, Y + 4); continue; }
+      c.save(); c.translate(X, Y); c.rotate(Math.PI / 2); c.fillText(r.t, 0, 4); c.restore();
+    }
+    pr(0, 0, 0); const [x0, y0] = [X, Y]; pr(1, 0, 0); const [x1, y1] = [X, Y]; pr(0, 1, 0); const [x2, y2] = [X, Y];
+    c.strokeStyle = "#6f7880"; c.lineWidth = 1.5; c.textAlign = "left";
+    linea(c, x2, y2, x0, y0); linea(c, x0, y0, x1, y1);
+    c.beginPath(); c.arc(x0, y0, 3.5, 0, 7); c.fill();
+    c.fillText("origen · 1 m", x0 + 4, y0 + 18); c.fillText("x", x1 + 5, y1 + 4); c.fillText("y", x2 - 4, y2 - 6);
+    c.globalAlpha = 1;
+  }
+
+  // ---------- La gente ----------
+  // En este lienzo las líneas rectas, los círculos y los rectángulos cuestan 1 µs; un polígono
+  // relleno o un extremo redondeado, 8. Todo lo que se mueve está hecho solo con lo barato.
+
+  // Un círculo del suelo visto desde la cámara: una elipse tumbada. Deja el camino hecho.
+  function elipse(c, x, y, r) { pr(x, y, 0.02); c.beginPath(); c.ellipse(X, Y, r * Q, Math.max(0.5, r * Q * Math.abs(fz)), 0, 0, 6.2832); }
+
+  // Una persona: un cuerpo sencillo en 3D (cabeza, hombros, tronco, brazos y piernas), así que se ve
+  // bien desde cualquier altura de la cámara; desde arriba quedan la cabeza y los hombros.
+  const J = new Float32Array(18);
+  function figura(c, a, t, color, fuerza, gesto) {
+    const co = Math.cos(a.ang), si = Math.sin(a.ang), lx = -si, ly = co, h = a.h;
+    const anda = Math.min(1, (a.vel || 0) / 0.9), calma = 1 - anda;
+    // Quien está quieto no se congela: cambia el peso de pierna, respira y gira un poco el cuerpo.
+    const peso = Math.sin(t * (0.45 + (h % 7) * 0.05) + (h % 10)) * 0.028 * calma;
+    const resp = Math.sin(t * 1.5 + (h % 5)) * 0.006;
+    const talla = 0.94 + (h % 13) * 0.008, ancho = 0.19 + ((h >> 6) % 5) * 0.008;
+    const zan = Math.sin(a.fase) * 0.3 * anda, bote = Math.abs(Math.cos(a.fase)) * 0.025 * anda;
+    const bx = a.x + lx * peso + co * 0.03 * anda, by = a.y + ly * peso + si * 0.03 * anda;
+    const zc = 0.9 * talla + bote, zh = 1.42 * talla + bote + resp, zk = 1.63 * talla + bote + resp;
+    const tor = Math.sin(t * 0.3 + (h % 9)) * 0.12 * calma - Math.sin(a.fase) * 0.12 * anda;     // giro de hombros
+    const hx = lx * Math.cos(tor) + co * Math.sin(tor), hy = ly * Math.cos(tor) + si * Math.sin(tor);
+    const pon = (i, x, y, z) => { pr(x, y, z); J[i * 2] = X; J[i * 2 + 1] = Y; };
+    pon(0, bx + lx * 0.09, by + ly * 0.09, zc); pon(1, bx - lx * 0.09, by - ly * 0.09, zc);          // caderas
+    pon(2, a.x + lx * 0.09 + co * zan, a.y + ly * 0.09 + si * zan, 0.03 + Math.max(0, Math.cos(a.fase)) * 0.07 * anda);       // pies
+    pon(3, a.x - lx * 0.09 - co * zan, a.y - ly * 0.09 - si * zan, 0.03 + Math.max(0, -Math.cos(a.fase)) * 0.07 * anda);
+    pon(4, bx + hx * ancho, by + hy * ancho, zh); pon(5, bx - hx * ancho, by - hy * ancho, zh);       // hombros
+    const g = gesto * calma;
+    pon(6, bx + hx * (ancho + 0.04) - co * zan * 0.6 + co * 0.24 * g, by + hy * (ancho + 0.04) - si * zan * 0.6 + si * 0.24 * g, (0.97 + 0.38 * g) * talla + bote);   // manos
+    pon(7, bx - hx * (ancho + 0.04) + co * zan * 0.6, by - hy * (ancho + 0.04) + si * zan * 0.6, 0.97 * talla + bote);
+    pon(8, bx + co * 0.02, by + si * 0.02, zk);                                                       // cabeza
+    const q = Q, al = a.alfa * fuerza;
+    c.strokeStyle = color; c.fillStyle = color;
+    c.globalAlpha = al * 0.5; c.lineWidth = Math.max(1.5, 0.1 * q);                                   // piernas, más tenues: la figura se apaga hacia el suelo
+    linea(c, J[0], J[1], J[4], J[5]); linea(c, J[2], J[3], J[6], J[7]);
+    c.globalAlpha = al * 0.6; c.lineWidth = Math.max(1.2, 0.07 * q);                                  // brazos
+    linea(c, J[8], J[9], J[12], J[13]); linea(c, J[10], J[11], J[14], J[15]);
+    // Tronco: de los hombros a las caderas, tan ancho como se vean los hombros desde aquí.
+    const sx = (J[8] + J[10]) / 2, sy = (J[9] + J[11]) / 2, cx = (J[0] + J[2]) / 2, cy = (J[1] + J[3]) / 2, largo = Math.hypot(cx - sx, cy - sy);
+    if (largo > 1) {
+      const at = Math.max(0.2 * q, (Math.abs((cx - sx) * (J[11] - J[9]) - (cy - sy) * (J[10] - J[8])) / largo) * 0.92);
+      c.globalAlpha = al * 0.13; c.lineWidth = at + 0.2 * q; linea(c, sx, sy, cx, cy);              // resplandor
+      c.globalAlpha = al * 0.62; c.lineWidth = at; linea(c, sx, sy, cx, cy);
+    }
+    c.globalAlpha = al * 0.9; c.lineWidth = Math.max(2, 0.11 * q); linea(c, J[8], J[9], J[10], J[11]);   // hombros
+    c.globalAlpha = al * 0.16; c.beginPath(); c.arc(J[16], J[17], 0.21 * q, 0, 7); c.fill();        // resplandor
+    c.globalAlpha = al; c.beginPath(); c.arc(J[16], J[17], 0.115 * q, 0, 7); c.fill();                // cabeza
+    c.globalAlpha = 1;
+  }
+
+  const anchos = new Map();
+  function etiqueta(c, a, f, color, grande, letra, al = 1) {
+    pr(a.x, a.y, 1.62); const sx = X, top = Y - 0.2 * Q - 9;
+    const nombre = f?.nombre || a.nombre || "", lin2 = grande && f ? [f.rol, f.empresa].filter(Boolean).join(" · ") : "";
+    const f1 = `${grande ? 600 : 500} ${grande ? 19 : 13}px ${letra}`, f2 = `400 13px ${letra}`;
+    const mide = (txt, fu) => { const k = fu + txt; if (!anchos.has(k)) { c.font = fu; anchos.set(k, c.measureText(txt).width); } return anchos.get(k); };
+    const w = Math.max(mide(nombre, f1), lin2 ? mide(lin2, f2) : 0) + 16, hh = grande ? (lin2 ? 46 : 28) : 22;
+    c.globalAlpha = a.alfa * al; c.textAlign = "center"; c.textBaseline = "alphabetic";
+    c.fillStyle = grande ? "rgba(10,12,14,0.92)" : "rgba(10,12,14,0.6)";
+    c.fillRect(sx - w / 2, top - hh, w, hh); c.fillRect(sx - 0.5, top, 1, 7);
+    if (grande) { c.fillStyle = color; c.fillRect(sx - w / 2, top - hh, 3, hh); c.fillRect(sx - 0.5, top, 1, 7); }
+    c.font = f1; c.fillStyle = grande ? color : "#dfe8ec"; c.fillText(nombre, sx, top - hh + (grande ? 22 : 16));
+    if (lin2) { c.font = f2; c.fillStyle = "#aab3b8"; c.fillText(lin2, sx, top - 10); }
+    c.globalAlpha = 1;
+  }
+
+  // Una línea en el suelo, cada vez más viva hacia el final (el presente). Como mucho, `tramos` trazos.
+  function rastroSuelo(c, r, rgb, ancho, alfaMax, hasta, tramos) {
+    const n = r.length + (hasta ? 1 : 0);
+    if (n < 2) return;
+    const salto = Math.max(1, Math.ceil((n - 1) / tramos));
+    c.lineWidth = ancho;
+    let i = (n - 1) % salto;                                    // para acabar justo en el presente
+    pr(r[i].x, r[i].y, 0.02);
+    for (i += salto; i < n; i += salto) {
+      const p = i < r.length ? r[i] : hasta, x = X, y = Y;
+      pr(p.x, p.y, 0.02);
+      c.strokeStyle = `rgba(${rgb},${(alfaMax * (i / (n - 1)) ** 1.5).toFixed(2)})`; linea(c, x, y, X, Y);
+    }
+  }
+
+  // ---------- Un fotograma ----------
+
+  let plano = 0;               // 0 en la vista en 3D, 1 con la cámara arriba del todo
+  let fondo = null, fondoDe = "", letra = "", mono = "";
+
+  function casaEntera(c, s) {
+    suelos(c); zona(c, s, mono); paredes(c); muebles(c);
+    c.font = `600 12px ${mono}`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "rgba(196,212,222,0.75)";
+    for (const n of G.numeros) { pr(n.x, n.y, n.z); c.fillText(n.t, X + 16 * plano, Y); }
+    rotulos(c, mono);
+  }
+
+  // Todo lo que se mueve: corrillos, líneas, estelas y gente.
+  function loVivo(c, s, orden) {
+    // Corrillos: una mancha de luz en el suelo y una línea entre cada dos que están juntos.
+    for (const g of s.grupos) {
+      const ms = g.miembros.filter((a) => a.llegada > 0.5);
+      if (ms.length < 2) continue;
+      const cx = ms.reduce((t, a) => t + a.x, 0) / ms.length, cy = ms.reduce((t, a) => t + a.y, 0) / ms.length;
+      const al = Math.min(...ms.map((a) => a.llegada * a.alfa)), r = Math.max(...ms.map((a) => Math.hypot(a.x - cx, a.y - cy))) + 0.36;
+      elipse(c, cx, cy, r); c.fillStyle = `rgba(${AMBAR},${((g.conAB ? 0.1 : 0.06) * al).toFixed(3)})`; c.fill();
+      c.strokeStyle = `rgba(${AMBAR},${((g.conAB ? 0.6 : 0.22) * al).toFixed(3)})`; c.lineWidth = g.conAB ? 1.6 : 1; c.stroke();
+    }
+    for (const p of s.pares) {
+      const al = p.al * Math.min(p.a.llegada * p.a.alfa, p.b.llegada * p.b.alfa);
+      if (al < 0.02) continue;
+      const cuenta = p.seg >= 60, f = cuenta ? Math.min(1, (p.seg - 60) / 420) : 0;      // de 1 a 8 minutos
+      pr(p.a.x, p.a.y, 0.02); const x0 = X, y0 = Y; pr(p.b.x, p.b.y, 0.02);
+      c.setLineDash(cuenta ? [] : [2, 6]);
+      if (cuenta) { c.strokeStyle = `rgba(${AMBAR},${((0.08 + 0.14 * f) * al).toFixed(3)})`; c.lineWidth = 7 + 5 * f; linea(c, x0, y0, X, Y); }     // su resplandor
+      c.strokeStyle = `rgba(${AMBAR},${((cuenta ? 0.4 + 0.55 * f : 0.4) * al).toFixed(3)})`; c.lineWidth = cuenta ? 1.2 + 2.4 * f : 1.2;
+      linea(c, x0, y0, X, Y);
+    }
+    c.setLineDash([]);
+
+    // Por dónde han ido los dos que seguimos y la estela corta de quien anda.
+    for (const [id, rgb] of [[s.A, AMBAR], [s.B, "111,195,178"]]) rastroSuelo(c, s.rastro[id] || [], rgb, 2.2, 0.5, s.gente.find((a) => a.persona === id), 48);
+    for (const a of s.gente) if (a.estela.length > 1) rastroSuelo(c, a.estela, a.persona === s.A ? AMBAR : a.persona === s.B ? "111,195,178" : a.persona ? "228,240,245" : "127,136,142", 2.6, 0.55 * a.alfa, a, 5);
+
+    // En el suelo: dónde está cada uno (lo que sabe el sistema) y una marca hacia donde mira.
+    for (const a of orden) {
+      const seguido = a.persona === s.A || a.persona === s.B;
+      c.fillStyle = c.strokeStyle = colorDe(a, s);
+      elipse(c, a.x, a.y, seguido ? 0.42 : 0.3); c.globalAlpha = a.alfa * (seguido ? 0.2 : a.persona ? 0.1 : 0.05); c.fill();
+      if (seguido) { c.globalAlpha = a.alfa * 0.16; c.lineWidth = 9; c.stroke(); c.globalAlpha = a.alfa * 0.9; c.lineWidth = 2.4; c.stroke(); }
+    }
+    c.lineWidth = 2;
+    for (const a of orden) {
+      const co = Math.cos(a.ang), si = Math.sin(a.ang);
+      c.strokeStyle = colorDe(a, s); c.globalAlpha = a.alfa * 0.9;
+      pr(a.x + co * 0.3, a.y + si * 0.3, 0.02); const x = X, y = Y; pr(a.x + co * 0.48, a.y + si * 0.48, 0.02); linea(c, x, y, X, Y);
+    }
+    c.globalAlpha = 1;
+    for (const a of orden) {
+      const gesto = a.enGrupo && a.quieto ? Math.min(1, Math.max(0, Math.sin(s.t / 0.9 + (a.h % 100)) - 0.55) * 2.2) : 0;
+      figura(c, a, s.t, colorDe(a, s), a.persona ? 1 : 0.5, gesto);
+    }
+  }
+  const colorDe = (a, s) => (a.persona === s.A ? COLOR.A : a.persona === s.B ? COLOR.B : a.persona ? COLOR.gente : COLOR.sinNombre);
+
+  // s: { casa, vista, encuadre, gente, grupos, pares, A, B, rastro, figuras, sim, t }
+  // c es el lienzo que se ve. cb, si se da, es uno pequeño para el resplandor de la sala: recibe la casa
+  // una sola vez, con la cámara quieta, y la página lo desenfoca y lo suma encima; mientras la cámara se
+  // mueve, se apaga. Pintar en él en cada fotograma, o copiar un lienzo en otro, cuesta más que la escena entera.
+  function pintar(c, w, h, s, cb) {
+    if (!G || G.casa !== s.casa) montar(s.casa);
+    if (!cam.enc) ir(s.vista, s.encuadre, true);
+    if (!letra) { const cs = getComputedStyle(document.body); letra = cs.getPropertyValue("--letra") || "sans-serif"; mono = cs.getPropertyValue("--mono") || "monospace"; }
+    ANCHO = w; ALTO = h;
+    const seMueve = moverCamara(w, h);
+    plano = suave(55 * GR, 88 * GR, cam.el);
+    const orden = s.gente.slice().sort((u, v) => (v.x - u.x) * fx + (v.y - u.y) * fy);      // de atrás hacia delante
+
+    // La casa solo cambia cuando se mueve la cámara: con la cámara quieta se pinta una vez y se copia.
+    const clave = [c.canvas.width, c.canvas.height, w, h, s.sim].join();
+    if (!seMueve && fondoDe !== clave) {
+      fondo ||= document.createElement("canvas");
+      fondo.width = c.canvas.width; fondo.height = c.canvas.height;
+      const cf = fondo.getContext("2d"); cf.setTransform(fondo.width / w, 0, 0, fondo.height / h, 0, 0);
+      casaEntera(cf, s); fondoDe = clave;
+      if (cb) { cb.clearRect(0, 0, w, h); cb.lineCap = "butt"; cb.setLineDash([]); cb.globalAlpha = 1; casaEntera(cb, s); cb.canvas.style.opacity = ""; }
+    }
+    if (seMueve && fondoDe) { fondoDe = ""; if (cb) cb.canvas.style.opacity = 0; }
+    c.clearRect(0, 0, w, h); c.lineCap = "butt"; c.setLineDash([]); c.globalAlpha = 1;
+    if (seMueve) casaEntera(c, s); else c.drawImage(fondo, 0, 0, w, h);
+    loVivo(c, s, orden);
+
+    // Nombres encima de todo, para que se lean. Con la casa entera, solo los de los dos que seguimos.
+    const cerca = 1 - suave(11, 20, cam.enc[3] - cam.enc[1]), dest = [];
+    for (const a of orden) {
+      if (!a.persona) continue;
+      if (a.persona === s.A || a.persona === s.B) { dest.push(a); continue; }
+      if (cerca > 0.02) etiqueta(c, a, s.figuras[a.persona], null, false, letra, cerca);
+    }
+    for (const a of dest) etiqueta(c, a, s.figuras[a.persona], a.persona === s.A ? COLOR.A : COLOR.B, true, letra);
+  }
+
+  return { pintar, ir };
+})();
