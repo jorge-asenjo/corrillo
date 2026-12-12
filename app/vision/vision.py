@@ -199,7 +199,7 @@ def main():
     envio = None if a.sin_ws else Envio(a.servidor)
     escaparate = vista.Escaparate() if a.web else None
     plano_casa = casa()
-    fps, t_ant, t_vista, t_reg = 0.0, time.time(), 0.0, 0.0
+    fps, t_ant, t_vista, t_reg, n_reg = 0.0, time.time(), 0.0, 0.0, n
 
     while True:
         img, t, n = lector.esperar(n)
@@ -213,8 +213,9 @@ def main():
             envio.mandar({"t": round(t, 2), "fuente": "camara", "puntos": puntos})
         ahora = time.time()
         if a.registro and ahora - t_reg > 1.0:
-            t_reg = ahora
-            print(time.strftime("%H:%M:%S"), f"{fps:.1f}/s",
+            lect = (n - n_reg) / (ahora - t_reg) if t_reg else 0.0
+            t_reg, n_reg = ahora, n
+            print(time.strftime("%H:%M:%S"), f"cámara {lect:.0f}/s, detección {fps:.1f}/s, retraso {ahora - t:.2f} s",
                   " ".join(f"#{p['pista']}({p['x']:.2f},{p['y']:.2f})" for p in puntos), flush=True)
         fps = 0.9 * fps + 0.1 / max(ahora - t_ant, 1e-3)
         t_ant = ahora
