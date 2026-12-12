@@ -11,3 +11,4 @@ websockets
 qrcode
 # Solo para la visión con la cámara (pesa unos 2 GB con torch):
 # ultralytics
+# ultralytics y openvino (la detección en la gráfica Intel): ver app/vision/NOTAS.md
