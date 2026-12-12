@@ -13,7 +13,7 @@
     "puerta": [0.35, 3.0], "barra": [6.6, 9.4, 5.3]
   },
 
-  "camara": { "x": 11.36, "y": 7.0, "z": 3.3, "rumbo": 214, "picado": 28, "fov": 73, "fov_vertical": 45 },
+  "camara": { "x": 0.15, "y": 0.15, "z": 2.62, "rumbo": 30, "picado": 18, "fov": 73, "fov_vertical": 45 },
 
   "referencias": [
     { "nombre": "pilar 8, esquina hacia la tele y la pared verde", "x": 4.625, "y": 3.925 },
