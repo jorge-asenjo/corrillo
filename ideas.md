@@ -254,3 +254,25 @@ En las 48 de Madrid: 30 tienen a alguien de una empresa objetivo a quien no cono
 - **Demo:** probarlo en la comida o la cena y, al final, en directo en la sala de la presentación, con un cuadrado en cada persona. Alguien citó a Ramón (Nova, jurado) sobre si la cámara tiene que funcionar de verdad; en el audio no se entiende qué dijo exactamente.
 - **Rastreo del COVID:** alguien lo estaba mirando como antecedente (Bluetooth del móvil).
 - **Lo que hay en el equipo:** tienen sala propia para trabajar.
+
+### Cuarta y quinta grabación del equipo (12-dic, 10:07 y 11:19)
+
+72 y 56 minutos, en la misma carpeta de OneDrive. Lo que sirve para el proyecto:
+
+- **Tarjetas por las dos caras.** Las acreditaciones se dan la vuelta solas. Ya están hechas así (`app/tarjetas/`).
+- **Identificar una vez y seguir.** Se lee el código al entrar y luego se sigue a la persona por su forma; si la cámara vuelve a ver el código, sirve de comprobación.
+- **Simular con el dataset de Nova** mientras no hay cámara. Hecho (`app/simulador/`).
+- **El 50 % de Claude.** Dudas en el equipo sobre dónde entra Claude si la visión no es suya. Salió: Claude lee los perfiles antes, decide a quién recomendar después y, más adelante, avisos en directo (alguien lleva 5 minutos solo). La visión es otra pieza.
+- **Foco del pitch:** «todo lo que te perdiste». El resto (asistente, seguimiento) va después.
+- **Quién paga:** el organizador del evento (B2B). Debate sin cerrar sobre cómo se le traduce en dinero: «mejorar la experiencia» les parecía flojo.
+- **Tipos de evento:** South Summit, foros de empleo (Jorge insiste: el alumno que no pasó por el stand de una empresa) y congresos. Un recinto como IFEMA, más difícil: las cámaras se instalan y se recogen en cada evento.
+- **Modelo de cobro tipo Whoop:** el kit se paga una vez y el software es una cuota.
+- **Mentor de Karumi (Javier), lo que dijo:**
+  - Vende un número. Su ejemplo: «te ha costado 100.000 € y has sacado 20 veces eso», y que el cliente lo pueda contrastar con lo suyo.
+  - Cada persona tiene un valor según el tipo de evento: en un foro de universidades, el padre que paga; en el Mobile, el que decide.
+  - Quiere ver la simulación: un plano, gente moviéndose y el número subiendo, como la bolsa.
+  - Lo que se vende al organizador es una cifra que él revende a sus patrocinadores (*double upsell*). Un patrocinador grande quiere saber qué valor se llevó de su stand.
+  - Para él, nombres y apellidos valen más que lo anónimo. Respuesta nuestra: solo con el sí de cada persona (`pitch/pizarra.md`, apartado 6).
+  - Montaje *plug and play*: entras, te sientas y funciona.
+- **Lo que quedó pendiente:** bajar a tierra qué datos se cogen y cómo se convierten en dinero. Respuesta en `pitch/pizarra.md`.
+- **La vista de la sala de Kenet** es una primera versión: el equipo la quiere en 3D, con figuras de persona en vez de puntos.
