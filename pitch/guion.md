@@ -15,8 +15,8 @@ Las cifras salen de `app/simulador/salida/valor.json`, `cifras.json` y `app/moto
 
 | Tiempo | Diapositiva o pantalla | Qué se dice | Tecla |
 |---|---|---|---|
-| 0:00–0:30 | 1 · Portada | Habéis pagado por estar en esta sala. ¿Conocisteis a las personas indicadas? Vas a un evento a conocer gente nueva y acabas con los de siempre. La memoria no ayuda: la gente recuerda el 41 % de con quién estuvo. Y las apps tampoco: se aceptan entre el 15 y el 20 % de las peticiones. | |
-| 0:30–1:00 | 2 · Qué hace | Corrillo es una cámara que ve corrillos, no caras. Saca puntos con posición y hora, detecta quién coincide con quién y, al salir, Claude cruza lo que cada uno vino a buscar con quién no coincidió. Dos salidas: al asistente, a quién le faltó conocer; al organizador, un número. | |
+| 0:00–0:30 | 1 · Portada | Quien organiza un evento paga por juntar a la gente en una sala, y no sabe si se ha conocido. Cuenta inscritos y encuestas, no lo que pasa dentro. Le dedica el 20 % del presupuesto al networking y solo uno de cada tres paga por medir si funciona. Y cada año se le va entre un 25 y un 35 % de los expositores, que no saben medir lo que se llevan. | |
+| 0:30–1:00 | 2 · Qué hace | Corrillo le da el número que le falta. Una cámara ve corrillos, no caras: saca puntos con posición y hora y detecta quién coincide con quién. Claude cruza lo que cada asistente vino a buscar con lo que pasó. Al organizador le llega cuántas de las conversaciones que valían la pena pasaron. Y a cada asistente, a quién le faltó conocer, que es lo que hace subir el número del siguiente evento. | |
 | 1:00–1:10 | 3 · Demo | Os presento a Ignacio, psicólogo, que viene a buscar médicos que le deriven pacientes. Y a Andrés, médico de familia. Están en la misma sala. Vamos a verla. | Cambiar a la sala |
 | 1:10–1:25 | Sala, con personas | Esta es la Nova House, esta noche, con las 48 personas de Madrid del kit de Nova. La noche es simulada; la cámara de esa esquina es real. Así la ve la cámara. | |
 | 1:25–1:40 | Sala, escaneo | Pero esto no es lo que guardamos. | **D** (6 s; no pulsar nada mientras dura la onda) |
