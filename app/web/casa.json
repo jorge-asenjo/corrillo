@@ -16,10 +16,8 @@
   "camara": { "x": 0.15, "y": 0.15, "z": 2.62, "rumbo": 30, "picado": 18, "fov": 73, "fov_vertical": 45 },
 
   "referencias": [
-    { "nombre": "pilar 8, esquina hacia la tele y la pared verde", "x": 4.625, "y": 3.925 },
-    { "nombre": "pilar 8, esquina hacia el pavés y la pared verde", "x": 4.625, "y": 3.475 },
-    { "nombre": "pilar de la puerta, esquina hacia la tele y la pared verde", "x": 8.825, "y": 3.925 },
-    { "nombre": "pilar de la puerta, esquina hacia la tele y el ladrillo", "x": 8.375, "y": 3.925 },
+    { "nombre": "pilar 8, esquina hacia la cámara (medida)", "x": 3.79, "y": 4.56 },
+    { "nombre": "pilar de la puerta, esquina hacia la cámara (medida)", "x": 7.95, "y": 4.56 },
     { "nombre": "pilar blanco, esquina hacia el pavés y el ladrillo", "x": 8.375, "y": 7.175 },
     { "nombre": "pilastra del pavés, esquina hacia la pared verde", "x": 4.65, "y": 0.26 },
     { "nombre": "pilastra del final de la pared de la tele, esquina hacia el pavés y la pared verde", "x": 4.625, "y": 7.175 }
@@ -88,8 +86,8 @@
   ],
 
   "pilares": [
-    { "x": 4.4, "y": 3.7, "n": "8" },
-    { "x": 8.6, "y": 3.7 },
+    { "x": 3.99, "y": 4.76, "w": 0.4, "d": 0.4, "n": "8", "medido": "12-dic, app del iPhone" },
+    { "x": 8.15, "y": 4.76, "w": 0.4, "d": 0.4, "medido": "12-dic: 3,76 m del pilar 8, en su fila" },
     { "x": 8.6, "y": 7.4, "blanco": true },
     { "x": 4.4, "y": 7.4 },
     { "x": 4.4, "y": 0.13, "w": 0.5, "d": 0.26 },
