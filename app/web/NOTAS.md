@@ -143,6 +143,20 @@ async with websockets.connect("ws://localhost:8000/ws/fuente") as ws:
     await ws.send(json.dumps({"t": t, "pista": 17, "persona": "R066", "origen": "qr"}))
 ```
 
+### Los encuentros de la cámara, para el motor
+
+Con la cámara, el servidor guarda cada 10 s, y al pararlo con Ctrl+C, los encuentros de lo que lleva visto en `app/web/salida/encuentros_camara.json`, con el mismo formato que `app/simulador/salida/encuentros.json`. Para sacar el «te faltó conocer» de lo que ha pasado en directo:
+
+```
+python -m app.motor todo --encuentros app/web/salida/encuentros_camara.json
+```
+
+- Solo salen parejas de personas que han enseñado su tarjeta, con sus segundos juntos, las veces y el tamaño del corrillo. Ni posiciones ni trayectorias.
+- Los ratos que siguen abiertos se cuentan sin cerrarlos, así que guardar a mitad de la noche no cambia lo que sale al final.
+- Comprobado mandando por `/ws/fuente` los primeros 20 minutos de la noche simulada: los 157 encuentros guardados son idénticos a los de `detectar()` sobre los mismos mensajes.
+- `app/web/salida/` no va a git: lleva datos de gente de verdad.
+- El motor solo recomienda entre personas que tiene en `perfiles.json`. La gente de la prueba en directo necesita su perfil.
+
 ## Qué hace el servidor
 
 - Lee `posiciones.jsonl` y `anclajes.jsonl`, los mezcla por tiempo y los pasa por `Detector` (modo «seguido») al ritmo elegido.
