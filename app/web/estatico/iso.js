@@ -834,7 +834,7 @@ const ISO = (() => {
     for (const p of s.pts.slice().sort((u, v) => u.y - u.x - (v.y - v.x))) {
       if (!p.persona) continue;
       if (p.persona === s.A || p.persona === s.B) { dest.push(p); continue; }
-      if (k > 50) etiqueta(c, p, s.figuras[p.persona], null, false);
+      if (s.encuadre !== "casa") etiqueta(c, p, s.figuras[p.persona], null, false);
     }
     for (const p of dest) etiqueta(c, p, s.figuras[p.persona], p.persona === s.A ? "#f2b134" : "#6fc3b2", true);
   }
