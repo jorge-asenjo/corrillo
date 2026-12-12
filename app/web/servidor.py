@@ -27,10 +27,11 @@ from fastapi.staticfiles import StaticFiles
 
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ / "app" / "simulador"))
-from detector import Detector, leer_jsonl  # noqa: E402
+from detector import SEG_MIN, VEZ_MIN, Detector, leer_jsonl  # noqa: E402
 
 SIM = RAIZ / "app" / "simulador" / "salida"
 MOTOR = RAIZ / "app" / "motor" / "salida"
+ENC_CAMARA = Path(__file__).resolve().parent / "salida" / "encuentros_camara.json"
 WEB = Path(__file__).resolve().parent / "estatico"
 FPS = 12                     # fotogramas por segundo hacia la web
 
@@ -145,6 +146,31 @@ class Noche:
             self.i += 1
         self.t_sim = hasta if self.i < len(self.mensajes) else self.t_sim
 
+    def encuentros(self) -> list[dict]:
+        """Los encuentros hasta ahora, como los da Detector.encuentros() pero sin cerrar los ratos que
+        siguen abiertos (eso cambiaría cómo se cuentan las «veces» si la noche sigue)."""
+        d = self.det
+        filas = []
+        for c in set(d.juntos) | set(d.vez_actual):
+            abierto = d.vez_actual.get(c, 0.0)
+            s = d.juntos.get(c, 0.0) + (abierto if abierto >= d.vez_min else 0.0)
+            if s >= SEG_MIN:
+                filas.append({"a": c[0], "b": c[1], "segundos": round(s),
+                              "veces": max(1, d.veces[c] + (abierto >= VEZ_MIN)), "grupo_max": d.grupo_max[c]})
+        return sorted(filas, key=lambda r: (-r["segundos"], r["a"], r["b"]))
+
+    def guardar_encuentros(self) -> int:
+        """Con la cámara, deja los encuentros donde el motor los puede leer (--encuentros). Solo parejas
+        de personas que han enseñado su tarjeta y sus segundos juntos: ni posiciones ni trayectorias."""
+        if not self.camara or self.t0 is None:
+            return 0
+        filas = self.encuentros()
+        ENC_CAMARA.parent.mkdir(exist_ok=True)
+        tmp = ENC_CAMARA.with_suffix(".tmp")
+        tmp.write_text(json.dumps(filas, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        tmp.replace(ENC_CAMARA)
+        return len(filas)
+
     def minutos_juntos(self, a: str, b: str) -> float:
         c = tuple(sorted((a, b)))
         return round((self.det.juntos.get(c, 0.0) + self.det.vez_actual.get(c, 0.0)) / 60, 1)
@@ -181,12 +207,15 @@ clientes: set[WebSocket] = set()
 @asynccontextmanager
 async def vida(_app):
     async def bucle():
-        antes = time.perf_counter()
+        antes = guardado = time.perf_counter()
         while True:
             await asyncio.sleep(1 / FPS)
             ahora = time.perf_counter()
             noche.avanzar(ahora - antes)
             antes = ahora
+            if noche.camara and ahora - guardado > 10:
+                guardado = ahora
+                noche.guardar_encuentros()
             if clientes:
                 texto = json.dumps(noche.foto(), separators=(",", ":"))
                 for ws in list(clientes):
@@ -197,6 +226,9 @@ async def vida(_app):
     tarea = asyncio.create_task(bucle())
     yield
     tarea.cancel()
+    n = noche.guardar_encuentros()
+    if noche.camara:
+        print(f"{n} encuentros de la cámara en {ENC_CAMARA.relative_to(RAIZ)}")
 
 
 app = FastAPI(lifespan=vida)
