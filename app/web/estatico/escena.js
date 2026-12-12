@@ -213,8 +213,9 @@ const ESCENA = (() => {
       }
       return out.sort((u, v) => u - v);
     };
-    for (let x = 1; x < 13; x++) { const c = cortes(x + 1e-4, 0); for (let i = 0; i + 1 < c.length; i += 2) lin(b.rejilla, x, c[i], 0, x, c[i + 1], 0); }
-    for (let y = 1; y < 24; y++) { const c = cortes(y + 1e-4, 1); for (let i = 0; i + 1 < c.length; i += 2) lin(b.rejilla, c[i], y, 0, c[i + 1], y, 0); }
+    const xMax = Math.max(...hormigon.map((p) => p[0])), yMax = Math.max(...hormigon.map((p) => p[1]));
+    for (let x = 1; x < xMax; x++) { const c = cortes(x + 1e-4, 0); for (let i = 0; i + 1 < c.length; i += 2) lin(b.rejilla, x, c[i], 0, x, c[i + 1], 0); }
+    for (let y = 1; y < yMax; y++) { const c = cortes(y + 1e-4, 1); for (let i = 0; i + 1 < c.length; i += 2) lin(b.rejilla, c[i], y, 0, c[i + 1], y, 0); }
 
     // Paredes: medidas, puertas y por dónde encajar el encuadre.
     const muros = casa.muros.map((m) => {
@@ -536,7 +537,7 @@ const ESCENA = (() => {
     for (const m of G.muros) for (const a of m.adornos || []) {
       if (!Array.isArray(a.z)) {
         if (a.t === "logo_nova") logoNova(c, m, a);
-        else if (real > 0.01 && Array.isArray(a.s) && a.t === "bombillas" && m.hA > a.z + 0.1) {
+        else if (real > 0.01 && Array.isArray(a.s) && a.t === "bombillas") {                // se ven aunque la pared se baje: son luces
           // La tira de bombillas de filamento: una barra fina y, en cada bombilla, su luz cálida.
           c.strokeStyle = `rgba(40,38,36,${(0.9 * real).toFixed(3)})`; c.lineWidth = 1.5; raya(c, m, a.s[0], a.z, a.s[1], a.z);
           for (let i = 0; i < (a.n || 3); i++) {
@@ -699,7 +700,7 @@ const ESCENA = (() => {
     // Los conductos de chapa que se ven en las fotos (los marcados con «real»): un tubo plateado con sus juntas.
     // Desde arriba se esconden, para no tapar lo que hay debajo.
     if (plano < 0.98) for (const d of G.casa.conductos) if (d.real) {
-      c.globalAlpha = real * (1 - plano);
+      c.globalAlpha = real * (1 - plano) * 0.45;              // a medias: va por delante de lo que se quiere ver
       const L = Math.hypot(d.a[0] - d.de[0], d.a[1] - d.de[1]);
       pr(d.de[0], d.de[1], d.z); const x0 = X, y0 = Y; pr(d.a[0], d.a[1], d.z);
       c.lineWidth = 2 * d.r * Q; c.strokeStyle = `rgba(${luzCasa([150, 156, 162]).slice(0, 3).map(Math.round)},1)`; linea(c, x0, y0, X, Y);
