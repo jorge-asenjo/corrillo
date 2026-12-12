@@ -66,7 +66,9 @@
       { "t": "paso", "s": [1.0, 2.15], "z": [0, 2.3] },
       { "t": "sin_salida", "s": 1.57, "z": 2.6 }
     ] },
-    { "id": "este_banos", "de": [11.5, 9.4], "a": [11.5, 13.6], "mat": "blanco", "fondo": true },
+    { "id": "este_banos", "de": [11.5, 9.4], "a": [11.5, 13.6], "mat": "blanco", "fondo": true, "adornos": [
+      { "t": "puerta", "s": [1.15, 1.95], "z": [0, 2.05], "nota": "al fondo del pasillo de los baños (almacén)" }
+    ] },
 
     { "id": "comedor_sur", "de": [9.1, 13.6], "a": [11.3, 13.6], "mat": "cristal", "base": 0.9, "alto": 3.0 },
     { "id": "comedor_oeste", "de": [9.1, 17.2], "a": [9.1, 13.6], "mat": "cristal", "base": 0.9, "alto": 3.0 },
@@ -82,7 +84,14 @@
     { "id": "sala_no_sur", "de": [0, 19.7], "a": [4.4, 19.7], "mat": "ladrillo", "alto": 2.6 },
     { "id": "sala_no_este", "de": [4.4, 19.7], "a": [4.4, 24], "mat": "cristal", "base": 0, "alto": 3.0 },
     { "id": "sala_no_oeste", "de": [0, 24], "a": [0, 19.7], "mat": "blanco" },
-    { "id": "norte", "de": [12.3, 24], "a": [0, 24], "mat": "ladrillo" }
+    { "id": "norte", "de": [12.3, 24], "a": [0, 24], "mat": "ladrillo" },
+
+    { "id": "banos_pasillo_n", "de": [9.692, 11.922], "a": [11.5, 10.189], "mat": "blanco", "alto": 2.7, "adornos": [
+      { "t": "puerta", "s": [1.25, 2.0], "z": [0, 2.05], "aseo": "hombre" }
+    ] },
+    { "id": "banos_pasillo_s", "de": [10.488, 12.752], "a": [11.5, 11.782], "mat": "blanco", "alto": 2.7, "adornos": [
+      { "t": "puerta", "s": [0.3, 1.0], "z": [0, 2.05], "aseo": "mujer" }
+    ] }
   ],
 
   "pilares": [
@@ -143,9 +152,12 @@
     { "t": "cabina", "r": [9.35, 12.55, 10.3, 13.45] },
     { "t": "mesa", "r": [10.0, 14.2, 10.85, 16.6], "alto": 0.75, "col": "#d8b68a", "sillas": "#f2c230" },
     { "t": "mesa", "r": [9.35, 17.7, 9.95, 19.1], "alto": 1.0, "col": "#b98f5c", "taburetes": true },
-    { "t": "encimera", "r": [11.7, 17.4, 12.3, 20.3] },
-    { "t": "encimera", "r": [9.9, 20.4, 11.7, 20.98] },
-    { "t": "nevera", "r": [11.65, 20.35, 12.28, 20.98] },
+    { "t": "encimera", "r": [11.7, 17.4, 12.3, 19.75], "mira": "O", "nota": "muebles blancos con encimera de madera, sobre la pared de azulejo" },
+    { "t": "nevera", "r": [11.62, 19.8, 12.3, 20.98], "mira": "O", "puertas": 2, "nota": "dos neveras de acero, juntas, al final de la encimera" },
+    { "t": "inodoro", "x": 11.22, "y": 10.0, "mira": "O" },
+    { "t": "lavabo", "x": 10.45, "y": 10.38, "mira": "N" },
+    { "t": "inodoro", "x": 11.26, "y": 12.85, "mira": "O" },
+    { "t": "lavabo", "x": 10.9, "y": 12.75, "mira": "N" },
     { "t": "mesa", "r": [1.1, 21.3, 3.5, 22.4], "alto": 0.75, "col": "#b5713d", "sillas": "#26282b" },
     { "t": "mesa", "r": [10.0, 22.0, 11.6, 23.0], "alto": 0.75, "col": "#e8e6e1", "sillas": "#26282b" }
   ],

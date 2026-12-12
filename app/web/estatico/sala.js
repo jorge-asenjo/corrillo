@@ -157,3 +157,33 @@ function dibujar(ms) {
   ESCENA.pintar(ctx, w, h, { casa, vista, encuadre, gente, grupos, pares: lineas, A, B, rastro, figuras, sim: actual.fuente !== "camara", t: ahora, hora: actual.t0 ? (actual.t - actual.t0) / 3600 : 0.5 }, gl ? null : bctx, gl);
 }
 requestAnimationFrame(dibujar);
+
+// Moverse con el ratón por la sala: arrastrar mueve el mapa, la rueda (o pellizcar en el trackpad) acerca hacia
+// donde está el ratón, arrastrar con el botón derecho (o con mayúsculas) gira la cámara y el doble clic vuelve
+// al encuadre. Las teclas V y C también lo devuelven todo a su sitio.
+(() => {
+  const mapa = lienzo.parentElement;
+  let arrastre = null;
+  mapa.style.cursor = "grab";
+  mapa.addEventListener("contextmenu", (e) => e.preventDefault());
+  mapa.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("a, button")) return;
+    arrastre = { x: e.clientX, y: e.clientY, girar: e.button === 2 || e.shiftKey || e.altKey };
+    mapa.setPointerCapture(e.pointerId); mapa.style.cursor = "grabbing";
+    ESCENA.cine(false);
+  });
+  mapa.addEventListener("pointermove", (e) => {
+    if (!arrastre) return;
+    const dx = e.clientX - arrastre.x, dy = e.clientY - arrastre.y;
+    arrastre.x = e.clientX; arrastre.y = e.clientY;
+    arrastre.girar ? ESCENA.raton.girar(dx, dy) : ESCENA.raton.mover(dx, dy);
+  });
+  const soltar = () => { arrastre = null; mapa.style.cursor = "grab"; };
+  mapa.addEventListener("pointerup", soltar); mapa.addEventListener("pointercancel", soltar);
+  mapa.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    const r = lienzo.getBoundingClientRect(), d = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
+    ESCENA.raton.acercar(e.ctrlKey ? d * 4 : d, e.clientX - r.left, e.clientY - r.top);
+  }, { passive: false });
+  mapa.addEventListener("dblclick", () => ESCENA.raton.volver());
+})();
