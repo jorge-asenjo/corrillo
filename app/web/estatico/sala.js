@@ -22,6 +22,8 @@ const rastro = { [A]: [], [B]: [] };
 const pares = new Map();     // cada dos que están en el mismo corrillo, y cuánto llevan (segundos de la noche)
 let ws;
 let vista = q.get("vista") === "plano" ? "plano" : "iso";
+// Desde donde mira la Imou, para los vídeos (sin la tecla V: esta vista no se mueve).
+if (q.get("vista") === "camara") fetch("/api/calibracion").then((r) => r.json()).then((c) => ESCENA.vistaCamara(c));
 let encuadre = q.get("encuadre") === "casa" ? "casa" : "zona";      // la zona de entrada o la casa entera
 let figuras = {};
 fetch("/api/figuras").then((r) => r.json()).then((f) => (figuras = f));
