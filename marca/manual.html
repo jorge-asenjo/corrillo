@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vision Network, manual de marca</title>
+<link rel="stylesheet" href="marca.css">
+<style>
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 56px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; font-family: var(--vn-letra); color: var(--vn-azul); background: var(--vn-papel); line-height: 1.55; font-size: 16.5px; }
+  :focus-visible { outline: 3px solid var(--vn-rojo); outline-offset: 2px; }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; }
+
+  nav.indice { position: sticky; top: 0; z-index: 5; background: var(--vn-azul); color: var(--vn-linea); display: flex; gap: 2px; overflow-x: auto; padding: 8px 20px; border-bottom: 1.5px solid var(--vn-linea); }
+  nav.indice a { text-decoration: none; padding: 6px 10px; white-space: nowrap; font-size: 14px; font-stretch: 75%; font-style: italic; font-weight: 500; }
+  nav.indice a:hover { background: var(--vn-hondo); }
+
+  .hoja { padding: 72px 24px 64px; position: relative; }
+  .hoja.azul { background: var(--vn-azul); color: var(--vn-linea); }
+  .in { max-width: 1160px; margin: 0 auto; }
+  .hoja h2 { font-size: clamp(36px, 5vw, 56px); margin: 0 0 14px; }
+  .hoja h3 { font-size: 26px; margin: 40px 0 10px; }
+  .lead { font-size: 19px; max-width: 62ch; margin: 0 0 36px; }
+  .azul .lead, .azul .sec { color: var(--vn-tenue); }
+  .sec { color: #4C6A8F; }
+  p { max-width: 66ch; }
+
+  .cajetin { display: flex; justify-content: flex-end; margin-top: 56px; }
+  .cajetin table { border-collapse: collapse; font-size: 13px; }
+  .cajetin td { border: 1.5px solid currentColor; padding: 4px 10px; }
+
+  .rej { display: grid; gap: 20px; }
+  .c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 860px) { .c3, .c4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .c2, .c3, .c4 { grid-template-columns: minmax(0, 1fr); } }
+
+  .pieza { border: 1.5px solid currentColor; padding: 28px; display: flex; align-items: center; justify-content: center; min-height: 180px; }
+  .pieza.az { background: var(--vn-azul); color: var(--vn-linea); border-color: var(--vn-azul); }
+  .pie { font-size: 13.5px; margin: 8px 0 0; }
+  .azul .pie { color: var(--vn-tenue); }
+  .pie:not(.azul *) { color: #4C6A8F; }
+
+  /* Portada */
+  .portada { min-height: min(88vh, 760px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 40px; align-items: center; }
+  @media (max-width: 860px) { .portada { grid-template-columns: minmax(0, 1fr); } }
+  .portada .gran-cajetin { border-collapse: collapse; color: var(--vn-linea); }
+  .portada .gran-cajetin td { border: 1.5px solid var(--vn-linea); padding: 10px 14px; }
+  .portada .gran-cajetin .nom { font-size: clamp(40px, 6vw, 72px); }
+  .portada .gran-cajetin .meta { font-size: 13px; color: var(--vn-tenue); }
+
+  /* Reglas en lista */
+  .reglas { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .reglas li { padding-left: 22px; position: relative; max-width: 64ch; }
+  .reglas li::before { content: ""; position: absolute; left: 0; top: .55em; width: 10px; height: 10px; border: 1.5px solid currentColor; }
+  .reglas li.mal::before { border-color: var(--vn-rojo); background: transparent; }
+
+  /* Color */
+  .colores { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1.5px solid var(--vn-azul); }
+  @media (max-width: 860px) { .colores { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .color .chip { height: 130px; display: flex; align-items: flex-end; padding: 10px 12px; font-size: 13px; font-style: italic; font-stretch: 75%; }
+  .color .datos { padding: 12px; font-size: 13.5px; line-height: 1.45; border-top: 1.5px solid var(--vn-azul); }
+  .color .datos b { display: block; font-size: 16px; font-stretch: 75%; }
+  .color + .color { border-left: 1.5px solid var(--vn-azul); }
+  .proporcion { display: flex; height: 44px; border: 1.5px solid var(--vn-azul); margin: 20px 0 8px; }
+  .proporcion span { display: flex; align-items: center; padding: 0 8px; font-size: 12px; font-stretch: 75%; font-style: italic; overflow: hidden; white-space: nowrap; }
+  table.comb { border-collapse: collapse; width: 100%; font-size: 15px; }
+  table.comb td, table.comb th { border: 1.5px solid var(--vn-azul); padding: 10px 12px; text-align: left; }
+  table.comb th { font-stretch: 75%; font-weight: 700; }
+  .scroll { overflow-x: auto; }
+
+  /* Tipografía */
+  .estilo { border-top: 1.5px solid currentColor; padding: 22px 0 26px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px; }
+  @media (max-width: 760px) { .estilo { grid-template-columns: minmax(0, 1fr); } }
+  .estilo .ficha { font-size: 14px; }
+  .estilo .ficha b { font-size: 18px; display: block; font-stretch: 75%; }
+  .escala { display: grid; gap: 2px; }
+  .escala div { display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: baseline; gap: 16px; border-bottom: 1px solid var(--vn-tenue); padding: 8px 0; }
+  .escala small { font-size: 13px; font-style: italic; font-stretch: 75%; color: #4C6A8F; }
+
+  /* Opciones de detalle */
+  .opcion { border: 1.5px solid currentColor; }
+  .opcion.elegida { outline: 4px solid var(--vn-rojo); outline-offset: -1px; }
+  .opcion .vista { height: 170px; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+  .opcion .txt { padding: 12px 14px; font-size: 14px; border-top: 1.5px solid currentColor; }
+  .opcion .txt b { display: block; font-stretch: 75%; font-size: 17px; }
+
+  .foto { position: relative; background: var(--vn-azul); overflow: hidden; }
+  .foto img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.15); mix-blend-mode: screen; }
+  .foto.color img { filter: none; mix-blend-mode: normal; }
+  .foto svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  /* Voz */
+  .sino { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1.5px solid var(--vn-linea); }
+  @media (max-width: 680px) { .sino { grid-template-columns: minmax(0, 1fr); } }
+  .sino > div { padding: 16px 18px; border-bottom: 1.5px solid var(--vn-linea); }
+  .sino > div:nth-child(odd) { border-right: 1.5px solid var(--vn-linea); }
+  .sino .cab { font-stretch: 75%; font-weight: 700; font-size: 18px; }
+  .sino .no { color: var(--vn-tenue); text-decoration: line-through; text-decoration-color: var(--vn-rojo); text-decoration-thickness: 2px; }
+
+  /* Aplicaciones */
+  .slide { aspect-ratio: 16 / 9; container-type: inline-size; background: var(--vn-azul); color: var(--vn-linea); border: 1.5px solid var(--vn-azul); position: relative; overflow: hidden; }
+  .slide .cj { position: absolute; right: 3cqw; bottom: 3cqw; border-collapse: collapse; font-size: 1.25cqw; font-style: italic; font-stretch: 75%; color: var(--vn-tenue); }
+  .slide .cj td { border: .12cqw solid var(--vn-tenue); padding: .5cqw 1cqw; }
+  .post { aspect-ratio: 1; container-type: inline-size; background: var(--vn-azul); color: var(--vn-linea); padding: 7cqw; display: flex; flex-direction: column; justify-content: space-between; }
+  .badge { aspect-ratio: 54 / 86; max-width: 280px; width: 100%; margin: 0 auto; background: #fff; color: var(--vn-azul); border: 1.5px solid var(--vn-azul); display: flex; flex-direction: column; }
+  .correo { border: 1.5px solid var(--vn-azul); background: #fff; }
+  .correo .cab { background: var(--vn-azul); color: var(--vn-linea); padding: 14px 20px; display: flex; align-items: center; gap: 10px; }
+  .correo .cuerpo { padding: 20px; }
+  .persona { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--vn-tenue); font-size: 14.5px; }
+  .persona .ini { width: 40px; height: 40px; border: 1.5px dashed var(--vn-rojo-papel); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; font-stretch: 75%; }
+  .btn { display: inline-block; background: var(--vn-linea); color: var(--vn-azul); padding: 12px 20px; font-weight: 600; text-decoration: none; }
+  .btn.az { background: var(--vn-azul); color: var(--vn-linea); }
+  .web { border: 1.5px solid var(--vn-linea); background: var(--vn-azul); color: var(--vn-linea); }
+  .web nav { display: flex; gap: 22px; align-items: center; padding: 14px 22px; border-bottom: 1px solid var(--vn-tenue); font-size: 14px; flex-wrap: wrap; }
+  .web .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 32px; padding: 40px 22px; align-items: center; }
+  @media (max-width: 700px) { .web .hero { grid-template-columns: minmax(0, 1fr); } }
+
+  .archivos { border-collapse: collapse; width: 100%; font-size: 15px; }
+  .archivos td { border-top: 1.5px solid var(--vn-linea); padding: 12px 10px 12px 0; vertical-align: top; }
+  .archivos td:first-child { font-stretch: 75%; font-weight: 700; white-space: nowrap; padding-right: 24px; }
+</style>
+</head>
+<body>
+
+<nav class="indice" aria-label="Apartados">
+  <a href="#portada">Portada</a><a href="#idea">La idea</a><a href="#logo">Logotipo</a><a href="#color">Color</a><a href="#letra">Tipografía</a><a href="#plano">El plano</a><a href="#detalle">Detalles</a><a href="#voz">Voz</a><a href="#apli">Aplicaciones</a><a href="#archivos">Archivos</a>
+</nav>
+
+<!-- Hoja 1 -->
+<section class="hoja azul" id="portada">
+  <div class="in portada">
+    <div>
+      <table class="gran-cajetin">
+        <tr><td rowspan="2"><img src="logo/isotipo-blanco.svg" width="84" height="84" alt=""></td><td colspan="3" class="vn-titulo nom">Vision Network</td></tr>
+        <tr><td class="vn-nota meta">Manual de marca</td><td class="vn-nota meta">Versión 1</td><td class="vn-nota meta">12-dic-2026</td></tr>
+      </table>
+      <p class="lead" style="margin-top:28px">Cómo se ve y cómo habla Vision Network. Sirve para el pitch, la web, las acreditaciones, los correos y las redes. Todo lo que hay aquí sale del plano de una sala.</p>
+    </div>
+    <div id="plano-portada"></div>
+  </div>
+</section>
+
+<!-- Hoja 2 -->
+<section class="hoja" id="idea">
+  <div class="in">
+    <h2 class="vn-titulo">La idea</h2>
+    <p class="lead">Vision Network dibuja el evento como lo dibujaría un arquitecto, un plano visto desde arriba. Sobre ese plano, lo que pasó va en línea limpia y lo que faltó va en lápiz rojo, como una corrección.</p>
+    <div class="rej c3">
+      <div><h3 class="vn-titulo" style="margin-top:0">Un plano de verdad</h3><p>Siempre el plano real de la sala, con sus pilares y sus muebles. Nunca puntos inventados ni redes abstractas.</p></div>
+      <div><h3 class="vn-titulo" style="margin-top:0">Dos estados</h3><p>Conversación que pasó, en blanco dentro de un recuadro de detección. Conversación que faltó, en rojo discontinuo con un círculo en cada persona.</p></div>
+      <div><h3 class="vn-titulo" style="margin-top:0">Precisión y confianza</h3><p>Cotas, escala y cajetín dicen que esto está medido. Sin caras, sin audio y sin guardar vídeo se dice siempre que se habla de la cámara.</p></div>
+    </div>
+    <div class="cajetin"><table><tr><td>Hoja 2 de 10</td><td>La idea</td></tr></table></div>
+  </div>
+</section>
+
+<!-- Hoja 3 -->
+<section class="hoja azul" id="logo">
+  <div class="in">
+    <h2 class="vn-titulo">Logotipo</h2>
+    <p class="lead">El isotipo es el recuadro con el que la cámara marca a cada persona, con dos que hablan y una conversación pendiente. El nombre va en Archivo estrecha, separado, con mayúscula en cada palabra.</p>
+    <div class="rej c2">
+      <div><div class="pieza az" style="border-color:var(--vn-linea)"><img src="logo/logo-blanco.svg" alt="Vision Network, versión blanca" style="width:min(100%,380px)"></div><p class="pie">Principal, sobre azul de Prusia</p></div>
+      <div><div class="pieza" style="background:#fff;border-color:#fff"><img src="logo/logo-azul.svg" alt="Vision Network, versión azul" style="width:min(100%,380px)"></div><p class="pie">Sobre papel blanco</p></div>
+    </div>
+    <div class="rej c4" style="margin-top:20px">
+      <div><div class="pieza" style="border-color:var(--vn-linea)"><table class="gran-cajetin" style="border-collapse:collapse;font-size:12px"><tr><td style="border:1.5px solid;padding:6px"><img src="logo/isotipo-blanco.svg" width="34" alt=""></td><td style="border:1.5px solid;padding:4px 8px" class="vn-titulo"><span style="font-size:20px">Vision Network</span></td></tr></table></div><p class="pie">En cajetín, para portadas e informes</p></div>
+      <div><div class="pieza" style="border-color:var(--vn-linea)"><img src="logo/isotipo-blanco.svg" width="90" alt="Isotipo"></div><p class="pie">Isotipo solo, cuando el nombre ya está cerca</p></div>
+      <div><div class="pieza" style="border-color:var(--vn-linea)"><img src="logo/icono-app.svg" width="90" alt="Icono de app"></div><p class="pie">Icono de app y favicon</p></div>
+      <div><div class="pieza" style="background:#fff;border-color:#fff"><img src="logo/logo-negro.svg" alt="Versión en negro" style="width:100%"></div><p class="pie">Una tinta, para fotocopias y sellos</p></div>
+    </div>
+
+    <h3 class="vn-titulo">Espacio y tamaño</h3>
+    <div class="rej c2">
+      <div><div class="pieza" style="border-color:var(--vn-linea);padding:0">
+        <svg viewBox="0 0 360 150" width="100%" aria-label="Margen de respeto alrededor del logotipo">
+          <rect x="40" y="35" width="280" height="80" fill="none" stroke="#8DAED3" stroke-dasharray="4 4"/>
+          <image href="logo/logo-blanco.svg" x="60" y="55" width="240" height="40"/>
+          <line x1="40" y1="25" x2="60" y2="25" stroke="#FF7A6B" stroke-width="1.5"/><text x="50" y="18" fill="#FF7A6B" font-size="11" text-anchor="middle" font-style="italic" font-stretch="75%">x</text>
+          <line x1="30" y1="35" x2="30" y2="55" stroke="#FF7A6B" stroke-width="1.5"/><text x="22" y="49" fill="#FF7A6B" font-size="11" font-style="italic" font-stretch="75%">x</text>
+        </svg></div>
+        <p class="pie">Margen libre alrededor igual a x, el largo de una esquina del recuadro. Nada entra en esa zona.</p></div>
+      <div><ul class="reglas">
+        <li>Logotipo completo, mínimo 110 px de ancho en pantalla o 25 mm impreso.</li>
+        <li>Isotipo solo, mínimo 16 px o 5 mm.</li>
+        <li>En una diapositiva, arriba a la izquierda o dentro del cajetín, nunca centrado encima del título.</li>
+        <li class="mal">No se estira, no se gira, no lleva sombra ni degradado y no cambia de color fuera de azul, blanco línea o negro.</li>
+        <li class="mal">Sobre una foto, solo si la foto lleva el tratamiento azul de la hoja de detalles.</li>
+      </ul></div>
+    </div>
+    <div class="cajetin"><table><tr><td>Hoja 3 de 10</td><td>Logotipo</td></tr></table></div>
+  </div>
+</section>
+
+<!-- Hoja 4 -->
+<section class="hoja" id="color">
+  <div class="in">
+    <h2 class="vn-titulo">Color</h2>
+    <p class="lead">Los colores de un plano en cianotipo. Mucho azul, línea blanca, y el rojo solo para lo que faltó. El rojo nunca decora.</p>
+    <div class="colores" id="colores"></div>
+    <div class="proporcion" id="proporcion"></div>
+    <p class="pie">Proporción aproximada en una pieza. El rojo, en poca cantidad, es lo primero que se ve.</p>
+
+    <h3 class="vn-titulo">Qué va sobre qué</h3>
+    <div class="scroll"><table class="comb" id="comb"></table></div>
+    <p class="pie">Contraste medido con la fórmula de accesibilidad WCAG. Para texto normal hace falta 4,5 a 1; para títulos grandes y dibujos, 3 a 1. CMYK aproximado, a confirmar con una prueba de la imprenta.</p>
+    <div class="cajetin"><table><tr><td>Hoja 4 de 10</td><td>Color</td></tr></table></div>
+  </div>
+</section>
+
+<!-- Hoja 5 -->
+<section class="hoja" id="letra" style="border-top:1.5px solid var(--vn-azul)">
+  <div class="in">
+    <h2 class="vn-titulo">Tipografía</h2>
+    <p class="lead">Una sola familia, Archivo, gratuita en Google Fonts. Tiene un eje de anchura, y la marca usa dos anchos, estrecha para titular y anotar, como la rotulación técnica de los planos, y normal para leer.</p>
+    <div class="estilo"><div class="ficha"><b>Título</b>Archivo, anchura 75 %, peso 700, interlineado 1,05. Sin mayúsculas sostenidas.</div><div class="vn-titulo" style="font-size:clamp(34px,5vw,56px)">Todo lo que te perdiste</div></div>
+    <div class="estilo"><div class="ficha"><b>Cifra</b>Archivo, anchura 75 %, peso 800, cifras tabulares. Para el número del pitch y el de la acreditación.</div><div class="vn-cifra" style="font-size:clamp(64px,10vw,120px)">41 de 135</div></div>
+    <div class="estilo"><div class="ficha"><b>Nota y cota</b>Archivo cursiva, anchura 75 %, peso 500. Medidas, escalas, pies de foto y el cajetín.</div><div class="vn-nota" style="font-size:20px">Nova House, planta del evento. Escala 1:100. Minuto 40.</div></div>
+    <div class="estilo"><div class="ficha"><b>Texto</b>Archivo, anchura 100 %, peso 400, interlineado 1,55. Líneas de menos de 70 caracteres.</div><p class="vn-texto" style="margin:0;font-size:17px">Una cámara en el techo ve los corrillos de la sala, sin caras ni audio. Al día siguiente, el organizador tiene el número y cada asistente sabe a quién le faltó conocer y por qué le conviene escribirle.</p></div>
+
+    <h3 class="vn-titulo">Tamaños</h3>
+    <div class="escala">
+      <div><small>Diapositiva</small><span>Cifra 160 pt, título 44 pt, texto 20 pt, cota 12 pt</span></div>
+      <div><small>Web</small><span>Título 48 a 56 px, subtítulo 22 px, texto 17 px, nota 13 px</span></div>
+      <div><small>Impreso</small><span>Número de la acreditación, al menos la mitad del alto de la tarjeta. Nombre 14 pt</span></div>
+      <div><small>Correo</small><span>Título 24 px, texto 15 px</span></div>
+    </div>
+    <div class="cajetin"><table><tr><td>Hoja 5 de 10</td><td>Tipografía</td></tr></table></div>
+  </div>
+</section>
+
+<!-- Hoja 6 -->
+<section class="hoja azul" id="plano">
+  <div class="in">
+    <h2 class="vn-titulo">El plano</h2>
+    <p class="lead">Es la imagen de la marca. Sale en la portada, en la web, en el pitch y en los informes. Este es el de Nova House con la gente en el minuto 40 de la noche simulada.</p>
+    <div class="rej c2" style="align-items:center">
+      <div id="plano-grande"></div>
+      <ul class="reglas">
+        <li>El plano es el de la sala real del evento, a escala. Si no hay plano, no hay dibujo.</li>
+        <li>Rejilla de 1 m en línea tenue y muy fina. Muros el doble de gruesos que los muebles.</li>
+        <li>Cada persona es un punto blanco. Quien está solo, en línea tenue.</li>
+        <li>Un corrillo que pasó se marca con las cuatro esquinas del recuadro de detección, como el isotipo.</li>
+        <li>Lo que faltó, en lápiz rojo discontinuo, con un círculo en cada persona. Como mucho tres por plano, para que se lean.</li>
+        <li>Cotas y escala en cursiva estrecha, en línea tenue. Sin caras, sin nombres en el dibujo.</li>
+      </ul>
+    </div>
+    <div class="cajetin"><table><tr><td>Hoja 6 de 10</td><td>El plano</td></tr></table></div>
+  </div>
+</section>
+
+<!-- Hoja 7 -->
+<section class="hoja" id="detalle">
+  <div class="in">
+    <h2 class="vn-titulo">Detalles</h2>
+    <p class="lead">Lo que quedaba por elegir. Marcada en rojo, la opción que he dejado puesta. Si preferís la otra, se cambia en todo el manual.</p>
+    <div class="rej c2" id="opciones"></div>
+    <div class="cajetin"><table><tr><td>Hoja 7 de 10</td><td>Detalles</td></tr></table></div>
+  </div>
+</section>
+
+<!-- Hoja 8 -->
+<section class="hoja azul" id="voz">
+  <div class="in">
+    <h2 class="vn-titulo">Voz</h2>
+    <p class="lead">Habla como alguien que ha medido la sala. Da el número primero y explica después. Al asistente le habla de tú y le dice a quién escribir y por qué.</p>
+    <div class="rej c3" style="margin-bottom:36px">
+      <div><h3 class="vn-titulo" style="margin-top:0">Número antes que adjetivo</h3><p>«Pasaron 41 de 135» en vez de «mejoramos el networking».</p></div>
+      <div><h3 class="vn-titulo" style="margin-top:0">La cámara, con sus límites</h3><p>Cada vez que sale la cámara, al lado va sin caras, sin audio y sin guardar vídeo.</p></div>
+      <div><h3 class="vn-titulo" style="margin-top:0">Concreto y corto</h3><p>Una persona, un motivo, una acción. Nada de listas de ventajas.</p></div>
+    </div>
+    <div class="sino">
+      <div class="cab">Así</div><div class="cab">Así no</div>
+      <div>Ayer te faltó conocer a Marta Ruiz. Hace de mentora de ingenieras y tú buscas a alguien que ya haya dado el salto.</div><div class="no">¡Descubre las conexiones que te perdiste gracias a nuestra IA!</div>
+      <div>De las 135 conversaciones que valían la pena, pasaron 41.</div><div class="no">Revolucionamos la experiencia de networking en eventos.</div>
+      <div>Ve los corrillos desde el techo. No reconoce caras ni graba audio.</div><div class="no">Rastreamos a cada asistente en tiempo real.</div>
+      <div>Corrillo, conversación, sala, plano, te faltó conocer.</div><div class="no">Vigilar, rastrear, sinergias, revolucionario, potenciar.</div>
+    </div>
+    <div class="cajetin"><table><tr><td>Hoja 8 de 10</td><td>Voz</td></tr></table></div>
+  </div>
+</section>
+
+<!-- Hoja 9 -->
+<section class="hoja" id="apli">
+  <div class="in">
+    <h2 class="vn-titulo">Aplicaciones</h2>
+    <p class="lead">Las piezas que vamos a necesitar, ya montadas con todo lo anterior. Los nombres y cargos son de ejemplo.</p>
+
+    <h3 class="vn-titulo">Diapositivas</h3>
+    <div class="rej c3">
+      <div><div class="slide" style="padding:6cqw;display:flex;flex-direction:column;justify-content:center">
+        <img src="logo/isotipo-blanco.svg" alt="" style="width:9cqw;margin-bottom:3cqw">
+        <div class="vn-titulo" style="font-size:8cqw">Vision Network</div>
+        <div class="vn-texto" style="font-size:2.6cqw;color:var(--vn-tenue);margin-top:1.5cqw">Todo lo que te perdiste en un evento</div>
+        <table class="cj"><tr><td>Hackathon Nova</td><td>13-dic-2026</td></tr></table></div><p class="pie">Portada</p></div>
+      <div><div class="slide" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:3cqw;padding:5cqw;align-items:center">
+        <div><div class="vn-cifra" style="font-size:16cqw">41</div><div class="vn-titulo" style="font-size:4.4cqw">de 135</div>
+          <div class="vn-texto" style="font-size:2.2cqw;color:var(--vn-tenue);margin-top:2cqw">conversaciones que valían la pena pasaron anoche</div></div>
+        <div id="plano-slide"></div>
+        <table class="cj"><tr><td>Hoja 4</td><td>El número</td></tr></table></div><p class="pie">El número, con el plano</p></div>
+      <div><div class="slide" style="padding:6cqw">
+        <div class="vn-titulo" style="font-size:5.4cqw;max-width:20ch">El organizador no sabe qué conversaciones pasaron en su evento</div>
+        <div class="vn-texto" style="font-size:2.4cqw;color:var(--vn-tenue);margin-top:3cqw;max-width:40ch">Cuenta entradas y encuestas. Nadie le dice quién habló con quién ni a quién se le escapó la persona que necesitaba.</div>
+        <table class="cj"><tr><td>Hoja 2</td><td>El problema</td></tr></table></div><p class="pie">Una idea por diapositiva</p></div>
+    </div>
+
+    <h3 class="vn-titulo">Web</h3>
+    <div class="web">
+      <nav><img src="logo/logo-blanco.svg" alt="Vision Network" style="height:28px;margin-right:auto"><span>Cómo funciona</span><span>Privacidad</span><span>Precios</span><a class="btn" href="#apli" style="padding:8px 14px">Pedir una demo</a></nav>
+      <div class="hero">
+        <div><h1 class="vn-titulo" style="font-size:clamp(34px,4.4vw,54px);margin:0 0 16px">Cuántas conversaciones pasaron en tu evento y cuáles faltaron</h1>
+          <p class="vn-texto" style="color:var(--vn-tenue);font-size:17px;margin:0 0 24px">Montamos una cámara, tus asistentes llevan su acreditación y al día siguiente tienes el informe. Sin caras, sin audio y sin guardar vídeo.</p>
+          <a class="btn" href="#apli">Pedir una demo</a></div>
+        <div id="plano-web"></div>
+      </div>
+    </div>
+
+    <div class="rej c3" style="margin-top:20px;align-items:start">
+      <div><h3 class="vn-titulo" style="margin-top:20px">Acreditación</h3>
+        <div class="badge">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1.5px solid var(--vn-azul)"><img src="logo/isotipo-azul.svg" width="30" alt=""><span class="vn-nota" style="font-size:13px">Nova House, 13-dic</span></div>
+          <div class="vn-cifra" style="flex:1;display:flex;align-items:center;justify-content:center;font-size:150px">27</div>
+          <div style="padding:0 16px 18px"><b class="vn-titulo" style="font-size:21px;display:block">Lucía Ferrer</b><span style="font-size:14px">Ingeniera de datos, Bilbao</span></div>
+        </div><p class="pie" style="text-align:center">El número, siempre azul sobre blanco y grande, para que la cámara lo lea</p></div>
+      <div><h3 class="vn-titulo" style="margin-top:20px">Correo del día siguiente</h3>
+        <div class="correo"><div class="cab"><img src="logo/isotipo-blanco.svg" width="24" alt=""><span class="vn-nota">Vision Network, Nova House, 13-dic</span></div>
+          <div class="cuerpo"><div class="vn-titulo" style="font-size:24px;margin-bottom:14px">Ayer te faltó conocer a 3 personas</div>
+            <div class="persona"><span class="ini">MR</span><div><b>Marta Ruiz</b><br>Hace de mentora de ingenieras. Tú buscas a alguien que ya haya dado el salto.</div></div>
+            <div class="persona"><span class="ini">JS</span><div><b>Javier Soto</b><br>Estuvo en Repsol en tus mismos años. No coincidisteis en ningún corrillo.</div></div>
+            <div class="persona"><span class="ini">AL</span><div><b>Ana López</b><br>Busca a alguien de renovables en Zaragoza.</div></div>
+            <a class="btn az" href="#apli" style="margin-top:12px">Escribirles</a></div></div></div>
+      <div><h3 class="vn-titulo" style="margin-top:20px">Post para redes</h3>
+        <div class="post"><img src="logo/logo-blanco.svg" alt="Vision Network" style="width:48cqw">
+          <div id="plano-post"></div>
+          <div><div class="vn-titulo" style="font-size:7.4cqw">De 135 conversaciones que valían la pena, pasaron 41</div>
+            <div class="vn-nota" style="font-size:3.4cqw;color:var(--vn-tenue);margin-top:2cqw">Nova House, noche simulada con 48 personas</div></div></div>
+        <p class="pie">Formato cuadrado, 1080 × 1080</p></div>
+    </div>
+    <div class="cajetin"><table><tr><td>Hoja 9 de 10</td><td>Aplicaciones</td></tr></table></div>
+  </div>
+</section>
+
+<!-- Hoja 10 -->
+<section class="hoja azul" id="archivos">
+  <div class="in">
+    <h2 class="vn-titulo">Archivos</h2>
+    <p class="lead">Todo está en la carpeta marca del repositorio. Los logos tienen la letra convertida en trazos, así que se ven bien aunque el ordenador no tenga Archivo.</p>
+    <table class="archivos">
+      <tr><td>logo/logo-blanco.svg</td><td>Logotipo para fondo azul. El principal.</td></tr>
+      <tr><td>logo/logo-azul.svg</td><td>Logotipo para fondo blanco.</td></tr>
+      <tr><td>logo/logo-negro.svg</td><td>A una tinta.</td></tr>
+      <tr><td>logo/isotipo-*.svg</td><td>El símbolo solo, en blanco, azul y negro.</td></tr>
+      <tr><td>logo/icono-app.svg</td><td>Icono cuadrado para app, favicon y foto de perfil.</td></tr>
+      <tr><td>marca.css</td><td>Colores, letra y estilos de título, cifra, nota y texto para la web y la demo.</td></tr>
+      <tr><td>plano.js</td><td>Dibuja el plano de Nova House con los corrillos y lo que faltó. Lo usa este manual.</td></tr>
+    </table>
+    <div class="cajetin"><table><tr><td>Hoja 10 de 10</td><td>Archivos</td></tr></table></div>
+  </div>
+</section>
+
+<script src="plano.js"></script>
+<script>
+{
+  const AZ = '#1D4E89', LI = '#EEF4FB', TE = '#8DAED3', RO = '#FF7A6B';
+  const cian = (extra) => VNPlano.dibujar(Object.assign({ rejilla: 'rgba(238,244,251,.13)', muro: LI, muroW: 0.09, mue: 'rgba(238,244,251,.45)', mueW: 0.02, pilar: LI, cotas: TE, grupo: 'recuadro', grupoC: LI, grupoW: 0.045, falta: 'linea', faltaC: RO, persona: LI, soloC: TE }, extra || {}));
+  ['plano-portada', 'plano-grande', 'plano-web'].forEach(id => document.getElementById(id).innerHTML = cian());
+  ['plano-slide', 'plano-post'].forEach(id => document.getElementById(id).innerHTML = cian({ cotas: null }));
+
+  // Color
+  const COLORES = [
+    { n: 'Azul de Prusia', h: '#1D4E89', uso: 'Fondo principal, logo sobre blanco', p: 62, t: LI },
+    { n: 'Azul hondo', h: '#153C6B', uso: 'Bandas y zonas dentro del azul', p: 8, t: LI },
+    { n: 'Línea', h: '#EEF4FB', uso: 'Texto, trazo y logo sobre azul', p: 20, t: AZ },
+    { n: 'Línea tenue', h: '#8DAED3', uso: 'Cotas, rejilla, texto secundario', p: 7, t: AZ },
+    { n: 'Lápiz rojo', h: '#FF7A6B', uso: 'Solo lo que faltó. Sobre blanco, #C8392C', p: 3, t: AZ }
+  ];
+  const rgb = h => h.slice(1).match(/../g).map(x => parseInt(x, 16));
+  const cmyk = h => { const [r, g, b] = rgb(h).map(v => v / 255), k = 1 - Math.max(r, g, b); if (k >= 1) return '0 0 0 100'; return [r, g, b].map(v => Math.round((1 - v - k) / (1 - k) * 100)).concat(Math.round(k * 100)).join(' '); };
+  document.getElementById('colores').innerHTML = COLORES.map(c => `<div class="color"><div class="chip" style="background:${c.h};color:${c.t}">${c.p} %</div>
+    <div class="datos"><b>${c.n}</b>${c.h}<br>RGB ${rgb(c.h).join(' ')}<br>CMYK ${cmyk(c.h)}<br>${c.uso}</div></div>`).join('');
+  document.getElementById('proporcion').innerHTML = COLORES.map(c => `<span style="width:${c.p}%;background:${c.h};color:${c.t}">${c.n}</span>`).join('');
+
+  const lum = h => { const c = rgb(h).map(v => v / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+  const COMB = [['Línea', '#EEF4FB', 'Azul de Prusia', '#1D4E89'], ['Línea tenue', '#8DAED3', 'Azul de Prusia', '#1D4E89'], ['Lápiz rojo', '#FF7A6B', 'Azul de Prusia', '#1D4E89'],
+    ['Azul de Prusia', '#1D4E89', 'Papel', '#FFFFFF'], ['Lápiz rojo papel', '#C8392C', 'Papel', '#FFFFFF'], ['Línea', '#EEF4FB', 'Azul hondo', '#153C6B']];
+  document.getElementById('comb').innerHTML = '<tr><th>Encima</th><th>Fondo</th><th>Contraste</th><th>Vale para</th></tr>' + COMB.map(([a, ha, b, hb]) => {
+    const r = ratio(ha, hb);
+    return `<tr><td><span style="display:inline-block;width:14px;height:14px;background:${ha};border:1px solid ${AZ};vertical-align:-2px;margin-right:8px"></span>${a}</td><td><span style="display:inline-block;width:14px;height:14px;background:${hb};border:1px solid ${AZ};vertical-align:-2px;margin-right:8px"></span>${b}</td><td>${r.toFixed(1).replace('.', ',')} a 1</td><td>${r >= 4.5 ? 'Texto de cualquier tamaño' : r >= 3 ? 'Títulos grandes y dibujos' : 'Solo dibujo'}</td></tr>`;
+  }).join('');
+
+  // Detalles con opciones
+  const foto = '../pruebas/videos/cenital_mercado_pexels36012384_mitad.jpg';
+  const caja = '<svg viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M18 14 V8 H24 M36 8 H42 V14 M42 32 V38 H36 M24 38 H18 V32" fill="none" stroke="#EEF4FB" stroke-width="1"/><path d="M58 24 V18 H63 M72 18 H77 V24 M77 40 V46 H72 M63 46 H58 V40" fill="none" stroke="#FF7A6B" stroke-width="1" stroke-dasharray="2 1.5"/></svg>';
+  const OPS = [
+    { t: 'Esquinas', a: { n: 'Rectas', d: 'Como un plano. En botones, tarjetas, fotos y diapositivas.', v: `<div style="width:60%;height:60%;border:1.5px solid ${AZ};background:#fff"></div>`, ok: true },
+      b: { n: 'Redondeadas, 6 px', d: 'Más blanda y más de aplicación. Pierde el aire de plano.', v: `<div style="width:60%;height:60%;border:1.5px solid ${AZ};border-radius:6px;background:#fff"></div>` } },
+    { t: 'Textura', a: { n: 'Limpio', d: 'Azul plano, sin grano. Se ve nítido en el proyector y en la web.', v: `<div style="position:absolute;inset:0;background:${AZ}"></div>`, ok: true },
+      b: { n: 'Papel de cianotipo', d: 'Grano y manchas de papel antiguo. Bonito en impreso, sucio en pantalla.', v: `<div style="position:absolute;inset:0;background:${AZ};background-image:radial-gradient(rgba(255,255,255,.09) 0.8px,transparent 1px),radial-gradient(circle at 30% 40%,rgba(0,0,0,.18),transparent 60%);background-size:4px 4px,100% 100%"></div>` } },
+    { t: 'Fotos de la cámara', a: { n: 'En azul, con recuadros', d: 'La foto pasa a azul y blanco y los recuadros se dibujan encima. Encaja con el plano.', v: `<div class="foto" style="position:absolute;inset:0"><img src="${foto}" alt="Vista cenital de un mercado, ejemplo de tratamiento">${caja}</div>`, ok: true },
+      b: { n: 'En color, con recuadros', d: 'Más real, pero cada foto trae sus colores y rompe la paleta.', v: `<div class="foto color" style="position:absolute;inset:0"><img src="${foto}" alt="La misma foto en color">${caja}</div>` } },
+    { t: 'Iconos', a: { n: 'Línea de 1,5, terminación recta', d: 'El mismo trazo que el isotipo y el plano.', v: `<svg viewBox="0 0 120 40" width="70%"><g fill="none" stroke="${AZ}" stroke-width="1.5" stroke-linecap="square"><rect x="6" y="8" width="24" height="24"/><path d="M12 20 H24 M18 14 V26"/><circle cx="60" cy="20" r="12"/><path d="M60 13 V20 H66"/><path d="M92 30 L102 10 L112 30 Z"/></g></svg>`, ok: true },
+      b: { n: 'Rellenos', d: 'Más peso visual. Compiten con el plano.', v: `<svg viewBox="0 0 120 40" width="70%"><g fill="${AZ}"><rect x="6" y="8" width="24" height="24"/><circle cx="60" cy="20" r="12"/><path d="M92 30 L102 10 L112 30 Z"/></g></svg>` } }
+  ];
+  document.getElementById('opciones').innerHTML = OPS.map(o => `<div><h3 class="vn-titulo" style="margin-top:0">${o.t}</h3><div class="rej c2" style="gap:12px">${[o.a, o.b].map(x =>
+    `<div class="opcion${x.ok ? ' elegida' : ''}"><div class="vista">${x.v}</div><div class="txt"><b>${x.n}${x.ok ? ', puesta' : ''}</b>${x.d}</div></div>`).join('')}</div></div>`).join('');
+}
+</script>
+</body>
+</html>
