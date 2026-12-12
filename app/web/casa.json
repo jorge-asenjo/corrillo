@@ -1,0 +1,169 @@
+{
+  "nombre": "Nova House",
+  "nota": "Plano en metros. Origen: la esquina interior donde se juntan la pared de pavés y la de ladrillo con ventanas negras (la del sofá gris). x va por la pared de pavés hacia la puerta; y, por la de ladrillo hacia la tele; z, hacia arriba. Explicado en app/web/NOTAS.md.",
+  "techo": 3.9,
+  "encuadres": {
+    "zona": [-0.5, -0.5, 12.0, 9.6],
+    "casa": [-0.5, -0.5, 12.8, 24.5]
+  },
+
+  "evento": {
+    "ancho": 10.0, "alto": 6.0,
+    "esquina": [10.5, 1.2], "eje_x": [-1, 0], "eje_y": [0, 1],
+    "puerta": [0.35, 3.0], "barra": [6.6, 9.4, 5.3]
+  },
+
+  "camara": { "x": 11.36, "y": 7.0, "z": 3.3, "rumbo": 214, "picado": 28, "fov": 73, "fov_vertical": 45 },
+
+  "referencias": [
+    { "nombre": "pilar 8, esquina hacia la tele y la pared verde", "x": 4.625, "y": 3.925 },
+    { "nombre": "pilar 8, esquina hacia el pavés y la pared verde", "x": 4.625, "y": 3.475 },
+    { "nombre": "pilar de la puerta, esquina hacia la tele y la pared verde", "x": 8.825, "y": 3.925 },
+    { "nombre": "pilar de la puerta, esquina hacia la tele y el ladrillo", "x": 8.375, "y": 3.925 },
+    { "nombre": "pilar blanco, esquina hacia el pavés y el ladrillo", "x": 8.375, "y": 7.175 },
+    { "nombre": "pilastra del pavés, esquina hacia la pared verde", "x": 4.65, "y": 0.26 },
+    { "nombre": "pilastra del final de la pared de la tele, esquina hacia el pavés y la pared verde", "x": 4.625, "y": 7.175 }
+  ],
+
+  "suelos": [
+    { "tipo": "hormigon", "pol": [[0, 0], [8.1, 0], [11.5, 2.8], [11.5, 13.6], [12.3, 13.6], [12.3, 24], [0, 24], [0, 19.7], [4.4, 19.7], [4.4, 7.4], [0, 7.4]] },
+    { "tipo": "damero", "pol": [[9.0, 11.2], [11.5, 9.4], [11.5, 13.6], [11.3, 13.6]] },
+    { "tipo": "patio", "pol": [[0, 7.56], [4.24, 7.56], [4.24, 19.54], [0, 19.54]] }
+  ],
+
+  "muros": [
+    { "id": "paves", "de": [0, 0], "a": [8.1, 0], "mat": "zocalo", "fondo": true, "adornos": [
+      { "t": "paves", "s": [1.97, 2.97], "z": [1.35, 3.55], "cols": 5, "filas": 11 },
+      { "t": "paves", "s": [5.41, 6.61], "z": [1.35, 3.55], "cols": 6, "filas": 11 },
+      { "t": "extintor", "s": 7.2 }
+    ] },
+    { "id": "entrada", "de": [8.1, 0], "a": [11.5, 2.8], "mat": "blanco", "fondo": true, "adornos": [
+      { "t": "puerta_nova", "s": [0.45, 2.15], "z": [0, 2.3], "montante": 2.95 },
+      { "t": "salida", "s": 2.55, "z": 2.45 },
+      { "t": "ventana", "s": [2.95, 4.15], "z": [1.3, 2.9] }
+    ] },
+    { "id": "verde", "de": [11.5, 2.8], "a": [11.5, 5.6], "mat": "verde", "fondo": true, "adornos": [
+      { "t": "logo_nova", "s": 1.4, "z": 1.95 }
+    ] },
+    { "id": "este", "de": [11.5, 5.6], "a": [11.5, 9.4], "mat": "blanco", "fondo": true, "adornos": [
+      { "t": "cuadro", "s": [0.55, 1.0], "z": [1.4, 1.95] }
+    ] },
+    { "id": "ventanas", "de": [0, 7.4], "a": [0, 0], "mat": "ladrillo", "adornos": [
+      { "t": "ventana", "s": [0.5, 3.2], "z": [1.3, 3.0] },
+      { "t": "ventana", "s": [4.0, 5.3], "z": [1.3, 3.0] },
+      { "t": "ventana", "s": [5.9, 7.1], "z": [1.3, 3.0] }
+    ] },
+    { "id": "tele", "de": [4.4, 7.4], "a": [0, 7.4], "mat": "blanco", "adornos": [
+      { "t": "ventana", "s": [0.5, 1.4], "z": [0.9, 3.2] },
+      { "t": "tele", "s": [1.7, 2.9], "z": [1.2, 1.9] }
+    ] },
+    { "id": "patio", "de": [4.4, 19.7], "a": [4.4, 7.4], "mat": "blanco", "adornos": [
+      { "t": "ventana", "s": [1.6, 4.4], "z": [0.4, 3.2] },
+      { "t": "ventana", "s": [5.3, 8.1], "z": [0.4, 3.2] },
+      { "t": "ventana", "s": [9.0, 11.8], "z": [0.4, 3.2] }
+    ] },
+
+    { "id": "banos_sur", "de": [11.5, 9.4], "a": [9.0, 11.2], "mat": "blanco", "alto": 3.9 },
+    { "id": "banos", "de": [9.0, 11.2], "a": [11.3, 13.6], "mat": "blanco", "adornos": [
+      { "t": "paso", "s": [1.0, 2.15], "z": [0, 2.3] },
+      { "t": "sin_salida", "s": 1.57, "z": 2.6 }
+    ] },
+    { "id": "este_banos", "de": [11.5, 9.4], "a": [11.5, 13.6], "mat": "blanco", "fondo": true },
+
+    { "id": "comedor_sur", "de": [9.1, 13.6], "a": [11.3, 13.6], "mat": "cristal", "base": 0.9, "alto": 3.0 },
+    { "id": "comedor_oeste", "de": [9.1, 17.2], "a": [9.1, 13.6], "mat": "cristal", "base": 0.9, "alto": 3.0 },
+    { "id": "retranqueo", "de": [11.3, 13.6], "a": [12.3, 13.6], "mat": "blanco", "fondo": true },
+    { "id": "comedor_este", "de": [12.3, 13.6], "a": [12.3, 17.2], "mat": "ladrillo", "fondo": true },
+    { "id": "comedor_cocina", "de": [9.1, 17.2], "a": [10.9, 17.2], "mat": "blanco", "alto": 1.1 },
+    { "id": "cocina_este", "de": [12.3, 17.2], "a": [12.3, 21.0], "mat": "azulejo", "fondo": true },
+    { "id": "cocina_oeste", "de": [9.1, 21.0], "a": [9.1, 17.2], "mat": "blanco" },
+    { "id": "cocina_norte", "de": [9.1, 21.0], "a": [12.3, 21.0], "mat": "blanco", "alto": 1.1 },
+    { "id": "sala_ne_este", "de": [12.3, 21.0], "a": [12.3, 24], "mat": "blanco", "fondo": true },
+    { "id": "sala_ne_oeste", "de": [9.1, 24], "a": [9.1, 21.0], "mat": "cristal", "base": 0, "alto": 3.0 },
+
+    { "id": "sala_no_sur", "de": [0, 19.7], "a": [4.4, 19.7], "mat": "ladrillo", "alto": 2.6 },
+    { "id": "sala_no_este", "de": [4.4, 19.7], "a": [4.4, 24], "mat": "cristal", "base": 0, "alto": 3.0 },
+    { "id": "sala_no_oeste", "de": [0, 24], "a": [0, 19.7], "mat": "blanco" },
+    { "id": "norte", "de": [12.3, 24], "a": [0, 24], "mat": "ladrillo" }
+  ],
+
+  "pilares": [
+    { "x": 4.4, "y": 3.7, "n": "8" },
+    { "x": 8.6, "y": 3.7 },
+    { "x": 8.6, "y": 7.4, "blanco": true },
+    { "x": 4.4, "y": 7.4 },
+    { "x": 4.4, "y": 0.13, "w": 0.5, "d": 0.26 },
+    { "x": 0.13, "y": 3.7, "w": 0.26, "d": 0.5, "n": "2", "bajo": true },
+    { "x": 0.1, "y": 1.85, "w": 0.2, "d": 0.3, "blanco": true, "bajo": true },
+    { "x": 8.6, "y": 11.1, "n": "19" },
+    { "x": 8.6, "y": 14.8, "n": "20" },
+    { "x": 8.6, "y": 18.5, "n": "21" },
+    { "x": 8.6, "y": 22.2, "n": "24" },
+    { "x": 4.4, "y": 11.1, "bajo": true },
+    { "x": 4.4, "y": 14.8, "bajo": true },
+    { "x": 4.4, "y": 18.5, "bajo": true },
+    { "x": 4.4, "y": 22.2, "n": "13" }
+  ],
+
+  "conductos": [
+    { "de": [0.3, 0.5], "a": [8.0, 0.5], "z": 3.4, "r": 0.2, "toberas": true },
+    { "de": [7.85, 9.0], "a": [7.85, 23.6], "z": 3.4, "r": 0.26 }
+  ],
+
+  "lamparas": [
+    [2.45, 1.2], [6.0, 1.2], [1.2, 3.1], [1.2, 5.7],
+    [10.35, 15.4], [10.6, 18.4], [10.6, 19.6]
+  ],
+
+  "muebles": [
+    { "t": "alfombra", "r": [1.3, 1.1, 4.2, 3.0], "col": "#9fa7ab" },
+    { "t": "alfombra", "r": [9.2, 3.0, 10.6, 5.0], "col": "#b9b4ac", "dibujo": "triangulos" },
+    { "t": "sofa", "r": [1.75, 0.08, 3.65, 0.93], "mira": "N", "col": "#c9c5bd" },
+    { "t": "silla", "x": 3.98, "y": 0.5, "mira": "N", "tipo": "eames", "col": "#3f86c9" },
+    { "t": "silla", "x": 5.1, "y": 0.75, "mira": "N", "tipo": "oficina" },
+    { "t": "sillon", "x": 0.5, "y": 0.9, "mira": "E", "col": "#3b4048" },
+    { "t": "mariposa", "x": 0.5, "y": 1.55, "tela": "#7a4a2b" },
+    { "t": "mariposa", "x": 0.5, "y": 2.1, "tela": "#e7e2d8" },
+    { "t": "sofa", "r": [0.08, 2.5, 0.93, 4.6], "mira": "E", "col": "#2c3a5a" },
+    { "t": "sofa", "r": [0.08, 4.9, 0.93, 6.5], "mira": "E", "col": "#5a3524", "patas": "#2a1d16" },
+    { "t": "sofa", "r": [10.65, 3.05, 11.42, 4.55], "mira": "O", "col": "#4a3026", "patas": "#2a1d16" },
+    { "t": "sillon", "x": 10.95, "y": 5.05, "mira": "O", "col": "#c9a43a", "patas": "#b58b5e" },
+    { "t": "sillon", "x": 9.4, "y": 7.7, "mira": "O", "col": "#b5573f", "retales": true, "patas": "#b58b5e" },
+    { "t": "perchero", "x": 11.3, "y": 5.8 },
+    { "t": "puf", "x": 11.05, "y": 2.95 },
+    { "t": "mesa_redonda", "x": 10.9, "y": 6.5, "radio": 0.45 },
+    { "t": "mesa_pales", "r": [5.9, 7.35, 7.1, 8.15] },
+    { "t": "mesa_comida", "r": [1.1, 6.98, 3.9, 7.36] },
+
+    { "t": "banco", "r": [4.75, 8.6, 7.95, 10.2] },
+    { "t": "banco", "r": [4.75, 11.6, 7.95, 13.2] },
+    { "t": "banco", "r": [4.75, 14.6, 7.95, 16.2] },
+    { "t": "banco", "r": [4.75, 17.4, 7.95, 19.0] },
+    { "t": "banco", "r": [9.1, 8.2, 10.9, 9.1] },
+    { "t": "banco", "r": [5.0, 20.4, 8.0, 22.0], "madera": true },
+
+    { "t": "cabina", "r": [9.35, 12.55, 10.3, 13.45] },
+    { "t": "mesa", "r": [10.0, 14.2, 10.85, 16.6], "alto": 0.75, "col": "#d8b68a", "sillas": "#f2c230" },
+    { "t": "mesa", "r": [9.35, 17.7, 9.95, 19.1], "alto": 1.0, "col": "#b98f5c", "taburetes": true },
+    { "t": "encimera", "r": [11.7, 17.4, 12.3, 20.3] },
+    { "t": "encimera", "r": [9.9, 20.4, 11.7, 20.98] },
+    { "t": "nevera", "r": [11.65, 20.35, 12.28, 20.98] },
+    { "t": "mesa", "r": [1.1, 21.3, 3.5, 22.4], "alto": 0.75, "col": "#b5713d", "sillas": "#26282b" },
+    { "t": "mesa", "r": [10.0, 22.0, 11.6, 23.0], "alto": 0.75, "col": "#e8e6e1", "sillas": "#26282b" }
+  ],
+
+  "rotulos": [
+    { "t": "ENTRADA", "x": 10.6, "y": 0.75 },
+    { "t": "PARED VERDE", "x": 12.0, "y": 4.2, "gira": true },
+    { "t": "PAVÉS", "x": 4.0, "y": -0.45 },
+    { "t": "TELE", "x": 2.1, "y": 7.75 },
+    { "t": "PATIO", "x": 2.1, "y": 13.5 },
+    { "t": "MESAS", "x": 6.4, "y": 13.9 },
+    { "t": "BAÑOS", "x": 10.75, "y": 11.4 },
+    { "t": "CABINA", "x": 9.85, "y": 12.25 },
+    { "t": "COMEDOR", "x": 10.7, "y": 15.4 },
+    { "t": "COCINA", "x": 10.7, "y": 19.1 },
+    { "t": "SALA", "x": 2.2, "y": 21.85 },
+    { "t": "SALA", "x": 10.7, "y": 22.5 }
+  ]
+}
