@@ -107,11 +107,11 @@ Lo que conviene medir, por orden:
 
 ### La cámara
 
-Propuesta, apuntada en `casa.json` → `camara` y dibujada en el plano (tecla V): en la pared blanca del cuadro eléctrico, 1,4 m a la izquierda de la pared verde según se mira, a 3,3 m de alto. Posición (11,36 · 7,0 · 3,3), mirando hacia la esquina del origen.
+Puesta el 12-dic, apuntada en `casa.json` → `camara` y dibujada en el plano (tecla V): en la esquina del origen, la del pavés con el ladrillo de las ventanas negras, colgada del tubo de la esquina a unos 2,62 m. Posición (0,15 · 0,15 · 2,62), mirando hacia la pared verde.
 
-- `rumbo`: 214°, medido en el suelo desde el eje x hacia el eje y. `picado`: 28° hacia abajo. `fov`: 73° en horizontal (unos 45° en vertical con 2880×1620).
-- Desde ahí ve la puerta de frente (a 6,5 m, dentro de los 8 m a los que se leen las tarjetas), la zona de sofás entera y la pared de la tele. No ve la franja pegada a la pared verde, que le queda debajo.
-- Si se pone en otro sitio, se cambian esos números y el plano enseña lo que ve.
+- `rumbo`: 30° y `picado`: 18°, sacados de la imagen real con los pilares 8 y de la puerta (dan 16-20°: las medidas del plano son a ojo). `fov`: 73° en horizontal y unos 45° en vertical, a 2880×1620.
+- Ve el suelo central entero, la entrada y la pared verde. La lámpara negra que cuelga delante tapa la zona del sofá de NOVA, y el pilar 8 lo que queda justo detrás de él. A 2,62 m, con mucha gente, los de delante tapan a los de detrás.
+- No se mueve desde el portátil: acepta las órdenes de ONVIF y no hace nada. Se apunta con la app Imou Life. `pruebas/camara.py` la encuentra en la red y enseña la imagen.
 
 Para calibrar hacen falta puntos del suelo con coordenadas conocidas. En `casa.json` → `referencias` van siete, todos esquinas de la base de un pilar, que se ven desde la cámara y no se mueven. Dependen de las medidas de arriba: si cambia la posición de un pilar, cambian con él.
 
