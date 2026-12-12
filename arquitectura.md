@@ -188,7 +188,7 @@ Probado en el portátil con dos vídeos de Pexels, no con un evento.
 Hechas las tres, cada una en su carpeta de `app/` y con su `NOTAS.md`. Lo que más importa:
 
 - **Detector:** F1 0,62 en la sala simulada. Cuando dice «no coincidisteis», acierta el 91 %, y esa es la cifra del pitch. Agrupa en modo «seguido», no con enlace completo instante a instante (ver `app/simulador/NOTAS.md`).
-- **Motor:** la pasada de las 48 cuesta unos 4 $ y tarda 5 minutos y medio. La llamada de la demo cuesta 0,04 $ con la caché caliente. **Su última pasada usó un `encuentros.json` viejo (676 parejas); el de ahora tiene 397.** Antes de la demo hay que relanzarlo (`python -m app.motor todo`) para que la sala y las tarjetas cuenten lo mismo.
+- **Motor:** la pasada de las 48 cuesta unos 4 $ y tarda 5 minutos y medio. La llamada de la demo cuesta 0,04 $ con la caché caliente. Relanzado el sábado a las 11:13 con los encuentros del detector actual (397 parejas): 103 recomendaciones para 46 personas, nada marcado, y Andrés (R051) sale el primero para Ignacio (R066). Si cambia `encuentros.json`, hay que volver a pasarlo (`python -m app.motor todo`).
 - **Tarjetas:** a dos caras. Con la Imou a calidad máxima se leen hasta unos 8 m (simulado, falta la prueba real).
 
 Las sesiones trabajaron así: cada una en su carpeta, sin tocar la de otra ni los formatos. Si hacía falta un cambio, lo apuntaban en su `NOTAS.md`. Sigue valiendo.
@@ -212,7 +212,7 @@ B (simulador y detector) y C (motor) tienen ya una primera versión. Propuesta d
 | Quién | Qué | Dónde |
 |---|---|---|
 | Kenet (kenethruizbg) | D. Lo que ve el jurado: la sala en vivo, la pantalla del móvil y la del organizador, y el servidor que las alimenta | `app/web/` |
-| Jorge | A. Visión: la Imou en una esquina alta, cabezas, metros y tarjetas, que salgan posiciones con el mismo formato y entren por el servidor de la web. Además, relanzar el motor | `app/vision/`, `pruebas/` |
+| Jorge | A. Visión: la Imou en una esquina alta, cabezas, metros y tarjetas, que salgan posiciones con el mismo formato y entren por el servidor de la web. Además, volver a pasar el motor si cambia el detector | `app/vision/`, `pruebas/` |
 | letiletsgo e ignaciojc020-cmd | El otro 50 % de la nota: negocio (25 %) y pitch (25 %). Guion de 5 min, 5 diapositivas, vídeo de 1 min, respuestas a las preguntas del jurado y la prueba con gente real (solo con quien consienta) | `pitch/` |
 
 Orden:
