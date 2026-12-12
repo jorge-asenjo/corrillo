@@ -4,7 +4,7 @@
 // cargo) y un sorteo fijo por persona. Quien no tiene nombre es una silueta gris.
 
 const ISO = (() => {
-  const ALTO_PARED = 2.7, LOSA = 0.22;
+  const ALTO_PARED = 3.1, LOSA = 0.22;
   const ROPA = {
     "Tecnología": "#3d5a73", "Salud": "#7fa79f", "Finanzas y seguros": "#2f3a4c",
     "Derecho y consultoría": "#4b5059", "Cultura, medios y diseño": "#b5573f", "Retail y moda": "#c49b45",
@@ -34,135 +34,214 @@ const ISO = (() => {
     return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join("");
   };
 
+  // La sala es la zona de entrada de la Nova House. La zona de la cámara (sala.ancho × sala.alto, la
+  // del simulador) va dentro, con margen alrededor para muebles donde nadie del simulador pisa.
+  const M = { izq: 1.5, fondo: 1.8, der: 0.6, frente: 1.0 };
+
   function medir(w, h, sala) {
     const W = sala.ancho, D = sala.alto;
-    k = Math.min((w - 60) / (W + D), (h - 40) / ((W + D) * 0.5 + ALTO_PARED * 0.9 + LOSA + 0.4));
+    const x0 = -M.izq, x1 = W + M.der, y0 = -M.fondo, y1 = D + M.frente;
+    const anchoU = (x1 - y0) - (x0 - y1);                      // en unidades de k
+    const altoU = ((x1 + y1) - (x0 + y0)) * 0.5;
+    k = Math.min((w - 40) / anchoU, (h - 30) / (altoU + (ALTO_PARED + LOSA) * 0.9));
     kz = k * 0.9;
-    ox = (w - (W + D) * k) / 2 + D * k;
-    oy = (h - ((W + D) * k * 0.5 + (ALTO_PARED + LOSA) * kz)) / 2 + ALTO_PARED * kz;
+    ox = 20 + (w - 40 - anchoU * k) / 2 - (x0 - y1) * k;
+    oy = 15 + (h - 30 - (altoU * k + (ALTO_PARED + LOSA) * kz)) / 2 + ALTO_PARED * kz - (x0 + y0) * 0.5 * k;
   }
 
-  // Lo que no se mueve se pinta una vez en otro lienzo.
+  // Caja con las tres caras que se ven: arriba, la de delante (y1) y la de la derecha (x1).
+  function caja(c, x0, y0, x1, y1, z0, z1, arriba, delante, lado) {
+    poli(c, [P(x1, y0, z0), P(x1, y1, z0), P(x1, y1, z1), P(x1, y0, z1)], lado);
+    poli(c, [P(x0, y1, z0), P(x1, y1, z0), P(x1, y1, z1), P(x0, y1, z1)], delante);
+    poli(c, [P(x0, y0, z1), P(x1, y0, z1), P(x1, y1, z1), P(x0, y1, z1)], arriba);
+  }
+
+  function ladrillo(c, cara, a, b, z0, z1) {
+    // cara "y": pared del fondo (y fija) de x=a a x=b; cara "x": pared izquierda (x fija) de y=a a y=b.
+    const pos = (u, z) => (cara.eje === "y" ? P(u, cara.v, z) : P(cara.v, u, z));
+    poli(c, [pos(a, z0), pos(b, z0), pos(b, z1), pos(a, z1)], "#6f6a62");
+    const hl = 0.075, ll = 0.24;
+    for (let f = 0, z = z0; z < z1 - 0.01; f++, z += hl) {
+      for (let u = a - (f % 2) * ll * 0.5; u < b; u += ll) {
+        const u0 = Math.max(a, u + 0.012), u1 = Math.min(b, u + ll - 0.012);
+        if (u1 <= u0) continue;
+        const n = hash(f * 131 + Math.round(u * 100));
+        const col = ["#8f4a34", "#9a553c", "#83432f", "#a3604a", "#7c3f2c", "#94503a", "#b07257"][n % 7];
+        poli(c, [pos(u0, z + 0.01), pos(u1, z + 0.01), pos(u1, Math.min(z1, z + hl - 0.008)), pos(u0, Math.min(z1, z + hl - 0.008))], col);
+      }
+    }
+  }
+
+  function sofa(c, x0, y0, x1, y1, col, patas = "#b58b5e") {
+    const osc = mezcla(col, "#000000", 0.25), clar = mezcla(col, "#ffffff", 0.12);
+    for (const [px, py] of [[x0 + 0.08, y1 - 0.08], [x1 - 0.08, y1 - 0.08]]) { const [sx, sy] = P(px, py); c.fillStyle = patas; c.fillRect(sx - 2, sy - kz * 0.12, 4, kz * 0.12); }
+    caja(c, x0, y0, x1, y1, 0.12, 0.42, clar, col, osc);              // asiento
+    caja(c, x0, y0, x1, y0 + 0.22, 0.42, 0.82, clar, col, osc);       // respaldo
+    caja(c, x0, y0, x0 + 0.18, y1, 0.42, 0.62, clar, col, osc);       // brazos
+    caja(c, x1 - 0.18, y0, x1, y1, 0.42, 0.62, clar, col, osc);
+    const n = Math.max(2, Math.round((x1 - x0) / 0.6));
+    c.strokeStyle = osc; c.lineWidth = 1;
+    for (let i = 1; i < n; i++) { const x = x0 + ((x1 - x0) * i) / n; c.beginPath(); c.moveTo(...P(x, y0 + 0.22, 0.42)); c.lineTo(...P(x, y1, 0.42)); c.stroke(); }
+  }
+
+  function mariposa(c, x, y, tela) {
+    const [sx, sy] = P(x, y);
+    c.strokeStyle = "#1b1b1b"; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(sx - k * 0.25, sy); c.lineTo(sx + k * 0.1, sy - kz * 0.85); c.moveTo(sx + k * 0.25, sy); c.lineTo(sx - k * 0.1, sy - kz * 0.85); c.stroke();
+    c.fillStyle = tela;
+    c.beginPath(); c.moveTo(sx - k * 0.22, sy - kz * 0.88); c.quadraticCurveTo(sx, sy - kz * 0.2, sx + k * 0.22, sy - kz * 0.88);
+    c.lineTo(sx + k * 0.16, sy - kz * 0.5); c.quadraticCurveTo(sx, sy - kz * 0.25, sx - k * 0.16, sy - kz * 0.5); c.fill();
+  }
+
+  function lampara(c, x, y, z) {
+    const [sx, sy] = P(x, y, z), [, ty] = P(x, y, ALTO_PARED);
+    c.strokeStyle = "#1c1c1c"; c.lineWidth = 1; c.beginPath(); c.moveTo(sx, ty); c.lineTo(sx, sy - k * 0.2); c.stroke();
+    c.fillStyle = "#2b2c2e";
+    c.beginPath(); c.moveTo(sx - k * 0.07, sy - k * 0.2); c.lineTo(sx + k * 0.07, sy - k * 0.2); c.lineTo(sx + k * 0.1, sy - k * 0.08);
+    c.quadraticCurveTo(sx + k * 0.22, sy - k * 0.04, sx + k * 0.24, sy + k * 0.06); c.lineTo(sx - k * 0.24, sy + k * 0.06);
+    c.quadraticCurveTo(sx - k * 0.22, sy - k * 0.04, sx - k * 0.1, sy - k * 0.08); c.fill();
+    c.fillStyle = "#ffe3a8"; c.beginPath(); c.ellipse(sx, sy + k * 0.06, k * 0.22, k * 0.04, 0, 0, 7); c.fill();
+  }
+
   function pintarFondo(w, h, dpr, sala) {
     const W = sala.ancho, D = sala.alto, H = ALTO_PARED;
+    const X0 = -M.izq, X1 = W + M.der, Y0 = -M.fondo, Y1 = D + M.frente;
     fondo = document.createElement("canvas");
     fondo.width = w * dpr; fondo.height = h * dpr;
     const c = fondo.getContext("2d");
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    // Losa del suelo vista de canto.
-    poli(c, [P(W, 0), P(W, D), P(W, D, -LOSA), P(W, 0, -LOSA)], "#4a382b");
-    poli(c, [P(0, D), P(W, D), P(W, D, -LOSA), P(0, D, -LOSA)], "#5e4635");
-
-    // Parqué: tablas a lo largo de x, desplazadas en cada hilera.
-    c.save(); poli(c, [P(0, 0), P(W, 0), P(W, D), P(0, D)]); c.clip();
-    const anchoT = 0.19, largoT = 1.25;
-    for (let j = 0; j * anchoT < D; j++) {
-      const y0 = j * anchoT, y1 = Math.min(D, y0 + anchoT);
-      for (let x0 = -((j * 0.47) % largoT); x0 < W; x0 += largoT) {
-        const a = Math.max(0, x0), b = Math.min(W, x0 + largoT);
-        poli(c, [P(a, y0), P(b, y0), P(b, y1), P(a, y1)], MADERA[hash(j * 31 + x0.toFixed(2)) % MADERA.length], "rgba(70,48,30,0.45)", 0.8);
-      }
+    // Losa vista de canto y suelo de hormigón pulido.
+    poli(c, [P(X1, Y0), P(X1, Y1), P(X1, Y1, -LOSA), P(X1, Y0, -LOSA)], "#5d5b57");
+    poli(c, [P(X0, Y1), P(X1, Y1), P(X1, Y1, -LOSA), P(X0, Y1, -LOSA)], "#6e6b66");
+    poli(c, [P(X0, Y0), P(X1, Y0), P(X1, Y1), P(X0, Y1)], "#a9a59d");
+    c.save(); poli(c, [P(X0, Y0), P(X1, Y0), P(X1, Y1), P(X0, Y1)]); c.clip();
+    for (let i = 0; i < 70; i++) {     // manchas del hormigón
+      const [sx, sy] = P(X0 + ((hash(i * 17) % 1000) / 1000) * (X1 - X0), Y0 + ((hash(i * 29) % 1000) / 1000) * (Y1 - Y0));
+      const r = k * (0.4 + (hash(i * 7) % 100) / 60);
+      const g = c.createRadialGradient(sx, sy, 0, sx, sy, r);
+      const claro = i % 2 ? "255,255,250" : "60,55,50";
+      g.addColorStop(0, `rgba(${claro},0.07)`); g.addColorStop(1, `rgba(${claro},0)`);
+      c.fillStyle = g; c.fillRect(sx - r, sy - r, 2 * r, 2 * r);
     }
-    // Luz cálida de las lámparas sobre el suelo y sombra hacia las esquinas.
-    for (const [x, y, r] of [[2.4, 1.8, 2.6], [6.2, 1.6, 2.6], [3.6, 4.4, 2.4], [8, 3.6, 2.4], [8, 5.4, 1.6]]) {
+    c.strokeStyle = "rgba(60,56,50,0.35)"; c.lineWidth = 1;           // juntas de dilatación en diagonal
+    for (let d = -8; d < 22; d += 3.2) { c.beginPath(); c.moveTo(...P(X0, d - X0 + Y0)); c.lineTo(...P(d - Y1 + X0 + (Y1 - Y0), Y1)); c.stroke(); }
+    for (let d = -10; d < 20; d += 4.1) { c.beginPath(); c.moveTo(...P(d, Y0)); c.lineTo(...P(d - 5, Y1)); c.stroke(); }
+    // Luz de las lámparas y reflejo del suelo pulido.
+    for (const [x, y, r, a] of [[2.6, 1.2, 2.4, 0.22], [6.8, 1.0, 2.4, 0.22], [3, 4.4, 2.6, 0.16], [7.6, 4, 2.6, 0.16], [-0.6, 3, 1.6, 0.18]]) {
       const [sx, sy] = P(x, y);
       c.save(); c.translate(sx, sy); c.scale(1, 0.5);
       const g = c.createRadialGradient(0, 0, 0, 0, 0, r * k * 1.3);
-      g.addColorStop(0, "rgba(255,214,150,0.28)"); g.addColorStop(1, "rgba(255,214,150,0)");
+      g.addColorStop(0, `rgba(255,225,170,${a})`); g.addColorStop(1, "rgba(255,225,170,0)");
       c.fillStyle = g; c.fillRect(-r * k * 1.4, -r * k * 1.4, r * k * 2.8, r * k * 2.8); c.restore();
     }
-    const [cx, cy] = P(W / 2, D / 2);
-    const v = c.createRadialGradient(cx, cy, k * 2, cx, cy, k * 9);
-    v.addColorStop(0, "rgba(20,12,6,0)"); v.addColorStop(1, "rgba(20,12,6,0.35)");
-    c.fillStyle = v; c.fillRect(0, 0, w, h);
     c.restore();
 
-    // Paredes del fondo: la larga (y = 0) y la de la puerta (x = 0).
-    poli(c, [P(0, 0), P(W, 0), P(W, 0, H), P(0, 0, H)], "#d8d0c2");
-    poli(c, [P(0, 0), P(0, D), P(0, D, H), P(0, 0, H)], "#bdb3a3");
-    // Luz de pared y rodapié.
-    for (const [x, z] of [[2.4, 2.35], [6.2, 2.35]]) {
-      const [sx, sy] = P(x, 0, z);
-      const g = c.createRadialGradient(sx, sy, 0, sx, sy, k * 1.6);
-      g.addColorStop(0, "rgba(255,226,180,0.45)"); g.addColorStop(1, "rgba(255,226,180,0)");
-      c.save(); poli(c, [P(0, 0), P(W, 0), P(W, 0, H), P(0, 0, H)]); c.clip();
-      c.fillStyle = g; c.fillRect(sx - k * 2, sy - k * 2, k * 4, k * 4); c.restore();
-      poli(c, [P(x - 0.12, 0, z + 0.05), P(x + 0.12, 0, z + 0.05), P(x + 0.09, 0, z - 0.06), P(x - 0.09, 0, z - 0.06)], "#efe6d2");
-    }
-    poli(c, [P(0, 0), P(W, 0), P(W, 0, 0.11), P(0, 0, 0.11)], "#8f8577");
-    poli(c, [P(0, 0), P(0, D), P(0, D, 0.11), P(0, 0, 0.11)], "#7f7568");
-    // Canto superior de las paredes.
-    poli(c, [P(0, 0, H), P(W, 0, H), P(W + 0.12, -0.12, H), P(-0.12, -0.12, H)], "#ece6db");
-    poli(c, [P(0, 0, H), P(0, D, H), P(-0.12, D, H), P(-0.12, -0.12, H)], "#e4ddd1");
-
-    // Ventanales de noche, con luces de la ciudad.
-    for (const x0 of [1.4, 4.4, 7.4]) {
-      const x1 = x0 + 1.6, z0 = 0.95, z1 = 2.25;
-      poli(c, [P(x0, 0, z0), P(x1, 0, z0), P(x1, 0, z1), P(x0, 0, z1)], "#1d2738");
-      const [ax, ay] = P(x0, 0, z0), [, by] = P(x0, 0, z1);
-      const g = c.createLinearGradient(0, by, 0, ay);
-      g.addColorStop(0, "rgba(40,58,92,0.9)"); g.addColorStop(1, "rgba(92,74,84,0.6)");
-      poli(c, [P(x0, 0, z0), P(x1, 0, z0), P(x1, 0, z1), P(x0, 0, z1)], g);
-      for (let i = 0; i < 26; i++) {
-        const hx = x0 + 0.05 + ((hash(i * 7 + x0) % 1000) / 1000) * (x1 - x0 - 0.1);
-        const hz = z0 + 0.05 + ((hash(i * 13 + x0) % 1000) / 1000) * 0.45;
-        const [sx, sy] = P(hx, 0, hz);
-        c.fillStyle = i % 3 ? "rgba(255,212,140,0.85)" : "rgba(200,220,255,0.7)"; c.fillRect(sx, sy, 2, 2);
+    // Paredes: blanco arriba, ladrillo visto abajo; en la parte derecha del fondo, ladrillo entero.
+    poli(c, [P(X0, Y0), P(X1, Y0), P(X1, Y0, H), P(X0, Y0, H)], "#e9e7e2");
+    poli(c, [P(X0, Y0), P(X0, Y1), P(X0, Y1, H), P(X0, Y0, H)], "#d6d3cc");
+    const xLad = 5.2;
+    ladrillo(c, { eje: "y", v: Y0 }, X0, xLad, 0, 1.2);
+    ladrillo(c, { eje: "y", v: Y0 }, xLad, X1, 0, H - 0.2);
+    ladrillo(c, { eje: "x", v: X0 }, 3.9, Y1, 0, 1.2);
+    // Ventanas de pavés en la parte blanca y de marco negro en la de ladrillo.
+    for (const [a, b] of [[-0.6, 0.6], [2.4, 3.3]]) {
+      poli(c, [P(a, Y0, 1.3), P(b, Y0, 1.3), P(b, Y0, 2.45), P(a, Y0, 2.45)], "#c9ccc8");
+      for (let u = a + 0.02; u < b - 0.02; u += 0.13) for (let z = 1.32; z < 2.43; z += 0.13) {
+        poli(c, [P(u, Y0, z), P(Math.min(b - 0.02, u + 0.11), Y0, z), P(Math.min(b - 0.02, u + 0.11), Y0, z + 0.11), P(u, Y0, z + 0.11)], (hash(u * 99 + z * 7) % 3) ? "#eef1ef" : "#dfe4e3");
       }
-      for (const z of [z0, z1]) { c.strokeStyle = "#f1ede6"; c.lineWidth = 3; c.beginPath(); c.moveTo(...P(x0, 0, z)); c.lineTo(...P(x1, 0, z)); c.stroke(); }
-      for (const x of [x0, (x0 + x1) / 2, x1]) { c.strokeStyle = "#f1ede6"; c.lineWidth = x === (x0 + x1) / 2 ? 2 : 3; c.beginPath(); c.moveTo(...P(x, 0, z0)); c.lineTo(...P(x, 0, z1)); c.stroke(); }
-      poli(c, [P(x0 - 0.05, 0, z0), P(x1 + 0.05, 0, z0), P(x1 + 0.05, 0.08, z0 - 0.03), P(x0 - 0.05, 0.08, z0 - 0.03)], "#f6f2eb");
     }
-
-    // Puerta en la pared de la izquierda.
-    const [py] = [sala.puerta[1]];
-    poli(c, [P(0, py - 0.62, 0), P(0, py + 0.62, 0), P(0, py + 0.62, 2.18), P(0, py - 0.62, 2.18)], "#efe9df");
-    poli(c, [P(0, py - 0.52, 0), P(0, py + 0.52, 0), P(0, py + 0.52, 2.1), P(0, py - 0.52, 2.1)], "#2a2522");
-    poli(c, [P(0, py - 0.52, 0), P(0, py - 0.1, 0), P(0, py - 0.1, 2.1), P(0, py - 0.52, 2.1)], "#6d5440");
-    poli(c, [P(0, py - 0.35, 2.32), P(0, py + 0.35, 2.32), P(0, py + 0.35, 2.5), P(0, py - 0.35, 2.5)], "#2f6b4f");
-    c.fillStyle = "#e8f3ec"; c.font = `600 ${Math.max(9, k * 0.11)}px system-ui`; c.textAlign = "center";
-    const [tx, ty] = P(0, py, 2.39); c.save(); c.translate(tx, ty); c.transform(1, 0.5, 0, 1, 0, 0); c.fillText("ENTRADA", 0, 3); c.restore();
-    // Felpudo de la entrada.
-    poli(c, [P(0.05, py - 0.6), P(0.75, py - 0.6), P(0.75, py + 0.6), P(0.05, py + 0.6)], "#3a3330");
-
-    // Cuadros (bloques de color, sin fotos).
-    for (const [y0, cols] of [[0.7, ["#c9563c", "#e8c26a", "#2f4a5f"]], [4.3, ["#33524a", "#d9cdb4", "#b5573f"]]]) {
-      poli(c, [P(0, y0, 1.25), P(0, y0 + 1.1, 1.25), P(0, y0 + 1.1, 2.05), P(0, y0, 2.05)], "#24211e");
-      poli(c, [P(0, y0 + 0.06, 1.31), P(0, y0 + 1.04, 1.31), P(0, y0 + 1.04, 1.99), P(0, y0 + 0.06, 1.99)], "#f2ede3");
-      poli(c, [P(0, y0 + 0.16, 1.42), P(0, y0 + 0.6, 1.42), P(0, y0 + 0.6, 1.88), P(0, y0 + 0.16, 1.88)], cols[0]);
-      poli(c, [P(0, y0 + 0.6, 1.42), P(0, y0 + 0.94, 1.42), P(0, y0 + 0.94, 1.65), P(0, y0 + 0.6, 1.65)], cols[1]);
-      poli(c, [P(0, y0 + 0.6, 1.65), P(0, y0 + 0.94, 1.65), P(0, y0 + 0.94, 1.88), P(0, y0 + 0.6, 1.88)], cols[2]);
+    for (const [a, b] of [[6.0, 7.3], [8.3, 9.8]]) {
+      poli(c, [P(a, Y0, 1.25), P(b, Y0, 1.25), P(b, Y0, 2.4), P(a, Y0, 2.4)], "#1f2329");
+      const [, ya] = P(a, Y0, 1.25), [, yb] = P(a, Y0, 2.4);
+      const g = c.createLinearGradient(0, yb, 0, ya); g.addColorStop(0, "#2e3f5c"); g.addColorStop(1, "#5b5466");
+      poli(c, [P(a + 0.05, Y0, 1.3), P(b - 0.05, Y0, 1.3), P(b - 0.05, Y0, 2.35), P(a + 0.05, Y0, 2.35)], g);
+      for (let i = 0; i < 14; i++) { const [sx, sy] = P(a + 0.1 + ((hash(i * 3 + a) % 100) / 100) * (b - a - 0.2), Y0, 1.35 + ((hash(i * 5 + b) % 100) / 100) * 0.4); c.fillStyle = "rgba(255,210,140,0.8)"; c.fillRect(sx, sy, 2, 2); }
+      c.strokeStyle = "#16181b"; c.lineWidth = 3; c.beginPath(); c.moveTo(...P((a + b) / 2, Y0, 1.25)); c.lineTo(...P((a + b) / 2, Y0, 2.4)); c.stroke();
     }
+    // Pared verde y tele en la pared de la izquierda; puerta de entrada.
+    poli(c, [P(X0, Y0 + 0.3, 0), P(X0, 1.4, 0), P(X0, 1.4, H - 0.15), P(X0, Y0 + 0.3, H - 0.15)], "#2f4a2a");
+    for (let i = 0; i < 900; i++) {
+      const u = Y0 + 0.3 + ((hash(i * 11) % 1000) / 1000) * (1.4 - Y0 - 0.3), z = ((hash(i * 23) % 1000) / 1000) * (H - 0.2);
+      const [sx, sy] = P(X0, u, z); c.fillStyle = ["#3f6a37", "#507d44", "#2a4426", "#6a9256"][i % 4];
+      c.beginPath(); c.arc(sx, sy, 1.4 + (i % 3), 0, 7); c.fill();
+    }
+    const py = sala.puerta[1];
+    poli(c, [P(X0, py - 0.75, 0), P(X0, py + 0.75, 0), P(X0, py + 0.75, 2.4), P(X0, py - 0.75, 2.4)], "#222428");
+    poli(c, [P(X0, py - 0.68, 0), P(X0, py + 0.68, 0), P(X0, py + 0.68, 2.32), P(X0, py - 0.68, 2.32)], "#d7dde2");
+    poli(c, [P(X0, py - 0.02, 0), P(X0, py + 0.02, 0), P(X0, py + 0.02, 2.32), P(X0, py - 0.02, 2.32)], "#222428");
+    poli(c, [P(X0, py - 0.3, 2.5), P(X0, py + 0.3, 2.5), P(X0, py + 0.3, 2.64), P(X0, py - 0.3, 2.64)], "#2f8a55");
+    poli(c, [P(X0, 4.6, 1.15), P(X0, 5.9, 1.15), P(X0, 5.9, 1.9), P(X0, 4.6, 1.9)], "#141518");
+    poli(c, [P(X0 + 0.05, py - 0.7), P(-0.1, py - 0.7), P(-0.1, py + 0.7), P(X0 + 0.05, py + 0.7)], "#4b4f55");
+    // Pilares de hormigón contra la pared del fondo.
+    for (const x of [1.6, xLad]) caja(c, x - 0.22, Y0, x + 0.22, Y0 + 0.45, 0, H, "#bdb8ae", "#a8a297", "#958f84");
+    // Conducto de chapa en espiral, cerca del techo.
+    const yc = Y0 + 0.55, zc = H - 0.25, rc = 0.2;
+    const ga = P(X0, yc, zc + rc), gb = P(X0, yc, zc - rc);
+    const g = c.createLinearGradient(ga[0], ga[1], gb[0], gb[1]); g.addColorStop(0, "#eef0f1"); g.addColorStop(0.5, "#b7bcc0"); g.addColorStop(1, "#8b9095");
+    poli(c, [P(X0, yc, zc + rc), P(X1, yc, zc + rc), P(X1, yc, zc - rc), P(X0, yc, zc - rc)], g);
+    c.strokeStyle = "rgba(90,95,100,0.5)"; c.lineWidth = 1;
+    for (let x = X0 + 0.3; x < X1; x += 0.35) { c.beginPath(); c.moveTo(...P(x, yc, zc + rc)); c.lineTo(...P(x + 0.06, yc, zc - rc)); c.stroke(); }
+
+    // Muebles del fondo, detrás de toda la gente.
+    poli(c, [P(1.9, Y0 + 0.75), P(4.7, Y0 + 0.75), P(4.7, -0.15), P(1.9, -0.15)], "#9fa7ab");       // alfombra
+    sofa(c, 2.3, Y0 + 0.5, 4.1, Y0 + 1.35, "#c9c5bd");
+    caja(c, 4.4, Y0 + 0.55, 4.8, Y0 + 0.95, 0.42, 0.46, "#3f86c9", "#2f6fae", "#2a5f94");      // silla azul
+    caja(c, 4.4, Y0 + 0.55, 4.8, Y0 + 0.6, 0.46, 0.85, "#3f86c9", "#2f6fae", "#2a5f94");
+    caja(c, 0.5, Y0 + 0.6, 0.95, Y0 + 1.05, 0.4, 0.5, "#26282b", "#1b1c1e", "#141516");      // silla de oficina
+    caja(c, 0.5, Y0 + 0.6, 0.95, Y0 + 0.68, 0.5, 1.1, "#26282b", "#1b1c1e", "#141516");
+    mariposa(c, 6.3, Y0 + 0.9, "#7a4a2b");
+    mariposa(c, 7.1, Y0 + 0.9, "#e7e2d8");
+    sofa(c, 7.8, Y0 + 0.5, 9.9, Y0 + 1.3, "#2c3a5a");
+    caja(c, 8.3, -0.75, 9.3, -0.2, 0, 0.34, "#e8e1d4", "#d9cfbe", "#c9bea9");                // mesa de palés
+    for (let x = 8.38; x < 9.3; x += 0.18) { c.strokeStyle = "#b9ad97"; c.beginPath(); c.moveTo(...P(x, -0.2, 0.06)); c.lineTo(...P(x, -0.2, 0.28)); c.stroke(); }
+    sofa(c, X0 + 0.1, 4.5, X0 + 0.95, 6.0, "#5a3524", "#2a1d16");                             // chester marrón
+    caja(c, X0 + 0.2, 0.0, X0 + 0.75, 0.55, 0.42, 0.5, "#c9a43a", "#b39030", "#9e7f2a");      // butaca mostaza
+    caja(c, X0 + 0.2, 0.0, X0 + 0.3, 0.55, 0.5, 0.9, "#c9a43a", "#b39030", "#9e7f2a");
+    // Lámparas sobre los sofás.
+    for (const x of [3.2, 6.7, 8.9]) lampara(c, x, Y0 + 1.0, 2.1);
+    lampara(c, -0.6, 3.0, 2.2);
+
+    // La zona que ve la cámara, marcada en el suelo.
+    c.setLineDash([10, 8]); c.strokeStyle = "rgba(242,177,52,0.55)"; c.lineWidth = 1.5;
+    poli(c, [P(0, 0), P(W, 0), P(W, D), P(0, D)], null, "rgba(242,177,52,0.55)", 1.5);
+    c.setLineDash([]);
+    const [tx, ty] = P(0.15, D - 0.1);
+    c.save(); c.translate(tx, ty); c.transform(1, -0.5, 1, 0.5, 0, 0);
+    c.font = `600 ${Math.max(9, k * 0.16)}px ui-monospace, Menlo, monospace`; c.fillStyle = "rgba(242,177,52,0.75)";
+    c.rotate(0); c.fillText("ZONA CON CÁMARA", 0, -4); c.restore();
   }
 
-  // Muebles que tapan o se dejan tapar: van ordenados con las personas.
+  // Lo que puede tapar a alguien o quedar tapado: la mesa de la comida, sillas y plantas de delante.
   function muebles(sala) {
-    const [bx0, bx1, by] = sala.barra, y0 = by + 0.25, y1 = by + 0.65, hb = 1.08;
+    const [bx0, bx1, by] = sala.barra, y0 = by + 0.25, y1 = by + 0.75, hb = 0.95;
     const out = [];
-    const tramos = Math.ceil((bx1 - bx0) / 0.5);
+    const tramos = Math.ceil((bx1 - bx0) / 0.6);
     for (let i = 0; i < tramos; i++) {
       const a = bx0 + (i * (bx1 - bx0)) / tramos, b = bx0 + ((i + 1) * (bx1 - bx0)) / tramos, ultimo = i === tramos - 1, primero = i === 0;
       out.push({ prof: (a + b) / 2 + y1 + 0.3, pintar: (c) => {
-        if (primero) poli(c, [P(a, y0, 0), P(a, y1, 0), P(a, y1, hb), P(a, y0, hb)], "#3b2b21");
-        poli(c, [P(a, y1, 0), P(b, y1, 0), P(b, y1, hb), P(a, y1, hb)], "#4c3628");
-        poli(c, [P(a, y1, 0.08), P(b, y1, 0.08), P(b, y1, 0), P(a, y1, 0)], "#2a1f19");
-        if (ultimo) poli(c, [P(b, y0, 0), P(b, y1, 0), P(b, y1, hb), P(b, y0, hb)], "#3b2b21");
-        poli(c, [P(a, y0 - 0.04, hb), P(b + (ultimo ? 0.04 : 0), y0 - 0.04, hb), P(b + (ultimo ? 0.04 : 0), y1 + 0.04, hb), P(a, y1 + 0.04, hb)], "#cfc6b8");
-        poli(c, [P(a, y1 + 0.04, hb), P(b + (ultimo ? 0.04 : 0), y1 + 0.04, hb), P(b + (ultimo ? 0.04 : 0), y1 + 0.04, hb - 0.05), P(a, y1 + 0.04, hb - 0.05)], "#a59c8f");
-        // Botellas y copas encima.
-        for (let j = 0; j < 3; j++) {
-          const x = a + 0.1 + j * 0.15, y = y0 + 0.12 + (hash(i * 5 + j) % 3) * 0.08, alta = hash(i + j * 9) % 2;
-          const [sx, sy] = P(x, y, hb);
-          c.fillStyle = ["#2f5a3a", "#6b2b2b", "#d6c9a3", "#3b4f6b"][hash(i * 3 + j) % 4];
-          if (alta) { c.fillRect(sx - 2.5, sy - k * 0.3, 5, k * 0.3); c.fillRect(sx - 1, sy - k * 0.38, 2, k * 0.09); }
-          else { c.fillStyle = "rgba(235,240,245,0.75)"; c.fillRect(sx - 2, sy - k * 0.12, 4, k * 0.09); c.fillRect(sx - 0.5, sy - k * 0.04, 1, k * 0.04); }
+        for (const [px, py] of [[a + 0.05, y1 - 0.05], [b - 0.05, y1 - 0.05]]) if ((primero && px < a + 0.1) || (ultimo && px > b - 0.1)) { c.strokeStyle = "#c8a77d"; c.lineWidth = 3; c.beginPath(); c.moveTo(...P(px, py, 0)); c.lineTo(...P(px, py, hb)); c.stroke(); }
+        caja(c, a, y0, b, y1, hb - 0.05, hb, "#d8b68a", "#c29d70", "#b08b60");
+        // Paelleras encima.
+        if (i % 2 === 0) {
+          const [sx, sy] = P((a + b) / 2, (y0 + y1) / 2, hb);
+          c.fillStyle = "#2a2a2c"; c.beginPath(); c.ellipse(sx, sy, k * 0.36, k * 0.18, 0, 0, 7); c.fill();
+          c.fillStyle = i % 4 ? "#2b2622" : "#c8763b"; c.beginPath(); c.ellipse(sx, sy, k * 0.3, k * 0.15, 0, 0, 7); c.fill();
+          c.fillStyle = "#b8322a"; c.fillRect(sx - k * 0.42, sy - 2, k * 0.06, 4); c.fillRect(sx + k * 0.36, sy - 2, k * 0.06, 4);
         }
       } });
+      if (i % 2 === 1) {      // sillas amarillas por delante de la mesa
+        const x = (a + b) / 2, y = y1 + 0.3;
+        out.push({ prof: x + y, pintar: (c) => {
+          caja(c, x - 0.2, y - 0.2, x + 0.2, y + 0.2, 0.42, 0.46, "#f2c230", "#d9a81f", "#c4961b");
+          caja(c, x - 0.2, y + 0.14, x + 0.2, y + 0.2, 0.46, 0.85, "#f2c230", "#d9a81f", "#c4961b");
+          c.strokeStyle = "#d9a81f"; c.lineWidth = 2;
+          for (const [px, py] of [[x - 0.17, y + 0.17], [x + 0.17, y + 0.17], [x + 0.17, y - 0.17]]) { c.beginPath(); c.moveTo(...P(px, py, 0)); c.lineTo(...P(px, py, 0.42)); c.stroke(); }
+        } });
+      }
     }
-    for (const [x, y, t] of [[0.4, 0.45, 1], [9.55, 0.4, 1.15], [9.7, 5.7, 0.9], [0.4, 5.6, 0.95]]) {
-      out.push({ prof: x + y, pintar: (c) => planta(c, x, y, t) });
-    }
+    const W = sala.ancho, D = sala.alto;
+    for (const [x, y, t] of [[W + 0.3, -0.6, 1.1], [W + 0.3, D + 0.5, 0.9], [-1.1, D + 0.6, 1.0]]) out.push({ prof: x + y, pintar: (c) => planta(c, x, y, t) });
     return out;
   }
 
