@@ -25,6 +25,26 @@ const ESCENA = (() => {
   const MAT = { blanco: [228, 224, 216, 1], zocalo: [214, 208, 198, 1], azulejo: [206, 216, 212, 1], ladrillo: [170, 96, 70, 1], verde: [70, 132, 66, 1], cristal: [170, 205, 220, 0.4] };
   const OSC = { blanco: [150, 180, 200, 0.045], zocalo: [150, 180, 200, 0.045], azulejo: [170, 195, 205, 0.06], ladrillo: [205, 125, 95, 0.07], verde: [95, 175, 85, 0.15], cristal: [140, 200, 220, 0.05] };
   const SUELO = { hormigon: [[20, 23, 26, 1], [124, 120, 112, 1]], damero: [[27, 31, 35, 1], [214, 209, 198, 1]], patio: [[16, 18, 20, 1], [96, 104, 92, 1]] };
+  // La hora de la noche, de 0 (19:00, atardecer) a 1 (20:00, noche cerrada), en pasos pequeños para que la
+  // casa no se repinte en cada fotograma. AMB oscurece la casa a medida que cae la noche.
+  let NOCHE = 0.5, AMB = 1;
+  const mezclar = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+  const luzCasa = (c) => [c[0] * AMB, c[1] * AMB, c[2] * AMB * (0.94 + 0.06 * AMB), c[3]];
+
+  // Cámara de cine (tecla A): un balanceo lento alrededor de la vista, que se suma a la cámara sin tocarla.
+  const ORB = { on: false, k: 0, fase: 0, ult: 0, az: 0, el: 0 };
+  function cine(on) { ORB.on = on ?? !ORB.on; return ORB.on; }
+  function avanzarCine() {
+    const ahora = reloj(), dt = Math.min(0.1, Math.max(0, (ahora - (ORB.ult || ahora)) / 1000)); ORB.ult = ahora;
+    const k0 = ORB.k;
+    ORB.k = entre(ORB.k + (ORB.on ? dt : -dt) / 2.5, 0, 1);
+    const e = ORB.k * ORB.k * (3 - 2 * ORB.k), tope = 1 - suave(50 * GR, 80 * GR, cam.el);   // en la vista en plano no se mueve
+    if (e > 0) ORB.fase += dt * ((2 * Math.PI) / 46) * e;
+    ORB.az = 0.68 * Math.sin(ORB.fase) * e * tope;
+    ORB.el = (0.09 * Math.sin(ORB.fase * 0.73) - 0.03 * (1 - Math.cos(ORB.fase * 1.3))) * e * tope;
+    return e > 0 || k0 !== ORB.k;
+  }
+
   function cambiarEstilo(k) {
     realDe = real; realA = k ?? (realA ? 0 : 1); realT0 = reloj();
     return realA;
@@ -67,7 +87,7 @@ const ESCENA = (() => {
   }
 
   function moverCamara(w, h) {
-    const seMueve = !!hacia;
+    const seMueve = avanzarCine() || !!hacia;
     if (hacia) {
       // Arranca y frena sin aceleraciones bruscas (curva de quinto grado: velocidad y aceleración nulas en los extremos).
       const t = Math.min(1, (reloj() - t0) / dur), e = t * t * t * (t * (t * 6 - 15) + 10);
@@ -75,7 +95,8 @@ const ESCENA = (() => {
       cam.enc = desde.enc.map((v, i) => v + (hacia.enc[i] - v) * e);
       if (t >= 1) hacia = null;
     }
-    const ca = Math.cos(cam.az), sa = Math.sin(cam.az), ce = Math.cos(cam.el), se = Math.sin(cam.el);
+    const AZ = cam.az + ORB.az, EL = cam.el + ORB.el;
+    const ca = Math.cos(AZ), sa = Math.sin(AZ), ce = Math.cos(EL), se = Math.sin(EL);
     rx = sa; ry = -ca; ux = ca * se; uy = sa * se; uz = ce; fx = ca * ce; fy = sa * ce; fz = -se;
     tx = (cam.enc[0] + cam.enc[2]) / 2; ty = (cam.enc[1] + cam.enc[3]) / 2;
 
@@ -110,6 +131,9 @@ const ESCENA = (() => {
   function montar(casa) {
     const b = { rejilla: [], mueble: [], tenue: [], pilar: [], techo: [], comida: [], alfombra: [], muebleC: [], comidaC: [] }, tapas = [], cajas = [];
     let color = [190, 160, 120];                               // el color de lo que se está montando, para la vista real
+    const solido = (x0, y0, x1, y1, z0, z1, col = color) => cajas.push({ x0, y0, x1, y1, z0, z1, color: col });
+    const cilindro = (x, y, r, z0, z1, col = color) => cajas.push({ cil: true, x, y, r, x0: x - r, y0: y - r, x1: x + r, y1: y + r, z0, z1, color: col });
+    const claro = (c, f) => c.map((v) => Math.min(255, v * f));
     const lin = (v, x0, y0, z0, x1, y1, z1) => v.push(x0, y0, z0, x1, y1, z1);
     const rect = (v, x0, y0, x1, y1, z) => { lin(v, x0, y0, z, x1, y0, z); lin(v, x1, y0, z, x1, y1, z); lin(v, x1, y1, z, x0, y1, z); lin(v, x0, y1, z, x0, y0, z); };
     const caja = (v0, x0, y0, x1, y1, z0, z1, tapa) => {
@@ -161,8 +185,22 @@ const ESCENA = (() => {
 
     // Muebles, en alambre.
     const respaldo = (r, mira, g = 0.22) => ({ N: [r[0], r[1], r[2], r[1] + g], S: [r[0], r[3] - g, r[2], r[3]], E: [r[0], r[1], r[0] + g, r[3]], O: [r[2] - g, r[1], r[2], r[3]] }[mira]);
-    const sofa = (r, mira) => { caja(b.mueble, ...r, 0.13, 0.44, true); caja(b.mueble, ...respaldo(r, mira), 0.44, 0.84); };
-    const sillaDe = (x, y) => rect(b.tenue, x - 0.2, y - 0.2, x + 0.2, y + 0.2, 0.45);
+    const sofa = (r, mira) => {
+      caja(b.mueble, ...r, 0.13, 0.44, true); caja(b.mueble, ...respaldo(r, mira), 0.44, 0.84);
+      // Cojines sobre el asiento, separados por una raya.
+      const g = 0.22, a = { N: [r[0], r[1] + g, r[2], r[3]], S: [r[0], r[1], r[2], r[3] - g], E: [r[0] + g, r[1], r[2], r[3]], O: [r[0], r[1], r[2] - g, r[3]] }[mira] || r;
+      const enX = a[2] - a[0] >= a[3] - a[1], largo = enX ? a[2] - a[0] : a[3] - a[1], n = Math.max(1, Math.round(largo / 0.62)), col = claro(color, 1.22);
+      for (let i = 0; i < n; i++) {
+        const u0 = (enX ? a[0] : a[1]) + (largo * i) / n + 0.025, u1 = (enX ? a[0] : a[1]) + (largo * (i + 1)) / n - 0.025;
+        enX ? solido(u0, a[1] + 0.03, u1, a[3] - 0.03, 0.44, 0.52, col) : solido(a[0] + 0.03, u0, a[2] - 0.03, u1, 0.44, 0.52, col);
+      }
+    };
+    const SILLA = [62, 66, 74];
+    const sillaDe = (x, y, dx, dy) => {
+      rect(b.tenue, x - 0.2, y - 0.2, x + 0.2, y + 0.2, 0.45);
+      solido(x - 0.2, y - 0.2, x + 0.2, y + 0.2, 0.42, 0.46, SILLA);           // asiento y respaldo, del lado de fuera
+      solido(dx > 0 ? x + 0.16 : dx < 0 ? x - 0.2 : x - 0.2, dy > 0 ? y + 0.16 : dy < 0 ? y - 0.2 : y - 0.2, dx > 0 ? x + 0.2 : dx < 0 ? x - 0.16 : x + 0.2, dy > 0 ? y + 0.2 : dy < 0 ? y - 0.16 : y + 0.2, 0.46, 0.84, SILLA);
+    };
     const COLORES = { sofa: [74, 84, 100], sillon: [150, 104, 66], mesa_pales: [178, 140, 92], mesa_comida: [214, 196, 168], banco: [196, 168, 128], mesa: [184, 150, 108], cabina: [64, 70, 76], encimera: [226, 223, 216], nevera: [204, 208, 210] };
     for (const m of casa.muebles) {
       color = COLORES[m.t] || [190, 160, 120];
@@ -170,16 +208,20 @@ const ESCENA = (() => {
       if (m.t === "alfombra") { rect(b.alfombra, ...r, 0.005); tapas.push([r[0], r[1], 0, r[2], r[1], 0, r[2], r[3], 0, r[0], r[3], 0]); }
       else if (m.t === "sofa") sofa(r, m.mira);
       else if (m.t === "sillon") sofa([m.x - 0.38, m.y - 0.38, m.x + 0.38, m.y + 0.38], m.mira);
-      else if (m.t === "silla") { caja(b.mueble, m.x - 0.21, m.y - 0.21, m.x + 0.21, m.y + 0.21, 0.42, 0.47); patas(b.mueble, m.x - 0.21, m.y - 0.21, m.x + 0.21, m.y + 0.21, 0.42, 0.03); caja(b.mueble, ...respaldo([m.x - 0.21, m.y - 0.21, m.x + 0.21, m.y + 0.21], m.mira, 0.04), 0.47, 0.86); }
-      else if (m.t === "mariposa") { aro(b.mueble, m.x, m.y, 0.42, 0.28, 10); for (const [dx, dy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) lin(b.mueble, m.x + dx * 0.25, m.y + dy * 0.25, 0, m.x - dx * 0.12, m.y - dy * 0.12, 0.85); }
+      else if (m.t === "silla") { caja(b.mueble, m.x - 0.21, m.y - 0.21, m.x + 0.21, m.y + 0.21, 0.42, 0.47); patas(b.mueble, m.x - 0.21, m.y - 0.21, m.x + 0.21, m.y + 0.21, 0.42, 0.03); caja(b.mueble, ...respaldo([m.x - 0.21, m.y - 0.21, m.x + 0.21, m.y + 0.21], m.mira, 0.04), 0.47, 0.86);
+        solido(m.x - 0.21, m.y - 0.21, m.x + 0.21, m.y + 0.21, 0.42, 0.47, [120, 88, 60]); solido(...respaldo([m.x - 0.21, m.y - 0.21, m.x + 0.21, m.y + 0.21], m.mira, 0.04), 0.47, 0.86, [120, 88, 60]); }
+      else if (m.t === "mariposa") { aro(b.mueble, m.x, m.y, 0.42, 0.28, 10); for (const [dx, dy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) lin(b.mueble, m.x + dx * 0.25, m.y + dy * 0.25, 0, m.x - dx * 0.12, m.y - dy * 0.12, 0.85); cilindro(m.x, m.y, 0.3, 0.36, 0.44, [124, 74, 44]); }
       else if (m.t === "perchero") { aro(b.mueble, m.x, m.y, 0, 0.17, 10); lin(b.mueble, m.x, m.y, 0, m.x, m.y, 1.78); for (const [d, z] of [[0.14, 1.25], [-0.14, 1.4], [0.12, 1.55]]) lin(b.mueble, m.x, m.y, z, m.x + d, m.y - d, z + 0.18); }
-      else if (m.t === "puf") { aro(b.mueble, m.x, m.y, 0, 0.42); aro(b.mueble, m.x, m.y, 0.3, 0.34); }
-      else if (m.t === "mesa_redonda") { const ra = m.radio || 0.45; aro(b.mueble, m.x, m.y, 0.72, ra); for (const a of [0.5, 2.6, 4.7]) lin(b.mueble, m.x, m.y, 0.7, m.x + Math.cos(a) * ra * 0.75, m.y + Math.sin(a) * ra * 0.75, 0); }
+      else if (m.t === "puf") { aro(b.mueble, m.x, m.y, 0, 0.42); aro(b.mueble, m.x, m.y, 0.3, 0.34); cilindro(m.x, m.y, 0.4, 0, 0.36, [158, 98, 70]); }
+      else if (m.t === "mesa_redonda") { const ra = m.radio || 0.45; aro(b.mueble, m.x, m.y, 0.72, ra); for (const a of [0.5, 2.6, 4.7]) lin(b.mueble, m.x, m.y, 0.7, m.x + Math.cos(a) * ra * 0.75, m.y + Math.sin(a) * ra * 0.75, 0); cilindro(m.x, m.y, ra, 0.69, 0.73, [184, 150, 108]); }
       else if (m.t === "mesa_pales") caja(b.mueble, ...r, 0.07, 0.36, true);
       else if (m.t === "mesa_comida") {                        // la mesa de las paellas, donde el simulador pone la barra
         caja(b.comida, ...r, 0.87, 0.92, true); patas(b.comida, ...r, 0.87);
         const largo = alX ? r[2] - r[0] : r[3] - r[1], n = Math.ceil(largo / 0.7), ra = Math.min(0.23, (alX ? r[3] - r[1] : r[2] - r[0]) * 0.46);
-        for (let i = 0; i < n; i += 2) { const t = (i + 0.5) / n; aro(b.comida, alX ? r[0] + largo * t : (r[0] + r[2]) / 2, alX ? (r[1] + r[3]) / 2 : r[1] + largo * t, 0.93, ra, 12); }
+        for (let i = 0; i < n; i += 2) { const t = (i + 0.5) / n; const px = alX ? r[0] + largo * t : (r[0] + r[2]) / 2, py = alX ? (r[1] + r[3]) / 2 : r[1] + largo * t;
+          aro(b.comida, px, py, 0.93, ra, 12);
+          cilindro(px, py, ra, 0.92, 0.96, [64, 64, 68]); cilindro(px, py, ra * 0.84, 0.96, 0.975, [226, 168, 66]);    // paellera y arroz
+        }
       } else if (m.t === "banco" || m.t === "mesa") {
         const alto = m.t === "banco" ? 0.75 : m.alto, sep = m.t === "banco" ? 0.32 : 0.25;
         caja(b.mueble, ...r, alto - 0.04, alto, true); patas(b.mueble, ...r, alto - 0.04);
@@ -188,8 +230,9 @@ const ESCENA = (() => {
           const p = (alX ? r[0] : r[1]) + (largo * (j + 0.5)) / n, cx = (r[0] + r[2]) / 2, cy = (r[1] + r[3]) / 2;
           if (m.t === "banco") {                               // pantallas en el centro y sillas a los dos lados
             alX ? caja(b.tenue, p - 0.27, cy - 0.02, p + 0.27, cy + 0.02, 0.86, 1.2) : caja(b.tenue, cx - 0.02, p - 0.27, cx + 0.02, p + 0.27, 0.86, 1.2);
-            for (const lado of [0, 1]) if (azar(r.join() + j + lado) < 0.8) alX ? sillaDe(p, lado ? r[3] + sep : r[1] - sep) : sillaDe(lado ? r[2] + sep : r[0] - sep, p);
-          } else if (m.sillas) for (const lado of [0, 1]) alX ? sillaDe(p, lado ? r[3] + sep : r[1] - sep) : sillaDe(lado ? r[2] + sep : r[0] - sep, p);
+            alX ? solido(p - 0.27, cy - 0.025, p + 0.27, cy + 0.025, 0.86, 1.2, [28, 32, 38]) : solido(cx - 0.025, p - 0.27, cx + 0.025, p + 0.27, 0.86, 1.2, [28, 32, 38]);
+            for (const lado of [0, 1]) if (azar(r.join() + j + lado) < 0.8) alX ? sillaDe(p, lado ? r[3] + sep : r[1] - sep, 0, lado ? 1 : -1) : sillaDe(lado ? r[2] + sep : r[0] - sep, p, lado ? 1 : -1, 0);
+          } else if (m.sillas) for (const lado of [0, 1]) alX ? sillaDe(p, lado ? r[3] + sep : r[1] - sep, 0, lado ? 1 : -1) : sillaDe(lado ? r[2] + sep : r[0] - sep, p, lado ? 1 : -1, 0);
           else if (m.taburetes) aro(b.tenue, r[0] - 0.3, p, 0.7, 0.16, 8);
         }
       } else if (m.t === "cabina") caja(b.mueble, ...r, 0, 2.2, true);
@@ -230,7 +273,7 @@ const ESCENA = (() => {
   function marco(c, m, s0, s1, z0, z1) { raya(c, m, s0, z0, s1, z0); raya(c, m, s1, z0, s1, z1); raya(c, m, s1, z1, s0, z1); raya(c, m, s0, z1, s0, z0); }
 
   function suelos(c) {
-    for (const s of G.casa.suelos) { camino(c, s.pol); const [o, r] = SUELO[s.tipo] || SUELO.hormigon; c.fillStyle = mz(o, r); c.fill(); }
+    for (const s of G.casa.suelos) { camino(c, s.pol); const [o, r] = SUELO[s.tipo] || SUELO.hormigon; c.fillStyle = mz(o, luzCasa(r)); c.fill(); }
     if (real > 0.01) {
       // El damero de baldosas y la luz que dejan las lámparas en el suelo.
       const d = G.casa.suelos.find((s) => s.tipo === "damero");
@@ -243,11 +286,20 @@ const ESCENA = (() => {
         c.restore();
       }
       c.save(); camino(c, G.hormigon); c.clip();
-      for (const [x, y] of G.casa.lamparas) for (const [ra, al] of [[2.6, 0.05], [1.8, 0.06], [1.1, 0.07]]) {
+      const fuerza = 0.5 + 1.3 * NOCHE;
+      for (const [x, y] of G.casa.lamparas) for (const [ra, al0] of [[2.8, 0.045], [1.9, 0.055], [1.15, 0.065], [0.6, 0.06]]) {
+        const al = al0 * fuerza;
         c.beginPath(); for (let i = 0; i < 20; i++) { const a = (i / 20) * 6.2832; pr(x + Math.cos(a) * ra, y + Math.sin(a) * ra, 0); i ? c.lineTo(X, Y) : c.moveTo(X, Y); }
         c.closePath(); c.fillStyle = `rgba(255,226,170,${(al * real).toFixed(3)})`; c.fill();
       }
       c.restore();
+      // Donde la pared se junta con el suelo llega menos luz: dos franjas oscuras a cada lado.
+      for (const m of G.muros) for (const [d, al] of [[0.34, 0.09], [0.14, 0.11]]) for (const lado of [1, -1]) {
+        const nx = m.n[0] * d * lado, ny = m.n[1] * d * lado;
+        c.beginPath(); pr(m.de[0], m.de[1], 0.003); c.moveTo(X, Y); pr(m.a[0], m.a[1], 0.003); c.lineTo(X, Y);
+        pr(m.a[0] + nx, m.a[1] + ny, 0.003); c.lineTo(X, Y); pr(m.de[0] + nx, m.de[1] + ny, 0.003); c.lineTo(X, Y); c.closePath();
+        c.fillStyle = `rgba(0,0,0,${(al * real).toFixed(3)})`; c.fill();
+      }
     }
     trazos(c, G.rejilla, mz([...LIN, 0.075], [40, 36, 32, 0.13]), 1);
     const alf = [[150, 74, 58], [92, 104, 122]];
@@ -264,7 +316,8 @@ const ESCENA = (() => {
     const lista = real > 0.01 ? G.muros.slice().sort((p, q) => ((q.de[0] + q.a[0]) * fx + (q.de[1] + q.a[1]) * fy) - ((p.de[0] + p.a[0]) * fx + (p.de[1] + p.a[1]) * fy)) : G.muros;
     for (const m of lista) {
       const luz = 0.8 + 0.2 * Math.abs(m.n[0] * 0.55 - m.n[1] * 0.83), mat = MAT[m.mat] || MAT.blanco;
-      cuadro(c, m, 0, m.L, 0, m.hA); c.fillStyle = mz(OSC[m.mat] || OSC.blanco, [mat[0] * luz, mat[1] * luz, mat[2] * luz, mat[3]]); c.fill();
+      cuadro(c, m, 0, m.L, 0, m.hA); c.fillStyle = mz(OSC[m.mat] || OSC.blanco, luzCasa([mat[0] * luz, mat[1] * luz, mat[2] * luz, mat[3]])); c.fill();
+      if (real > 0.01 && m.hA > 0.15) textura(c, m, luz);
       if (real > 0.01 && m.hA > 0.15) { cuadro(c, m, 0, m.L, 0, Math.min(0.1, m.hA)); c.fillStyle = `rgba(70,64,58,${(0.6 * real).toFixed(3)})`; c.fill(); }   // rodapié
     }
     // Arriba y a los lados, tenue; a ras de suelo, la línea de luz que dibuja la sala.
@@ -290,13 +343,14 @@ const ESCENA = (() => {
       if (z1 < z0 + 0.08) continue;
       c.lineWidth = 1;
       if (a.t === "paves") {
-        cuadro(c, m, s0, s1, z0, z1); c.fillStyle = mz([190, 226, 242, 0.1], [206, 228, 234, 0.95]); c.fill();
+        cuadro(c, m, s0, s1, z0, z1); c.fillStyle = mz([190, 226, 242, 0.1], [...mezclar([252, 214, 168], [64, 86, 116], NOCHE), 0.95]); c.fill();
         c.strokeStyle = mz([190, 226, 242, 0.2], [236, 244, 246, 0.9]);
         for (let i = 1; i < a.cols; i++) raya(c, m, s0 + ((s1 - s0) * i) / a.cols, z0, s0 + ((s1 - s0) * i) / a.cols, z1);
         for (let j = 1; j < a.filas; j++) { const z = z0 + ((a.z[1] - z0) * j) / a.filas; if (z < z1) raya(c, m, s0, z, s1, z); }
         c.strokeStyle = mz([190, 226, 242, 0.55], [150, 160, 162, 0.9]); marco(c, m, s0, s1, z0, z1);
       } else if (a.t === "ventana") {
-        cuadro(c, m, s0, s1, z0, z1); c.fillStyle = mz([120, 160, 205, 0.07], [132, 168, 190, 0.95]); c.fill();
+        cuadro(c, m, s0, s1, z0, z1); c.fillStyle = mz([120, 160, 205, 0.07], [...mezclar([244, 178, 112], [30, 46, 78], NOCHE), 0.95]); c.fill();
+        if (real > 0.01) { cuadro(c, m, s0, s1, z0, z0 + (z1 - z0) * 0.45); c.fillStyle = `rgba(${mezclar([255, 226, 160], [70, 96, 140], NOCHE).map(Math.round)},${(0.35 * real).toFixed(3)})`; c.fill(); }   // el cielo, más claro abajo
         c.strokeStyle = mz([...LIN, 0.45], [48, 52, 56, 0.95]); c.lineWidth = 1 + real; marco(c, m, s0, s1, z0, z1); raya(c, m, (s0 + s1) / 2, z0, (s0 + s1) / 2, z1);
       } else if (a.t === "tele") {
         cuadro(c, m, s0, s1, z0, z1); c.fillStyle = mz([228, 240, 245, 0.14], [22, 26, 30, 1]); c.fill();
@@ -314,6 +368,29 @@ const ESCENA = (() => {
             c.fillStyle = `rgba(80,205,178,${al})`; c.fill();
           }
         }
+      }
+    }
+  }
+
+  // Textura de las paredes en la vista real: hojas en la pared verde (es un jardín vertical) y juntas en el ladrillo.
+  function textura(c, m, luz) {
+    if (m.mat === "verde") {
+      let h = 12345;
+      const azar = () => ((h = (Math.imul(h, 1103515245) + 12345) >>> 0) / 4294967296);
+      const n = Math.round(m.L * Math.min(m.hA, 3) * 26), tonos = [[46, 98, 44], [72, 140, 60], [98, 160, 70], [38, 80, 40]];
+      c.globalAlpha = real;
+      for (let i = 0; i < n; i++) {
+        const sv = azar() * m.L, z = azar() * Math.min(m.hA, 3.4), t = 0.07 + azar() * 0.08, col = tonos[(azar() * 4) | 0];
+        if (z + t > m.hA) continue;
+        c.beginPath(); enMuro(m, sv, z + t); c.moveTo(X, Y); enMuro(m, sv + t * 0.8, z); c.lineTo(X, Y); enMuro(m, sv, z - t); c.lineTo(X, Y); enMuro(m, sv - t * 0.8, z); c.lineTo(X, Y); c.closePath();
+        c.fillStyle = tono(luzCasa(col), luz, 1); c.fill();
+      }
+      c.globalAlpha = 1;
+    } else if (m.mat === "ladrillo") {
+      c.strokeStyle = `rgba(232,200,180,${(0.28 * real).toFixed(3)})`; c.lineWidth = 1;
+      for (let z = 0.075, f = 0; z < m.hA; z += 0.075, f++) {
+        raya(c, m, 0, z, m.L, z);
+        if (Q * 0.075 > 5) for (let sv = (f % 2) * 0.12; sv < m.L; sv += 0.24) raya(c, m, sv, z - 0.075, sv, z);
       }
     }
   }
@@ -349,7 +426,29 @@ const ESCENA = (() => {
     trazos(c, G.tenue, mz([...LIN, 0.17], [60, 54, 48, 0.55]), 1);
     trazos(c, G.mueble, mz([...LIN, 0.42], [58, 50, 44, 0.8]), 1 + 0.4 * real);
     trazos(c, G.comida, mz([226, 180, 110, 0.6], [120, 90, 60, 0.8]), 1.1);
+    if (real > 0.01) lamparas(c);
     if (plano < 0.98 && osc > 0.01) trazos(c, G.techo, `rgba(${LINEA},${(0.16 * (1 - plano) * osc).toFixed(3)})`, 1);
+  }
+
+  function disco(c, x, y, z, r) { c.beginPath(); for (let i = 0; i < 18; i++) { const a = (i / 18) * 6.2832; pr(x + Math.cos(a) * r, y + Math.sin(a) * r, z); i ? c.lineTo(X, Y) : c.moveTo(X, Y); } c.closePath(); }
+  function casco(p) {                                          // envolvente convexa (cadena monótona)
+    p.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const giro = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), lo = [], hi = [];
+    for (const q of p) { while (lo.length > 1 && giro(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+    for (let i = p.length - 1; i >= 0; i--) { const q = p[i]; while (hi.length > 1 && giro(hi[hi.length - 2], hi[hi.length - 1], q) <= 0) hi.pop(); hi.push(q); }
+    return lo.slice(0, -1).concat(hi.slice(0, -1));
+  }
+  // Las lámparas del techo: pantalla, cable y, a medida que cae la noche, su luz.
+  function lamparas(c) {
+    const techo = G.casa.techo;
+    c.globalAlpha = real;
+    for (const [x, y] of G.casa.lamparas) {
+      if (plano < 0.98) { c.strokeStyle = "rgba(40,38,36,0.7)"; c.lineWidth = 1; pr(x, y, techo); const a = X, b = Y; pr(x, y, 2.55); linea(c, a, b, X, Y); }
+      for (const [r, al] of [[0.75, 0.07], [0.48, 0.12], [0.3, 0.22]]) { disco(c, x, y, 2.42, r); c.fillStyle = `rgba(255,214,150,${(al * (0.25 + 0.75 * NOCHE)).toFixed(3)})`; c.fill(); }
+      disco(c, x, y, 2.47, 0.22); c.fillStyle = "rgba(34,34,36,0.95)"; c.fill();
+      disco(c, x, y, 2.43, 0.15); c.fillStyle = `rgba(255,236,196,${(0.5 + 0.5 * NOCHE).toFixed(3)})`; c.fill();
+    }
+    c.globalAlpha = 1;
   }
 
   // Los muebles de la vista real: cajas macizas, de la más lejana a la más cercana, con su sombra en el
@@ -358,9 +457,25 @@ const ESCENA = (() => {
     const cara = (pts, color) => { c.beginPath(); for (let i = 0; i < pts.length; i += 3) { pr(pts[i], pts[i + 1], pts[i + 2]); i ? c.lineTo(X, Y) : c.moveTo(X, Y); } c.closePath(); c.fillStyle = color; c.fill(); };
     const lejos = (k) => (k.x0 + k.x1) * fx + (k.y0 + k.y1) * fy;
     c.globalAlpha = real;
-    for (const k of G.cajas) { const d = 0.09; cara([k.x0 - d, k.y0 - d, 0.004, k.x1 + d, k.y0 - d, 0.004, k.x1 + d, k.y1 + d, 0.004, k.x0 - d, k.y1 + d, 0.004], "rgba(0,0,0,0.22)"); }
+    // Sombras: la luz entra en diagonal, así que cada mueble echa una sombra más larga cuanto más alto es.
+    const SX = 0.32, SY = 0.22, som = 0.16 + 0.08 * (1 - NOCHE);
+    for (const k of G.cajas) {
+      const a = Math.min(k.z0, 3.2), b = Math.min(k.z1, 3.2);
+      for (const [d, al] of [[0.1, 0.45], [0, 1]]) {
+        if (k.cil) { disco(c, k.x + SX * (a + b) / 2, k.y + SY * (a + b) / 2, 0.004, k.r + d + 0.05 * (b - a)); c.fillStyle = `rgba(0,0,0,${(som * al).toFixed(3)})`; c.fill(); continue; }
+        const pts = [];
+        for (const z of [a, b]) for (const [x, y] of [[k.x0 - d, k.y0 - d], [k.x1 + d, k.y0 - d], [k.x1 + d, k.y1 + d], [k.x0 - d, k.y1 + d]]) pts.push([x + SX * z, y + SY * z]);
+        const h = casco(pts); c.beginPath(); h.forEach(([x, y], i) => { pr(x, y, 0.004); i ? c.lineTo(X, Y) : c.moveTo(X, Y); }); c.closePath();
+        c.fillStyle = `rgba(0,0,0,${(som * al).toFixed(3)})`; c.fill();
+      }
+    }
     for (const k of G.cajas.slice().sort((p, q) => lejos(q) - lejos(p))) {
-      const { x0, y0, x1, y1, z0, z1, color } = k;
+      const { x0, y0, x1, y1, z0, z1 } = k, color = luzCasa(k.color);
+      if (k.cil) {
+        disco(c, k.x, k.y, z0, k.r); c.fillStyle = tono(color, 0.62); c.fill();
+        disco(c, k.x, k.y, z1, k.r); c.fillStyle = tono(color, 1); c.fill(); c.strokeStyle = tono(color, 0.5, 0.9); c.lineWidth = 1; c.stroke();
+        continue;
+      }
       if (plano < 0.98) {
         if (fx > 0) cara([x0, y0, z0, x0, y1, z0, x0, y1, z1, x0, y0, z1], tono(color, 0.72));        // la cara que mira a -x
         else cara([x1, y0, z0, x1, y1, z0, x1, y1, z1, x1, y0, z1], tono(color, 0.84));
@@ -827,12 +942,13 @@ const ESCENA = (() => {
     if (!letra) { const cs = getComputedStyle(document.body); letra = cs.getPropertyValue("--letra") || "sans-serif"; mono = cs.getPropertyValue("--mono") || "monospace"; }
     ANCHO = w; ALTO = h;
     const seMueve = moverCamara(w, h) | avanzarEstilo();
+    NOCHE = Math.round(entre(s.hora ?? 0.5, 0, 1) * 30) / 30; AMB = 1 - 0.24 * NOCHE * real;
     plano = suave(55 * GR, 88 * GR, cam.el);
     for (const a of s.gente) a.dato = datoDe(a, s.t);
     ultimaGente = s.gente;
     const orden = s.gente.slice().sort((u, v) => (v.x - u.x) * fx + (v.y - u.y) * fy);      // de atrás hacia delante
 
-    const clave = [c.canvas.width, c.canvas.height, w, h, s.sim].join();
+    const clave = [c.canvas.width, c.canvas.height, w, h, s.sim, real > 0.01 ? NOCHE : 0].join();
     if (gl && !gl.perdido()) {
       if (seMueve || claveGL !== clave) { gl.empezar(w, h); casaEntera(gl.rec, s); gl.pintar(); claveGL = seMueve ? "" : clave; }
       c.clearRect(0, 0, w, h); c.lineCap = "butt"; c.setLineDash([]); c.globalAlpha = 1;
@@ -866,5 +982,5 @@ const ESCENA = (() => {
   // Al cargar, la gente puede empezar ya como datos (/?modo=datos).
   const empezarEn = (m) => { EF.modo = m === "datos" ? 1 : 0; EF.t0 = -1e9; };
 
-  return { pintar, ir, cambiarModo, empezarEn, cambiarEstilo };
+  return { pintar, ir, cambiarModo, empezarEn, cambiarEstilo, cine };
 })();

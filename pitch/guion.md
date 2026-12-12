@@ -7,7 +7,7 @@ Las cifras salen de `app/simulador/salida/valor.json`, `cifras.json` y `app/moto
 ## Antes de empezar
 
 - Servidor arrancado con el `posiciones.jsonl` del portátil de Jorge (el de `encuentros.json`). Con otra noche, Ignacio y Andrés sí coinciden y la historia no cuadra.
-- Tres pestañas: el deck, la sala en `/` (sin tocar ninguna tecla, con R para volver a las 19:00) y nada más. Las teclas 2 y 3 abren el móvil y el organizador desde la sala.
+- Tres pestañas: el deck, la sala en `/?estilo=real&cine=1` (vista real y cámara de cine, con R para volver a las 19:00) y nada más. Las teclas 2 y 3 abren el móvil y el organizador desde la sala.
 - Proyector a 1920×1080. Pulsar F una vez en el ensayo para ver los fps y volver a quitarlo.
 - Plan B, si la sala no arranca: el vídeo de 1 minuto. Decirlo en voz alta.
 
@@ -18,8 +18,8 @@ Las cifras salen de `app/simulador/salida/valor.json`, `cifras.json` y `app/moto
 | 0:00–0:30 | 1 · Portada | Quien organiza un evento paga por juntar a la gente en una sala, y no sabe si se ha conocido. Cuenta inscritos y encuestas, no lo que pasa dentro. Le dedica el 20 % del presupuesto al networking y solo uno de cada tres paga por medir si funciona. Y cada año se le va entre un 25 y un 35 % de los expositores, que no saben medir lo que se llevan. | |
 | 0:30–1:00 | 2 · Qué hace | Corrillo le da el número que le falta. Una cámara ve corrillos, no caras: saca puntos con posición y hora y detecta quién coincide con quién. Claude cruza lo que cada asistente vino a buscar con lo que pasó. Al organizador le llega cuántas de las conversaciones que valían la pena pasaron. Y a cada asistente, a quién le faltó conocer, que es lo que hace subir el número del siguiente evento. | |
 | 1:00–1:10 | 3 · Demo | Os presento a Ignacio, psicólogo, que viene a buscar médicos que le deriven pacientes. Y a Andrés, médico de familia. Están en la misma sala. Vamos a verla. | Cambiar a la sala |
-| 1:10–1:25 | Sala, con personas | Esta es la Nova House, esta noche, con las 48 personas de Madrid del kit de Nova. La noche es simulada; la cámara de esa esquina es real. Así la ve la cámara. | |
-| 1:25–1:40 | Sala, escaneo | Pero esto no es lo que guardamos. | **D** (6 s; no pulsar nada mientras dura la onda) |
+| 1:10–1:25 | Sala, con personas | Esta es la Nova House, esta noche, con las 48 personas de Madrid del kit de Nova. La noche es simulada; la cámara de esa esquina es real. Así la ve la cámara. | La sala ya gira sola (cámara de cine) |
+| 1:25–1:40 | Sala, escaneo | Pero esto no es lo que guardamos. | **D** (6 s; no pulsar nada mientras dura la onda). Al acabar, **A** para parar el giro |
 | 1:40–2:05 | Sala, en datos | Lo que se guarda es un punto por persona. Ni caras ni imágenes. Las manchas son corrillos; las líneas, quién coincide. Ignacio, en ámbar, pasa la noche con perfiles comerciales y de selección. Andrés, en verde, pasa buena parte con sus conocidos. Tienen cuatro conocidos en común y, según la cámara, no coinciden en toda la noche. | |
 | 2:05–2:15 | Sala, casa entera | La cámara cubre esta zona de la casa. | **C**, y otra **C** para volver |
 | 2:15–2:25 | Sala, desde arriba | Desde arriba, el mismo plano en metros que usa la cámara. | **V**, y otra **V** para volver |
