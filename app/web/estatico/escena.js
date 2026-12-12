@@ -134,6 +134,26 @@ const ESCENA = (() => {
     const solido = (x0, y0, x1, y1, z0, z1, col = color) => cajas.push({ x0, y0, x1, y1, z0, z1, color: col });
     const cilindro = (x, y, r, z0, z1, col = color) => cajas.push({ cil: true, x, y, r, x0: x - r, y0: y - r, x1: x + r, y1: y + r, z0, z1, color: col });
     const claro = (c, f) => c.map((v) => Math.min(255, v * f));
+    const asientos = [], ANG = { N: Math.PI / 2, S: -Math.PI / 2, E: 0, O: Math.PI };
+    // Una pieza orientada: centrada en (x, y), con medio ancho «a» a lo largo del borde y medio fondo «f» según n.
+    const pieza = (x, y, n, a, f, z0, z1, col) => (n[0] === 0 ? solido(x - a, y - f, x + a, y + f, z0, z1, col) : solido(x - f, y - a, x + f, y + a, z0, z1, col));
+    const PANTALLA = [[64, 128, 196], [214, 224, 232], [34, 44, 60], [86, 156, 136], [226, 214, 196]];
+    // Un puesto de trabajo mirando a una silla: monitor con su pie, pantalla encendida, teclado y ratón.
+    const puesto = (cx, cy, borde, n, T, semilla) => {
+      const at = (d) => [cx + n[0] * d, cy + n[1] * d], lado = n[0] === 0 ? [1, 0] : [0, 1];
+      const [mx, my] = at(0.07); pieza(mx, my, n, 0.27, 0.016, T + 0.15, T + 0.47, [26, 28, 32]);
+      const [px, py] = at(0.09); pieza(px, py, n, 0.25, 0.004, T + 0.17, T + 0.45, PANTALLA[Math.floor(azar(semilla) * PANTALLA.length)]);
+      const [nx, ny] = at(0.04); pieza(nx, ny, n, 0.025, 0.02, T, T + 0.16, [70, 72, 76]);
+      pieza(nx, ny, n, 0.11, 0.075, T, T + 0.012, [70, 72, 76]);
+      const [kx, ky] = [borde[0] - n[0] * 0.22, borde[1] - n[1] * 0.22]; pieza(kx, ky, n, 0.21, 0.065, T, T + 0.02, [208, 210, 214]);
+      pieza(kx + lado[0] * 0.3, ky + lado[1] * 0.3, n, 0.03, 0.05, T, T + 0.025, [208, 210, 214]);
+    };
+    // Un portátil abierto en una mesa de reuniones.
+    const portatil = (bx, by, n, T) => {
+      pieza(bx - n[0] * 0.2, by - n[1] * 0.2, n, 0.16, 0.11, T, T + 0.018, [176, 180, 186]);
+      pieza(bx - n[0] * 0.32, by - n[1] * 0.32, n, 0.16, 0.008, T + 0.018, T + 0.23, [176, 180, 186]);
+      pieza(bx - n[0] * 0.312, by - n[1] * 0.312, n, 0.145, 0.002, T + 0.03, T + 0.22, [56, 110, 170]);
+    };
     const lin = (v, x0, y0, z0, x1, y1, z1) => v.push(x0, y0, z0, x1, y1, z1);
     const rect = (v, x0, y0, x1, y1, z) => { lin(v, x0, y0, z, x1, y0, z); lin(v, x1, y0, z, x1, y1, z); lin(v, x1, y1, z, x0, y1, z); lin(v, x0, y1, z, x0, y0, z); };
     const caja = (v0, x0, y0, x1, y1, z0, z1, tapa) => {
@@ -193,10 +213,12 @@ const ESCENA = (() => {
       for (let i = 0; i < n; i++) {
         const u0 = (enX ? a[0] : a[1]) + (largo * i) / n + 0.025, u1 = (enX ? a[0] : a[1]) + (largo * (i + 1)) / n - 0.025;
         enX ? solido(u0, a[1] + 0.03, u1, a[3] - 0.03, 0.44, 0.52, col) : solido(a[0] + 0.03, u0, a[2] - 0.03, u1, 0.44, 0.52, col);
+        const um = (u0 + u1) / 2; asientos.push({ x: enX ? um : (a[0] + a[2]) / 2, y: enX ? (a[1] + a[3]) / 2 : um, z: 0.5, ang: ANG[mira] ?? null, tipo: "sofa" });
       }
     };
     const SILLA = [62, 66, 74];
-    const sillaDe = (x, y, dx, dy) => {
+    const sillaDe = (x, y, dx, dy, T = 0.75) => {
+      asientos.push({ x, y, z: 0.46, ang: Math.atan2(-dy, -dx), tipo: "mesa", mesa: T });
       rect(b.tenue, x - 0.2, y - 0.2, x + 0.2, y + 0.2, 0.45);
       solido(x - 0.2, y - 0.2, x + 0.2, y + 0.2, 0.42, 0.46, SILLA);           // asiento y respaldo, del lado de fuera
       solido(dx > 0 ? x + 0.16 : dx < 0 ? x - 0.2 : x - 0.2, dy > 0 ? y + 0.16 : dy < 0 ? y - 0.2 : y - 0.2, dx > 0 ? x + 0.2 : dx < 0 ? x - 0.16 : x + 0.2, dy > 0 ? y + 0.2 : dy < 0 ? y - 0.16 : y + 0.2, 0.46, 0.84, SILLA);
@@ -209,10 +231,10 @@ const ESCENA = (() => {
       else if (m.t === "sofa") sofa(r, m.mira);
       else if (m.t === "sillon") sofa([m.x - 0.38, m.y - 0.38, m.x + 0.38, m.y + 0.38], m.mira);
       else if (m.t === "silla") { caja(b.mueble, m.x - 0.21, m.y - 0.21, m.x + 0.21, m.y + 0.21, 0.42, 0.47); patas(b.mueble, m.x - 0.21, m.y - 0.21, m.x + 0.21, m.y + 0.21, 0.42, 0.03); caja(b.mueble, ...respaldo([m.x - 0.21, m.y - 0.21, m.x + 0.21, m.y + 0.21], m.mira, 0.04), 0.47, 0.86);
-        solido(m.x - 0.21, m.y - 0.21, m.x + 0.21, m.y + 0.21, 0.42, 0.47, [120, 88, 60]); solido(...respaldo([m.x - 0.21, m.y - 0.21, m.x + 0.21, m.y + 0.21], m.mira, 0.04), 0.47, 0.86, [120, 88, 60]); }
-      else if (m.t === "mariposa") { aro(b.mueble, m.x, m.y, 0.42, 0.28, 10); for (const [dx, dy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) lin(b.mueble, m.x + dx * 0.25, m.y + dy * 0.25, 0, m.x - dx * 0.12, m.y - dy * 0.12, 0.85); cilindro(m.x, m.y, 0.3, 0.36, 0.44, [124, 74, 44]); }
+        solido(m.x - 0.21, m.y - 0.21, m.x + 0.21, m.y + 0.21, 0.42, 0.47, [120, 88, 60]); asientos.push({ x: m.x, y: m.y, z: 0.47, ang: ANG[m.mira] ?? null, tipo: "silla" }); solido(...respaldo([m.x - 0.21, m.y - 0.21, m.x + 0.21, m.y + 0.21], m.mira, 0.04), 0.47, 0.86, [120, 88, 60]); }
+      else if (m.t === "mariposa") { aro(b.mueble, m.x, m.y, 0.42, 0.28, 10); for (const [dx, dy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) lin(b.mueble, m.x + dx * 0.25, m.y + dy * 0.25, 0, m.x - dx * 0.12, m.y - dy * 0.12, 0.85); cilindro(m.x, m.y, 0.3, 0.36, 0.44, [124, 74, 44]); asientos.push({ x: m.x, y: m.y, z: 0.42, ang: null, tipo: "silla" }); }
       else if (m.t === "perchero") { aro(b.mueble, m.x, m.y, 0, 0.17, 10); lin(b.mueble, m.x, m.y, 0, m.x, m.y, 1.78); for (const [d, z] of [[0.14, 1.25], [-0.14, 1.4], [0.12, 1.55]]) lin(b.mueble, m.x, m.y, z, m.x + d, m.y - d, z + 0.18); }
-      else if (m.t === "puf") { aro(b.mueble, m.x, m.y, 0, 0.42); aro(b.mueble, m.x, m.y, 0.3, 0.34); cilindro(m.x, m.y, 0.4, 0, 0.36, [158, 98, 70]); }
+      else if (m.t === "puf") { aro(b.mueble, m.x, m.y, 0, 0.42); aro(b.mueble, m.x, m.y, 0.3, 0.34); cilindro(m.x, m.y, 0.4, 0, 0.36, [158, 98, 70]); asientos.push({ x: m.x, y: m.y, z: 0.36, ang: null, tipo: "silla" }); }
       else if (m.t === "mesa_redonda") { const ra = m.radio || 0.45; aro(b.mueble, m.x, m.y, 0.72, ra); for (const a of [0.5, 2.6, 4.7]) lin(b.mueble, m.x, m.y, 0.7, m.x + Math.cos(a) * ra * 0.75, m.y + Math.sin(a) * ra * 0.75, 0); cilindro(m.x, m.y, ra, 0.69, 0.73, [184, 150, 108]); }
       else if (m.t === "mesa_pales") caja(b.mueble, ...r, 0.07, 0.36, true);
       else if (m.t === "mesa_comida") {                        // la mesa de las paellas, donde el simulador pone la barra
@@ -230,9 +252,16 @@ const ESCENA = (() => {
           const p = (alX ? r[0] : r[1]) + (largo * (j + 0.5)) / n, cx = (r[0] + r[2]) / 2, cy = (r[1] + r[3]) / 2;
           if (m.t === "banco") {                               // pantallas en el centro y sillas a los dos lados
             alX ? caja(b.tenue, p - 0.27, cy - 0.02, p + 0.27, cy + 0.02, 0.86, 1.2) : caja(b.tenue, cx - 0.02, p - 0.27, cx + 0.02, p + 0.27, 0.86, 1.2);
-            alX ? solido(p - 0.27, cy - 0.025, p + 0.27, cy + 0.025, 0.86, 1.2, [28, 32, 38]) : solido(cx - 0.025, p - 0.27, cx + 0.025, p + 0.27, 0.86, 1.2, [28, 32, 38]);
-            for (const lado of [0, 1]) if (azar(r.join() + j + lado) < 0.8) alX ? sillaDe(p, lado ? r[3] + sep : r[1] - sep, 0, lado ? 1 : -1) : sillaDe(lado ? r[2] + sep : r[0] - sep, p, lado ? 1 : -1, 0);
-          } else if (m.sillas) for (const lado of [0, 1]) alX ? sillaDe(p, lado ? r[3] + sep : r[1] - sep, 0, lado ? 1 : -1) : sillaDe(lado ? r[2] + sep : r[0] - sep, p, lado ? 1 : -1, 0);
+            for (const lado of [0, 1]) if (azar(r.join() + j + lado) < 0.8) {
+              const n = alX ? [0, lado ? 1 : -1] : [lado ? 1 : -1, 0], borde = alX ? [p, lado ? r[3] : r[1]] : [lado ? r[2] : r[0], p];
+              alX ? sillaDe(p, lado ? r[3] + sep : r[1] - sep, 0, n[1], alto) : sillaDe(lado ? r[2] + sep : r[0] - sep, p, n[0], 0, alto);
+              puesto(alX ? p : cx, alX ? cy : p, borde, n, alto, r.join() + j + lado + "p");
+            }
+          } else if (m.sillas) for (const lado of [0, 1]) {
+            const n = alX ? [0, lado ? 1 : -1] : [lado ? 1 : -1, 0], borde = alX ? [p, lado ? r[3] : r[1]] : [lado ? r[2] : r[0], p];
+            alX ? sillaDe(p, lado ? r[3] + sep : r[1] - sep, 0, n[1], alto) : sillaDe(lado ? r[2] + sep : r[0] - sep, p, n[0], 0, alto);
+            if (azar(r.join() + j + lado + "l") < 0.55) portatil(borde[0], borde[1], n, alto);
+          }
           else if (m.taburetes) aro(b.tenue, r[0] - 0.3, p, 0.7, 0.16, 8);
         }
       } else if (m.t === "cabina") caja(b.mueble, ...r, 0, 2.2, true);
@@ -247,7 +276,7 @@ const ESCENA = (() => {
       lin(b.techo, d.de[0] + nx * dl, d.de[1] + ny * dl, d.z + dz, d.a[0] + nx * dl, d.a[1] + ny * dl, d.z + dz);
     }
 
-    G = { casa, muros, numeros, tapas: tapas.map((t) => new Float32Array(t)), hormigon, cajas };
+    G = { casa, muros, numeros, tapas: tapas.map((t) => new Float32Array(t)), hormigon, cajas, asientos };
     for (const k in b) G[k] = new Float32Array(b[k]);
     CAM = casa.camara ? geoCamara(casa.camara) : null;
     cam.enc = null; fondoDe = ""; claveGL = "";
@@ -550,37 +579,90 @@ const ESCENA = (() => {
 
   // Una persona: un cuerpo sencillo en 3D (cabeza, hombros, tronco, brazos y piernas), así que se ve
   // bien desde cualquier altura de la cámara; desde arriba quedan la cabeza y los hombros.
-  const J = new Float32Array(18);
+  const J = new Float32Array(22);
   // Dónde cae en pantalla cada articulación (J) y a qué escala (devuelve los píxeles por metro de la cabeza).
+  // Cada articulación en 3D, de pie y sentado; se mezclan según a.sienta (0 de pie, 1 sentado) y luego se proyectan.
+  const P3 = new Float32Array(33), S3 = new Float32Array(33);
+  let PX = 0, PY = 0;                                          // dónde está el cuerpo (sentado, en su asiento)
+  const giroA = (a, b) => { let d = (a - b) % 6.2832; if (d > 3.1416) d -= 6.2832; if (d < -3.1416) d += 6.2832; return d; };
   function pose(a, t, gesto) {
-    const co = Math.cos(a.ang), si = Math.sin(a.ang), lx = -si, ly = co, h = a.h;
-    const anda = Math.min(1, (a.vel || 0) / 0.9), calma = 1 - anda;
+    const k = a.sienta > 0 && a.asiento != null ? G.asientos[a.asiento] : null, s = k ? a.sienta * a.sienta * (3 - 2 * a.sienta) : 0;
+    const ang = k && k.ang != null ? a.ang + giroA(k.ang, a.ang) * s : a.ang;
+    const co = Math.cos(ang), si = Math.sin(ang), lx = -si, ly = co, h = a.h;
+    const anda = Math.min(1, (a.vel || 0) / 0.9) * (1 - s), calma = 1 - anda;
     // Quien está quieto no se congela: cambia el peso de pierna, respira y gira un poco el cuerpo.
-    const peso = Math.sin(t * (0.45 + (h % 7) * 0.05) + (h % 10)) * 0.028 * calma;
+    const peso = Math.sin(t * (0.45 + (h % 7) * 0.05) + (h % 10)) * 0.028 * calma * (1 - s);
     const resp = Math.sin(t * 1.5 + (h % 5)) * 0.006;
     const talla = 0.94 + (h % 13) * 0.008, ancho = 0.19 + ((h >> 6) % 5) * 0.008;
     const zan = Math.sin(a.fase) * 0.3 * anda, bote = Math.abs(Math.cos(a.fase)) * 0.025 * anda;
     const bx = a.x + lx * peso + co * 0.03 * anda, by = a.y + ly * peso + si * 0.03 * anda;
     const zc = 0.9 * talla + bote, zh = 1.42 * talla + bote + resp, zk = 1.63 * talla + bote + resp;
-    const tor = Math.sin(t * 0.3 + (h % 9)) * 0.12 * calma - Math.sin(a.fase) * 0.12 * anda;     // giro de hombros
+    const tor = Math.sin(t * 0.3 + (h % 9)) * 0.12 * calma * (1 - 0.6 * s) - Math.sin(a.fase) * 0.12 * anda;     // giro de hombros
     const hx = lx * Math.cos(tor) + co * Math.sin(tor), hy = ly * Math.cos(tor) + si * Math.sin(tor);
-    const pon = (i, x, y, z) => { pr(x, y, z); J[i * 2] = X; J[i * 2 + 1] = Y; };
-    pon(0, bx + lx * 0.09, by + ly * 0.09, zc); pon(1, bx - lx * 0.09, by - ly * 0.09, zc);          // caderas
-    pon(2, a.x + lx * 0.09 + co * zan, a.y + ly * 0.09 + si * zan, 0.03 + Math.max(0, Math.cos(a.fase)) * 0.07 * anda);       // pies
-    pon(3, a.x - lx * 0.09 - co * zan, a.y - ly * 0.09 - si * zan, 0.03 + Math.max(0, -Math.cos(a.fase)) * 0.07 * anda);
-    pon(4, bx + hx * ancho, by + hy * ancho, zh); pon(5, bx - hx * ancho, by - hy * ancho, zh);       // hombros
     const g = gesto * calma;
-    pon(6, bx + hx * (ancho + 0.04) - co * zan * 0.6 + co * 0.24 * g, by + hy * (ancho + 0.04) - si * zan * 0.6 + si * 0.24 * g, (0.97 + 0.38 * g) * talla + bote);   // manos
-    pon(7, bx - hx * (ancho + 0.04) + co * zan * 0.6, by - hy * (ancho + 0.04) + si * zan * 0.6, 0.97 * talla + bote);
-    pon(8, bx + co * 0.02, by + si * 0.02, zk);                                                       // cabeza
+    const pon = (A, i, x, y, z) => { A[i * 3] = x; A[i * 3 + 1] = y; A[i * 3 + 2] = z; };
+    const f2 = (i, x, y, z) => pon(P3, i, x, y, z);
+    f2(0, bx + lx * 0.09, by + ly * 0.09, zc); f2(1, bx - lx * 0.09, by - ly * 0.09, zc);                 // caderas
+    const p2x = a.x + lx * 0.09 + co * zan, p2y = a.y + ly * 0.09 + si * zan, p3x = a.x - lx * 0.09 - co * zan, p3y = a.y - ly * 0.09 - si * zan;
+    const z2 = 0.03 + Math.max(0, Math.cos(a.fase)) * 0.07 * anda, z3 = 0.03 + Math.max(0, -Math.cos(a.fase)) * 0.07 * anda;
+    f2(2, p2x, p2y, z2); f2(3, p3x, p3y, z3);                                                             // pies
+    f2(4, bx + hx * ancho, by + hy * ancho, zh); f2(5, bx - hx * ancho, by - hy * ancho, zh);             // hombros
+    f2(6, bx + hx * (ancho + 0.04) - co * zan * 0.6 + co * 0.24 * g, by + hy * (ancho + 0.04) - si * zan * 0.6 + si * 0.24 * g, (0.97 + 0.38 * g) * talla + bote);   // manos
+    f2(7, bx - hx * (ancho + 0.04) + co * zan * 0.6, by - hy * (ancho + 0.04) + si * zan * 0.6, 0.97 * talla + bote);
+    f2(8, bx + co * 0.02, by + si * 0.02, zk);                                                            // cabeza
+    f2(9, (P3[0] + p2x) / 2 + co * 0.04, (P3[1] + p2y) / 2 + si * 0.04, (zc + z2) / 2 + 0.02);           // rodillas
+    f2(10, (P3[3] + p3x) / 2 + co * 0.04, (P3[4] + p3y) / 2 + si * 0.04, (zc + z3) / 2 + 0.02);
+    PX = a.x; PY = a.y;
+    if (s > 0) {
+      // Sentado: caderas en el asiento, rodillas delante, pies en el suelo y la espalda algo hacia atrás.
+      // En una mesa, las manos van al teclado; en un sofá, sobre las piernas.
+      const cx = k.x, cy = k.y, z = k.z, sp = (i, x, y, zz) => pon(S3, i, x, y, zz);
+      const atras = k.tipo === "sofa" ? 0.1 : 0.04, mano = k.tipo === "mesa";
+      sp(0, cx + lx * 0.1 - co * 0.04, cy + ly * 0.1 - si * 0.04, z + 0.07); sp(1, cx - lx * 0.1 - co * 0.04, cy - ly * 0.1 - si * 0.04, z + 0.07);
+      sp(9, cx + lx * 0.11 + co * 0.4, cy + ly * 0.11 + si * 0.4, z + 0.1); sp(10, cx - lx * 0.1 + co * 0.4, cy - ly * 0.1 + si * 0.4, z + 0.1);
+      sp(2, cx + lx * 0.12 + co * 0.46, cy + ly * 0.12 + si * 0.46, 0.03); sp(3, cx - lx * 0.1 + co * 0.44, cy - ly * 0.1 + si * 0.44, 0.03);
+      const zs = z + 0.07 + 0.53 * talla + resp, bxs = cx - co * atras, bys = cy - si * atras;
+      sp(4, bxs + hx * ancho, bys + hy * ancho, zs); sp(5, bxs - hx * ancho, bys - hy * ancho, zs);
+      if (mano) { sp(6, cx + lx * 0.15 + co * 0.48, cy + ly * 0.15 + si * 0.48, k.mesa + 0.05); sp(7, cx - lx * 0.13 + co * 0.48, cy - ly * 0.13 + si * 0.48, k.mesa + 0.05); }
+      else { sp(6, cx + lx * 0.16 + co * 0.26 + co * 0.2 * g, cy + ly * 0.16 + si * 0.26 + si * 0.2 * g, z + 0.2 + 0.3 * g); sp(7, cx - lx * 0.15 + co * 0.24, cy - ly * 0.15 + si * 0.24, z + 0.19); }
+      sp(8, bxs + co * 0.03, bys + si * 0.03, zs + 0.21 * talla);
+      for (let i = 0; i < 33; i++) P3[i] += (S3[i] - P3[i]) * s;
+      PX = a.x + (cx - a.x) * s; PY = a.y + (cy - a.y) * s;
+    }
+    let q = 0;
+    for (let i = 0; i < 11; i++) { pr(P3[i * 3], P3[i * 3 + 1], P3[i * 3 + 2]); J[i * 2] = X; J[i * 2 + 1] = Y; if (i === 8) q = Q; }
+    Q = q;
     return Q;
+  }
+
+  // Quien se queda quieto junto a un asiento libre (más de un segundo) se sienta; si echa a andar, se levanta.
+  let ultSentar = 0;
+  function sentar(gente) {
+    const dt = Math.min(0.1, Math.max(0, (AHORA - (ultSentar || AHORA)) / 1000)); ultSentar = AHORA;
+    const A = G.asientos, ocup = new Set();
+    for (const a of gente) if (a.asiento != null) ocup.add(a.asiento);
+    for (const a of gente) {
+      a.sienta ??= 0;
+      const quiere = a.quieto && (a.vel || 0) < 0.15 && a.alfa > 0.8;
+      a.calmo = quiere ? (a.calmo || 0) + dt : 0;
+      if (a.asiento != null) {
+        const k = A[a.asiento], lejos = Math.hypot(k.x - a.x, k.y - a.y) > 1.15;
+        if ((!quiere || lejos) && a.sienta <= 0) { ocup.delete(a.asiento); a.asiento = null; }
+        else a.sienta = entre(a.sienta + (quiere && !lejos ? dt : -dt * 1.6) / 0.9, 0, 1);
+      }
+      if (a.asiento == null && a.calmo > 1.2) {
+        let mejor = -1, dm = 0.95;
+        for (let i = 0; i < A.length; i++) { if (ocup.has(i)) continue; const d = Math.hypot(A[i].x - a.x, A[i].y - a.y); if (d < dm) { dm = d; mejor = i; } }
+        if (mejor >= 0) { a.asiento = mejor; ocup.add(mejor); a.sienta = 0; }
+      }
+    }
   }
   function figura(c, a, t, color, fuerza, gesto) {
     pose(a, t, gesto);
     const q = Q, al = a.alfa * fuerza;
     c.strokeStyle = color; c.fillStyle = color;
     c.globalAlpha = al * 0.5; c.lineWidth = Math.max(1.5, 0.1 * q);                                   // piernas, más tenues: la figura se apaga hacia el suelo
-    linea(c, J[0], J[1], J[4], J[5]); linea(c, J[2], J[3], J[6], J[7]);
+    linea(c, J[0], J[1], J[18], J[19]); linea(c, J[18], J[19], J[4], J[5]); linea(c, J[2], J[3], J[20], J[21]); linea(c, J[20], J[21], J[6], J[7]);
     c.globalAlpha = al * 0.6; c.lineWidth = Math.max(1.2, 0.07 * q);                                  // brazos
     linea(c, J[8], J[9], J[12], J[13]); linea(c, J[10], J[11], J[14], J[15]);
     // Tronco: de los hombros a las caderas, tan ancho como se vean los hombros desde aquí.
@@ -633,18 +715,18 @@ const ESCENA = (() => {
   function humano(c, a, t, f, gesto) {
     const q = pose(a, t, gesto), p = aspecto(a, f), al = a.alfa;
     // Sombra en el suelo.
-    c.globalAlpha = al * (0.45 - 0.25 * plano); c.fillStyle = "#000"; elipse(c, a.x, a.y, 0.3); c.fill();
+    c.globalAlpha = al * (0.45 - 0.25 * plano); c.fillStyle = "#000"; elipse(c, PX, PY, 0.3); c.fill();
     c.globalAlpha = al;
     // ¿Mira hacia la cámara de la escena? Decide qué se ve de la cabeza y si el pelo largo va detrás.
     const fh = Math.hypot(fx, fy), deCara = fh > 0.05 ? -(Math.cos(a.ang) * fx + Math.sin(a.ang) * fy) / fh : -1;
     const sx = (J[8] + J[10]) / 2, sy = (J[9] + J[11]) / 2, cx = (J[0] + J[2]) / 2, cy = (J[1] + J[3]) / 2, largo = Math.hypot(cx - sx, cy - sy);
     // Piernas y zapatos.
     c.strokeStyle = p.pant; c.lineWidth = 0.12 * q;
-    linea(c, J[0], J[1], J[4], J[5]); linea(c, J[2], J[3], J[6], J[7]);
+    linea(c, J[0], J[1], J[18], J[19]); linea(c, J[18], J[19], J[4], J[5]); linea(c, J[2], J[3], J[20], J[21]); linea(c, J[20], J[21], J[6], J[7]);
     // Zapatos: un trazo corto y grueso al final de cada pierna (más barato que un relleno).
     c.strokeStyle = "#17140f"; c.lineWidth = 0.13 * q;
     linea(c, J[4], J[5] - 0.05 * q, J[4], J[5] + 0.02 * q); linea(c, J[6], J[7] - 0.05 * q, J[6], J[7] + 0.02 * q);
-    if (p.falda) { c.strokeStyle = p.sombra; c.lineWidth = 0.34 * q; linea(c, cx, cy - 0.04 * q, cx + ((J[4] + J[6]) / 2 - cx) * 0.42, cy + ((J[5] + J[7]) / 2 - cy) * 0.42); }
+    if (p.falda) { c.strokeStyle = p.sombra; c.lineWidth = 0.34 * q; linea(c, cx, cy - 0.04 * q, cx + ((J[18] + J[20]) / 2 - cx) * 0.8, cy + ((J[19] + J[21]) / 2 - cy) * 0.8); }
     // Pelo largo por detrás, si mira hacia aquí.
     if (p.largo && deCara > 0) { c.strokeStyle = p.pelo; c.lineWidth = 0.21 * q; linea(c, J[16], J[17], J[16] + (sx - J[16]) * 1.25, J[17] + (sy - J[17]) * 1.25); }
     // Tronco, con un lado en sombra y otro con luz.
@@ -945,6 +1027,7 @@ const ESCENA = (() => {
     NOCHE = Math.round(entre(s.hora ?? 0.5, 0, 1) * 30) / 30; AMB = 1 - 0.24 * NOCHE * real;
     plano = suave(55 * GR, 88 * GR, cam.el);
     for (const a of s.gente) a.dato = datoDe(a, s.t);
+    sentar(s.gente);
     ultimaGente = s.gente;
     const orden = s.gente.slice().sort((u, v) => (v.x - u.x) * fx + (v.y - u.y) * fy);      // de atrás hacia delante
 
