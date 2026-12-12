@@ -6,6 +6,17 @@ La rúbrica da un 25 % a esto y pide tres cosas: problema y usuario claros, qui�
 
 Vas a un evento a conocer gente nueva y acabas con los de siempre. Corrillo te dice al salir a quién te faltó conocer, y al organizador, si su evento conectó a la gente.
 
+La del equipo (12-dic): «Convertimos el networking de una promesa en algo que se mide».
+
+## ¿Vendemos los datos o la experiencia? Las dos cosas salen del mismo dato
+
+No son dos ideas. Es un solo dato (quién coincidió con quién) con dos salidas:
+
+- **Asistente:** su lista de «te faltó conocer». No paga.
+- **Organizador:** la cifra del evento. Paga.
+
+La lista del asistente es lo que hace subir la cifra del organizador. Con ella, el organizador puede prometer en su próxima venta de entradas algo como «el 60 % se fue con 3 conexiones nuevas», hoy esa cifra se inventa o no se da. En el pitch se cuenta así: una historia (Ignacio y Andrés) y quién paga (el organizador). No se venden datos de personas a nadie: al organizador le llegan cifras agregadas, y el dato de quién conoce a quién se queda dentro de su comunidad.
+
 ## El problema, con datos
 
 - **El organizador no sabe si su evento conectó a nadie.** Cuenta inscritos y encuestas, pero no lo que pasa en la sala. El 49 % de los profesionales de eventos dice que el networking es lo que más decide el éxito, y solo el 8 % le dedica más programa (Encore).
@@ -23,7 +34,7 @@ Vas a un evento a conocer gente nueva y acabas con los de siempre. Corrillo te d
 
 ## Por qué paga
 
-- **Una cifra que hoy no tiene:** cuánta gente nueva se conoció, cuánto tiempo pasaron con conocidos y cuántas personas se fueron sin conocer a nadie. Con ella puede comparar eventos, ciudades, formatos y anfitriones, y enseñársela a los patrocinadores.
+- **Una cifra que hoy no tiene:** cuánta gente nueva se conoció, cuánto tiempo pasaron con conocidos, cuántas personas se fueron sin conocer a nadie, cuántos founders coincidieron con un inversor y en qué zona de la sala se hace el networking (para el layout y los stands del año siguiente). Con ella puede comparar eventos, ciudades, formatos y anfitriones, y enseñársela a los patrocinadores.
 - **Para Nova en concreto:** la cuota es un pago único de 79 €, así que no tiene una renovación que le diga si el miembro saca algo. Paga a sus City Leaders según el «engagement», pero no publica cómo lo mide en la sala. Y «a quién te faltó conocer» es justo lo que necesitan Gravity y Curated Matching para el siguiente emparejamiento. Hay que venderlo como el dato que le falta a su emparejamiento, no como una herramienta de eventos: en 2024 Nova escribió que los eventos ya no eran su principal fuente de valor.
 - **Para el asistente:** el «¿mereció la pena ir?». Ir a eventos cuesta, y la asistencia ya no crece sola.
 
@@ -38,6 +49,10 @@ Vas a un evento a conocer gente nueva y acabas con los de siempre. Corrillo te d
 | Lo que nos cuesta Claude | **0,08 $ por asistente,** medido: 3,97 $ para las 48 de Madrid |
 
 Cuenta para Nova: si un evento junta 50 personas (sin confirmar), son 150 € por evento. Con 360-720 eventos al año, entre 54.000 y 108.000 € al año.
+
+Dos formas de cobrar:
+- **Evento suelto** (un congreso, un foro de empleo): por asistente.
+- **Quien repite** (Nova, coworkings, universidades): como Whoop, el kit se paga una vez y el software es una cuota mensual.
 
 La cámara: llevamos el kit (una cámara wifi doméstica y un portátil o una caja pequeña) incluido en el precio. Si la sala ya tiene cámaras, se usan esas.
 
