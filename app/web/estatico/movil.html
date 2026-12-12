@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111210">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Corrillo · Al salir</title>
+<link rel="stylesheet" href="/estatico/base.css">
+<style>
+  body { font-size: 17px; line-height: 1.45; -webkit-text-size-adjust: 100%; }
+  .hoja { max-width: 480px; margin: 0 auto; padding: calc(20px + env(safe-area-inset-top)) 22px calc(40px + env(safe-area-inset-bottom)); }
+  .arriba { display: flex; justify-content: space-between; align-items: baseline; }
+  .arriba .marca { font-size: 22px; }
+  .hola { margin-top: 36px; }
+  .hola h1 { font-size: 30px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; margin-top: 6px; }
+  .frase { margin-top: 18px; font-size: 20px; line-height: 1.4; color: var(--texto); border-left: 3px solid var(--acento); padding-left: 14px; }
+  .cuenta { display: flex; gap: 28px; margin-top: 22px; color: var(--suave); font-size: 15px; }
+  .cuenta b { display: block; color: var(--texto); font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  h2 { margin-top: 44px; font-size: 13px; }
+  h2 + p { color: var(--suave); font-size: 15px; margin-top: 6px; }
+  ol.faltan { list-style: none; margin-top: 8px; }
+  ol.faltan > li { padding: 22px 0; border-bottom: 1px solid var(--linea); }
+  .cab { display: grid; grid-template-columns: 34px 1fr; align-items: baseline; }
+  .cab .n { font-family: var(--mono); color: var(--acento); font-size: 15px; }
+  .cab h3 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+  .cab .rol { grid-column: 2; color: var(--suave); font-size: 15px; margin-top: 2px; }
+  dl { margin: 14px 0 0 34px; }
+  dt { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tenue); margin-top: 14px; }
+  dd { margin-top: 3px; font-size: 16px; }
+  .empezar { margin: 16px 0 0 34px; padding: 12px 14px; background: var(--capa); font-size: 16px; }
+  .empezar span { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--acento); margin-bottom: 4px; }
+  .comun { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .comun span { font-size: 14px; border: 1px solid var(--linea); padding: 2px 8px; }
+  ul.visto { list-style: none; margin-top: 8px; }
+  ul.visto li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 0; border-bottom: 1px solid var(--linea); }
+  ul.visto .rol { color: var(--suave); font-size: 14px; }
+  ul.visto .min { font-family: var(--mono); font-size: 15px; text-align: right; }
+  ul.visto .ya { font-size: 12px; color: var(--tenue); font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.06em; }
+  ul.visto button { grid-column: 1 / -1; justify-self: start; background: none; border: 0; color: var(--tenue); font: inherit; font-size: 13px; text-decoration: underline; padding: 4px 0; cursor: pointer; }
+  ul.visto li.quitado > :not(button) { opacity: 0.35; text-decoration: line-through; }
+  .pie { margin-top: 40px; color: var(--tenue); font-size: 13px; line-height: 1.5; }
+  .error { margin-top: 80px; color: var(--suave); }
+  /* En el proyector: la pantalla dentro de un móvil */
+  body.marco { height: 100vh; overflow: hidden; display: grid; grid-template-rows: 76px 1fr; }
+  body.marco > header { display: flex; align-items: center; gap: 32px; padding: 0 40px; border-bottom: 1px solid var(--linea); }
+  body.marco > header .marca { font-size: 30px; }
+  body.marco > header .lugar { color: var(--suave); font-size: 18px; }
+  body.marco > header nav { margin-left: auto; }
+  body.marco .escena { display: flex; justify-content: center; align-items: center; gap: 80px; min-height: 0; }
+  body.marco .telefono { width: 410px; height: 860px; border: 12px solid #2a2b27; border-radius: 54px; overflow: hidden; background: var(--fondo); }
+  body.marco .telefono .hoja { height: 100%; overflow-y: auto; padding-top: 44px; scrollbar-width: none; }
+  body.marco .telefono .hoja::-webkit-scrollbar { display: none; }
+  body.marco .lado { max-width: 520px; }
+  body.marco .lado p { font-size: 30px; line-height: 1.3; letter-spacing: -0.01em; }
+  body.marco .lado p + p { margin-top: 22px; color: var(--suave); font-size: 20px; }
+  body:not(.marco) > header, body:not(.marco) .lado { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="marca">corrillo<i>.</i></div>
+  <div class="lugar">Lo que ve cada asistente al salir</div>
+  <nav class="pantallas"></nav>
+</header>
+<div class="escena">
+  <div class="lado">
+    <p id="lado-1">Al salir, cada asistente abre su resumen en el móvil.</p>
+    <p>Lo que la cámara no vio es lo más fiable: cuando dice «no coincidisteis», acierta casi siempre. De ahí sale «te faltó conocer».</p>
+  </div>
+  <div class="telefono"><div class="hoja" id="hoja"></div></div>
+</div>
+<script src="/estatico/comun.js"></script>
+<script src="/estatico/movil.js"></script>
+</body>
+</html>

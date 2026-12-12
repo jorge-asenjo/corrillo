@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrillo · Sala</title>
+<link rel="stylesheet" href="/estatico/base.css">
+<style>
+  body { height: 100vh; overflow: hidden; min-height: 0; display: grid; grid-template-rows: 76px 1fr 64px; }
+  header { display: flex; align-items: center; gap: 32px; padding: 0 40px; border-bottom: 1px solid var(--linea); }
+  header .marca { font-size: 30px; }
+  header .lugar { color: var(--suave); font-size: 18px; }
+  header nav { margin-left: auto; }
+  main { display: grid; grid-template-columns: 1fr 440px; min-height: 0; }
+  .mapa { position: relative; min-height: 0; }
+  #lienzo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  aside { border-left: 1px solid var(--linea); padding: 32px 36px; display: flex; flex-direction: column; gap: 28px; }
+  .reloj { font-family: var(--mono); font-size: 64px; font-weight: 500; letter-spacing: -0.03em; line-height: 1; }
+  .estado { color: var(--suave); font-size: 16px; margin-top: 8px; }
+  .cifras { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+  .cifras div { padding: 16px 0; }
+  .cifras b { display: block; font-size: 40px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .cifras span { color: var(--suave); font-size: 14px; }
+  .pareja .quien { display: flex; align-items: baseline; gap: 12px; font-size: 22px; margin-top: 12px; }
+  .pareja .quien i { width: 14px; height: 14px; border-radius: 50%; flex: none; transform: translateY(1px); }
+  .pareja .quien small { color: var(--suave); font-size: 16px; margin-left: auto; text-align: right; }
+  .juntos { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--linea); }
+  .juntos b { font-size: 44px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .juntos span { color: var(--suave); font-size: 16px; display: block; }
+  .qr { margin-top: auto; display: flex; gap: 20px; align-items: center; }
+  .qr img { width: 148px; height: 148px; background: var(--texto); padding: 6px; }
+  .qr p { font-size: 18px; line-height: 1.35; }
+  .qr p small { display: block; color: var(--suave); font-size: 13px; margin-top: 8px; font-family: var(--mono); word-break: break-all; }
+  footer { display: flex; align-items: center; gap: 24px; padding: 0 40px; border-top: 1px solid var(--linea); }
+  .barra { flex: 1; height: 4px; background: var(--linea); position: relative; }
+  .barra div { position: absolute; inset: 0 auto 0 0; background: var(--texto); }
+  footer .etiqueta b { color: var(--texto); font-weight: 500; }
+</style>
+</head>
+<body>
+<header>
+  <div class="marca">corrillo<i>.</i></div>
+  <div class="lugar">La sala vista desde arriba · 10 × 6 m</div>
+  <nav class="pantallas"></nav>
+</header>
+<main>
+  <div class="mapa"><canvas id="lienzo"></canvas></div>
+  <aside>
+    <div>
+      <div class="reloj" id="reloj">--:--</div>
+      <div class="estado" id="estado">Conectando…</div>
+    </div>
+    <div class="cifras">
+      <div><b id="n-sala">–</b><span>en la sala</span></div>
+      <div><b id="n-corr">–</b><span>corrillos</span></div>
+      <div><b id="n-sin">–</b><span>sin nombre</span></div>
+    </div>
+    <div class="pareja">
+      <div class="etiqueta">Siguiendo</div>
+      <div class="quien"><i style="background:var(--acento)"></i><span id="nom-a">Ignacio</span><small id="est-a">–</small></div>
+      <div class="quien"><i style="background:var(--otro)"></i><span id="nom-b">Andrés</span><small id="est-b">–</small></div>
+      <div class="juntos"><b id="juntos">0</b> min<span>en el mismo corrillo esta noche</span></div>
+    </div>
+    <div class="qr">
+      <img id="qr" alt="">
+      <p>Al salir, Ignacio ve a quién le faltó conocer.<small id="url"></small></p>
+    </div>
+  </aside>
+</main>
+<footer>
+  <span class="etiqueta">19:00</span>
+  <div class="barra"><div id="progreso" style="width:0"></div></div>
+  <span class="etiqueta">20:00</span>
+  <span class="etiqueta" id="vel"></span>
+  <span class="etiqueta"><b>espacio</b> pausa · <b>R</b> empezar · <b>+ −</b> velocidad</span>
+</footer>
+<script src="/estatico/comun.js"></script>
+<script src="/estatico/sala.js"></script>
+</body>
+</html>

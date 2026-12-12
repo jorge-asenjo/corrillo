@@ -1,0 +1,251 @@
+"""Servidor de la demo: reproduce la noche (o recibe la cámara), detecta corrillos y lo manda a la web.
+
+    .venv/bin/python app/web/servidor.py            # noche simulada, la hora en unos 72 s
+    .venv/bin/python app/web/servidor.py --vel 1    # en tiempo real
+    .venv/bin/python app/web/servidor.py --camara   # sin reproducción: espera posiciones en /ws/fuente
+
+La fuente: cualquier programa puede mandar por WebSocket a /ws/fuente mensajes con el formato de
+posiciones o de anclajes de arquitectura.md (uno por mensaje). En cuanto llega uno, la reproducción
+se para y manda la cámara. La web no cambia.
+"""
+import argparse
+import asyncio
+import json
+import socket
+import subprocess
+import sys
+import time
+from contextlib import asynccontextmanager
+from io import BytesIO
+from pathlib import Path
+
+import uvicorn
+from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.staticfiles import StaticFiles
+
+RAIZ = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(RAIZ / "app" / "simulador"))
+from detector import Detector, leer_jsonl  # noqa: E402
+
+SIM = RAIZ / "app" / "simulador" / "salida"
+MOTOR = RAIZ / "app" / "motor" / "salida"
+WEB = Path(__file__).resolve().parent / "estatico"
+FPS = 12                     # fotogramas por segundo hacia la web
+SALA = {"ancho": 10.0, "alto": 6.0, "puerta": [0.35, 3.0], "barra": [6.6, 9.4, 5.3]}
+
+
+def leer(ruta: Path, defecto=None):
+    try:
+        return json.loads(ruta.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return defecto
+
+
+class Noche:
+    """Estado de la sala: el detector, quién es quién y lo que se reproduce."""
+
+    def __init__(self, vel: float, camara: bool):
+        self.vel, self.pausa = vel, False
+        self.camara = camara
+        self.seguir = ("R066", "R051")
+        self.mensajes: list[dict] = []
+        if not camara:
+            ruta = SIM / "posiciones.jsonl"
+            if not ruta.exists():
+                print("No está posiciones.jsonl: genero la noche simulada (menos de un minuto)…")
+                subprocess.run([sys.executable, str(RAIZ / "app" / "simulador" / "simulador.py")], cwd=RAIZ, check=True)
+            self.mensajes = list(leer_jsonl(ruta))
+            anclajes = list(leer_jsonl(SIM / "anclajes.jsonl"))
+            self.mensajes = sorted(self.mensajes + anclajes, key=lambda m: m["t"])
+        perfiles = leer(MOTOR / "perfiles.json", [])
+        self.nombres = {p["id"]: p["nombre"] for p in perfiles}
+        self.reiniciar()
+
+    def reiniciar(self):
+        self.det = Detector()
+        self.i = 0
+        self.ultimo: dict | None = None
+        self.t0 = self.mensajes[0]["t"] if self.mensajes else None
+        self.t_sim = self.t0
+
+    def entrar(self, m: dict):
+        if "persona" in m:
+            self.det.anclar(m)
+        else:
+            self.det.paso(m)
+            self.ultimo = m
+            self.t_sim = m["t"]
+            if self.t0 is None:
+                self.t0 = m["t"]
+
+    def avanzar(self, dt_real: float):
+        if self.camara or self.pausa or self.i >= len(self.mensajes):
+            return
+        hasta = self.t_sim + dt_real * self.vel
+        while self.i < len(self.mensajes) and self.mensajes[self.i]["t"] <= hasta:
+            self.entrar(self.mensajes[self.i])
+            self.i += 1
+        self.t_sim = hasta if self.i < len(self.mensajes) else self.t_sim
+
+    def minutos_juntos(self, a: str, b: str) -> float:
+        c = tuple(sorted((a, b)))
+        return round((self.det.juntos.get(c, 0.0) + self.det.vez_actual.get(c, 0.0)) / 60, 1)
+
+    def foto(self) -> dict:
+        puntos = []
+        if self.ultimo:
+            for p in self.ultimo["puntos"]:
+                persona = self.det.nombre.get(int(p["pista"]))
+                d = {"pista": p["pista"], "x": p["x"], "y": p["y"]}
+                if persona:                                   # solo quien ha enseñado su tarjeta
+                    d["persona"] = persona
+                    d["nombre"] = self.nombres.get(persona, persona)
+                puntos.append(d)
+        vivas = {p["pista"] for p in puntos}
+        corrillos = [[k for k in c if k in vivas] for c in self.det.corrillos_ahora()]
+        return {
+            "tipo": "foto",
+            "fuente": "camara" if self.camara else "simulador",
+            "t": self.t_sim, "t0": self.t0,
+            "fin": not self.camara and self.i >= len(self.mensajes),
+            "vel": self.vel, "pausa": self.pausa,
+            "puntos": puntos,
+            "corrillos": [c for c in corrillos if len(c) >= 2],
+            "juntos": self.minutos_juntos(*self.seguir),
+        }
+
+
+noche: Noche
+clientes: set[WebSocket] = set()
+
+
+@asynccontextmanager
+async def vida(_app):
+    async def bucle():
+        antes = time.perf_counter()
+        while True:
+            await asyncio.sleep(1 / FPS)
+            ahora = time.perf_counter()
+            noche.avanzar(ahora - antes)
+            antes = ahora
+            if clientes:
+                texto = json.dumps(noche.foto(), separators=(",", ":"))
+                for ws in list(clientes):
+                    try:
+                        await ws.send_text(texto)
+                    except Exception:
+                        clientes.discard(ws)
+    tarea = asyncio.create_task(bucle())
+    yield
+    tarea.cancel()
+
+
+app = FastAPI(lifespan=vida)
+
+
+@app.middleware("http")
+async def sin_cache(request, call_next):
+    """Que el proyector y el móvil cojan siempre la última versión de la web."""
+    r = await call_next(request)
+    r.headers["Cache-Control"] = "no-store"
+    return r
+
+
+@app.websocket("/ws/sala")
+async def ws_sala(ws: WebSocket):
+    await ws.accept()
+    clientes.add(ws)
+    try:
+        while True:
+            orden = json.loads(await ws.receive_text())
+            if orden.get("orden") == "pausa":
+                noche.pausa = not noche.pausa
+            elif orden.get("orden") == "reiniciar":
+                noche.reiniciar()
+            elif orden.get("orden") == "vel":
+                noche.vel = max(0.5, min(240.0, float(orden["valor"])))
+    except WebSocketDisconnect:
+        clientes.discard(ws)
+
+
+@app.websocket("/ws/fuente")
+async def ws_fuente(ws: WebSocket):
+    """Entrada de la cámara: posiciones o anclajes, el mismo formato que el simulador."""
+    await ws.accept()
+    try:
+        while True:
+            m = json.loads(await ws.receive_text())
+            if not noche.camara:
+                noche.camara, noche.mensajes = True, []
+                noche.reiniciar()
+            noche.entrar(m)
+    except WebSocketDisconnect:
+        pass
+
+
+@app.get("/api/sala")
+def api_sala(a: str = "R066", b: str = "R051"):
+    noche.seguir = (a, b)
+    return {**SALA, "url_movil": f"http://{ip_local()}:{PUERTO}/movil?p={a}",
+            "nombres": {x: noche.nombres.get(x, x) for x in (a, b)}}
+
+
+@app.get("/api/persona/{pid}")
+def api_persona(pid: str):
+    resumen = next((r for r in leer(MOTOR / "resumenes.json", []) if r["persona"] == pid), None)
+    if not resumen:
+        return JSONResponse({"error": "no está"}, 404)
+    perfiles = {p["id"]: p for p in leer(MOTOR / "perfiles.json", [])}
+    recs = sorted((r for r in leer(MOTOR / "recomendaciones.json", []) if r["para"] == pid), key=lambda r: r["puesto"])
+    for r in recs:
+        p = perfiles.get(r["persona"], {})
+        r["nombre"], r["rol"] = p.get("nombre", r["persona"]), p.get("rol", "")
+        r["en_comun_nombres"] = [perfiles.get(x, {}).get("nombre", x) for x in r.get("en_comun", [])]
+    return {"resumen": resumen, "recomendaciones": recs}
+
+
+@app.get("/api/organizador")
+def api_organizador():
+    informe = leer(MOTOR / "informe.json", {})
+    cifras = leer(SIM / "cifras.json", {})
+    return {"cifras": informe.get("cifras", {}), "lineas": informe.get("lineas", []),
+            "evento": cifras.get("evento", {})}
+
+
+@app.get("/qr.svg")
+def qr(texto: str):
+    import qrcode
+    import qrcode.image.svg
+    buf = BytesIO()
+    qrcode.make(texto, image_factory=qrcode.image.svg.SvgPathFillImage, border=2).save(buf)
+    return Response(buf.getvalue(), media_type="image/svg+xml")
+
+
+for ruta, archivo in {"/": "sala.html", "/movil": "movil.html", "/organizador": "organizador.html"}.items():
+    app.add_api_route(ruta, (lambda a: lambda: FileResponse(WEB / a))(archivo), include_in_schema=False)
+app.mount("/estatico", StaticFiles(directory=WEB), name="estatico")
+
+
+def ip_local() -> str:
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+            s.connect(("10.255.255.255", 1))
+            return s.getsockname()[0]
+    except OSError:
+        return "127.0.0.1"
+
+
+PUERTO = 8000
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--vel", type=float, default=50.0, help="veces más rápido que el tiempo real (50: la hora en 72 s)")
+    ap.add_argument("--camara", action="store_true", help="no reproducir: esperar a la cámara en /ws/fuente")
+    ap.add_argument("--puerto", type=int, default=8000)
+    a = ap.parse_args()
+    PUERTO = a.puerto
+    noche = Noche(a.vel, a.camara)
+    print(f"\n  Sala:        http://localhost:{PUERTO}/\n  Móvil:       http://{ip_local()}:{PUERTO}/movil?p=R066"
+          f"\n  Organizador: http://localhost:{PUERTO}/organizador\n")
+    uvicorn.run(app, host="0.0.0.0", port=PUERTO, log_level="warning")
