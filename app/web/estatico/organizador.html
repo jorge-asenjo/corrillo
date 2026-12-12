@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrillo · Organizador</title>
+<link rel="stylesheet" href="/estatico/base.css">
+<style>
+  body { min-height: 100vh; display: grid; grid-template-rows: 76px 1fr; }
+  header { display: flex; align-items: center; gap: 32px; padding: 0 40px; border-bottom: 1px solid var(--linea); }
+  header .marca { font-size: 30px; }
+  header .lugar { color: var(--suave); font-size: 18px; }
+  header nav { margin-left: auto; }
+  main { display: grid; grid-template-columns: 1.15fr 1fr; gap: 72px; padding: 52px 64px; }
+  h1 { font-size: 46px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; max-width: 14em; }
+  .grandes { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 44px; border-top: 1px solid var(--linea); }
+  .grandes div { padding: 22px 24px 22px 0; border-bottom: 1px solid var(--linea); }
+  .grandes b { display: block; font-size: 64px; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.05; }
+  .grandes b.ac { color: var(--acento); }
+  .grandes span { display: block; color: var(--suave); font-size: 17px; margin-top: 8px; line-height: 1.3; max-width: 15em; }
+  .lineas { margin-top: 36px; font-size: 20px; line-height: 1.5; max-width: 40em; }
+  .lineas p + p { margin-top: 12px; }
+  aside h2 { margin-bottom: 14px; }
+  .motivos li { list-style: none; display: grid; grid-template-columns: 240px 1fr 96px; align-items: center; gap: 16px; padding: 9px 0; font-size: 18px; }
+  .motivos .b { height: 10px; background: var(--linea); }
+  .motivos .b div { height: 100%; background: var(--texto); }
+  .motivos .v { white-space: nowrap; font-family: var(--mono); color: var(--suave); text-align: right; font-size: 15px; }
+  .resto { margin-top: 36px; }
+  .resto li { list-style: none; display: flex; justify-content: space-between; gap: 24px; padding: 11px 0; border-bottom: 1px solid var(--linea); font-size: 17px; }
+  .resto li span:last-child { font-family: var(--mono); white-space: nowrap; }
+  .privado { margin-top: 32px; color: var(--tenue); font-size: 14px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<header>
+  <div class="marca">corrillo<i>.</i></div>
+  <div class="lugar">Para el organizador · solo cifras de toda la sala</div>
+  <nav class="pantallas"></nav>
+</header>
+<main>
+  <section>
+    <h1 id="titular">¿Se mezcló la gente?</h1>
+    <div class="grandes" id="grandes"></div>
+    <div class="lineas" id="lineas"></div>
+  </section>
+  <aside>
+    <h2 class="etiqueta">A qué venían</h2>
+    <ul class="motivos" id="motivos"></ul>
+    <ul class="resto" id="resto"></ul>
+    <p class="privado">Sin nombres. Cualquier cifra de menos de 5 personas sale como «menos de 5». Se cuenta con quién coincidió cada uno en un corrillo, no de qué se habló.</p>
+  </aside>
+</main>
+<script src="/estatico/comun.js"></script>
+<script>
+navegacion("3");
+fetch("/api/organizador").then((r) => r.json()).then(({ cifras, lineas, evento }) => {
+  const usadas = new Set();
+  const coger = (re) => { const k = Object.keys(cifras).find((k) => re.test(k) && !usadas.has(k)); if (k) usadas.add(k); return k; };
+  const grandes = [
+    [coger(/^Asistentes$/i), "asistentes"],
+    [coger(/^Parejas nuevas$/i), "parejas nuevas que coincidieron"],
+    [coger(/tiempo de coincidencia.*conocidos/i), "del tiempo en corrillo fue con gente que ya se conocía", true],
+    [coger(/^Parejas que ya se conocían/i), "parejas que ya se conocían coincidieron"],
+    [coger(/no coincidieron con nadie nuevo/i), "se fueron sin coincidir con nadie nuevo"],
+    [coger(/Recomendaciones.*total/i), "recomendaciones «te faltó conocer»", true],
+  ].filter(([k]) => k);
+  document.getElementById("grandes").innerHTML = grandes.map(([k, txt, ac]) =>
+    `<div><b class="${ac ? "ac" : ""}">${esc(cifras[k])}</b><span>${esc(txt)}</span></div>`).join("");
+  document.getElementById("lineas").innerHTML = lineas.slice(0, 4).map((l) => `<p>${esc(l)}</p>`).join("");
+
+  const motivos = Object.keys(cifras).filter((k) => /^Venían a:/.test(k));
+  motivos.forEach((k) => usadas.add(k));
+  const valor = (s) => { const m = String(s).match(/(\d+)\s*de\s*(\d+)/); return m ? +m[1] / +m[2] : 0; };
+  document.getElementById("motivos").innerHTML = motivos.map((k) => {
+    const etiqueta = k.replace(/^Venían a:\s*/, ""), v = valor(cifras[k]);
+    return `<li><span>${esc(etiqueta[0].toUpperCase() + etiqueta.slice(1))}</span><div class="b"><div style="width:${v * 100}%"></div></div><span class="v">${esc(cifras[k])}</span></li>`;
+  }).join("");
+
+  const resto = Object.keys(cifras).filter((k) => !usadas.has(k)).map((k) => [k, cifras[k]]);
+  if (evento.conversacion_mediana_min != null) resto.push(["Duración mediana de un corrillo", `${String(evento.conversacion_mediana_min).replace(".", ",")} min`]);
+  if (evento.tamano_medio_corrillo != null) resto.push(["Personas por corrillo, de media", String(evento.tamano_medio_corrillo).replace(".", ",")]);
+  document.getElementById("resto").innerHTML = resto.map(([k, v]) => `<li><span>${esc(k)}</span><span>${esc(v)}</span></li>`).join("");
+});
+</script>
+</body>
+</html>

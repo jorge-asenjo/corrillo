@@ -1,0 +1,24 @@
+:root {
+  --fondo: #111210;
+  --capa: #1a1b18;
+  --linea: #2c2d29;
+  --texto: #ecebe4;
+  --suave: #8f8e86;
+  --tenue: #5a5a54;
+  --acento: #f2b134;   /* Ignacio */
+  --otro: #6fc3b2;     /* Andrés */
+  --corrillo: #f2b134;
+  --letra: "Helvetica Neue", "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--fondo); color: var(--texto); font-family: var(--letra); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+.marca { font-weight: 700; letter-spacing: -0.02em; }
+.marca i { font-style: normal; color: var(--acento); }
+.etiqueta { font-family: var(--mono); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--suave); }
+nav.pantallas { display: flex; gap: 4px; font-family: var(--mono); font-size: 13px; }
+nav.pantallas a { text-decoration: none; color: var(--suave); padding: 6px 10px; border: 1px solid var(--linea); }
+nav.pantallas a[aria-current] { color: var(--fondo); background: var(--texto); border-color: var(--texto); }
+nav.pantallas kbd { color: var(--tenue); margin-right: 6px; font-family: inherit; }
+nav.pantallas a[aria-current] kbd { color: var(--fondo); }
