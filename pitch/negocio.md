@@ -15,7 +15,7 @@ No son dos ideas. Es un solo dato (quién coincidió con quién) con dos salidas
 - **Asistente:** su lista de «te faltó conocer». No paga.
 - **Organizador:** la cifra del evento. Paga.
 
-La lista del asistente es lo que hace subir la cifra del organizador. Con ella, el organizador puede prometer en su próxima venta de entradas algo como «el 60 % se fue con 3 conexiones nuevas», hoy esa cifra se inventa o no se da. En el pitch se cuenta así: una historia (Ignacio y Andrés) y quién paga (el organizador). No se venden datos de personas a nadie: al organizador le llegan cifras agregadas, y el dato de quién conoce a quién se queda dentro de su comunidad.
+La lista del asistente es lo que hace subir la cifra del organizador. Con ella, el organizador puede prometer en su próxima venta de entradas algo como «el 60 % se fue con 3 conexiones nuevas». Hoy esa cifra se inventa o no se da. En el pitch se cuenta así: una historia (Ignacio y Andrés) y quién paga (el organizador). No se venden datos de personas a nadie: al organizador le llegan cifras agregadas, y el dato de quién conoce a quién se queda dentro de su comunidad.
 
 ## El problema, con datos
 
