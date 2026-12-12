@@ -278,7 +278,7 @@ async def ws_fuente(ws: WebSocket):
 def api_sala(a: str = "R066", b: str = "R051"):
     noche.seguir = (a, b)
     cargar_casa()
-    return {"casa": CASA, "url_movil": f"http://{ip_local()}:{PUERTO}/movil?p={a}",
+    return {"casa": CASA, "url_movil": f"{base_movil()}/movil?p={a}",
             "nombres": {x: noche.nombres.get(x, x) for x in (a, b)}}
 
 
@@ -362,15 +362,22 @@ def ip_local() -> str:
 
 
 PUERTO = 8000
+PUBLICA = ""  # con --publica, el QR abre esta dirección (p. ej. https://demo.vision-network.space)
+
+
+def base_movil() -> str:
+    return PUBLICA.rstrip("/") if PUBLICA else f"http://{ip_local()}:{PUERTO}"
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--vel", type=float, default=50.0, help="veces más rápido que el tiempo real (50: la hora en 72 s)")
     ap.add_argument("--camara", action="store_true", help="no reproducir: esperar a la cámara en /ws/fuente")
     ap.add_argument("--puerto", type=int, default=8000)
+    ap.add_argument("--publica", default="", help="dirección pública del túnel para el QR del móvil, p. ej. https://demo.vision-network.space")
     a = ap.parse_args()
     PUERTO = a.puerto
+    PUBLICA = a.publica
     noche = Noche(a.vel, a.camara)
-    print(f"\n  Sala:        http://localhost:{PUERTO}/\n  Móvil:       http://{ip_local()}:{PUERTO}/movil?p=R066"
+    print(f"\n  Sala:        http://localhost:{PUERTO}/\n  Móvil:       {base_movil()}/movil?p=R066"
           f"\n  Organizador: http://localhost:{PUERTO}/organizador\n")
     uvicorn.run(app, host="0.0.0.0", port=PUERTO, log_level="warning")
