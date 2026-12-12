@@ -27,15 +27,41 @@ Para seguir a otra pareja: `/?a=R066&b=R051`. Para el resumen de otra persona: `
 
 ## La vista de la sala
 
-Por defecto, isométrica (`iso.js`, canvas 2D sin librerías ni imágenes). Es la Nova House, dibujada a partir del plano de `casa.json`. Se mira desde la esquina de la tele hacia la puerta, así que al fondo quedan la pared de pavés con su zócalo de ladrillo, la entrada (con la marca de Nova en el cristal) y la pared verde con su rótulo. Las paredes de delante (la de ladrillo de las ventanas negras y la de la tele) se cortan bajas para ver dentro. Están los pilares de hormigón con su número pintado, el pilar blanco, los conductos de chapa, las lámparas negras, los sofás, las sillas mariposa, la butaca de retales y la mesa de la comida con las paellas, que va donde el simulador pone la barra.
+Es el panel de un sistema de visión: la Nova House en líneas de luz sobre fondo oscuro, dibujada a partir de `casa.json` (`escena.js`, canvas 2D sin librerías ni imágenes). Se mira desde la esquina de la tele hacia la puerta, así que al fondo quedan la pared de pavés, la entrada (con la marca de Nova) y la pared verde. Las paredes que quedarían delante se bajan para ver dentro.
 
-La tecla **C** cambia entre la zona de entrada y la casa entera (mesas de trabajo, patio, baños, comedor, cocina y salas); con `/?encuadre=casa` arranca con la casa entera. De la mitad del fondo solo hay fotos sueltas, así que su reparto es aproximado.
+Cada efecto dice algo:
 
-Cada persona con nombre es una figura cuyo aspecto sale del kit: `genero`, `edad_rango` (canas desde 45), `seniority` (chaqueta para mánager, dirección y C-level) y `area` (color de la ropa). Piel, pelo y pantalón salen de un sorteo fijo por persona. Quien no tiene nombre es una silueta gris sin cara ni etiqueta. Mira al centro de su corrillo, anda cuando se mueve y gesticula de vez en cuando. Ignacio y Andrés llevan nombre, puesto y empresa (la empresa no sale si la persona es «discreta»).
+- **Figura blanca:** persona con nombre. **Gris tenue:** pista sin nombre, sin etiqueta. **Ámbar y verde:** los dos que se siguen, con nombre, puesto y empresa (la empresa no sale si la persona es «discreta»), un aro en el suelo y su recorrido de los últimos 7 minutos de la noche.
+- **Disco en el suelo y marca corta:** dónde está cada uno y hacia dónde mira.
+- **Estela corta:** está andando (dura 1,1 s).
+- **Mancha ámbar:** un corrillo. **Línea entre dos:** están en el mismo corrillo. Va de puntos hasta que llevan 60 s, que es cuando el detector lo cuenta como encuentro; después es continua, y más viva y gruesa hasta los 8 minutos.
 
-La tecla **V** cambia a la vista en plano (`plano.js`), que es más fría pero se lee mejor: el mismo plano visto desde arriba, con el origen, la cámara y lo que ve. Con `/?vista=plano` arranca en plano. Los datos de las figuras salen de `/api/figuras` y el plano, de `/api/sala`.
+Los nombres salen de `/api/figuras` y el plano, de `/api/sala`.
 
-Cada mueble, pilar y trozo de pared se pinta una sola vez en su propio lienzo; en cada fotograma solo se copian, ordenados de atrás hacia delante junto con la gente.
+### El movimiento (`gente.js`)
+
+Los datos llegan 12 veces por segundo y a ×50 van a saltos. La pantalla no pinta el dato: cada persona anda hasta él. Solo cambia el dibujo; el detector y las cifras no se enteran.
+
+- Paso real: de 1 a 1,4 m/s según la persona, acelera a 1,3 m/s² y frena a 1,9. Gira como mucho 3,8 rad/s y mira hacia donde va; parada en un corrillo, mira a su centro.
+- Rodea paredes, pilares y muebles (ruta por una malla de 20 cm sacada de `casa.json`, que respeta las puertas) y esquiva a los demás. Si aun así se queda atascada 6 s, se apaga y aparece en su sitio.
+- El dato tiembla 10 cm; el sitio al que va es su media, así que parada no vibra. Tampoco se congela: cambia el peso de pierna, respira y gesticula de vez en cuando.
+- A ×50 la gente va por detrás del dato (1,3 m de media) y anda más de la mitad del tiempo, porque en un segundo de pantalla pasan 50 de la noche. Con **−** se baja la velocidad y se ve más natural. Por encima de ×60 andan más deprisa, en proporción.
+- Con la cámara funciona igual, a velocidad real; quien va con retraso aprieta el paso, hasta 1,8 veces.
+
+Comprobado con la noche entera a ×50: nadie pasa de 1,4 m/s, ningún salto de posición y nadie dentro de un mueble o un pilar.
+
+### La cámara de la escena
+
+Es una sola escena en 3D con una cámara que se mueve. **V** la sube y la gira hasta quedar cenital mientras la perspectiva se aplana, en 1,3 s; al volver, lo contrario. **C** la aleja hasta la casa entera (mesas de trabajo, patio, baños, comedor, cocina y salas) o la acerca a la zona de entrada, igual de seguido. Nunca hay corte. Con `/?vista=plano` arranca en plano y con `/?encuadre=casa`, con la casa entera. En plano salen además los rótulos y el origen. De la mitad del fondo solo hay fotos sueltas, así que su reparto es aproximado.
+
+### Rendimiento
+
+Medido en el portátil de Jorge (pantalla de 120 Hz) con las 48 personas: 118 fps con la cámara quieta y unos 60 durante las transiciones. Lo que lo sostiene, por si se toca el dibujo:
+
+- Cada línea va en su propio trazo (`linea()`). Un camino con cientos de tramos largos baja a 8 fps.
+- Lo que se mueve se pinta con líneas rectas, círculos y rectángulos, que cuestan 1 µs cada uno. Un polígono relleno o un extremo redondeado cuestan 8.
+- La casa se pinta una vez en un lienzo aparte y se copia mientras la cámara está quieta.
+- El resplandor de la sala es un segundo lienzo a un cuarto de tamaño, que el CSS desenfoca y suma encima (`#brillo`). Se pinta una vez, con la cámara quieta, y se apaga durante las transiciones. Pintarlo en cada fotograma, o copiar un lienzo en otro, cuesta más que la escena entera. El de la gente son trazos anchos y tenues debajo de cada figura.
 
 ## El plano de la Nova House
 
@@ -120,8 +146,8 @@ async with websockets.connect("ws://localhost:8000/ws/fuente") as ws:
 ## Qué hace el servidor
 
 - Lee `posiciones.jsonl` y `anclajes.jsonl`, los mezcla por tiempo y los pasa por `Detector` (modo «seguido») al ritmo elegido.
-- 12 veces por segundo manda a la web los puntos, los corrillos del momento y los minutos que llevan juntos los dos que se siguen. La web interpola entre fotos, así que el movimiento es continuo.
-- Nombre solo si la pista tiene anclaje (`det.nombre`); el resto va sin `persona` y se dibuja como un círculo vacío.
+- 12 veces por segundo manda a la web los puntos, los corrillos del momento y los minutos que llevan juntos los dos que se siguen. La web no pinta esas fotos tal cual: cada persona anda hasta su sitio (ver «El movimiento»).
+- Nombre solo si la pista tiene anclaje (`det.nombre`); el resto va sin `persona` y se dibuja como una figura gris sin etiqueta.
 - Los textos y cifras del móvil y del organizador se leen de los JSON al pedirlos. Si el motor se vuelve a pasar, basta con recargar la página.
 
 En `detector.py` he añadido solo lectura: `self.ultimo` (grupo de cada pista en el último paso) y `corrillos_ahora()`. Lo que ya hacía no cambia.
