@@ -34,6 +34,8 @@ La lista del asistente es lo que hace subir la cifra del organizador. Con ella, 
 
 ## Por qué paga
 
+Cómo se convierte en dinero para el organizador, con precios reales y la cuenta del mentor: `pizarra.md`.
+
 - **Una cifra que hoy no tiene:** cuánta gente nueva se conoció, cuánto tiempo pasaron con conocidos, cuántas personas se fueron sin conocer a nadie, cuántos founders coincidieron con un inversor y en qué zona de la sala se hace el networking (para el layout y los stands del año siguiente). Con ella puede comparar eventos, ciudades, formatos y anfitriones, y enseñársela a los patrocinadores.
 - **Para Nova en concreto:** la cuota es un pago único de 79 €, así que no tiene una renovación que le diga si el miembro saca algo. Paga a sus City Leaders según el «engagement», pero no publica cómo lo mide en la sala. Y «a quién te faltó conocer» es justo lo que necesitan Gravity y Curated Matching para el siguiente emparejamiento. Hay que venderlo como el dato que le falta a su emparejamiento, no como una herramienta de eventos: en 2024 Nova escribió que los eventos ya no eran su principal fuente de valor.
 - **Para el asistente:** el «¿mereció la pena ir?». Ir a eventos cuesta, y la asistencia ya no crece sola.
