@@ -23,12 +23,21 @@ Si el servidor no está, la visión sigue y reintenta cada 3 s. Si la cámara se
 
 ## Qué hace
 
-1. **Imagen** (`fuente.py`): RTSP a 2880×1620, decodificado con la gráfica (HEVC: 25 imágenes/s; sin ella, 9). Se queda solo con la última.
+1. **Imagen** (`fuente.py`): RTSP a 2880×1620, decodificado con la gráfica (HEVC: 25 imágenes/s; sin ella, 9), en un proceso aparte que deja solo la última imagen en memoria compartida. En un hilo no vale: mientras YOLO trabaja el hilo apenas corre, los fotogramas se amontonan y el retraso llegó a 50 s.
 2. **Personas** (`vision.py`): YOLO 11n, clase persona, sobre la imagen reducida a 1280 px. En la gráfica Intel con OpenVINO va en unos 50 ms; en la CPU, de 70 a 150. Desde esta esquina, a 2,6 m de altura, las personas se ven enteras, así que se detecta el cuerpo y no la cabeza.
 3. **Al suelo** (`geometria.py`): el centro del borde de abajo de la caja (los pies) se lleva al suelo con el modelo de la cámara. Si los pies quedan fuera de la imagen o tapados, se usa lo alto de la cabeza con la altura que se le ha medido a esa pista. Se descarta lo que cae fuera de la zona (de x 0,3 a 11,4 y de y 0,2 a 6,8: sin las mesas de trabajo del fondo).
 4. **Seguimiento** (`seguidor.py`): en metros, solo por posición y movimiento (sin apariencia, por lo legal). Una pista nueva sale tras verse 4 veces con confianza media de 0,45. Si alguien queda tapado (pilar, lámpara, otra persona), su pista sigue saliendo quieta donde se le vio hasta 6 s y la recupera si reaparece cerca. Si sale por un borde de la imagen, se borra en 1 s.
 
+**Ritmo medido** (12-dic, 19:10): la cámara entra a 25 imágenes/s y se detecta a unas 20/s. Del fotograma al punto en la web pasan menos de 0,1 s; de la escena real a la web, 1-2 s (lo que tarda la propia cámara). Lo que se ve de más en la pantalla es la figura andando hasta el punto (`gente.js`).
+
 No se guarda vídeo ni fotogramas. La vista de `--web` codifica en memoria y la sirve solo en localhost.
+
+**Modelos** (en `pruebas/modelos/`, fuera del repo): `yolo11n.pt` y su versión para OpenVINO, que se saca una vez con
+
+```
+.venv\Scripts\pip install openvino
+cd pruebas\modelos && ..\..\.venv\Scripts\python -c "from ultralytics import YOLO; YOLO('yolo11n.pt').export(format='openvino', imgsz=960, half=True)"
+```
 
 ## La calibración
 
