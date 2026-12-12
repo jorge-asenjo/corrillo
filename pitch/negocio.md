@@ -58,6 +58,18 @@ Dos formas de cobrar:
 
 La cámara: llevamos el kit (una cámara wifi doméstica y un portátil o una caja pequeña) incluido en el precio. Si la sala ya tiene cámaras, se usan esas.
 
+## Las dos vías de dinero (12-dic, tras hablar con un juez y un embajador de Anthropic)
+
+1. **Que los expositores y patrocinadores repitan.** Cada año se va entre el 25 y el 35 % de los expositores (Map Your Show, el proveedor), y la mitad no sabe medir lo que se lleva. Con el informe de su stand, el organizador tiene con qué retenerlos. Cuenta con el foro de la UC3M en `pizarra.md`.
+2. **Premium para el asistente.** La parte básica sigue gratis, porque es la que hace subir el número del organizador: de 3 a 5 personas que te faltó conocer. El premium da más:
+   - la lista entera de con quién coincidiste y a quién te faltó, con su contacto si la otra persona acepta;
+   - tu historial de un evento a otro;
+   - quién de tu lista va al próximo evento.
+
+   El kit lo respalda: 81 de 200 pagarían algo (40 hasta 10 € al mes, 35 entre 10 y 30 €, 6 más de 30). Otros 19 solo si paga su empresa, y 100 no pagarían. Encaja en quien va a eventos a menudo, como los miembros de Nova. Se puede vender como una mejora de la entrada a través del organizador o directamente en comunidades que repiten.
+
+Sobre el país: no hemos dicho que sea solo para España ni para Europa. En EE. UU. no hay una ley federal como el RGPD, pero sí leyes de algunos estados (California para vender datos personales, Illinois para la biometría; nosotros no usamos caras). El diseño con consentimiento vale en los dos sitios. Para el pitch, mejor «funciona con consentimiento y ya cumple en Europa, que es lo más exigente» que «vamos donde la ley es más laxa»: el jurado es de aquí.
+
 ## Por qué ahora
 
 - **Lo escrito ya no vale como señal.** El 81 % de los posts largos de LinkedIn parece escrito por IA (Originality.ai, el proveedor), y más de la mitad de las peticiones en apps no se aceptan. Lo presencial gana peso: el 95 % confía más en una marca tras verla en persona (Freeman). Nova dijo en 2024 que la IA no hará networking por ti. Estamos de acuerdo: aquí no lo hace, te dice a quién te faltó.
