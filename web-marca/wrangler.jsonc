@@ -1,0 +1,9 @@
+{
+  "name": "vision-network",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "." },
+  "routes": [
+    { "pattern": "vision-network.space", "custom_domain": true },
+    { "pattern": "www.vision-network.space", "custom_domain": true }
+  ]
+}

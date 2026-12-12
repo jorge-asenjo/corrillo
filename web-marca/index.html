@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vision Network, todo lo que te perdiste en un evento</title>
+<meta name="description" content="Una cámara en el techo ve los corrillos de un evento, sin caras ni audio. El organizador sabe cuántas conversaciones que valían la pena pasaron y cada asistente, a quién le faltó conocer.">
+<link rel="icon" href="logo/icono-app.svg" type="image/svg+xml">
+<meta property="og:title" content="Vision Network">
+<meta property="og:description" content="Cuántas conversaciones pasaron en tu evento y cuáles faltaron.">
+<link rel="stylesheet" href="marca.css">
+<style>
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; font-family: var(--vn-letra); background: var(--vn-azul); color: var(--vn-linea); line-height: 1.55; font-size: 17px; overflow-x: clip; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--vn-rojo); outline-offset: 3px; }
+  img, svg { display: block; max-width: 100%; }
+  .in { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+  header { border-bottom: 1px solid var(--vn-tenue); }
+  header .in { display: flex; align-items: center; gap: 24px; padding-top: 16px; padding-bottom: 16px; flex-wrap: wrap; }
+  header img { height: 30px; width: auto; margin-right: auto; }
+  header nav { display: flex; gap: 22px; font-size: 15px; flex-wrap: wrap; }
+  header nav a { text-decoration: none; }
+  header nav a:hover { text-decoration: underline; }
+  .btn { display: inline-block; background: var(--vn-linea); color: var(--vn-azul); padding: 13px 22px; font-weight: 600; text-decoration: none; min-height: 44px; }
+  .btn:hover { background: #fff; }
+  .btn.linea { background: transparent; color: var(--vn-linea); box-shadow: inset 0 0 0 1.5px var(--vn-linea); }
+
+  .hero .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 48px; align-items: center; padding-top: 64px; padding-bottom: 72px; }
+  @media (max-width: 880px) { .hero .in { grid-template-columns: minmax(0, 1fr); padding-top: 40px; } }
+  h1 { font-size: clamp(38px, 5.2vw, 62px); margin: 0 0 20px; }
+  .hero p { color: var(--vn-tenue); font-size: 19px; max-width: 44ch; margin: 0 0 30px; }
+  .acciones { display: flex; gap: 12px; flex-wrap: wrap; }
+  .pie-plano { font-size: 13px; color: var(--vn-tenue); margin-top: 8px; }
+
+  section { border-top: 1px solid var(--vn-tenue); }
+  section .in { padding-top: 72px; padding-bottom: 72px; }
+  h2 { font-size: clamp(32px, 4vw, 46px); margin: 0 0 18px; }
+  .lead { color: var(--vn-tenue); font-size: 19px; max-width: 58ch; margin: 0 0 44px; }
+
+  .pasos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1.5px solid var(--vn-linea); }
+  @media (max-width: 780px) { .pasos { grid-template-columns: minmax(0, 1fr); } }
+  .paso { padding: 28px; }
+  .paso + .paso { border-left: 1.5px solid var(--vn-linea); }
+  @media (max-width: 780px) { .paso + .paso { border-left: 0; border-top: 1.5px solid var(--vn-linea); } }
+  .paso .n { font-size: 15px; color: var(--vn-tenue); margin-bottom: 18px; }
+  .paso h3 { font-size: 26px; margin: 0 0 10px; }
+  .paso p { margin: 0; color: var(--vn-tenue); }
+
+  .numero .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+  @media (max-width: 880px) { .numero .in { grid-template-columns: minmax(0, 1fr); } }
+  .cifra { font-size: clamp(120px, 18vw, 230px); }
+  .de { font-size: clamp(34px, 4vw, 52px); margin-top: 6px; }
+  .bar { height: 18px; border: 1.5px solid var(--vn-linea); margin: 28px 0 10px; display: flex; }
+  .bar span { background: var(--vn-linea); }
+
+  .quien { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  @media (max-width: 780px) { .quien { grid-template-columns: minmax(0, 1fr); } }
+  .quien h3 { font-size: 24px; margin: 0 0 8px; padding-top: 14px; border-top: 1.5px solid var(--vn-linea); }
+  .quien p { margin: 0; color: var(--vn-tenue); }
+
+  .privacidad { background: var(--vn-hondo); }
+  .nunca { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 1.5px solid var(--vn-linea); }
+  @media (max-width: 780px) { .nunca { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .nunca li { padding: 22px; font-size: 22px; }
+  .nunca li + li { border-left: 1.5px solid var(--vn-linea); }
+  @media (max-width: 780px) { .nunca li:nth-child(3) { border-left: 0; } .nunca li:nth-child(n+3) { border-top: 1.5px solid var(--vn-linea); } }
+  .nunca small { display: block; font-size: 14px; color: var(--vn-tenue); margin-top: 6px; }
+
+  .cierre .in { text-align: left; }
+  footer { border-top: 1px solid var(--vn-tenue); }
+  footer .in { padding-top: 28px; padding-bottom: 40px; display: flex; gap: 20px; justify-content: space-between; flex-wrap: wrap; align-items: center; color: var(--vn-tenue); font-size: 14px; }
+  footer table { border-collapse: collapse; }
+  footer td { border: 1.5px solid var(--vn-tenue); padding: 5px 12px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="in">
+    <img src="logo/logo-blanco.svg" alt="Vision Network" width="174" height="30">
+    <nav aria-label="Principal"><a href="#como">Cómo funciona</a><a href="#numero">El número</a><a href="#privacidad">Privacidad</a></nav>
+    <a class="btn" href="https://demo.vision-network.space/">Ver la demo</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="in">
+    <div>
+      <h1 class="vn-titulo">Cuántas conversaciones pasaron en tu evento y cuáles faltaron</h1>
+      <p>En un evento acabas hablando con quien ya conocías. Vision Network ve los corrillos desde el techo y, al salir, le dice a cada asistente a quién le faltó conocer.</p>
+      <div class="acciones"><a class="btn" href="https://demo.vision-network.space/">Ver la demo en directo</a><a class="btn linea" href="#como">Cómo funciona</a></div>
+    </div>
+    <div>
+      <div id="plano-hero"></div>
+      <p class="pie-plano vn-nota">Nova House, minuto 40 de una noche simulada. En blanco, los corrillos; en rojo, conversaciones que valían la pena y no pasaron.</p>
+    </div>
+  </div>
+</div>
+
+<section id="como">
+  <div class="in">
+    <h2 class="vn-titulo">Cómo funciona</h2>
+    <p class="lead">Llegamos, montamos y nos vamos. No hay que instalar ninguna app ni escanear nada durante el evento.</p>
+    <div class="pasos">
+      <div class="paso"><div class="n vn-nota">Paso 1, al entrar</div><h3 class="vn-titulo">Una acreditación con número</h3><p>Cada asistente lleva un número grande en la tarjeta. La cámara lo lee una vez y desde ahí lo sigue como un punto.</p></div>
+      <div class="paso"><div class="n vn-nota">Paso 2, durante</div><h3 class="vn-titulo">Una cámara en el techo</h3><p>Ve dónde está cada punto y con quién forma corrillo, y durante cuánto rato. Nada más.</p></div>
+      <div class="paso"><div class="n vn-nota">Paso 3, al día siguiente</div><h3 class="vn-titulo">El número y la lista</h3><p>El organizador recibe cuántas conversaciones que valían la pena pasaron. Cada asistente, a quién le faltó conocer y por qué.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="numero" id="numero">
+  <div class="in">
+    <div>
+      <div class="vn-cifra cifra">41</div>
+      <div class="vn-titulo de">de 135</div>
+      <div class="bar" aria-hidden="true"><span style="width:30%"></span></div>
+      <p class="vn-nota" style="color:var(--vn-tenue);margin:0">30 % de las conversaciones que valían la pena</p>
+    </div>
+    <div>
+      <h2 class="vn-titulo">Un número que hoy ningún organizador tiene</h2>
+      <p class="lead" style="margin-bottom:0">Antes del evento, Claude lee las inscripciones y decide qué parejas valdría la pena que se conocieran, y por qué. Durante, la cámara cuenta cuáles pasaron. En nuestra noche simulada con las 48 personas de Madrid del kit de Nova, pasaron 41 de 135.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="in">
+    <h2 class="vn-titulo">Para quién</h2>
+    <div class="quien">
+      <div><h3 class="vn-titulo">Organizador</h3><p>El número, el mapa de la sala y la comparación con el evento anterior. Para renovar patrocinadores y vender la próxima edición.</p></div>
+      <div><h3 class="vn-titulo">Asistente</h3><p>Al día siguiente, a quién le faltó conocer y por qué le conviene escribirle. Gratis.</p></div>
+      <div><h3 class="vn-titulo">Expositor</h3><p>Quién paró en su stand y cuánto rato. Con nombre, solo si cada persona dice que sí.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="privacidad" id="privacidad">
+  <div class="in">
+    <h2 class="vn-titulo">Lo que la cámara no hace</h2>
+    <p class="lead">Ve puntos en un plano. Quién es cada punto solo se sabe si esa persona enseña su acreditación.</p>
+    <ul class="nunca">
+      <li class="vn-titulo">Sin caras<small class="vn-texto">No hay reconocimiento facial</small></li>
+      <li class="vn-titulo">Sin audio<small class="vn-texto">No escucha conversaciones</small></li>
+      <li class="vn-titulo">Sin vídeo<small class="vn-texto">No se guarda ninguna imagen</small></li>
+      <li class="vn-titulo">Sin emociones<small class="vn-texto">No interpreta gestos ni caras</small></li>
+    </ul>
+  </div>
+</section>
+
+<section class="cierre">
+  <div class="in">
+    <h2 class="vn-titulo">Míralo funcionar</h2>
+    <p class="lead">La sala en directo, la pantalla del asistente al salir y la del organizador.</p>
+    <a class="btn" href="https://demo.vision-network.space/">Abrir la demo</a>
+  </div>
+</section>
+
+<footer>
+  <div class="in">
+    <img src="logo/logo-blanco.svg" alt="Vision Network" width="140" height="24" style="height:24px;width:auto">
+    <table class="vn-nota"><tr><td>Hackathon Claude Community × Nova</td><td>Madrid, diciembre de 2026</td></tr></table>
+  </div>
+</footer>
+
+<script src="plano.js"></script>
+<script>
+{
+  const LI = '#EEF4FB', TE = '#8DAED3', RO = '#FF7A6B';
+  document.getElementById('plano-hero').innerHTML = VNPlano.dibujar({ rejilla: 'rgba(238,244,251,.13)', muro: LI, muroW: 0.09, mue: 'rgba(238,244,251,.45)', mueW: 0.02, pilar: LI, cotas: TE, grupo: 'recuadro', grupoC: LI, grupoW: 0.045, falta: 'linea', faltaC: RO, persona: LI, soloC: TE });
+}
+</script>
+</body>
+</html>
