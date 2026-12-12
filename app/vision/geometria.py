@@ -58,6 +58,12 @@ class Camara:
         der, aba = cg * der + sg * aba, -sg * der + cg * aba
         self.R = np.stack([der, aba, fw])          # filas: ejes de la cámara en el mundo
         self.C = np.array([self.p["x"], self.p["y"], self.p["z"]])
+        # Radio hasta el que el barril sigue creciendo (la derivada de r·(1 + k1 r² + k2 r⁴) no se anula).
+        k1, k2 = self.p["k1"], self.p["k2"]
+        rs = np.linspace(0, 2.0, 400)
+        der = 1 + 3 * k1 * rs**2 + 5 * k2 * rs**4
+        malo = np.flatnonzero(der <= 0.2)
+        self.r2_max = (rs[malo[0]] ** 2) if len(malo) else 4.0
 
     # mundo -> píxel
     def proyectar(self, P):
@@ -67,6 +73,8 @@ class Camara:
         z = np.where(delante, Q[:, 2], np.nan)
         xn, yn = Q[:, 0] / z, Q[:, 1] / z
         r2 = xn * xn + yn * yn
+        # Fuera de lo que ve la lente el polinomio del barril se da la vuelta: no hay píxel.
+        r2 = np.where(r2 < self.r2_max, r2, np.nan)
         d = 1 + self.p["k1"] * r2 + self.p["k2"] * r2 * r2
         return np.stack([self.cx + self.p["f"] * xn * d, self.cy + self.p["f"] * yn * d], 1)
 
