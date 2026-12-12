@@ -286,7 +286,24 @@ def api_organizador():
     informe = leer(MOTOR / "informe.json", {})
     cifras = leer(SIM / "cifras.json", {})
     return {"cifras": informe.get("cifras", {}), "lineas": informe.get("lineas", []),
-            "evento": cifras.get("evento", {})}
+            "evento": cifras.get("evento", {}), "valor": valor_sala()}
+
+
+def valor_sala() -> dict:
+    """Conversaciones que valían la pena y cuántas pasaron, solo en total y por motivo."""
+    v = leer(SIM / "valor.json", {})
+    r, pares = v.get("resumen", {}), v.get("pares", [])
+    if not r:
+        return {}
+    motivos: dict[str, list[int]] = {}
+    for par in pares:
+        for m in par.get("motivos", []):
+            t = motivos.setdefault(m, [0, 0])
+            t[0] += 1
+            t[1] += bool(par.get("paso"))
+    return {"valian": r.get("valian_la_pena"), "pasaron": r.get("pasaron"), "pct": r.get("pct"),
+            "sin_ninguna": r.get("personas_sin_ninguna"), "pendientes_media": r.get("pendientes_por_persona_media"),
+            "motivos": sorted(([m, a, b] for m, (a, b) in motivos.items()), key=lambda x: -x[1])}
 
 
 @app.get("/qr.svg")
