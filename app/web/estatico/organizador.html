@@ -11,24 +11,36 @@
   header .marca { font-size: 30px; }
   header .lugar { color: var(--suave); font-size: 18px; }
   header nav { margin-left: auto; }
-  main { display: grid; grid-template-columns: 1.15fr 1fr; gap: 72px; padding: 52px 64px; }
-  h1 { font-size: 46px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; max-width: 14em; }
-  .grandes { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 44px; border-top: 1px solid var(--linea); }
-  .grandes div { padding: 22px 24px 22px 0; border-bottom: 1px solid var(--linea); }
-  .grandes b { display: block; font-size: 64px; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.05; }
+  main { display: grid; grid-template-columns: 1.15fr 1fr; gap: 72px; padding: 30px 64px 24px; }
+  h1 { font-size: 40px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; max-width: 20em; }
+  .grandes { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 26px; border-top: 1px solid var(--linea); }
+  .grandes div { padding: 14px 24px 14px 0; border-bottom: 1px solid var(--linea); }
+  .grandes b { display: block; font-size: 46px; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.05; }
   .grandes b.ac { color: var(--acento); }
-  .grandes span { display: block; color: var(--suave); font-size: 17px; margin-top: 8px; line-height: 1.3; max-width: 15em; }
-  .lineas { margin-top: 36px; font-size: 20px; line-height: 1.5; max-width: 40em; }
-  .lineas p + p { margin-top: 12px; }
+  .grandes span { display: block; color: var(--suave); font-size: 16px; margin-top: 4px; line-height: 1.3; max-width: 15em; }
+  .numero { display: flex; align-items: baseline; gap: 28px; margin-top: 22px; }
+  .numero b { flex: none; white-space: nowrap; font-size: 120px; font-weight: 600; letter-spacing: -0.04em; line-height: 0.95; font-variant-numeric: tabular-nums; color: var(--acento); }
+  .numero span { font-size: 26px; color: var(--suave); line-height: 1.25; }
+  .numero span strong { color: var(--texto); font-weight: 600; }
+  .barra { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 16px; max-width: 620px; }
+  .barra i { width: 9px; height: 9px; background: var(--linea); }
+  .barra i.si { background: var(--acento); }
+  .porque { margin-top: 20px; }
+  .porque li { list-style: none; display: grid; grid-template-columns: 200px 1fr 130px; align-items: center; gap: 16px; padding: 5px 0; font-size: 18px; }
+  .porque .b { height: 10px; background: var(--linea); position: relative; }
+  .porque .b div { position: absolute; inset: 0 auto 0 0; }
+  .porque .b .t { background: #4a4943; } .porque .b .p { background: var(--acento); }
+  .porque .v { white-space: nowrap; font-family: var(--mono); color: var(--suave); text-align: right; font-size: 15px; }
+  .nota { color: var(--tenue); font-size: 14px; margin-top: 8px; }
   aside h2 { margin-bottom: 14px; }
-  .motivos li { list-style: none; display: grid; grid-template-columns: 240px 1fr 96px; align-items: center; gap: 16px; padding: 9px 0; font-size: 18px; }
+  .motivos li { list-style: none; display: grid; grid-template-columns: 240px 1fr 96px; align-items: center; gap: 16px; padding: 5px 0; font-size: 17px; }
   .motivos .b { height: 10px; background: var(--linea); }
   .motivos .b div { height: 100%; background: var(--texto); }
   .motivos .v { white-space: nowrap; font-family: var(--mono); color: var(--suave); text-align: right; font-size: 15px; }
-  .resto { margin-top: 36px; }
-  .resto li { list-style: none; display: flex; justify-content: space-between; gap: 24px; padding: 11px 0; border-bottom: 1px solid var(--linea); font-size: 17px; }
+  .resto { margin-top: 20px; }
+  .resto li { list-style: none; display: flex; justify-content: space-between; gap: 24px; padding: 7px 0; border-bottom: 1px solid var(--linea); font-size: 16px; }
   .resto li span:last-child { font-family: var(--mono); white-space: nowrap; }
-  .privado { margin-top: 32px; color: var(--tenue); font-size: 14px; line-height: 1.5; }
+  .privado { margin-top: 18px; color: var(--tenue); font-size: 14px; line-height: 1.5; }
 </style>
 </head>
 <body>
@@ -39,9 +51,9 @@
 </header>
 <main>
   <section>
-    <h1 id="titular">¿Se mezcló la gente?</h1>
+    <h1 id="titular">De las conversaciones que valían la pena, ¿cuántas pasaron?</h1>
+    <div id="valor"></div>
     <div class="grandes" id="grandes"></div>
-    <div class="lineas" id="lineas"></div>
   </section>
   <aside>
     <h2 class="etiqueta">A qué venían</h2>
@@ -53,20 +65,31 @@
 <script src="/estatico/comun.js"></script>
 <script>
 navegacion("3");
-fetch("/api/organizador").then((r) => r.json()).then(({ cifras, lineas, evento }) => {
+const cinco = (n) => (n < 5 ? "menos de 5" : String(n));
+fetch("/api/organizador").then((r) => r.json()).then(({ cifras, evento, valor: v }) => {
+  if (v && v.valian) {
+    const motMax = Math.max(...v.motivos.map((m) => m[1]));
+    document.getElementById("valor").innerHTML =
+      `<div class="numero"><b>${v.pct} %</b><span><strong>${v.pasaron} de ${v.valian}</strong> pasaron: esas parejas coincidieron en un corrillo.<br>Las otras ${v.valian - v.pasaron} se quedaron sin hacer.</span></div>` +
+      `<div class="barra">${Array.from({ length: v.valian }, (_, i) => `<i class="${i < v.pasaron ? "si" : ""}"></i>`).join("")}</div>` +
+      `<ul class="porque">${v.motivos.map(([m, t, p]) => `<li><span>${esc(m[0].toUpperCase() + m.slice(1))}</span>` +
+        `<div class="b"><div class="t" style="width:${(t / motMax) * 100}%"></div><div class="p" style="width:${(p / motMax) * 100}%"></div></div>` +
+        `<span class="v">${t < 5 ? "menos de 5" : `${cinco(p)} de ${t}`}</span></li>`).join("")}</ul>` +
+      `<p class="nota">Valía la pena si no se conocían y uno busca lo que el otro tiene. Una conversación puede valer por dos motivos.</p>`;
+  }
   const usadas = new Set();
   const coger = (re) => { const k = Object.keys(cifras).find((k) => re.test(k) && !usadas.has(k)); if (k) usadas.add(k); return k; };
   const grandes = [
     [coger(/^Asistentes$/i), "asistentes"],
+    ...(v && v.valian ? [[null, "se fueron sin ninguna de las suyas", false, cinco(v.sin_ninguna)],
+      [null, "pendientes por persona, de media: su «te faltó conocer»", true, String(v.pendientes_media).replace(".", ",")]] : []),
     [coger(/^Parejas nuevas$/i), "parejas nuevas que coincidieron"],
     [coger(/tiempo de coincidencia.*conocidos/i), "del tiempo en corrillo fue con gente que ya se conocía", true],
-    [coger(/^Parejas que ya se conocían/i), "parejas que ya se conocían coincidieron"],
     [coger(/no coincidieron con nadie nuevo/i), "se fueron sin coincidir con nadie nuevo"],
     [coger(/Recomendaciones.*total/i), "recomendaciones «te faltó conocer»", true],
-  ].filter(([k]) => k);
-  document.getElementById("grandes").innerHTML = grandes.map(([k, txt, ac]) =>
-    `<div><b class="${ac ? "ac" : ""}">${esc(cifras[k])}</b><span>${esc(txt)}</span></div>`).join("");
-  document.getElementById("lineas").innerHTML = lineas.slice(0, 4).map((l) => `<p>${esc(l)}</p>`).join("");
+  ].filter(([k, , , dato]) => k || dato);
+  document.getElementById("grandes").innerHTML = grandes.map(([k, txt, ac, dato]) =>
+    `<div><b class="${ac ? "ac" : ""}">${esc(dato ?? cifras[k])}</b><span>${esc(txt)}</span></div>`).join("");
 
   const motivos = Object.keys(cifras).filter((k) => /^Venían a:/.test(k));
   motivos.forEach((k) => usadas.add(k));

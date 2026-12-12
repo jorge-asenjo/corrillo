@@ -160,6 +160,10 @@ En `detector.py` he añadido solo lectura: `self.ultimo` (grupo de cada pista en
 - Si el QR de la sala sale roto, falta `qrcode` en el entorno: `pip install -r requirements.txt`.
 - El QR apunta a la IP de la wifi del portátil. Si la wifi de Nova aísla a los clientes, el iPhone no llega: se usa la zona con cobertura del portátil, como con la cámara.
 
+## La pantalla del organizador
+
+Arriba, el número del pitch: de las conversaciones que valían la pena, cuántas pasaron (coincidieron en un corrillo), en total y por motivo. Sale de `app/simulador/salida/valor.json` (`/api/organizador` → `valor`); si se regenera, basta con recargar. Una conversación puede valer por dos motivos, así que la suma por motivo pasa del total. Un motivo con menos de 5 conversaciones sale como «menos de 5». Debajo y a la derecha, las cifras de `informe.json` del motor.
+
 ## Lo que falta de otras carpetas
 
 - **Motor:** `resumenes.json` trae `coincidiste` pero no el porqué de cada «ya os conocíais». No hace falta para la demo.
