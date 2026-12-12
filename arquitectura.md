@@ -185,7 +185,13 @@ Probado en el portátil con dos vídeos de Pexels, no con un evento.
 
 ## Sesiones en paralelo (sábado 12-dic, mañana)
 
-Decidido por Jorge: tres sesiones de Claude Code a la vez, cada una con su prompt en `prompts/` y su carpeta en `app/`. Ninguna toca la carpeta de otra ni cambia los formatos de arriba; si hace falta un cambio, lo apunta en su `NOTAS.md`. Sin git en esas sesiones: el código se junta después en el repo del equipo.
+Hechas las tres, cada una en su carpeta de `app/` y con su `NOTAS.md`. Lo que más importa:
+
+- **Detector:** F1 0,62 en la sala simulada. Cuando dice «no coincidisteis», acierta el 91 %, y esa es la cifra del pitch. Agrupa en modo «seguido», no con enlace completo instante a instante (ver `app/simulador/NOTAS.md`).
+- **Motor:** la pasada de las 48 cuesta unos 4 $ y tarda 5 minutos y medio. La llamada de la demo cuesta 0,04 $ con la caché caliente. **Su última pasada usó un `encuentros.json` viejo (676 parejas); el de ahora tiene 397.** Antes de la demo hay que relanzarlo (`python -m app.motor todo`) para que la sala y las tarjetas cuenten lo mismo.
+- **Tarjetas:** a dos caras. Con la Imou a calidad máxima se leen hasta unos 8 m (simulado, falta la prueba real).
+
+Las sesiones trabajaron así: cada una en su carpeta, sin tocar la de otra ni los formatos. Si hacía falta un cambio, lo apuntaban en su `NOTAS.md`. Sigue valiendo.
 
 | Sesión | Carpeta | Para empezar | Para retoques |
 |---|---|---|---|
@@ -199,23 +205,24 @@ La visión (carril A) espera a la cámara, que llega después de comer.
 
 Créditos de la API: los 100 $ de Jorge se pidieron el sábado 12-dic por la mañana para «Jorge's Individual Org» (Consola, cuenta de Gmail). Llegaron el mismo sábado: 100 $ de crédito promocional para todos los modelos y productos, que caducan el 10-jun-2027.
 
-## Reparto y orden
+## Reparto y orden (desde el sábado 12-dic, mediodía)
 
-Cuatro carriles. Con menos gente, se juntan C y D.
+B (simulador y detector) y C (motor) tienen ya una primera versión. Propuesta de reparto (Jorge la cambia si no encaja):
 
-| Carril | Qué | Primer resultado |
+| Quién | Qué | Dónde |
 |---|---|---|
-| A. Visión | Cámara, detección, seguimiento, metros y anclaje | Un vídeo de la sala con los puntos bien contados |
-| B. Tubería | Simulador, detector de corrillos y almacén | La sala de las 48 moviéndose y los encuentros saliendo |
-| C. Motor | Perfiles, «te faltó conocer», resumen e informe | El resumen de Ignacio (R066) con Andrés (R051) dentro |
-| D. Web | Panel, página del móvil y vista de la demo | El mapa con puntos en vivo |
+| Kenet (kenethruizbg) | D. Lo que ve el jurado: la sala en vivo, la pantalla del móvil y la del organizador, y el servidor que las alimenta | `app/web/` |
+| Jorge | A. Visión: la Imou en una esquina alta, cabezas, metros y tarjetas, que salgan posiciones con el mismo formato y entren por el servidor de la web. Además, relanzar el motor | `app/vision/`, `pruebas/` |
+| letiletsgo e ignaciojc020-cmd | El otro 50 % de la nota: negocio (25 %) y pitch (25 %). Guion de 5 min, 5 diapositivas, vídeo de 1 min, respuestas a las preguntas del jurado y la prueba con gente real (solo con quien consienta) | `pitch/` |
 
-Orden del sábado:
-1. A primera hora, cerrar los formatos y el reparto (media hora).
-2. A media mañana, un recorrido entero con datos falsos: simulador → encuentros → una recomendación → una pantalla.
-3. Antes de comer, la prueba de cámara en la zona de comer.
-4. Por la tarde, enchufar la cámara real a la misma tubería con 4 o 5 personas.
-5. A última hora, congelar, grabar el vídeo de 1 minuto de respaldo y hacer un pase entero.
+Orden:
+1. Ya: Kenet empieza la web con la noche simulada.
+2. Después de comer, cuando llegue la cámara: prueba en esquina alta con 4 o 5 del equipo y las tarjetas impresas.
+3. Por la tarde, la cámara entra por el mismo servidor que la web, y se relanza el motor con los encuentros buenos.
+4. Por la noche, congelar, grabar el vídeo de respaldo y hacer un pase entero cronometrado.
+5. Domingo por la mañana: ensayo. Entrega a las 15:30.
+
+Git: commits pequeños, cada uno en su carpeta, y `git pull --rebase` antes de cada push. Antes de entregar, se publica una copia limpia del repo, sin el historial de trabajo.
 
 ## Qué es real y qué se simula
 

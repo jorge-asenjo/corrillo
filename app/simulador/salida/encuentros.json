@@ -1,0 +1,2781 @@
+[
+ {
+  "a": "R053",
+  "b": "R077",
+  "segundos": 2041,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R076",
+  "b": "R081",
+  "segundos": 1805,
+  "veces": 4,
+  "grupo_max": 6
+ },
+ {
+  "a": "R004",
+  "b": "R152",
+  "segundos": 1502,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R004",
+  "b": "R019",
+  "segundos": 1402,
+  "veces": 3,
+  "grupo_max": 6
+ },
+ {
+  "a": "R066",
+  "b": "R151",
+  "segundos": 1400,
+  "veces": 3,
+  "grupo_max": 6
+ },
+ {
+  "a": "R037",
+  "b": "R180",
+  "segundos": 1398,
+  "veces": 2,
+  "grupo_max": 5
+ },
+ {
+  "a": "R036",
+  "b": "R038",
+  "segundos": 1393,
+  "veces": 3,
+  "grupo_max": 5
+ },
+ {
+  "a": "R131",
+  "b": "R132",
+  "segundos": 1238,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R022",
+  "b": "R153",
+  "segundos": 1198,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R021",
+  "b": "R185",
+  "segundos": 1177,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R023",
+  "b": "R067",
+  "segundos": 1133,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R066",
+  "b": "R171",
+  "segundos": 1116,
+  "veces": 3,
+  "grupo_max": 7
+ },
+ {
+  "a": "R066",
+  "b": "R132",
+  "segundos": 1044,
+  "veces": 2,
+  "grupo_max": 7
+ },
+ {
+  "a": "R051",
+  "b": "R053",
+  "segundos": 1031,
+  "veces": 3,
+  "grupo_max": 5
+ },
+ {
+  "a": "R005",
+  "b": "R153",
+  "segundos": 1009,
+  "veces": 2,
+  "grupo_max": 7
+ },
+ {
+  "a": "R047",
+  "b": "R198",
+  "segundos": 1001,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R082",
+  "b": "R131",
+  "segundos": 983,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R046",
+  "b": "R067",
+  "segundos": 974,
+  "veces": 2,
+  "grupo_max": 4
+ },
+ {
+  "a": "R083",
+  "b": "R132",
+  "segundos": 958,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R020",
+  "b": "R051",
+  "segundos": 913,
+  "veces": 2,
+  "grupo_max": 5
+ },
+ {
+  "a": "R078",
+  "b": "R095",
+  "segundos": 901,
+  "veces": 2,
+  "grupo_max": 5
+ },
+ {
+  "a": "R022",
+  "b": "R097",
+  "segundos": 873,
+  "veces": 3,
+  "grupo_max": 4
+ },
+ {
+  "a": "R052",
+  "b": "R115",
+  "segundos": 866,
+  "veces": 3,
+  "grupo_max": 5
+ },
+ {
+  "a": "R083",
+  "b": "R095",
+  "segundos": 812,
+  "veces": 2,
+  "grupo_max": 5
+ },
+ {
+  "a": "R153",
+  "b": "R171",
+  "segundos": 785,
+  "veces": 1,
+  "grupo_max": 7
+ },
+ {
+  "a": "R151",
+  "b": "R171",
+  "segundos": 779,
+  "veces": 2,
+  "grupo_max": 5
+ },
+ {
+  "a": "R047",
+  "b": "R076",
+  "segundos": 763,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R151",
+  "b": "R170",
+  "segundos": 763,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R115",
+  "b": "R153",
+  "segundos": 746,
+  "veces": 2,
+  "grupo_max": 7
+ },
+ {
+  "a": "R170",
+  "b": "R172",
+  "segundos": 743,
+  "veces": 2,
+  "grupo_max": 5
+ },
+ {
+  "a": "R026",
+  "b": "R030",
+  "segundos": 731,
+  "veces": 2,
+  "grupo_max": 4
+ },
+ {
+  "a": "R081",
+  "b": "R198",
+  "segundos": 731,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R066",
+  "b": "R196",
+  "segundos": 728,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R051",
+  "b": "R067",
+  "segundos": 720,
+  "veces": 3,
+  "grupo_max": 6
+ },
+ {
+  "a": "R023",
+  "b": "R198",
+  "segundos": 702,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R021",
+  "b": "R047",
+  "segundos": 700,
+  "veces": 3,
+  "grupo_max": 6
+ },
+ {
+  "a": "R026",
+  "b": "R037",
+  "segundos": 694,
+  "veces": 3,
+  "grupo_max": 4
+ },
+ {
+  "a": "R052",
+  "b": "R170",
+  "segundos": 677,
+  "veces": 3,
+  "grupo_max": 4
+ },
+ {
+  "a": "R066",
+  "b": "R153",
+  "segundos": 664,
+  "veces": 2,
+  "grupo_max": 7
+ },
+ {
+  "a": "R185",
+  "b": "R196",
+  "segundos": 653,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R004",
+  "b": "R114",
+  "segundos": 650,
+  "veces": 2,
+  "grupo_max": 4
+ },
+ {
+  "a": "R114",
+  "b": "R196",
+  "segundos": 648,
+  "veces": 2,
+  "grupo_max": 3
+ },
+ {
+  "a": "R152",
+  "b": "R180",
+  "segundos": 642,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R005",
+  "b": "R171",
+  "segundos": 638,
+  "veces": 1,
+  "grupo_max": 7
+ },
+ {
+  "a": "R051",
+  "b": "R077",
+  "segundos": 636,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R021",
+  "b": "R198",
+  "segundos": 634,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R046",
+  "b": "R180",
+  "segundos": 634,
+  "veces": 2,
+  "grupo_max": 5
+ },
+ {
+  "a": "R097",
+  "b": "R131",
+  "segundos": 627,
+  "veces": 2,
+  "grupo_max": 4
+ },
+ {
+  "a": "R021",
+  "b": "R031",
+  "segundos": 618,
+  "veces": 2,
+  "grupo_max": 4
+ },
+ {
+  "a": "R047",
+  "b": "R081",
+  "segundos": 613,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R114",
+  "b": "R132",
+  "segundos": 609,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R083",
+  "b": "R131",
+  "segundos": 606,
+  "veces": 3,
+  "grupo_max": 6
+ },
+ {
+  "a": "R036",
+  "b": "R185",
+  "segundos": 604,
+  "veces": 3,
+  "grupo_max": 6
+ },
+ {
+  "a": "R019",
+  "b": "R114",
+  "segundos": 603,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R078",
+  "b": "R185",
+  "segundos": 597,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R021",
+  "b": "R078",
+  "segundos": 588,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R006",
+  "b": "R046",
+  "segundos": 584,
+  "veces": 2,
+  "grupo_max": 4
+ },
+ {
+  "a": "R038",
+  "b": "R095",
+  "segundos": 581,
+  "veces": 3,
+  "grupo_max": 5
+ },
+ {
+  "a": "R005",
+  "b": "R026",
+  "segundos": 580,
+  "veces": 1,
+  "grupo_max": 7
+ },
+ {
+  "a": "R021",
+  "b": "R081",
+  "segundos": 577,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R131",
+  "b": "R198",
+  "segundos": 574,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R023",
+  "b": "R051",
+  "segundos": 570,
+  "veces": 2,
+  "grupo_max": 7
+ },
+ {
+  "a": "R028",
+  "b": "R066",
+  "segundos": 557,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R037",
+  "b": "R046",
+  "segundos": 557,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R036",
+  "b": "R081",
+  "segundos": 546,
+  "veces": 2,
+  "grupo_max": 5
+ },
+ {
+  "a": "R037",
+  "b": "R115",
+  "segundos": 546,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R115",
+  "b": "R180",
+  "segundos": 546,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R005",
+  "b": "R170",
+  "segundos": 542,
+  "veces": 2,
+  "grupo_max": 7
+ },
+ {
+  "a": "R029",
+  "b": "R095",
+  "segundos": 537,
+  "veces": 2,
+  "grupo_max": 4
+ },
+ {
+  "a": "R132",
+  "b": "R153",
+  "segundos": 537,
+  "veces": 1,
+  "grupo_max": 7
+ },
+ {
+  "a": "R046",
+  "b": "R179",
+  "segundos": 536,
+  "veces": 2,
+  "grupo_max": 4
+ },
+ {
+  "a": "R004",
+  "b": "R180",
+  "segundos": 535,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R037",
+  "b": "R179",
+  "segundos": 532,
+  "veces": 2,
+  "grupo_max": 5
+ },
+ {
+  "a": "R078",
+  "b": "R131",
+  "segundos": 531,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R078",
+  "b": "R082",
+  "segundos": 530,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R019",
+  "b": "R037",
+  "segundos": 528,
+  "veces": 2,
+  "grupo_max": 4
+ },
+ {
+  "a": "R097",
+  "b": "R152",
+  "segundos": 527,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R026",
+  "b": "R153",
+  "segundos": 526,
+  "veces": 1,
+  "grupo_max": 7
+ },
+ {
+  "a": "R132",
+  "b": "R171",
+  "segundos": 525,
+  "veces": 1,
+  "grupo_max": 7
+ },
+ {
+  "a": "R026",
+  "b": "R029",
+  "segundos": 524,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R006",
+  "b": "R029",
+  "segundos": 519,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R097",
+  "b": "R153",
+  "segundos": 519,
+  "veces": 2,
+  "grupo_max": 5
+ },
+ {
+  "a": "R028",
+  "b": "R030",
+  "segundos": 518,
+  "veces": 2,
+  "grupo_max": 4
+ },
+ {
+  "a": "R020",
+  "b": "R196",
+  "segundos": 510,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R076",
+  "b": "R078",
+  "segundos": 506,
+  "veces": 2,
+  "grupo_max": 3
+ },
+ {
+  "a": "R053",
+  "b": "R067",
+  "segundos": 503,
+  "veces": 2,
+  "grupo_max": 5
+ },
+ {
+  "a": "R021",
+  "b": "R029",
+  "segundos": 501,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R029",
+  "b": "R030",
+  "segundos": 498,
+  "veces": 2,
+  "grupo_max": 4
+ },
+ {
+  "a": "R082",
+  "b": "R132",
+  "segundos": 492,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R005",
+  "b": "R066",
+  "segundos": 489,
+  "veces": 1,
+  "grupo_max": 7
+ },
+ {
+  "a": "R005",
+  "b": "R082",
+  "segundos": 488,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R020",
+  "b": "R022",
+  "segundos": 488,
+  "veces": 3,
+  "grupo_max": 5
+ },
+ {
+  "a": "R114",
+  "b": "R172",
+  "segundos": 488,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R179",
+  "b": "R180",
+  "segundos": 487,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R004",
+  "b": "R078",
+  "segundos": 486,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R005",
+  "b": "R053",
+  "segundos": 486,
+  "veces": 2,
+  "grupo_max": 5
+ },
+ {
+  "a": "R078",
+  "b": "R152",
+  "segundos": 486,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R115",
+  "b": "R170",
+  "segundos": 483,
+  "veces": 4,
+  "grupo_max": 7
+ },
+ {
+  "a": "R021",
+  "b": "R036",
+  "segundos": 480,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R019",
+  "b": "R185",
+  "segundos": 479,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R067",
+  "b": "R077",
+  "segundos": 468,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R031",
+  "b": "R038",
+  "segundos": 466,
+  "veces": 2,
+  "grupo_max": 5
+ },
+ {
+  "a": "R028",
+  "b": "R031",
+  "segundos": 464,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R151",
+  "b": "R185",
+  "segundos": 463,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R196",
+  "b": "R198",
+  "segundos": 462,
+  "veces": 3,
+  "grupo_max": 6
+ },
+ {
+  "a": "R020",
+  "b": "R185",
+  "segundos": 460,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R031",
+  "b": "R066",
+  "segundos": 459,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R083",
+  "b": "R172",
+  "segundos": 459,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R152",
+  "b": "R171",
+  "segundos": 459,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R052",
+  "b": "R172",
+  "segundos": 458,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R005",
+  "b": "R051",
+  "segundos": 457,
+  "veces": 2,
+  "grupo_max": 7
+ },
+ {
+  "a": "R022",
+  "b": "R152",
+  "segundos": 457,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R031",
+  "b": "R133",
+  "segundos": 455,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R027",
+  "b": "R179",
+  "segundos": 454,
+  "veces": 1,
+  "grupo_max": 2
+ },
+ {
+  "a": "R132",
+  "b": "R198",
+  "segundos": 454,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R036",
+  "b": "R078",
+  "segundos": 451,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R036",
+  "b": "R131",
+  "segundos": 450,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R171",
+  "b": "R196",
+  "segundos": 450,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R006",
+  "b": "R082",
+  "segundos": 449,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R030",
+  "b": "R051",
+  "segundos": 447,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R027",
+  "b": "R031",
+  "segundos": 443,
+  "veces": 2,
+  "grupo_max": 5
+ },
+ {
+  "a": "R067",
+  "b": "R082",
+  "segundos": 443,
+  "veces": 2,
+  "grupo_max": 4
+ },
+ {
+  "a": "R095",
+  "b": "R132",
+  "segundos": 443,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R019",
+  "b": "R095",
+  "segundos": 437,
+  "veces": 2,
+  "grupo_max": 4
+ },
+ {
+  "a": "R047",
+  "b": "R170",
+  "segundos": 433,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R047",
+  "b": "R171",
+  "segundos": 433,
+  "veces": 1,
+  "grupo_max": 3
+ },
+ {
+  "a": "R082",
+  "b": "R198",
+  "segundos": 431,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R047",
+  "b": "R196",
+  "segundos": 429,
+  "veces": 3,
+  "grupo_max": 6
+ },
+ {
+  "a": "R036",
+  "b": "R046",
+  "segundos": 423,
+  "veces": 3,
+  "grupo_max": 6
+ },
+ {
+  "a": "R066",
+  "b": "R114",
+  "segundos": 422,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R028",
+  "b": "R151",
+  "segundos": 420,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R028",
+  "b": "R051",
+  "segundos": 418,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R006",
+  "b": "R170",
+  "segundos": 412,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R066",
+  "b": "R170",
+  "segundos": 411,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R046",
+  "b": "R172",
+  "segundos": 410,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R067",
+  "b": "R172",
+  "segundos": 407,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R019",
+  "b": "R026",
+  "segundos": 405,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R027",
+  "b": "R076",
+  "segundos": 404,
+  "veces": 1,
+  "grupo_max": 3
+ },
+ {
+  "a": "R005",
+  "b": "R114",
+  "segundos": 399,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R151",
+  "b": "R196",
+  "segundos": 398,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R019",
+  "b": "R152",
+  "segundos": 396,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R052",
+  "b": "R078",
+  "segundos": 393,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R066",
+  "b": "R185",
+  "segundos": 392,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R038",
+  "b": "R133",
+  "segundos": 386,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R132",
+  "b": "R196",
+  "segundos": 386,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R078",
+  "b": "R083",
+  "segundos": 384,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R131",
+  "b": "R196",
+  "segundos": 382,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R028",
+  "b": "R082",
+  "segundos": 380,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R027",
+  "b": "R047",
+  "segundos": 375,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R005",
+  "b": "R172",
+  "segundos": 373,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R038",
+  "b": "R131",
+  "segundos": 372,
+  "veces": 2,
+  "grupo_max": 4
+ },
+ {
+  "a": "R095",
+  "b": "R131",
+  "segundos": 370,
+  "veces": 3,
+  "grupo_max": 4
+ },
+ {
+  "a": "R019",
+  "b": "R151",
+  "segundos": 369,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R005",
+  "b": "R132",
+  "segundos": 367,
+  "veces": 1,
+  "grupo_max": 7
+ },
+ {
+  "a": "R023",
+  "b": "R053",
+  "segundos": 363,
+  "veces": 3,
+  "grupo_max": 6
+ },
+ {
+  "a": "R021",
+  "b": "R076",
+  "segundos": 362,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R076",
+  "b": "R198",
+  "segundos": 362,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R053",
+  "b": "R083",
+  "segundos": 360,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R026",
+  "b": "R196",
+  "segundos": 358,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R005",
+  "b": "R006",
+  "segundos": 357,
+  "veces": 1,
+  "grupo_max": 7
+ },
+ {
+  "a": "R019",
+  "b": "R066",
+  "segundos": 357,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R030",
+  "b": "R052",
+  "segundos": 357,
+  "veces": 2,
+  "grupo_max": 4
+ },
+ {
+  "a": "R028",
+  "b": "R067",
+  "segundos": 354,
+  "veces": 2,
+  "grupo_max": 4
+ },
+ {
+  "a": "R036",
+  "b": "R171",
+  "segundos": 346,
+  "veces": 3,
+  "grupo_max": 6
+ },
+ {
+  "a": "R005",
+  "b": "R196",
+  "segundos": 341,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R028",
+  "b": "R152",
+  "segundos": 340,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R077",
+  "b": "R083",
+  "segundos": 339,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R031",
+  "b": "R151",
+  "segundos": 337,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R006",
+  "b": "R151",
+  "segundos": 334,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R052",
+  "b": "R185",
+  "segundos": 333,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R023",
+  "b": "R179",
+  "segundos": 332,
+  "veces": 1,
+  "grupo_max": 2
+ },
+ {
+  "a": "R153",
+  "b": "R185",
+  "segundos": 329,
+  "veces": 2,
+  "grupo_max": 7
+ },
+ {
+  "a": "R066",
+  "b": "R198",
+  "segundos": 328,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R020",
+  "b": "R097",
+  "segundos": 326,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R038",
+  "b": "R171",
+  "segundos": 325,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R076",
+  "b": "R083",
+  "segundos": 319,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R006",
+  "b": "R179",
+  "segundos": 318,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R028",
+  "b": "R171",
+  "segundos": 318,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R026",
+  "b": "R171",
+  "segundos": 316,
+  "veces": 1,
+  "grupo_max": 7
+ },
+ {
+  "a": "R020",
+  "b": "R179",
+  "segundos": 313,
+  "veces": 2,
+  "grupo_max": 5
+ },
+ {
+  "a": "R114",
+  "b": "R170",
+  "segundos": 313,
+  "veces": 2,
+  "grupo_max": 5
+ },
+ {
+  "a": "R078",
+  "b": "R198",
+  "segundos": 312,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R047",
+  "b": "R131",
+  "segundos": 300,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R030",
+  "b": "R095",
+  "segundos": 299,
+  "veces": 2,
+  "grupo_max": 4
+ },
+ {
+  "a": "R023",
+  "b": "R083",
+  "segundos": 298,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R170",
+  "b": "R196",
+  "segundos": 296,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R047",
+  "b": "R097",
+  "segundos": 295,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R004",
+  "b": "R030",
+  "segundos": 294,
+  "veces": 2,
+  "grupo_max": 4
+ },
+ {
+  "a": "R026",
+  "b": "R185",
+  "segundos": 291,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R006",
+  "b": "R132",
+  "segundos": 290,
+  "veces": 1,
+  "grupo_max": 7
+ },
+ {
+  "a": "R114",
+  "b": "R198",
+  "segundos": 290,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R029",
+  "b": "R031",
+  "segundos": 289,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R037",
+  "b": "R170",
+  "segundos": 289,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R022",
+  "b": "R115",
+  "segundos": 287,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R038",
+  "b": "R066",
+  "segundos": 287,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R052",
+  "b": "R095",
+  "segundos": 287,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R131",
+  "b": "R152",
+  "segundos": 285,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R005",
+  "b": "R036",
+  "segundos": 282,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R020",
+  "b": "R133",
+  "segundos": 278,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R020",
+  "b": "R031",
+  "segundos": 276,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R047",
+  "b": "R132",
+  "segundos": 276,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R078",
+  "b": "R132",
+  "segundos": 276,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R026",
+  "b": "R170",
+  "segundos": 274,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R078",
+  "b": "R180",
+  "segundos": 272,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R153",
+  "b": "R196",
+  "segundos": 269,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R028",
+  "b": "R131",
+  "segundos": 266,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R026",
+  "b": "R066",
+  "segundos": 263,
+  "veces": 2,
+  "grupo_max": 7
+ },
+ {
+  "a": "R020",
+  "b": "R023",
+  "segundos": 261,
+  "veces": 2,
+  "grupo_max": 4
+ },
+ {
+  "a": "R028",
+  "b": "R038",
+  "segundos": 255,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R038",
+  "b": "R078",
+  "segundos": 254,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R022",
+  "b": "R028",
+  "segundos": 253,
+  "veces": 1,
+  "grupo_max": 3
+ },
+ {
+  "a": "R031",
+  "b": "R185",
+  "segundos": 252,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R095",
+  "b": "R097",
+  "segundos": 252,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R051",
+  "b": "R131",
+  "segundos": 249,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R020",
+  "b": "R028",
+  "segundos": 248,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R023",
+  "b": "R076",
+  "segundos": 244,
+  "veces": 1,
+  "grupo_max": 3
+ },
+ {
+  "a": "R132",
+  "b": "R151",
+  "segundos": 243,
+  "veces": 1,
+  "grupo_max": 3
+ },
+ {
+  "a": "R152",
+  "b": "R179",
+  "segundos": 242,
+  "veces": 1,
+  "grupo_max": 2
+ },
+ {
+  "a": "R004",
+  "b": "R083",
+  "segundos": 241,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R030",
+  "b": "R131",
+  "segundos": 240,
+  "veces": 2,
+  "grupo_max": 4
+ },
+ {
+  "a": "R095",
+  "b": "R115",
+  "segundos": 240,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R052",
+  "b": "R083",
+  "segundos": 238,
+  "veces": 2,
+  "grupo_max": 5
+ },
+ {
+  "a": "R030",
+  "b": "R066",
+  "segundos": 233,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R171",
+  "b": "R198",
+  "segundos": 233,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R027",
+  "b": "R196",
+  "segundos": 231,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R078",
+  "b": "R115",
+  "segundos": 227,
+  "veces": 1,
+  "grupo_max": 3
+ },
+ {
+  "a": "R004",
+  "b": "R023",
+  "segundos": 225,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R020",
+  "b": "R037",
+  "segundos": 223,
+  "veces": 2,
+  "grupo_max": 4
+ },
+ {
+  "a": "R051",
+  "b": "R180",
+  "segundos": 222,
+  "veces": 1,
+  "grupo_max": 3
+ },
+ {
+  "a": "R004",
+  "b": "R097",
+  "segundos": 219,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R022",
+  "b": "R180",
+  "segundos": 218,
+  "veces": 3,
+  "grupo_max": 6
+ },
+ {
+  "a": "R029",
+  "b": "R036",
+  "segundos": 217,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R046",
+  "b": "R051",
+  "segundos": 217,
+  "veces": 1,
+  "grupo_max": 3
+ },
+ {
+  "a": "R023",
+  "b": "R078",
+  "segundos": 214,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R077",
+  "b": "R081",
+  "segundos": 214,
+  "veces": 1,
+  "grupo_max": 2
+ },
+ {
+  "a": "R036",
+  "b": "R095",
+  "segundos": 213,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R170",
+  "b": "R185",
+  "segundos": 211,
+  "veces": 2,
+  "grupo_max": 7
+ },
+ {
+  "a": "R052",
+  "b": "R097",
+  "segundos": 210,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R038",
+  "b": "R153",
+  "segundos": 209,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R006",
+  "b": "R020",
+  "segundos": 207,
+  "veces": 1,
+  "grupo_max": 3
+ },
+ {
+  "a": "R005",
+  "b": "R023",
+  "segundos": 204,
+  "veces": 1,
+  "grupo_max": 7
+ },
+ {
+  "a": "R031",
+  "b": "R115",
+  "segundos": 204,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R036",
+  "b": "R067",
+  "segundos": 204,
+  "veces": 2,
+  "grupo_max": 3
+ },
+ {
+  "a": "R021",
+  "b": "R046",
+  "segundos": 203,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R029",
+  "b": "R170",
+  "segundos": 203,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R046",
+  "b": "R078",
+  "segundos": 203,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R046",
+  "b": "R185",
+  "segundos": 203,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R029",
+  "b": "R172",
+  "segundos": 199,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R030",
+  "b": "R115",
+  "segundos": 198,
+  "veces": 2,
+  "grupo_max": 5
+ },
+ {
+  "a": "R004",
+  "b": "R053",
+  "segundos": 196,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R082",
+  "b": "R083",
+  "segundos": 196,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R028",
+  "b": "R052",
+  "segundos": 193,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R047",
+  "b": "R151",
+  "segundos": 193,
+  "veces": 1,
+  "grupo_max": 3
+ },
+ {
+  "a": "R097",
+  "b": "R172",
+  "segundos": 191,
+  "veces": 1,
+  "grupo_max": 3
+ },
+ {
+  "a": "R023",
+  "b": "R077",
+  "segundos": 189,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R115",
+  "b": "R133",
+  "segundos": 189,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R005",
+  "b": "R076",
+  "segundos": 188,
+  "veces": 1,
+  "grupo_max": 3
+ },
+ {
+  "a": "R076",
+  "b": "R172",
+  "segundos": 186,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R005",
+  "b": "R038",
+  "segundos": 185,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R051",
+  "b": "R198",
+  "segundos": 185,
+  "veces": 2,
+  "grupo_max": 5
+ },
+ {
+  "a": "R005",
+  "b": "R046",
+  "segundos": 182,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R046",
+  "b": "R082",
+  "segundos": 182,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R006",
+  "b": "R115",
+  "segundos": 181,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R038",
+  "b": "R097",
+  "segundos": 180,
+  "veces": 2,
+  "grupo_max": 4
+ },
+ {
+  "a": "R114",
+  "b": "R151",
+  "segundos": 180,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R006",
+  "b": "R131",
+  "segundos": 179,
+  "veces": 2,
+  "grupo_max": 4
+ },
+ {
+  "a": "R020",
+  "b": "R115",
+  "segundos": 179,
+  "veces": 2,
+  "grupo_max": 5
+ },
+ {
+  "a": "R030",
+  "b": "R046",
+  "segundos": 179,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R022",
+  "b": "R133",
+  "segundos": 176,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R022",
+  "b": "R030",
+  "segundos": 175,
+  "veces": 2,
+  "grupo_max": 5
+ },
+ {
+  "a": "R097",
+  "b": "R171",
+  "segundos": 174,
+  "veces": 3,
+  "grupo_max": 6
+ },
+ {
+  "a": "R026",
+  "b": "R180",
+  "segundos": 170,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R097",
+  "b": "R151",
+  "segundos": 169,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R036",
+  "b": "R076",
+  "segundos": 168,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R077",
+  "b": "R078",
+  "segundos": 168,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R153",
+  "b": "R170",
+  "segundos": 168,
+  "veces": 1,
+  "grupo_max": 7
+ },
+ {
+  "a": "R005",
+  "b": "R067",
+  "segundos": 167,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R053",
+  "b": "R078",
+  "segundos": 167,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R038",
+  "b": "R067",
+  "segundos": 166,
+  "veces": 1,
+  "grupo_max": 3
+ },
+ {
+  "a": "R036",
+  "b": "R153",
+  "segundos": 165,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R038",
+  "b": "R151",
+  "segundos": 164,
+  "veces": 2,
+  "grupo_max": 5
+ },
+ {
+  "a": "R046",
+  "b": "R115",
+  "segundos": 163,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R031",
+  "b": "R047",
+  "segundos": 161,
+  "veces": 2,
+  "grupo_max": 4
+ },
+ {
+  "a": "R004",
+  "b": "R066",
+  "segundos": 160,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R023",
+  "b": "R082",
+  "segundos": 160,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R026",
+  "b": "R151",
+  "segundos": 158,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R030",
+  "b": "R151",
+  "segundos": 157,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R019",
+  "b": "R078",
+  "segundos": 156,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R019",
+  "b": "R180",
+  "segundos": 154,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R036",
+  "b": "R097",
+  "segundos": 154,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R095",
+  "b": "R180",
+  "segundos": 154,
+  "veces": 1,
+  "grupo_max": 3
+ },
+ {
+  "a": "R020",
+  "b": "R029",
+  "segundos": 151,
+  "veces": 1,
+  "grupo_max": 3
+ },
+ {
+  "a": "R004",
+  "b": "R185",
+  "segundos": 149,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R005",
+  "b": "R077",
+  "segundos": 148,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R037",
+  "b": "R052",
+  "segundos": 147,
+  "veces": 1,
+  "grupo_max": 3
+ },
+ {
+  "a": "R006",
+  "b": "R083",
+  "segundos": 145,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R030",
+  "b": "R097",
+  "segundos": 143,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R021",
+  "b": "R151",
+  "segundos": 142,
+  "veces": 2,
+  "grupo_max": 4
+ },
+ {
+  "a": "R026",
+  "b": "R052",
+  "segundos": 142,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R023",
+  "b": "R115",
+  "segundos": 140,
+  "veces": 2,
+  "grupo_max": 7
+ },
+ {
+  "a": "R022",
+  "b": "R051",
+  "segundos": 138,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R051",
+  "b": "R170",
+  "segundos": 138,
+  "veces": 1,
+  "grupo_max": 7
+ },
+ {
+  "a": "R133",
+  "b": "R196",
+  "segundos": 138,
+  "veces": 1,
+  "grupo_max": 3
+ },
+ {
+  "a": "R046",
+  "b": "R081",
+  "segundos": 136,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R051",
+  "b": "R097",
+  "segundos": 135,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R005",
+  "b": "R020",
+  "segundos": 134,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R029",
+  "b": "R151",
+  "segundos": 133,
+  "veces": 1,
+  "grupo_max": 3
+ },
+ {
+  "a": "R006",
+  "b": "R114",
+  "segundos": 131,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R083",
+  "b": "R198",
+  "segundos": 131,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R028",
+  "b": "R198",
+  "segundos": 130,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R006",
+  "b": "R047",
+  "segundos": 129,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R023",
+  "b": "R170",
+  "segundos": 128,
+  "veces": 2,
+  "grupo_max": 7
+ },
+ {
+  "a": "R097",
+  "b": "R180",
+  "segundos": 128,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R023",
+  "b": "R029",
+  "segundos": 127,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R029",
+  "b": "R067",
+  "segundos": 127,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R019",
+  "b": "R097",
+  "segundos": 126,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R020",
+  "b": "R021",
+  "segundos": 126,
+  "veces": 2,
+  "grupo_max": 4
+ },
+ {
+  "a": "R031",
+  "b": "R196",
+  "segundos": 126,
+  "veces": 2,
+  "grupo_max": 4
+ },
+ {
+  "a": "R019",
+  "b": "R179",
+  "segundos": 124,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R006",
+  "b": "R026",
+  "segundos": 123,
+  "veces": 1,
+  "grupo_max": 7
+ },
+ {
+  "a": "R095",
+  "b": "R179",
+  "segundos": 121,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R005",
+  "b": "R115",
+  "segundos": 117,
+  "veces": 2,
+  "grupo_max": 7
+ },
+ {
+  "a": "R006",
+  "b": "R038",
+  "segundos": 116,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R036",
+  "b": "R066",
+  "segundos": 116,
+  "veces": 3,
+  "grupo_max": 6
+ },
+ {
+  "a": "R097",
+  "b": "R196",
+  "segundos": 116,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R052",
+  "b": "R082",
+  "segundos": 114,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R019",
+  "b": "R132",
+  "segundos": 113,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R022",
+  "b": "R151",
+  "segundos": 110,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R023",
+  "b": "R196",
+  "segundos": 109,
+  "veces": 1,
+  "grupo_max": 3
+ },
+ {
+  "a": "R026",
+  "b": "R152",
+  "segundos": 108,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R052",
+  "b": "R179",
+  "segundos": 104,
+  "veces": 2,
+  "grupo_max": 3
+ },
+ {
+  "a": "R114",
+  "b": "R115",
+  "segundos": 103,
+  "veces": 2,
+  "grupo_max": 4
+ },
+ {
+  "a": "R019",
+  "b": "R131",
+  "segundos": 102,
+  "veces": 2,
+  "grupo_max": 4
+ },
+ {
+  "a": "R020",
+  "b": "R131",
+  "segundos": 102,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R023",
+  "b": "R047",
+  "segundos": 102,
+  "veces": 1,
+  "grupo_max": 3
+ },
+ {
+  "a": "R006",
+  "b": "R019",
+  "segundos": 101,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R031",
+  "b": "R179",
+  "segundos": 101,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R133",
+  "b": "R179",
+  "segundos": 101,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R019",
+  "b": "R170",
+  "segundos": 100,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R037",
+  "b": "R114",
+  "segundos": 99,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R171",
+  "b": "R179",
+  "segundos": 99,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R020",
+  "b": "R198",
+  "segundos": 97,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R031",
+  "b": "R153",
+  "segundos": 97,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R151",
+  "b": "R198",
+  "segundos": 95,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R005",
+  "b": "R022",
+  "segundos": 94,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R021",
+  "b": "R131",
+  "segundos": 93,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R027",
+  "b": "R180",
+  "segundos": 93,
+  "veces": 1,
+  "grupo_max": 3
+ },
+ {
+  "a": "R051",
+  "b": "R076",
+  "segundos": 93,
+  "veces": 1,
+  "grupo_max": 3
+ },
+ {
+  "a": "R114",
+  "b": "R180",
+  "segundos": 93,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R005",
+  "b": "R030",
+  "segundos": 92,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R020",
+  "b": "R030",
+  "segundos": 92,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R030",
+  "b": "R081",
+  "segundos": 92,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R037",
+  "b": "R078",
+  "segundos": 92,
+  "veces": 2,
+  "grupo_max": 4
+ },
+ {
+  "a": "R051",
+  "b": "R078",
+  "segundos": 91,
+  "veces": 1,
+  "grupo_max": 3
+ },
+ {
+  "a": "R115",
+  "b": "R196",
+  "segundos": 91,
+  "veces": 1,
+  "grupo_max": 3
+ },
+ {
+  "a": "R131",
+  "b": "R185",
+  "segundos": 91,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R021",
+  "b": "R153",
+  "segundos": 90,
+  "veces": 1,
+  "grupo_max": 3
+ },
+ {
+  "a": "R021",
+  "b": "R196",
+  "segundos": 87,
+  "veces": 1,
+  "grupo_max": 3
+ },
+ {
+  "a": "R027",
+  "b": "R028",
+  "segundos": 84,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R027",
+  "b": "R038",
+  "segundos": 84,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R027",
+  "b": "R066",
+  "segundos": 84,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R004",
+  "b": "R171",
+  "segundos": 82,
+  "veces": 2,
+  "grupo_max": 6
+ },
+ {
+  "a": "R030",
+  "b": "R133",
+  "segundos": 82,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R004",
+  "b": "R022",
+  "segundos": 80,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R006",
+  "b": "R036",
+  "segundos": 80,
+  "veces": 2,
+  "grupo_max": 5
+ },
+ {
+  "a": "R038",
+  "b": "R132",
+  "segundos": 80,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R020",
+  "b": "R047",
+  "segundos": 78,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R083",
+  "b": "R097",
+  "segundos": 78,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R004",
+  "b": "R131",
+  "segundos": 76,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R052",
+  "b": "R053",
+  "segundos": 76,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R004",
+  "b": "R077",
+  "segundos": 75,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R028",
+  "b": "R047",
+  "segundos": 75,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R037",
+  "b": "R097",
+  "segundos": 75,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R030",
+  "b": "R037",
+  "segundos": 74,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R051",
+  "b": "R115",
+  "segundos": 74,
+  "veces": 1,
+  "grupo_max": 7
+ },
+ {
+  "a": "R095",
+  "b": "R114",
+  "segundos": 74,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R170",
+  "b": "R198",
+  "segundos": 74,
+  "veces": 1,
+  "grupo_max": 3
+ },
+ {
+  "a": "R047",
+  "b": "R051",
+  "segundos": 73,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R052",
+  "b": "R077",
+  "segundos": 72,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R021",
+  "b": "R170",
+  "segundos": 71,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R030",
+  "b": "R038",
+  "segundos": 71,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R004",
+  "b": "R020",
+  "segundos": 70,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R004",
+  "b": "R196",
+  "segundos": 70,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R022",
+  "b": "R066",
+  "segundos": 70,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R067",
+  "b": "R170",
+  "segundos": 70,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R038",
+  "b": "R083",
+  "segundos": 69,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R023",
+  "b": "R171",
+  "segundos": 67,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R027",
+  "b": "R151",
+  "segundos": 67,
+  "veces": 1,
+  "grupo_max": 3
+ },
+ {
+  "a": "R051",
+  "b": "R171",
+  "segundos": 67,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R067",
+  "b": "R171",
+  "segundos": 67,
+  "veces": 1,
+  "grupo_max": 6
+ },
+ {
+  "a": "R067",
+  "b": "R198",
+  "segundos": 65,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R028",
+  "b": "R179",
+  "segundos": 64,
+  "veces": 1,
+  "grupo_max": 3
+ },
+ {
+  "a": "R037",
+  "b": "R053",
+  "segundos": 64,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R037",
+  "b": "R077",
+  "segundos": 64,
+  "veces": 1,
+  "grupo_max": 4
+ },
+ {
+  "a": "R005",
+  "b": "R081",
+  "segundos": 62,
+  "veces": 1,
+  "grupo_max": 5
+ },
+ {
+  "a": "R027",
+  "b": "R114",
+  "segundos": 61,
+  "veces": 1,
+  "grupo_max": 3
+ },
+ {
+  "a": "R151",
+  "b": "R179",
+  "segundos": 61,
+  "veces": 1,
+  "grupo_max": 4
+ }
+]

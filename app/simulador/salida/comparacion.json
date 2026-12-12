@@ -1,0 +1,160 @@
+{
+ "seguido": {
+  "umbral_s": 60,
+  "parejas_verdad": 278,
+  "parejas_detector": 397,
+  "aciertos": 210,
+  "inventadas": 187,
+  "escapadas": 68,
+  "precision": 0.529,
+  "exhaustividad": 0.755,
+  "f1": 0.622,
+  "error_segundos_mediano": 0.164,
+  "parejas_posibles": 1128,
+  "acierta_cuando_dice_que_no": 0.907,
+  "inventadas_que_si_coincidieron_algo": 16,
+  "ejemplos_inventadas": [
+   {
+    "a": "R066",
+    "b": "R151",
+    "verdad_s": 0,
+    "detector_s": 1400
+   },
+   {
+    "a": "R066",
+    "b": "R171",
+    "verdad_s": 0,
+    "detector_s": 1116
+   },
+   {
+    "a": "R022",
+    "b": "R097",
+    "verdad_s": 0,
+    "detector_s": 873
+   },
+   {
+    "a": "R115",
+    "b": "R153",
+    "verdad_s": 0,
+    "detector_s": 746
+   },
+   {
+    "a": "R021",
+    "b": "R047",
+    "verdad_s": 0,
+    "detector_s": 700
+   }
+  ],
+  "ejemplos_escapadas": [
+   {
+    "a": "R020",
+    "b": "R066",
+    "verdad_s": 701,
+    "detector_s": 0
+   },
+   {
+    "a": "R076",
+    "b": "R095",
+    "verdad_s": 667,
+    "detector_s": 0
+   },
+   {
+    "a": "R030",
+    "b": "R172",
+    "verdad_s": 666,
+    "detector_s": 0
+   },
+   {
+    "a": "R026",
+    "b": "R172",
+    "verdad_s": 577,
+    "detector_s": 0
+   },
+   {
+    "a": "R021",
+    "b": "R152",
+    "verdad_s": 548,
+    "detector_s": 0
+   }
+  ]
+ },
+ "enlace": {
+  "umbral_s": 60,
+  "parejas_verdad": 278,
+  "parejas_detector": 675,
+  "aciertos": 250,
+  "inventadas": 425,
+  "escapadas": 28,
+  "precision": 0.37,
+  "exhaustividad": 0.899,
+  "f1": 0.525,
+  "error_segundos_mediano": 0.506,
+  "parejas_posibles": 1128,
+  "acierta_cuando_dice_que_no": 0.938,
+  "inventadas_que_si_coincidieron_algo": 29,
+  "ejemplos_inventadas": [
+   {
+    "a": "R066",
+    "b": "R171",
+    "verdad_s": 0,
+    "detector_s": 991
+   },
+   {
+    "a": "R036",
+    "b": "R076",
+    "verdad_s": 0,
+    "detector_s": 976
+   },
+   {
+    "a": "R020",
+    "b": "R185",
+    "verdad_s": 0,
+    "detector_s": 823
+   },
+   {
+    "a": "R066",
+    "b": "R151",
+    "verdad_s": 0,
+    "detector_s": 814
+   },
+   {
+    "a": "R152",
+    "b": "R180",
+    "verdad_s": 0,
+    "detector_s": 729
+   }
+  ],
+  "ejemplos_escapadas": [
+   {
+    "a": "R114",
+    "b": "R172",
+    "verdad_s": 488,
+    "detector_s": 0
+   },
+   {
+    "a": "R179",
+    "b": "R180",
+    "verdad_s": 488,
+    "detector_s": 0
+   },
+   {
+    "a": "R023",
+    "b": "R066",
+    "verdad_s": 406,
+    "detector_s": 0
+   },
+   {
+    "a": "R078",
+    "b": "R083",
+    "verdad_s": 383,
+    "detector_s": 0
+   },
+   {
+    "a": "R026",
+    "b": "R036",
+    "verdad_s": 348,
+    "detector_s": 0
+   }
+  ]
+ }
+}

@@ -1,0 +1,1807 @@
+[
+ {
+  "id": "R004",
+  "nombre": "Rafael C.",
+  "rol": "Desarrollador backend Java",
+  "area": "Tecnología",
+  "busca": [
+   "Preparar entrevistas con alguien de dentro",
+   "Cambiar de trabajo"
+  ],
+  "busca_texto": "Profesionales de una gran tecnológica en Madrid o Barcelona con experiencia como entrevistadores, que le hagan un simulacro de entrevista y le señalen sus fallos sin rodeos",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Revisar CV, portfolio o perfil"
+  ],
+  "ofrece_texto": "Pasar de periodista a backend pasados los 30",
+  "contrata": "No",
+  "empresas_objetivo": [
+   "E005",
+   "E008"
+  ],
+  "empresas_historial": [
+   "E056",
+   "E057",
+   "E002"
+  ],
+  "contesta_si": "Le preguntan algo concreto, sobre todo si vienen de otra profesión y quieren saber cómo se recicló",
+  "discreto": true,
+  "conoce": [
+   "R019",
+   "R022",
+   "R114"
+  ]
+ },
+ {
+  "id": "R005",
+  "nombre": "Yanelis O.",
+  "rol": "Desarrolladora backend",
+  "area": "Retail y moda",
+  "busca": [
+   "Cambiar de trabajo",
+   "Preparar entrevistas con alguien de dentro",
+   "Aprender de gente de mi sector"
+  ],
+  "busca_texto": "Desarrolladores latinos que hayan pasado a empresas grandes o internacionales en Madrid y le cuenten cómo fueron sus entrevistas y qué les pidieron.",
+  "ofrece": [
+   "Mentoría en mi campo"
+  ],
+  "ofrece_texto": "Buscar trabajo de desarrolladora con el permiso atado al contrato",
+  "contrata": "No",
+  "empresas_objetivo": [
+   "E006",
+   "E005",
+   "E008"
+  ],
+  "empresas_historial": [
+   "E058",
+   "E059"
+  ],
+  "contesta_si": "Es otra persona latina en tecnología, siempre; si es un recruiter, solo si indica el sueldo.",
+  "discreto": true,
+  "conoce": [
+   "R082",
+   "R151",
+   "R196"
+  ]
+ },
+ {
+  "id": "R006",
+  "nombre": "Rubén L.",
+  "rol": "Desarrollador backend",
+  "area": "Finanzas y seguros",
+  "busca": [
+   "Preparar entrevistas con alguien de dentro",
+   "Cambiar de trabajo"
+  ],
+  "busca_texto": "Ingenieros que trabajen o hayan trabajado en grandes tecnológicas en Madrid o Barcelona, preferiblemente con experiencia como entrevistadores, para una hora de conversación.",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Preparar entrevistas"
+  ],
+  "ofrece_texto": "Preparar algoritmos para entrevistas técnicas, que eso sí lo tengo dominado",
+  "contrata": "No",
+  "empresas_objetivo": [
+   "E005",
+   "E007"
+  ],
+  "empresas_historial": [
+   "E014",
+   "E060"
+  ],
+  "contesta_si": "El mensaje incluye la banda salarial.",
+  "discreto": true,
+  "conoce": [
+   "R021",
+   "R029",
+   "R036",
+   "R037",
+   "R046",
+   "R047",
+   "R076",
+   "R097",
+   "R185"
+  ]
+ },
+ {
+  "id": "R019",
+  "nombre": "Begoña L.",
+  "rol": "Desarrolladora front-end",
+  "area": "Finanzas y seguros",
+  "busca": [
+   "Aprender de gente de mi sector",
+   "Ganar visibilidad"
+  ],
+  "busca_texto": "Personas que cambiaron de profesión tarde y les ha ido bien, y gente joven del sector que le cuente qué se está moviendo.",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Revisar CV, portfolio o perfil"
+  ],
+  "ofrece_texto": "Reciclarse a programación pasados los 40 con un bootcamp",
+  "contrata": "No",
+  "empresas_objetivo": [],
+  "empresas_historial": [
+   "E097",
+   "E098",
+   "E099",
+   "E100",
+   "E002",
+   "E010"
+  ],
+  "contesta_si": "Es una mujer que se está pensando reciclarse profesionalmente; recuerda su propio miedo al cambiar a los 40.",
+  "discreto": false,
+  "conoce": [
+   "R004",
+   "R037",
+   "R185"
+  ]
+ },
+ {
+  "id": "R020",
+  "nombre": "Gonzalo R.",
+  "rol": "Desarrollador front-end",
+  "area": "Ciencia e investigación",
+  "busca": [
+   "Encontrar mentor/a",
+   "Aprender de gente de mi sector"
+  ],
+  "busca_texto": "Personas que pasaron de la ciencia al software y ahora ocupan un rol senior o de liderazgo, preferiblemente en biotech o farma",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Presentar a gente de mi red"
+  ],
+  "ofrece_texto": "Salir de la academia al desarrollo web después del doctorado",
+  "contrata": "No",
+  "empresas_objetivo": [
+   "E020",
+   "E019"
+  ],
+  "empresas_historial": [
+   "E101",
+   "E001",
+   "E102",
+   "E103"
+  ],
+  "contesta_si": "Quien le escribe viene de la ciencia",
+  "discreto": false,
+  "conoce": [
+   "R051",
+   "R066"
+  ]
+ },
+ {
+  "id": "R021",
+  "nombre": "Kevin M.",
+  "rol": "Desarrollador full stack freelance (buscando primer empleo)",
+  "area": "Tecnología",
+  "busca": [
+   "Cambiar de sector",
+   "Preparar entrevistas con alguien de dentro",
+   "Encontrar mentor/a"
+  ],
+  "busca_texto": "Desarrolladores con algunos años de experiencia que revisen sus proyectos y le digan si está listo, y personas de empresas que contraten juniors de verdad.",
+  "ofrece": [
+   "Mentoría en mi campo"
+  ],
+  "ofrece_texto": "Montar proyectos de portfolio que parezcan curro real",
+  "contrata": "No",
+  "empresas_objetivo": [
+   "E002",
+   "E008",
+   "E108"
+  ],
+  "empresas_historial": [
+   "E104",
+   "E040",
+   "E105",
+   "E106"
+  ],
+  "contesta_si": "Le escribe cualquiera: contesta a todos los mensajes, porque en su situación no puede permitirse no hacerlo.",
+  "discreto": false,
+  "conoce": [
+   "R006",
+   "R022",
+   "R151",
+   "R152",
+   "R153",
+   "R171",
+   "R185",
+   "R196",
+   "R198"
+  ]
+ },
+ {
+  "id": "R022",
+  "nombre": "Diego F.",
+  "rol": "CTO",
+  "area": "Tecnología",
+  "busca": [
+   "Contratar talento",
+   "Encontrar mentor/a",
+   "Aprender de gente de mi sector"
+  ],
+  "busca_texto": "CTOs que hayan escalado equipos de 5 a 50 ingenieros y backends senior hartos de la corporación que busquen más impacto",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Preparar entrevistas",
+   "Dar trabajo o encargos"
+  ],
+  "ofrece_texto": "Pasar de científico de datos en empresa grande a CTO de startup",
+  "contrata": "Sí, ahora mismo",
+  "empresas_objetivo": [
+   "E007",
+   "E009",
+   "E001"
+  ],
+  "empresas_historial": [
+   "E013",
+   "E022",
+   "E004",
+   "E107"
+  ],
+  "contesta_si": "Es un candidato que le escribe por iniciativa propia; nunca responde a mensajes de ventas",
+  "discreto": false,
+  "conoce": [
+   "R004",
+   "R021",
+   "R028",
+   "R037",
+   "R083",
+   "R114",
+   "R152",
+   "R153"
+  ]
+ },
+ {
+  "id": "R023",
+  "nombre": "Mateo H.",
+  "rol": "CTO",
+  "area": "Salud",
+  "busca": [
+   "Contratar talento",
+   "Aprender de gente de mi sector"
+  ],
+  "busca_texto": "CTOs de empresas reguladas (salud, banca) para hablar en confianza, y perfiles senior de ML que estén pensando en cambiar de trabajo.",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Presentar a gente de mi red",
+   "Dar trabajo o encargos",
+   "Invertir o asesorar a startups"
+  ],
+  "ofrece_texto": "Montar equipos de ML en entornos regulados de salud",
+  "contrata": "Sí, ahora mismo",
+  "empresas_objetivo": [
+   "E010",
+   "E019",
+   "E021"
+  ],
+  "empresas_historial": [
+   "E108",
+   "E109",
+   "E110",
+   "E005",
+   "E111",
+   "E112"
+  ],
+  "contesta_si": "Se lo presenta alguien de confianza; en frío casi nunca, salvo si es alguien de ML con un mensaje bien trabajado.",
+  "discreto": false,
+  "conoce": [
+   "R053",
+   "R067",
+   "R198"
+  ]
+ },
+ {
+  "id": "R026",
+  "nombre": "Lucía P.",
+  "rol": "Consultora de estrategia y operaciones",
+  "area": "Derecho y consultoría",
+  "busca": [
+   "Cambiar de sector",
+   "Preparar entrevistas con alguien de dentro",
+   "Conocer gente en mi ciudad"
+  ],
+  "busca_texto": "Profesionales de estrategia o sostenibilidad en eléctricas o startups de renovables en Madrid que le cuenten su día a día y procesos de selección, y retornados del extranjero.",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Preparar entrevistas"
+  ],
+  "ofrece_texto": "Irte a trabajar a EE. UU. después de la carrera y volver a Madrid sin red",
+  "contrata": "No",
+  "empresas_objetivo": [
+   "E022",
+   "E023",
+   "E545"
+  ],
+  "empresas_historial": [
+   "E001",
+   "E115",
+   "E116"
+  ],
+  "contesta_si": "Tienen algo en común, como la escuela o haber vivido fuera, o se nota que el mensaje está trabajado.",
+  "discreto": true,
+  "conoce": [
+   "R029",
+   "R046",
+   "R082",
+   "R097",
+   "R153",
+   "R170",
+   "R171"
+  ]
+ },
+ {
+  "id": "R027",
+  "nombre": "Daria V.",
+  "rol": "Consultora de estrategia de marketing",
+  "area": "Derecho y consultoría",
+  "busca": [
+   "Cambiar de trabajo",
+   "Preparar entrevistas con alguien de dentro",
+   "Encontrar mentor/a"
+  ],
+  "busca_texto": "Profesionales de growth en una startup de Madrid dispuestos a mentorizarla un rato al mes, preferiblemente extranjeros que hayan empezado de cero aquí",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Revisar CV, portfolio o perfil"
+  ],
+  "ofrece_texto": "Entrar en una Big Four en Madrid siendo extranjera y sin red de universidad aquí",
+  "contrata": "No",
+  "empresas_objetivo": [
+   "E007",
+   "E111"
+  ],
+  "empresas_historial": [
+   "E117",
+   "E014"
+  ],
+  "contesta_si": "Quien escribe es otra persona de fuera, y mejor si el mensaje es corto",
+  "discreto": true,
+  "conoce": [
+   "R031",
+   "R196"
+  ]
+ },
+ {
+  "id": "R028",
+  "nombre": "Sergio M.",
+  "rol": "Consultor senior de riesgos y regulación",
+  "area": "Derecho y consultoría",
+  "busca": [
+   "Cambiar de trabajo",
+   "Preparar entrevistas con alguien de dentro"
+  ],
+  "busca_texto": "Excompañeros de su consultora u otras similares que hayan pasado a banca o fintech y le cuenten su experiencia y cómo enfocaron las entrevistas",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Preparar entrevistas"
+  ],
+  "ofrece_texto": "Pasar de matemáticas a consultoría de riesgos sin saber nada de banca",
+  "contrata": "No",
+  "empresas_objetivo": [
+   "E009",
+   "E006"
+  ],
+  "empresas_historial": [
+   "E118"
+  ],
+  "contesta_si": "El mensaje es corto y dice qué quiere en la primera línea; no lee mensajes de varios párrafos",
+  "discreto": true,
+  "conoce": [
+   "R022",
+   "R030",
+   "R067",
+   "R082",
+   "R151"
+  ]
+ },
+ {
+  "id": "R029",
+  "nombre": "Claudia R.",
+  "rol": "Abogada asociada senior de derecho público y regulatorio",
+  "area": "Derecho y consultoría",
+  "busca": [
+   "Cambiar de trabajo",
+   "Preparar entrevistas con alguien de dentro"
+  ],
+  "busca_texto": "Abogados in-house de energéticas o utilities que vengan de despacho, para que le cuenten cómo es el cambio, qué buscan y cuánto se cobra realmente.",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Preparar entrevistas",
+   "Presentar a gente de mi red"
+  ],
+  "ofrece_texto": "Especializarte en regulatorio de energía saliendo del máster",
+  "contrata": "No decido yo, pero influyo",
+  "empresas_objetivo": [
+   "E022",
+   "E023"
+  ],
+  "empresas_historial": [
+   "E022",
+   "E119",
+   "E018",
+   "E015"
+  ],
+  "contesta_si": "El mensaje va al grano; a estudiantes que preguntan por regulatorio acaba contestándoles, aunque tarde una semana.",
+  "discreto": true,
+  "conoce": [
+   "R006",
+   "R026",
+   "R030",
+   "R151"
+  ]
+ },
+ {
+  "id": "R030",
+  "nombre": "Daniel S.",
+  "rol": "Abogado asociado de reestructuraciones e insolvencias",
+  "area": "Derecho y consultoría",
+  "busca": [
+   "Cambiar de sector",
+   "Encontrar mentor/a",
+   "Aprender de gente de mi sector"
+  ],
+  "busca_texto": "Abogados que se hayan pasado a legaltech, producto o negocio, para que le cuenten si se arrepienten del cambio.",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Preparar entrevistas"
+  ],
+  "ofrece_texto": "Empezar en concursal de becario en una boutique y saltar a una firma grande",
+  "contrata": "No",
+  "empresas_objetivo": [
+   "E302"
+  ],
+  "empresas_historial": [
+   "E120",
+   "E013"
+  ],
+  "contesta_si": "Han coincidido en algo, como un evento o un curso; sobre todo si le citan algo que dijo en una charla.",
+  "discreto": false,
+  "conoce": [
+   "R028",
+   "R029"
+  ]
+ },
+ {
+  "id": "R031",
+  "nombre": "Thomas L.",
+  "rol": "Abogado senior associate de litigación y arbitraje",
+  "area": "Derecho y consultoría",
+  "busca": [
+   "Cambiar de trabajo",
+   "Preparar entrevistas con alguien de dentro",
+   "Encontrar mentor/a"
+  ],
+  "busca_texto": "General counsels o abogados senior in-house de fondos o servicers en Madrid que le digan honestamente si su perfil encaja y qué le falta",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Preparar entrevistas",
+   "Presentar a gente de mi red"
+  ],
+  "ofrece_texto": "Hacer carrera en un despacho en España siendo abogado extranjero",
+  "contrata": "No decido yo, pero influyo",
+  "empresas_objetivo": [
+   "E060",
+   "E546"
+  ],
+  "empresas_historial": [
+   "E121",
+   "E017"
+  ],
+  "contesta_si": "El mensaje viene de parte de alguien que conoce, como recomendación y con discreción",
+  "discreto": true,
+  "conoce": [
+   "R027",
+   "R037",
+   "R067",
+   "R133",
+   "R151",
+   "R196"
+  ]
+ },
+ {
+  "id": "R036",
+  "nombre": "Julien P.",
+  "rol": "Asociado de private equity",
+  "area": "Finanzas y seguros",
+  "busca": [
+   "Cambiar de trabajo",
+   "Conocer gente en mi ciudad",
+   "Ganar visibilidad"
+  ],
+  "busca_texto": "Partners o principals de fondos de VC en Madrid, profesionales que hayan pasado de PE a VC y fundadores con quienes mantener relación duradera",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Preparar entrevistas",
+   "Revisar CV, portfolio o perfil"
+  ],
+  "ofrece_texto": "Preparar un caso de LBO para entrevistas de private equity",
+  "contrata": "No decido yo, pero influyo",
+  "empresas_objetivo": [
+   "E137",
+   "E135"
+  ],
+  "empresas_historial": [
+   "E131",
+   "E132",
+   "E133",
+   "E134",
+   "E135"
+  ],
+  "contesta_si": "Llega presentado por alguien que conoce o, si no, escribe tres líneas claras, sin rodeos y con el deck adjunto",
+  "discreto": false,
+  "conoce": [
+   "R006",
+   "R038",
+   "R046",
+   "R067",
+   "R171",
+   "R185",
+   "R198"
+  ]
+ },
+ {
+  "id": "R037",
+  "nombre": "Carla V.",
+  "rol": "Asociada de private equity",
+  "area": "Finanzas y seguros",
+  "busca": [
+   "Encontrar mentor/a",
+   "Aprender de gente de mi sector"
+  ],
+  "busca_texto": "Mujeres senior en fondos, unos diez años más experimentadas, que la orienten sobre si el MBA merece la pena, y profesionales de fondos de impacto.",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Preparar entrevistas",
+   "Revisar CV, portfolio o perfil"
+  ],
+  "ofrece_texto": "Pasar de banca de inversión a un fondo de private equity",
+  "contrata": "No decido yo, pero influyo",
+  "empresas_objetivo": [
+   "E418",
+   "E046"
+  ],
+  "empresas_historial": [
+   "E136",
+   "E009",
+   "E137"
+  ],
+  "contesta_si": "Quien escribe es una chica que empieza en el sector; entonces contesta siempre.",
+  "discreto": false,
+  "conoce": [
+   "R006",
+   "R019",
+   "R022",
+   "R031",
+   "R046",
+   "R051",
+   "R082",
+   "R083",
+   "R180",
+   "R185"
+  ]
+ },
+ {
+  "id": "R038",
+  "nombre": "Rubén H.",
+  "rol": "Asociado de inversiones",
+  "area": "Construcción e inmobiliaria",
+  "busca": [
+   "Cambiar de trabajo",
+   "Preparar entrevistas con alguien de dentro",
+   "Encontrar mentor/a"
+  ],
+  "busca_texto": "Profesionales de fondos con perfil atípico (ingeniero, arquitecto…) que le cuenten cómo entraron y, si pueden, le ayuden a preparar un caso de inversión para entrevistas",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Preparar entrevistas",
+   "Revisar CV, portfolio o perfil"
+  ],
+  "ofrece_texto": "Pasar de arquitectura a inversión inmobiliaria sin venir de finanzas",
+  "contrata": "No",
+  "empresas_objetivo": [
+   "E137"
+  ],
+  "empresas_historial": [
+   "E036",
+   "E138",
+   "E139",
+   "E140",
+   "E141"
+  ],
+  "contesta_si": "El mensaje no es una venta; a arquitectos que quieren cambiar de sector les dedica el tiempo que haga falta",
+  "discreto": true,
+  "conoce": [
+   "R036",
+   "R131",
+   "R133"
+  ]
+ },
+ {
+  "id": "R046",
+  "nombre": "Celia G.",
+  "rol": "Responsable de cumplimiento normativo",
+  "area": "Finanzas y seguros",
+  "busca": [
+   "Cambiar de sector",
+   "Encontrar mentor/a"
+  ],
+  "busca_texto": "Una mentora que haya pasado por compliance y se haya ido a otra cosa, o que le oriente sobre si especializarse con su perfil",
+  "ofrece": [
+   "Mentoría en mi campo"
+  ],
+  "ofrece_texto": "Hacerte cargo del compliance de una empresa pequeña tú sola sin haber estudiado derecho",
+  "contrata": "No",
+  "empresas_objetivo": [
+   "E222",
+   "E410"
+  ],
+  "empresas_historial": [
+   "E156"
+  ],
+  "contesta_si": "Quien escribe está empezando, como ella; con perfiles muy senior se bloquea y tarda días en responder",
+  "discreto": true,
+  "conoce": [
+   "R006",
+   "R026",
+   "R036",
+   "R037",
+   "R067",
+   "R180"
+  ]
+ },
+ {
+  "id": "R047",
+  "nombre": "Amparo T.",
+  "rol": "Responsable de cumplimiento normativo",
+  "area": "Finanzas y seguros",
+  "busca": [
+   "Cambiar de sector",
+   "Ganar visibilidad",
+   "Conocer gente en mi ciudad"
+  ],
+  "busca_texto": "Responsables legales o de compliance de empresas tecnológicas en Madrid y personas que estén implantando la regulación de IA en empresas.",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Presentar a gente de mi red",
+   "Revisar CV, portfolio o perfil"
+  ],
+  "ofrece_texto": "Pasar de abogada de despacho a compliance in-house cambiando de ciudad pasados los 45",
+  "contrata": "No decido yo, pero influyo",
+  "empresas_objetivo": [
+   "E005",
+   "E008",
+   "E111"
+  ],
+  "empresas_historial": [
+   "E157",
+   "E070",
+   "E158"
+  ],
+  "contesta_si": "Se ha leído lo que escribe y le pregunta algo concreto; un simple «me encanta tu contenido» no cuenta.",
+  "discreto": true,
+  "conoce": [
+   "R006"
+  ]
+ },
+ {
+  "id": "R051",
+  "nombre": "Andrés V.",
+  "rol": "Médico de familia",
+  "area": "Salud",
+  "busca": [
+   "Cambiar de sector",
+   "Preparar entrevistas con alguien de dentro",
+   "Encontrar mentor/a"
+  ],
+  "busca_texto": "Médicos que hayan pasado a farma (medical advisor, MSL) o a startups de salud digital, mejor desde primaria, que cuenten honestamente qué les sirvió y qué no",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Presentar a gente de mi red"
+  ],
+  "ofrece_texto": "Homologar el título de Medicina viniendo de Latinoamérica y preparar el MIR mientras trabajas en otra cosa",
+  "contrata": "No",
+  "empresas_objetivo": [
+   "E019",
+   "E232"
+  ],
+  "empresas_historial": [
+   "E168",
+   "E169",
+   "E170"
+  ],
+  "contesta_si": "Quien escribe es un médico que viene de fuera; a esos les contesta siempre",
+  "discreto": true,
+  "conoce": [
+   "R020",
+   "R037",
+   "R052",
+   "R053",
+   "R067",
+   "R082",
+   "R198"
+  ]
+ },
+ {
+  "id": "R052",
+  "nombre": "Mercedes A.",
+  "rol": "Anestesióloga",
+  "area": "Salud",
+  "busca": [
+   "Cambiar de sector",
+   "Encontrar mentor/a"
+  ],
+  "busca_texto": "Médicas de su generación contentas tras pasarse a industria o gestión privada, y alguien de RR. HH. de un laboratorio que le diga francamente si su edad es problema.",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Presentar a gente de mi red"
+  ],
+  "ofrece_texto": "Cómo aguantar las guardias de anestesia con críos pequeños sin quemarte, aunque a mí al final me pasó",
+  "contrata": "No",
+  "empresas_objetivo": [
+   "E019",
+   "E557",
+   "E021"
+  ],
+  "empresas_historial": [
+   "E169"
+  ],
+  "contesta_si": "Es un antiguo residente, alguien con quien ha trabajado o una médica joven pidiendo consejo.",
+  "discreto": true,
+  "conoce": [
+   "R051",
+   "R053",
+   "R067",
+   "R083",
+   "R115",
+   "R170",
+   "R196"
+  ]
+ },
+ {
+  "id": "R053",
+  "nombre": "Iker S.",
+  "rol": "Médico rehabilitador (adjunto eventual)",
+  "area": "Salud",
+  "busca": [
+   "Aprender de gente de mi sector",
+   "Cambiar de sector",
+   "Ganar visibilidad"
+  ],
+  "busca_texto": "Médicos en startups de salud digital, product managers clínicos, gente de empresas de wearables y rehabilitadores senior que combinen clínica y empresa.",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Presentar a gente de mi red"
+  ],
+  "ofrece_texto": "Validar un prototipo de rehabilitación con ojos de clínico antes de gastarte el dinero",
+  "contrata": "No",
+  "empresas_objetivo": [
+   "E232",
+   "E558"
+  ],
+  "empresas_historial": [
+   "E169"
+  ],
+  "contesta_si": "Le cuentan qué están montando y para qué le quieren; a estudiantes con un prototipo les contesta siempre.",
+  "discreto": true,
+  "conoce": [
+   "R023",
+   "R051",
+   "R052",
+   "R066",
+   "R067",
+   "R077",
+   "R082"
+  ]
+ },
+ {
+  "id": "R066",
+  "nombre": "Ignacio R.",
+  "rol": "Psicólogo sanitario",
+  "area": "Salud",
+  "busca": [
+   "Conseguir clientes",
+   "Encontrar cofundador/a o socios"
+  ],
+  "busca_texto": "Psiquiatras, médicos de familia, pediatras y orientadores escolares de su zona que deriven, y psicólogos de otra población (p. ej. infantil) para compartir consulta",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Presentar a gente de mi red"
+  ],
+  "ofrece_texto": "Conseguir derivaciones presentándote en persona a los médicos de la zona, sin sentirte un vendedor",
+  "contrata": "No",
+  "empresas_objetivo": [
+   "E170",
+   "E571"
+  ],
+  "empresas_historial": [
+   "E200"
+  ],
+  "contesta_si": "Quien escribe da su nombre y una razón concreta; si es un psicólogo buscando compartir consulta, responde rapidísimo",
+  "discreto": false,
+  "conoce": [
+   "R020",
+   "R053",
+   "R067",
+   "R114",
+   "R153",
+   "R196",
+   "R198"
+  ]
+ },
+ {
+  "id": "R067",
+  "nombre": "Noelia C.",
+  "rol": "Psicóloga general sanitaria",
+  "area": "Salud",
+  "busca": [
+   "Conseguir clientes",
+   "Ganar visibilidad",
+   "Encontrar mentor/a"
+  ],
+  "busca_texto": "Ginecólogos, urólogos, matronas y fisios de suelo pélvico que deriven casos de sexología, y una psicóloga senior con consulta propia que la oriente.",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Presentar a gente de mi red"
+  ],
+  "ofrece_texto": "Primer año de autónoma colaborando a porcentaje: qué preguntar a un centro antes de aceptar",
+  "contrata": "No",
+  "empresas_objetivo": [
+   "E158",
+   "E021"
+  ],
+  "empresas_historial": [
+   "E097",
+   "E201",
+   "E202"
+  ],
+  "contesta_si": "Es un profesional sanitario con quien pueda derivar casos, o una compañera que empieza; a estas nunca les dice que no.",
+  "discreto": false,
+  "conoce": [
+   "R023",
+   "R028",
+   "R031",
+   "R036",
+   "R046",
+   "R051",
+   "R052",
+   "R053",
+   "R066",
+   "R076",
+   "R077",
+   "R095",
+   "R172"
+  ]
+ },
+ {
+  "id": "R076",
+  "nombre": "Sergio T.",
+  "rol": "Jefe de producción audiovisual",
+  "area": "Cultura, medios y diseño",
+  "busca": [
+   "Cambiar de trabajo",
+   "Aprender de gente de mi sector",
+   "Encontrar mentor/a"
+  ],
+  "busca_texto": "Jefes o directores de producción de series que estén montando equipo, o coordinadores que necesiten un segundo de confianza, aunque sea en proyectos pequeños",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Presentar a gente de mi red",
+   "Dar trabajo o encargos"
+  ],
+  "ofrece_texto": "Llevar producción de eventos y teatro con cuatro duros y sin morir en el intento",
+  "contrata": "No decido yo, pero influyo",
+  "empresas_objetivo": [
+   "E042",
+   "E252"
+  ],
+  "empresas_historial": [
+   "E234",
+   "E235"
+  ],
+  "contesta_si": "La persona es del gremio y va al grano: qué necesita y para cuándo; los mensajes largos no los responde",
+  "discreto": true,
+  "conoce": [
+   "R006",
+   "R067",
+   "R078",
+   "R081",
+   "R082",
+   "R095",
+   "R097",
+   "R198"
+  ]
+ },
+ {
+  "id": "R077",
+  "nombre": "Irene C.",
+  "rol": "Jefa de producción de cine documental",
+  "area": "Cultura, medios y diseño",
+  "busca": [
+   "Encontrar mentor/a",
+   "Aprender de gente de mi sector",
+   "Conocer gente en mi ciudad"
+  ],
+  "busca_texto": "Productoras de documental con recorrido que coproduzcan internacionalmente, y alguien que haya pasado de lo social al cine para preguntarle cómo lo hizo.",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Presentar a gente de mi red",
+   "Dar trabajo o encargos"
+  ],
+  "ofrece_texto": "Pasar de la cooperación al documental sin escuela de cine detrás",
+  "contrata": "No decido yo, pero influyo",
+  "empresas_objetivo": [
+   "E242",
+   "E042"
+  ],
+  "empresas_historial": [
+   "E236",
+   "E237",
+   "E238",
+   "E239",
+   "E240"
+  ],
+  "contesta_si": "Viene de alguien con quien ha rodado, o es una directora con su primer documental, porque recuerda lo perdida que estaba ella al principio.",
+  "discreto": false,
+  "conoce": [
+   "R053",
+   "R067",
+   "R082",
+   "R083",
+   "R095",
+   "R115"
+  ]
+ },
+ {
+  "id": "R078",
+  "nombre": "Marcos P.",
+  "rol": "Jefe de producción de televisión",
+  "area": "Cultura, medios y diseño",
+  "busca": [
+   "Cambiar de trabajo",
+   "Cambiar de sector"
+  ],
+  "busca_texto": "Directores de producción de entretenimiento o productoras de grandes eventos que valoren gestión de equipos y presupuestos, y alguien que pasara de televisión a eventos corporativos.",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Presentar a gente de mi red",
+   "Dar trabajo o encargos"
+  ],
+  "ofrece_texto": "Cuadrar presupuesto y equipo en una gira de teatro sin que se caiga ninguna fecha",
+  "contrata": "No decido yo, pero influyo",
+  "empresas_objetivo": [
+   "E042",
+   "E039",
+   "E244"
+  ],
+  "empresas_historial": [
+   "E241",
+   "E042",
+   "E242",
+   "E243",
+   "E244"
+  ],
+  "contesta_si": "El mensaje trata de trabajo, aunque sea un día suelto, o viene de un antiguo compañero, aunque lleve años sin saber de él.",
+  "discreto": true,
+  "conoce": [
+   "R076",
+   "R082",
+   "R083",
+   "R095"
+  ]
+ },
+ {
+  "id": "R081",
+  "nombre": "Joaquín G.",
+  "rol": "Responsable de comunicación en una fundación",
+  "area": "Cultura, medios y diseño",
+  "busca": [
+   "Aprender de gente de mi sector",
+   "Encontrar mentor/a",
+   "Cambiar de trabajo"
+  ],
+  "busca_texto": "Directores de comunicación venidos del periodismo que hayan pasado a empresa o fundación, para preguntarles qué les costó más y cómo vendieron su perfil",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Presentar a gente de mi red",
+   "Dar trabajo o encargos"
+  ],
+  "ofrece_texto": "Vender temas de clima y energía a los medios siendo freelance y extranjero",
+  "contrata": "No decido yo, pero influyo",
+  "empresas_objetivo": [
+   "E023",
+   "E022"
+  ],
+  "empresas_historial": [
+   "E251",
+   "E252",
+   "E253"
+  ],
+  "contesta_si": "Le escriben con naturalidad, en dos líneas, diciendo qué quieren y por qué a él o ella",
+  "discreto": false,
+  "conoce": [
+   "R076",
+   "R082",
+   "R083",
+   "R095",
+   "R097",
+   "R114",
+   "R198"
+  ]
+ },
+ {
+  "id": "R082",
+  "nombre": "Lucía V.",
+  "rol": "Redactora y consultora de comunicación freelance",
+  "area": "Cultura, medios y diseño",
+  "busca": [
+   "Cambiar de sector",
+   "Conseguir clientes",
+   "Preparar entrevistas con alguien de dentro"
+  ],
+  "busca_texto": "Profesionales de comunicación en empresas medianas o grandes que le expliquen sus procesos de selección y si valoran su experiencia en prensa; también pymes clientes.",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Presentar a gente de mi red",
+   "Revisar CV, portfolio o perfil"
+  ],
+  "ofrece_texto": "Colar en la prensa local la noticia de una pyme sin pagar publicidad",
+  "contrata": "No",
+  "empresas_objetivo": [
+   "E036",
+   "E037",
+   "E578"
+  ],
+  "empresas_historial": [
+   "E254",
+   "E041",
+   "E255"
+  ],
+  "contesta_si": "Le piden algo concreto y se nota que la han leído; si es un posible cliente, responde en el día.",
+  "discreto": false,
+  "conoce": [
+   "R005",
+   "R026",
+   "R028",
+   "R037",
+   "R051",
+   "R053",
+   "R076",
+   "R077",
+   "R078",
+   "R081",
+   "R083",
+   "R097",
+   "R114",
+   "R131",
+   "R151",
+   "R171",
+   "R198"
+  ]
+ },
+ {
+  "id": "R083",
+  "nombre": "Mercedes L.",
+  "rol": "Responsable de comunicación interna",
+  "area": "Cultura, medios y diseño",
+  "busca": [
+   "Cambiar de trabajo",
+   "Ganar visibilidad"
+  ],
+  "busca_texto": "Directores de comunicación o de personas de empresas medianas que estén montando su área de comunicación interna, y headhunters especializados en comunicación, no generalistas.",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Preparar entrevistas",
+   "Presentar a gente de mi red"
+  ],
+  "ofrece_texto": "Hacer comunicación interna en una empresa con miles de personas en obra que no miran el correo",
+  "contrata": "No decido yo, pero influyo",
+  "empresas_objetivo": [
+   "E047",
+   "E471"
+  ],
+  "empresas_historial": [
+   "E256",
+   "E257",
+   "E030"
+  ],
+  "contesta_si": "Se lo presenta alguien de confianza o, en frío, si es una petición pequeña y bien explicada; nunca si es una venta disfrazada.",
+  "discreto": true,
+  "conoce": [
+   "R022",
+   "R037",
+   "R052",
+   "R077",
+   "R078",
+   "R081",
+   "R082",
+   "R095",
+   "R132"
+  ]
+ },
+ {
+  "id": "R095",
+  "nombre": "Adrián L.",
+  "rol": "Cofundador y programador de estudio indie",
+  "area": "Cultura, medios y diseño",
+  "busca": [
+   "Levantar inversión",
+   "Encontrar proveedores o partners",
+   "Aprender de gente de mi sector"
+  ],
+  "busca_texto": "Scouts y business developers de publishers, y fundadores de estudios que ya hayan firmado con uno para que le cuenten cómo fue; inversores no.",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Revisar CV, portfolio o perfil",
+   "Dar trabajo o encargos"
+  ],
+  "ofrece_texto": "Montar un estudio indie con amigos nada más acabar la carrera",
+  "contrata": "Sí, en los próximos 6 meses",
+  "empresas_objetivo": [
+   "E283",
+   "E045"
+  ],
+  "empresas_historial": [
+   "E097",
+   "E279",
+   "E280"
+  ],
+  "contesta_si": "Quien escribe es otro desarrollador indie (siempre, aunque tarde un poco) o alguien de un publisher (en cinco minutos).",
+  "discreto": false,
+  "conoce": [
+   "R067",
+   "R076",
+   "R077",
+   "R078",
+   "R081",
+   "R083",
+   "R097"
+  ]
+ },
+ {
+  "id": "R097",
+  "nombre": "Claudia G.",
+  "rol": "Programadora de videojuegos",
+  "area": "Cultura, medios y diseño",
+  "busca": [
+   "Cambiar de trabajo",
+   "Preparar entrevistas con alguien de dentro",
+   "Encontrar mentor/a"
+  ],
+  "busca_texto": "Programadoras senior de Unreal que puedan ser sus mentoras y personas de estudios medianos de Madrid que le expliquen sus pruebas técnicas.",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Revisar CV, portfolio o perfil"
+  ],
+  "ofrece_texto": "Llegar a programar videojuegos sin carrera, viniendo de la recepción de un hotel",
+  "contrata": "No",
+  "empresas_objetivo": [
+   "E045",
+   "E235"
+  ],
+  "empresas_historial": [
+   "E282",
+   "E036",
+   "E283"
+  ],
+  "contesta_si": "Es otra mujer del sector o se nota que ha mirado su portfolio; a chicas que empiezan y preguntan por Unreal siempre les responde.",
+  "discreto": true,
+  "conoce": [
+   "R006",
+   "R026",
+   "R076",
+   "R081",
+   "R082",
+   "R095",
+   "R171"
+  ]
+ },
+ {
+  "id": "R114",
+  "nombre": "Silvia N.",
+  "rol": "Store manager de moda premium",
+  "area": "Retail y moda",
+  "busca": [
+   "Cambiar de trabajo",
+   "Preparar entrevistas con alguien de dentro",
+   "Encontrar mentor/a"
+  ],
+  "busca_texto": "Profesionales de retail operations, expansión o visual merchandising en oficinas centrales de marcas de moda en Madrid, sobre todo quienes dieron el salto desde tienda.",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Preparar entrevistas",
+   "Dar trabajo o encargos"
+  ],
+  "ofrece_texto": "Llevar una tienda premium y su equipo en Navidad y rebajas sin que se te vaya nadie",
+  "contrata": "Sí, ahora mismo",
+  "empresas_objetivo": [
+   "E033",
+   "E325"
+  ],
+  "empresas_historial": [
+   "E043",
+   "E323",
+   "E324",
+   "E325",
+   "E326"
+  ],
+  "contesta_si": "El mensaje ocupa dos líneas y dice quién es y qué quiere; seguro si quien escribe está en tienda queriendo dar el salto.",
+  "discreto": true,
+  "conoce": [
+   "R004",
+   "R022",
+   "R066",
+   "R081",
+   "R082",
+   "R115",
+   "R196",
+   "R198"
+  ]
+ },
+ {
+  "id": "R115",
+  "nombre": "Jonathan R.",
+  "rol": "Adjunto a dirección de tienda",
+  "area": "Retail y moda",
+  "busca": [
+   "Cambiar de trabajo",
+   "Encontrar mentor/a",
+   "Preparar entrevistas con alguien de dentro"
+  ],
+  "busca_texto": "Profesionales de la central de marcas de deporte o moda en Madrid que empezaran en tienda, para saber cómo dieron el salto.",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Preparar entrevistas",
+   "Presentar a gente de mi red"
+  ],
+  "ofrece_texto": "Pasar de dependiente a encargado en retail deportivo y llevar un equipo de tienda joven",
+  "contrata": "No decido yo, pero influyo",
+  "empresas_objetivo": [
+   "E327",
+   "E033"
+  ],
+  "empresas_historial": [
+   "E033",
+   "E327",
+   "E328"
+  ],
+  "contesta_si": "El mensaje no es un copia y pega y le pregunta algo concreto sobre la tienda o la marca.",
+  "discreto": true,
+  "conoce": [
+   "R052",
+   "R077",
+   "R114",
+   "R196"
+  ]
+ },
+ {
+  "id": "R131",
+  "nombre": "Rubén M.",
+  "rol": "Ingeniero de caminos en consultora de infraestructuras aeroportuarias",
+  "area": "Construcción e inmobiliaria",
+  "busca": [
+   "Conocer gente en mi ciudad",
+   "Aprender de gente de mi sector",
+   "Cambiar de trabajo"
+  ],
+  "busca_texto": "Ingenieros de su edad en consultoras de infraestructuras de Madrid, sobre todo aeropuertos y agua, para tomar algo y saber por dónde van los proyectos",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Presentar a gente de mi red"
+  ],
+  "ofrece_texto": "Hacer proyectos para ayuntamientos pequeños como autónomo: contratos menores, plazos y cómo cobrar",
+  "contrata": "No",
+  "empresas_objetivo": [
+   "E366"
+  ],
+  "empresas_historial": [
+   "E365",
+   "E031",
+   "E366"
+  ],
+  "contesta_si": "Quien le escribe es ingeniero de caminos, aunque no lo conozca de nada",
+  "discreto": false,
+  "conoce": [
+   "R038",
+   "R082",
+   "R132",
+   "R133",
+   "R151"
+  ]
+ },
+ {
+  "id": "R132",
+  "nombre": "Diego S.",
+  "rol": "Jefe de producción en obra",
+  "area": "Construcción e inmobiliaria",
+  "busca": [
+   "Cambiar de trabajo",
+   "Preparar entrevistas con alguien de dentro",
+   "Aprender de gente de mi sector"
+  ],
+  "busca_texto": "Profesionales que hayan pasado de constructora a promotora o a gestión de proyectos para fondos y le cuenten si compensa de verdad",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Preparar entrevistas",
+   "Presentar a gente de mi red"
+  ],
+  "ofrece_texto": "Irte a una obra en Reino Unido con la constructora: papeles, idioma y si compensa de verdad",
+  "contrata": "No decido yo, pero influyo",
+  "empresas_objetivo": [
+   "E032",
+   "E139"
+  ],
+  "empresas_historial": [
+   "E030"
+  ],
+  "contesta_si": "El mensaje es corto y se lee en el móvil sin hacer scroll",
+  "discreto": false,
+  "conoce": [
+   "R083",
+   "R131",
+   "R198"
+  ]
+ },
+ {
+  "id": "R133",
+  "nombre": "Inés V.",
+  "rol": "Ingeniera de caminos en asistencia técnica a la Administración",
+  "area": "Construcción e inmobiliaria",
+  "busca": [
+   "Aprender de gente de mi sector",
+   "Ganar visibilidad"
+  ],
+  "busca_texto": "Profesionales de movilidad sostenible y de ayuntamientos que hagan carriles bici o infraestructura verde, fuera del entorno del Ministerio.",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Presentar a gente de mi red"
+  ],
+  "ofrece_texto": "Aguantar en obra de carreteras siendo la única mujer, que lo viví con veintitantos en Sudamérica",
+  "contrata": "No",
+  "empresas_objetivo": [
+   "E616",
+   "E116"
+  ],
+  "empresas_historial": [
+   "E030",
+   "E367"
+  ],
+  "contesta_si": "El mensaje no huele a licitación y es alguien de movilidad que pregunta algo concreto.",
+  "discreto": false,
+  "conoce": [
+   "R031",
+   "R038",
+   "R131",
+   "R170"
+  ]
+ },
+ {
+  "id": "R151",
+  "nombre": "Álvaro M.",
+  "rol": "Consultor de selección en boutique de headhunting de perfiles comerciales",
+  "area": "Marketing y RR. HH.",
+  "busca": [
+   "Conseguir clientes",
+   "Contratar talento",
+   "Aprender de gente de mi sector"
+  ],
+  "busca_texto": "Heads of sales y directores comerciales de SaaS en Madrid que contraten AEs cada trimestre, y headhunters veteranos que le enseñen a cerrar exclusivas sin rebajar tarifa.",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Preparar entrevistas",
+   "Presentar a gente de mi red",
+   "Revisar CV, portfolio o perfil"
+  ],
+  "ofrece_texto": "Pasar de SDR a AE sin carrera y prepararse el role play",
+  "contrata": "Sí, ahora mismo",
+  "empresas_objetivo": [
+   "E008",
+   "E006",
+   "E107"
+  ],
+  "empresas_historial": [
+   "E009",
+   "E107",
+   "E411",
+   "E412",
+   "E413"
+  ],
+  "contesta_si": "El mensaje le da cifras en dos líneas: cuota, cuánto cerraron y ticket medio.",
+  "discreto": false,
+  "conoce": [
+   "R005",
+   "R021",
+   "R028",
+   "R029",
+   "R031",
+   "R082",
+   "R131",
+   "R170",
+   "R171",
+   "R198"
+  ]
+ },
+ {
+  "id": "R152",
+  "nombre": "Óscar P.",
+  "rol": "Ejecutivo de cuentas en startup SaaS",
+  "area": "Tecnología",
+  "busca": [
+   "Encontrar mentor/a",
+   "Preparar entrevistas con alguien de dentro",
+   "Conocer gente en mi ciudad"
+  ],
+  "busca_texto": "Heads of sales o AEs senior que empezaron de cero y le orienten para pasar a mid-market, y gente de otras startups de Madrid",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Presentar a gente de mi red"
+  ],
+  "ofrece_texto": "Entrar de SDR en Madrid recién llegado y sin que nadie conozca tus empresas anteriores",
+  "contrata": "No",
+  "empresas_objetivo": [
+   "E007",
+   "E231"
+  ],
+  "empresas_historial": [
+   "E414",
+   "E415",
+   "E107"
+  ],
+  "contesta_si": "Comparten algo en común, como ser venezolano, SDR o recién llegado; no si el mensaje parece una venta en cadena",
+  "discreto": false,
+  "conoce": [
+   "R021",
+   "R022",
+   "R185"
+  ]
+ },
+ {
+  "id": "R153",
+  "nombre": "Rubén C.",
+  "rol": "Account executive en software para inmobiliarias",
+  "area": "Tecnología",
+  "busca": [
+   "Cambiar de trabajo",
+   "Ganar visibilidad"
+  ],
+  "busca_texto": "Profesionales con carrera poco lineal que han triunfado en ventas de software y recruiters internos de scale-ups que le digan sinceramente si su perfil encaja",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Presentar a gente de mi red"
+  ],
+  "ofrece_texto": "Volver a empezar de BDR con casi 40 sin que se te caigan los anillos",
+  "contrata": "No",
+  "empresas_objetivo": [
+   "E008",
+   "E007"
+  ],
+  "empresas_historial": [
+   "E416",
+   "E417",
+   "E418",
+   "E419"
+  ],
+  "contesta_si": "El mensaje es concreto, como pedirle diez minutos para contar cómo es algo, y no un genérico «me encantaría conectar»",
+  "discreto": false,
+  "conoce": [
+   "R021",
+   "R022",
+   "R026",
+   "R066"
+  ]
+ },
+ {
+  "id": "R170",
+  "nombre": "Julián V.",
+  "rol": "Headhunter independiente de directores comerciales y de ventas",
+  "area": "Marketing y RR. HH.",
+  "busca": [
+   "Conseguir clientes",
+   "Contratar talento",
+   "Encontrar cofundador/a o socios"
+  ],
+  "busca_texto": "Dueños y gerentes de pymes que necesiten un director comercial sin pagar a una firma grande, y headhunters de su edad para repartir encargos",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Preparar entrevistas",
+   "Presentar a gente de mi red",
+   "Revisar CV, portfolio o perfil"
+  ],
+  "ofrece_texto": "Reinventarse pasados los 55 cuando el mercado te da por amortizado",
+  "contrata": "Sí, ahora mismo",
+  "empresas_objetivo": [
+   "E418",
+   "E465",
+   "E047"
+  ],
+  "empresas_historial": [
+   "E012",
+   "E464",
+   "E465"
+  ],
+  "contesta_si": "Un candidato le da sus números sin adornos y coge el teléfono",
+  "discreto": false,
+  "conoce": [
+   "R026",
+   "R052",
+   "R133",
+   "R151",
+   "R171",
+   "R185",
+   "R198"
+  ]
+ },
+ {
+  "id": "R171",
+  "nombre": "Pilar C.",
+  "rol": "Directora comercial en consultora jurídica",
+  "area": "Derecho y consultoría",
+  "busca": [
+   "Ganar visibilidad",
+   "Conseguir clientes",
+   "Cambiar de trabajo"
+  ],
+  "busca_texto": "Gerentes de pymes de 20 a 100 personas sin director comercial que lo necesiten a ratos, y mujeres que hayan hecho este cambio después de los 50.",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Presentar a gente de mi red",
+   "Invertir o asesorar a startups"
+  ],
+  "ofrece_texto": "Montar un equipo comercial en una pyme que nunca lo ha tenido",
+  "contrata": "No decido yo, pero influyo",
+  "empresas_objetivo": [
+   "E435",
+   "E640"
+  ],
+  "empresas_historial": [
+   "E010",
+   "E466",
+   "E467",
+   "E468"
+  ],
+  "contesta_si": "El mensaje dice sin rodeos quién es y por qué le escribe a ella; a mujeres que se plantean reinventarse les dedica el tiempo necesario.",
+  "discreto": true,
+  "conoce": [
+   "R021",
+   "R026",
+   "R036",
+   "R082",
+   "R097",
+   "R151",
+   "R170",
+   "R198"
+  ]
+ },
+ {
+  "id": "R172",
+  "nombre": "Tomás G.",
+  "rol": "Director de ventas en concesionario",
+  "area": "Industria y energía",
+  "busca": [
+   "Contratar talento",
+   "Aprender de gente de mi sector"
+  ],
+  "busca_texto": "Buenos vendedores de coches y algún formador que viva de la formación y le cuente cómo consigue clientes.",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Preparar entrevistas",
+   "Dar trabajo o encargos"
+  ],
+  "ofrece_texto": "Vender coches de una marca que todavía no conoce nadie",
+  "contrata": "Sí, ahora mismo",
+  "empresas_objetivo": [
+   "E471",
+   "E046"
+  ],
+  "empresas_historial": [
+   "E469",
+   "E470",
+   "E471",
+   "E472"
+  ],
+  "contesta_si": "El remitente es del sector o se lo envía alguien de la red de concesionarios, o es un vendedor que le pide trabajo directamente.",
+  "discreto": false,
+  "conoce": [
+   "R067"
+  ]
+ },
+ {
+  "id": "R179",
+  "nombre": "Tomás L.",
+  "rol": "Coordinador de proyectos de cooperación",
+  "area": "Sector público y tercer sector",
+  "busca": [
+   "Cambiar de trabajo",
+   "Preparar entrevistas con alguien de dentro",
+   "Cambiar de sector"
+  ],
+  "busca_texto": "Profesionales de fundaciones de empresa o áreas de sostenibilidad social de grandes compañías que le cuenten qué buscan y si su perfil encaja o suena demasiado a ONG.",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Preparar entrevistas",
+   "Presentar a gente de mi red"
+  ],
+  "ofrece_texto": "Irse a trabajar sobre el terreno en Centroamérica y aguantar más de dos años sin quemarse",
+  "contrata": "No decido yo, pero influyo",
+  "empresas_objetivo": [
+   "E022",
+   "E236",
+   "E009"
+  ],
+  "empresas_historial": [
+   "E010",
+   "E486",
+   "E487",
+   "E488",
+   "E489"
+  ],
+  "contesta_si": "Coincidieron en terreno, aunque haga años, o se nota que ha leído lo que ha hecho y no le pide trabajo en el primer mensaje.",
+  "discreto": true,
+  "conoce": []
+ },
+ {
+  "id": "R180",
+  "nombre": "Júlia P.",
+  "rol": "Coordinadora de proyectos de inclusión digital",
+  "area": "Sector público y tercer sector",
+  "busca": [
+   "Cambiar de trabajo",
+   "Conocer gente en mi ciudad",
+   "Encontrar mentor/a"
+  ],
+  "busca_texto": "Profesionales con años en ONG o fundaciones de Madrid que conozcan cómo se mueven las vacantes, y gente de su edad del sector para quedar.",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Presentar a gente de mi red"
+  ],
+  "ofrece_texto": "Montar talleres de competencias digitales para personas mayores",
+  "contrata": "No",
+  "empresas_objetivo": [
+   "E493",
+   "E004"
+  ],
+  "empresas_historial": [
+   "E490",
+   "E491",
+   "E492",
+   "E493"
+  ],
+  "contesta_si": "Es alguien del sector o le pregunta por sus proyectos; recibe tan pocos mensajes que contesta casi todos.",
+  "discreto": true,
+  "conoce": [
+   "R037",
+   "R046"
+  ]
+ },
+ {
+  "id": "R185",
+  "nombre": "Sergio A.",
+  "rol": "Project manager en el área de finanzas",
+  "area": "Finanzas y seguros",
+  "busca": [
+   "Cambiar de trabajo",
+   "Aprender de gente de mi sector",
+   "Encontrar mentor/a"
+  ],
+  "busca_texto": "Profesionales de finanzas corporativas o PMO en grandes empresas españolas que hayan pasado de banco a empresa, y alguien senior que le sirva de mentor.",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Presentar a gente de mi red"
+  ],
+  "ofrece_texto": "Irte unos años a una sucursal europea del banco y volver a Madrid sin perder el tren",
+  "contrata": "No",
+  "empresas_objetivo": [
+   "E022",
+   "E004"
+  ],
+  "empresas_historial": [
+   "E027",
+   "E029",
+   "E507",
+   "E508",
+   "E509"
+  ],
+  "contesta_si": "Es un excompañero o alguien que también ha trabajado fuera; si no, casi nunca contesta por falta de tiempo.",
+  "discreto": false,
+  "conoce": [
+   "R006",
+   "R019",
+   "R021",
+   "R036",
+   "R037",
+   "R152",
+   "R170"
+  ]
+ },
+ {
+  "id": "R196",
+  "nombre": "Begoña R.",
+  "rol": "Sin empleo (antes: responsable de compras en moda)",
+  "area": "Retail y moda",
+  "busca": [
+   "Cambiar de trabajo",
+   "Preparar entrevistas con alguien de dentro",
+   "Cambiar de sector"
+  ],
+  "busca_texto": "Directores de compras o de producto de cadenas de retail, headhunters especializados en moda que la tomen en serio y gente de empresas donde aplica.",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Preparar entrevistas",
+   "Presentar a gente de mi red"
+  ],
+  "ofrece_texto": "Negociar con fábricas de Asia y Portugal cuando empiezas en compras",
+  "contrata": "No",
+  "empresas_objetivo": [
+   "E035",
+   "E034",
+   "E649"
+  ],
+  "empresas_historial": [
+   "E525",
+   "E033"
+  ],
+  "contesta_si": "Ahora mismo contesta a todo; antes solo si se lo presentaba alguien.",
+  "discreto": false,
+  "conoce": [
+   "R005",
+   "R021",
+   "R027",
+   "R031",
+   "R052",
+   "R066",
+   "R114",
+   "R115",
+   "R198"
+  ]
+ },
+ {
+  "id": "R198",
+  "nombre": "Beatriz V.",
+  "rol": "Recruiter y consultora de RR. HH. autónoma para pymes industriales",
+  "area": "Marketing y RR. HH.",
+  "busca": [
+   "Conseguir clientes",
+   "Ganar visibilidad",
+   "Cambiar de trabajo"
+  ],
+  "busca_texto": "Gerentes y directores de planta de pymes industriales de Madrid y alrededores que deciden, y profesores de FP o gente de oficio con acceso a perfiles fuera de portales",
+  "ofrece": [
+   "Mentoría en mi campo",
+   "Preparar entrevistas",
+   "Revisar CV, portfolio o perfil",
+   "Dar trabajo o encargos"
+  ],
+  "ofrece_texto": "Salir de una empresa a los seis meses y contarlo en una entrevista sin que pese",
+  "contrata": "Sí, ahora mismo",
+  "empresas_objetivo": [
+   "E651",
+   "E031",
+   "E026"
+  ],
+  "empresas_historial": [
+   "E029",
+   "E001",
+   "E008",
+   "E030",
+   "E024"
+  ],
+  "contesta_si": "El candidato le dice sin rodeos qué busca y desde cuándo está disponible",
+  "discreto": false,
+  "conoce": [
+   "R021",
+   "R023",
+   "R036",
+   "R051",
+   "R066",
+   "R076",
+   "R081",
+   "R082",
+   "R114",
+   "R132",
+   "R151",
+   "R170",
+   "R171",
+   "R196"
+  ]
+ }
+]
