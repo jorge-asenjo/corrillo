@@ -1,0 +1,1127 @@
+{
+ "resumen": {
+  "asistentes": 48,
+  "valian_la_pena": 135,
+  "pasaron": 41,
+  "pct": 30,
+  "pasaron_por_motivo": {
+   "empresa objetivo": 16,
+   "mentoría": 16,
+   "negocio": 13,
+   "entrevista": 8,
+   "trabajo": 2
+  },
+  "personas_sin_ninguna": 6,
+  "personas_con_3_o_mas": 10,
+  "pendientes_por_persona_media": 3.9
+ },
+ "pares": [
+  {
+   "a": "R004",
+   "b": "R021",
+   "motivos": [
+    "empresa objetivo",
+    "mentoría"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R004",
+   "b": "R023",
+   "motivos": [
+    "empresa objetivo"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R004",
+   "b": "R152",
+   "motivos": [
+    "mentoría"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R004",
+   "b": "R198",
+   "motivos": [
+    "empresa objetivo"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R005",
+   "b": "R023",
+   "motivos": [
+    "empresa objetivo"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R005",
+   "b": "R114",
+   "motivos": [
+    "entrevista",
+    "mentoría",
+    "trabajo"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R005",
+   "b": "R115",
+   "motivos": [
+    "entrevista",
+    "mentoría"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R005",
+   "b": "R198",
+   "motivos": [
+    "empresa objetivo"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R006",
+   "b": "R019",
+   "motivos": [
+    "mentoría"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R006",
+   "b": "R023",
+   "motivos": [
+    "empresa objetivo"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R006",
+   "b": "R031",
+   "motivos": [
+    "empresa objetivo"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R019",
+   "b": "R021",
+   "motivos": [
+    "empresa objetivo"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R019",
+   "b": "R023",
+   "motivos": [
+    "empresa objetivo"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R019",
+   "b": "R036",
+   "motivos": [
+    "mentoría"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R019",
+   "b": "R046",
+   "motivos": [
+    "mentoría"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R019",
+   "b": "R047",
+   "motivos": [
+    "mentoría"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R020",
+   "b": "R022",
+   "motivos": [
+    "empresa objetivo"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R021",
+   "b": "R023",
+   "motivos": [
+    "empresa objetivo"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R022",
+   "b": "R026",
+   "motivos": [
+    "empresa objetivo"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R022",
+   "b": "R029",
+   "motivos": [
+    "empresa objetivo"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R022",
+   "b": "R066",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R022",
+   "b": "R067",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R022",
+   "b": "R081",
+   "motivos": [
+    "empresa objetivo"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R022",
+   "b": "R082",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R022",
+   "b": "R095",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R022",
+   "b": "R151",
+   "motivos": [
+    "empresa objetivo",
+    "negocio"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R022",
+   "b": "R170",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R022",
+   "b": "R171",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R022",
+   "b": "R179",
+   "motivos": [
+    "empresa objetivo"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R022",
+   "b": "R180",
+   "motivos": [
+    "empresa objetivo"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R022",
+   "b": "R185",
+   "motivos": [
+    "empresa objetivo"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R022",
+   "b": "R198",
+   "motivos": [
+    "empresa objetivo",
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R023",
+   "b": "R027",
+   "motivos": [
+    "empresa objetivo"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R023",
+   "b": "R047",
+   "motivos": [
+    "empresa objetivo"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R023",
+   "b": "R051",
+   "motivos": [
+    "mentoría",
+    "trabajo"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R023",
+   "b": "R052",
+   "motivos": [
+    "mentoría",
+    "trabajo"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R023",
+   "b": "R066",
+   "motivos": [
+    "mentoría",
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R023",
+   "b": "R082",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R023",
+   "b": "R095",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R023",
+   "b": "R151",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R023",
+   "b": "R170",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R023",
+   "b": "R171",
+   "motivos": [
+    "empresa objetivo",
+    "negocio"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R023",
+   "b": "R179",
+   "motivos": [
+    "empresa objetivo"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R026",
+   "b": "R027",
+   "motivos": [
+    "entrevista",
+    "mentoría"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R026",
+   "b": "R028",
+   "motivos": [
+    "entrevista"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R026",
+   "b": "R030",
+   "motivos": [
+    "entrevista",
+    "mentoría"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R026",
+   "b": "R031",
+   "motivos": [
+    "entrevista",
+    "mentoría"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R026",
+   "b": "R133",
+   "motivos": [
+    "empresa objetivo"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R027",
+   "b": "R028",
+   "motivos": [
+    "entrevista",
+    "mentoría"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R027",
+   "b": "R029",
+   "motivos": [
+    "entrevista",
+    "mentoría"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R027",
+   "b": "R030",
+   "motivos": [
+    "entrevista",
+    "mentoría"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R027",
+   "b": "R171",
+   "motivos": [
+    "mentoría"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R028",
+   "b": "R029",
+   "motivos": [
+    "entrevista"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R028",
+   "b": "R031",
+   "motivos": [
+    "entrevista",
+    "mentoría"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R028",
+   "b": "R037",
+   "motivos": [
+    "empresa objetivo"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R029",
+   "b": "R031",
+   "motivos": [
+    "entrevista",
+    "mentoría"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R029",
+   "b": "R081",
+   "motivos": [
+    "empresa objetivo"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R029",
+   "b": "R179",
+   "motivos": [
+    "empresa objetivo"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R029",
+   "b": "R185",
+   "motivos": [
+    "empresa objetivo"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R030",
+   "b": "R031",
+   "motivos": [
+    "entrevista",
+    "mentoría"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R030",
+   "b": "R171",
+   "motivos": [
+    "mentoría"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R031",
+   "b": "R171",
+   "motivos": [
+    "mentoría"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R036",
+   "b": "R037",
+   "motivos": [
+    "empresa objetivo",
+    "mentoría"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R037",
+   "b": "R038",
+   "motivos": [
+    "empresa objetivo"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R037",
+   "b": "R047",
+   "motivos": [
+    "mentoría"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R037",
+   "b": "R153",
+   "motivos": [
+    "empresa objetivo"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R037",
+   "b": "R179",
+   "motivos": [
+    "empresa objetivo"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R038",
+   "b": "R082",
+   "motivos": [
+    "empresa objetivo"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R038",
+   "b": "R132",
+   "motivos": [
+    "empresa objetivo",
+    "entrevista",
+    "mentoría"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R046",
+   "b": "R047",
+   "motivos": [
+    "mentoría"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R046",
+   "b": "R185",
+   "motivos": [
+    "mentoría"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R047",
+   "b": "R067",
+   "motivos": [
+    "empresa objetivo"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R047",
+   "b": "R185",
+   "motivos": [
+    "mentoría"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R047",
+   "b": "R198",
+   "motivos": [
+    "empresa objetivo"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R051",
+   "b": "R066",
+   "motivos": [
+    "empresa objetivo",
+    "mentoría"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R052",
+   "b": "R066",
+   "motivos": [
+    "mentoría"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R066",
+   "b": "R076",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R066",
+   "b": "R077",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R066",
+   "b": "R078",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R066",
+   "b": "R081",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R066",
+   "b": "R095",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R066",
+   "b": "R171",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R066",
+   "b": "R172",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R067",
+   "b": "R078",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R067",
+   "b": "R081",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R067",
+   "b": "R114",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R067",
+   "b": "R171",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R067",
+   "b": "R198",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R076",
+   "b": "R077",
+   "motivos": [
+    "mentoría"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R076",
+   "b": "R083",
+   "motivos": [
+    "mentoría"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R076",
+   "b": "R151",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R076",
+   "b": "R170",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R076",
+   "b": "R171",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R077",
+   "b": "R078",
+   "motivos": [
+    "empresa objetivo",
+    "mentoría"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R077",
+   "b": "R081",
+   "motivos": [
+    "mentoría"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R077",
+   "b": "R097",
+   "motivos": [
+    "mentoría"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R077",
+   "b": "R151",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R077",
+   "b": "R170",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R077",
+   "b": "R171",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R077",
+   "b": "R179",
+   "motivos": [
+    "empresa objetivo"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R077",
+   "b": "R198",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R078",
+   "b": "R081",
+   "motivos": [
+    "mentoría"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R078",
+   "b": "R097",
+   "motivos": [
+    "mentoría"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R078",
+   "b": "R151",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R078",
+   "b": "R170",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R078",
+   "b": "R171",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R078",
+   "b": "R198",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R081",
+   "b": "R151",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R081",
+   "b": "R170",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R081",
+   "b": "R171",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R082",
+   "b": "R095",
+   "motivos": [
+    "mentoría",
+    "negocio",
+    "trabajo"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R082",
+   "b": "R172",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R083",
+   "b": "R097",
+   "motivos": [
+    "entrevista",
+    "mentoría"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R083",
+   "b": "R172",
+   "motivos": [
+    "empresa objetivo"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R095",
+   "b": "R114",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R095",
+   "b": "R151",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R095",
+   "b": "R170",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R095",
+   "b": "R171",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R095",
+   "b": "R172",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R095",
+   "b": "R198",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R114",
+   "b": "R151",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R114",
+   "b": "R170",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R114",
+   "b": "R171",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R131",
+   "b": "R198",
+   "motivos": [
+    "empresa objetivo"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R132",
+   "b": "R133",
+   "motivos": [
+    "mentoría"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R151",
+   "b": "R152",
+   "motivos": [
+    "empresa objetivo"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R151",
+   "b": "R172",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R151",
+   "b": "R179",
+   "motivos": [
+    "empresa objetivo"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R152",
+   "b": "R153",
+   "motivos": [
+    "mentoría"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R153",
+   "b": "R170",
+   "motivos": [
+    "empresa objetivo"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R153",
+   "b": "R198",
+   "motivos": [
+    "empresa objetivo"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R170",
+   "b": "R172",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": true
+  },
+  {
+   "a": "R171",
+   "b": "R172",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R172",
+   "b": "R198",
+   "motivos": [
+    "negocio"
+   ],
+   "paso": false
+  },
+  {
+   "a": "R179",
+   "b": "R180",
+   "motivos": [
+    "mentoría"
+   ],
+   "paso": true
+  }
+ ]
+}
