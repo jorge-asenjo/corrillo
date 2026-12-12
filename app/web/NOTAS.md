@@ -21,7 +21,7 @@ Si falta `posiciones.jsonl`, el servidor la genera al arrancar (menos de un minu
 | Organizador | `/organizador` | 3 |
 | La del móvil de verdad (la abre el QR de la sala) | `http://<IP del portátil>:8000/movil?p=R066` | |
 
-En la sala: **D** convierte a las personas en datos (y otra vez D, al revés), **espacio** pausa, **R** vuelve a las 19:00, **+ / −** cambia la velocidad, **V** pasa al plano, **C** enseña la casa entera y **F** enseña el medidor de fluidez. Con `/?modo=datos` la sala arranca ya en datos y con `/?gl=no`, sin WebGL. Opciones del servidor: `--vel 50` (por defecto: la hora en 72 s), `--vel 1` (tiempo real), `--puerto 8000` y `--camara`.
+En la sala: **D** convierte a las personas en datos (y otra vez D, al revés), **N** pasa a la vista real de la casa (y vuelve), **espacio** pausa, **R** vuelve a las 19:00, **+ / −** cambia la velocidad, **V** pasa al plano, **C** enseña la casa entera y **F** enseña el medidor de fluidez. Con `/?estilo=real` la sala arranca en la vista real, con `/?modo=datos` arranca ya en datos y con `/?gl=no`, sin WebGL. Opciones del servidor: `--vel 50` (por defecto: la hora en 72 s), `--vel 1` (tiempo real), `--puerto 8000` y `--camara`.
 
 Para seguir a otra pareja: `/?a=R066&b=R051`. Para el resumen de otra persona: `/movil?p=R004`.
 
@@ -66,6 +66,18 @@ Comprobado con la noche entera a ×50: nadie pasa de 1,4 m/s, ningún salto de p
 ### La cámara de la escena
 
 Es una sola escena en 3D con una cámara que se mueve. **V** la sube y la gira hasta quedar cenital mientras la perspectiva se aplana, en 1,3 s; al volver, lo contrario. **C** la aleja hasta la casa entera (mesas de trabajo, patio, baños, comedor, cocina y salas) o la acerca a la zona de entrada, igual de seguido. Nunca hay corte. Con `/?vista=plano` arranca en plano y con `/?encuadre=casa`, con la casa entera. En plano salen además los rótulos y el origen. De la mitad del fondo solo hay fotos sueltas, así que su reparto es aproximado.
+
+### La vista real (tecla N)
+
+La misma casa, con sus colores, en vez del panel de líneas de luz. En 1,4 s pasan a sus colores:
+- **Paredes:** opacas y del color de su material en `casa.json` (blanco, ladrillo, verde, azulejo), con rodapié y algo más oscuras según hacia dónde miran.
+- **Ventanas y pavés:** de cristal.
+- **La tele, en negro, y la puerta de Nova:** con su marca.
+- **Suelos:** hormigón con juntas, el damero de baldosas y el patio, con la luz de las lámparas en el suelo.
+- **Alfombras:** de color.
+- **Muebles:** macizos y con su sombra (los sofás de tela, la madera de mesas y bancos, los pilares de hormigón).
+
+Funciona con C y con V, y se puede combinar con D: la gente sigue igual. Las paredes y los muebles se pintan de atrás hacia delante, con las caras que dan a la cámara, en la misma capa WebGL. Por fotograma, JavaScript tarda como mucho 5 ms, también mientras cambia de estilo. Los fps no los he podido medir con la ventana oculta: hay que comprobarlos con **F**.
 
 ### De personas a datos (tecla D)
 

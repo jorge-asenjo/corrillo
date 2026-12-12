@@ -8,6 +8,7 @@ const brillo = document.getElementById("brillo"), bctx = brillo.getContext("2d")
 const lienzo3d = document.getElementById("casa3d"), gl = q.get("gl") === "no" ? null : CASA3D.crear(lienzo3d);
 if (gl) brillo.style.display = "none"; else lienzo3d.style.display = "none";
 ESCENA.empezarEn(q.get("modo"));
+if (q.get("estilo") === "real") ESCENA.cambiarEstilo(1);
 // El rótulo de arriba: lo que ve la cámara o lo que se guarda.
 function rotulo(datos) {
   document.getElementById("hud-ve").classList.toggle("fuera", datos);
@@ -62,6 +63,7 @@ addEventListener("keydown", (e) => {
   else if (e.key === "r" || e.key === "R") orden({ orden: "reiniciar" });
   else if (e.key === "f" || e.key === "F") medidor.style.display = medidor.style.display === "block" ? "" : "block";
   else if (e.key === "d" || e.key === "D") { const m = ESCENA.cambiarModo(); if (m) setTimeout(() => rotulo(m.modo === 1), m.cambio * 1000); }
+  else if (e.key === "n" || e.key === "N") ESCENA.cambiarEstilo();
   else if (e.key === "v" || e.key === "V") ESCENA.ir((vista = vista === "iso" ? "plano" : "iso"), encuadre);
   else if (e.key === "c" || e.key === "C") ESCENA.ir(vista, (encuadre = encuadre === "zona" ? "casa" : "zona"));
   else if ((e.key === "+" || e.key === "=") && actual) orden({ orden: "vel", valor: actual.vel * 1.5 });
