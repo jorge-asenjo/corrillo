@@ -283,6 +283,12 @@ def api_sala(a: str = "R066", b: str = "R051"):
             "nombres": {x: noche.nombres.get(x, x) for x in (a, b)}}
 
 
+@app.get("/api/calibracion")
+def api_calibracion():
+    """El modelo de la Imou, para dibujar la sala desde donde la ve la cámara (sala?vista=camara)."""
+    return leer(RAIZ / "app" / "vision" / "calibracion.json", {})
+
+
 @app.get("/api/figuras")
 def api_figuras():
     """Lo que hace falta para dibujar a cada persona en la sala, del kit y del motor. Solo se usa

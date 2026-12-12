@@ -99,7 +99,28 @@ const ESCENA = (() => {
   let rx = 0, ry = 0, ux = 0, uy = 0, uz = 0, fx = 0, fy = 0, fz = 0;
   let X = 0, Y = 0, Q = 1;                  // el último punto proyectado y su escala (píxeles por metro)
 
+  // La vista de la Imou (?vista=camara): la proyección de la cámara real (calibracion.json) sin el barril de la
+  // lente, para fundir la imagen de la cámara, ya enderezada, con la sala dibujada desde el mismo sitio.
+  let IMOU = null;
+  function vistaCamara(cal) {
+    if (!cal) { IMOU = null; return; }
+    const p = cal.parametros, r = p.rumbo * GR, pi = p.picado * GR, g = p.giro * GR;
+    const fw = [Math.cos(pi) * Math.cos(r), Math.cos(pi) * Math.sin(r), -Math.sin(pi)];
+    const n = Math.hypot(fw[0], fw[1]), der = [fw[1] / n, -fw[0] / n, 0];
+    const aba = [fw[1] * der[2] - fw[2] * der[1], fw[2] * der[0] - fw[0] * der[2], fw[0] * der[1] - fw[1] * der[0]];
+    const cg = Math.cos(g), sg = Math.sin(g);
+    IMOU = { C: [p.x, p.y, p.z], fw, f: p.f, W: cal.ancho, H: cal.alto, k: 1, cx: 0, cy: 0,
+      der: der.map((v, i) => cg * v + sg * aba[i]), aba: der.map((v, i) => -sg * v + cg * aba[i]) };
+  }
+
   function pr(x, y, z) {
+    if (IMOU) {
+      const { C, der, aba, fw } = IMOU, px = x - C[0], py = y - C[1], pz = z - C[2];
+      const zc = Math.max(0.05, px * fw[0] + py * fw[1] + pz * fw[2]);
+      Q = IMOU.k / zc;
+      X = IMOU.cx + (px * der[0] + py * der[1] + pz * der[2]) * Q; Y = IMOU.cy + (px * aba[0] + py * aba[1] + pz * aba[2]) * Q;
+      return;
+    }
     const dx = x - tx, dy = y - ty, w = 1 + kap * (dx * fx + dy * fy + z * fz);
     Q = S / (w > 0.05 ? w : 0.05);
     X = ox + (dx * rx + dy * ry) * Q; Y = oy - (dx * ux + dy * uy + z * uz) * Q;
@@ -118,6 +139,16 @@ const ESCENA = (() => {
   }
 
   function moverCamara(w, h) {
+    if (IMOU) {
+      // La imagen de la cámara cubre el lienzo; las paredes, enteras.
+      const s = Math.max(w / IMOU.W, h / IMOU.H);
+      IMOU.k = s * IMOU.f; IMOU.cx = w / 2; IMOU.cy = h / 2;
+      [fx, fy, fz] = IMOU.fw;
+      for (const m of G.muros) m.hA = m.tope;
+      const clave = [w, h].join();
+      const mueve = IMOU.clave !== clave; IMOU.clave = clave;
+      return mueve;
+    }
     const seMueve = avanzarUsuario() | avanzarCine() || !!hacia;
     if (hacia) {
       // Arranca y frena sin aceleraciones bruscas (curva de quinto grado: velocidad y aceleración nulas en los extremos).
@@ -1306,5 +1337,5 @@ const ESCENA = (() => {
   // Al cargar, la gente puede empezar ya como datos (/?modo=datos).
   const empezarEn = (m) => { EF.modo = m === "datos" ? 1 : 0; EF.t0 = -1e9; };
 
-  return { pintar, ir, cambiarModo, empezarEn, cambiarEstilo, cine, raton };
+  return { pintar, ir, cambiarModo, empezarEn, cambiarEstilo, cine, raton, vistaCamara };
 })();
