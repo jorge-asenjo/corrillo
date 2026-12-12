@@ -7,5 +7,7 @@ reportlab
 PyMuPDF
 fastapi
 uvicorn
+websockets
+qrcode
 # Solo para la visión con la cámara (pesa unos 2 GB con torch):
 # ultralytics
