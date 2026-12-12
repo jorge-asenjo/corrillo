@@ -152,7 +152,7 @@ function dibujar() {
   // Personas: punto con nombre solo si ha enseñado su tarjeta. Con la casa entera, puntos pequeños
   // y solo los nombres de los dos que seguimos.
   const fuente = getComputedStyle(document.body).getPropertyValue("--letra");
-  const cerca = esc > 50;
+  const cerca = encuadre !== "casa";
   ctx.textAlign = "center";
   const destacados = [];
   for (const p of pts) {
