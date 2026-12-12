@@ -10,6 +10,9 @@ let previa = null, actual = null, llegada = 0, intervalo = 1000 / 12;
 const rastro = { [A]: [], [B]: [] };
 const edadCorrillo = new Map();
 let ws;
+let modo = q.get("vista") === "plano" ? "plano" : "iso";
+let figuras = {};
+fetch("/api/figuras").then((r) => r.json()).then((f) => (figuras = f));
 
 fetch(`/api/sala?a=${A}&b=${B}`).then((r) => r.json()).then((s) => {
   sala = s;
@@ -37,6 +40,7 @@ const orden = (o) => ws?.readyState === 1 && ws.send(JSON.stringify(o));
 addEventListener("keydown", (e) => {
   if (e.key === " ") { e.preventDefault(); orden({ orden: "pausa" }); }
   else if (e.key === "r" || e.key === "R") orden({ orden: "reiniciar" });
+  else if (e.key === "v" || e.key === "V") modo = modo === "iso" ? "plano" : "iso";
   else if ((e.key === "+" || e.key === "=") && actual) orden({ orden: "vel", valor: actual.vel * 1.5 });
   else if (e.key === "-" && actual) orden({ orden: "vel", valor: actual.vel / 1.5 });
 });
@@ -80,11 +84,45 @@ function puntosAhora() {
   const antes = new Map((previa?.puntos || []).map((p) => [p.pista, p]));
   return actual.puntos.map((p) => {
     const o = antes.get(p.pista);
-    return o && Math.hypot(o.x - p.x, o.y - p.y) < 1.5 ? { ...p, x: o.x + (p.x - o.x) * a, y: o.y + (p.y - o.y) * a } : p;
+    if (!o || Math.hypot(o.x - p.x, o.y - p.y) >= 1.5) return { ...p, vel: 0 };
+    const dt = Math.max(0.05, actual.t - previa.t), dx = p.x - o.x, dy = p.y - o.y;
+    return { ...p, x: o.x + dx * a, y: o.y + dy * a, dx, dy, vel: Math.hypot(dx, dy) / dt };
   });
 }
 
+function gruposAhora(pts) {
+  const porPista = new Map(pts.map((p) => [p.pista, p]));
+  const ahora = performance.now(), vivos = new Set(), out = [];
+  for (const c of actual?.corrillos || []) {
+    const miembros = c.map((k) => porPista.get(k)).filter(Boolean);
+    if (miembros.length < 2) continue;
+    const clave = c.slice().sort().join("-");
+    vivos.add(clave);
+    if (!edadCorrillo.has(clave)) edadCorrillo.set(clave, ahora);
+    out.push({ miembros, al: Math.min(1, (ahora - edadCorrillo.get(clave)) / 500),
+               conAB: miembros.some((p) => p.persona === A || p.persona === B) });
+  }
+  for (const k of edadCorrillo.keys()) if (!vivos.has(k)) edadCorrillo.delete(k);
+  return out;
+}
+
+function apuntarRastro(pts) {
+  for (const id of [A, B]) {
+    const p = pts.find((p) => p.persona === id), r = rastro[id];
+    if (p && actual && (!r.length || r[r.length - 1].t < actual.t - 2)) r.push({ x: p.x, y: p.y, t: actual.t });
+    while (r.length > 220) r.shift();
+  }
+}
+
 function dibujar() {
+  if (modo === "iso") {
+    const { w, h } = medidas();
+    const pts = puntosAhora();
+    apuntarRastro(pts);
+    ISO.pintar(ctx, w, h, { sala, pts, grupos: gruposAhora(pts), A, B, rastro, figuras, dpr: devicePixelRatio || 1 });
+    requestAnimationFrame(dibujar);
+    return;
+  }
   const { w, h, esc, ox, oy } = medidas();
   const X = (x) => ox + x * esc, Y = (y) => oy + y * esc;
   ctx.fillStyle = COL.fondo; ctx.fillRect(0, 0, w, h);

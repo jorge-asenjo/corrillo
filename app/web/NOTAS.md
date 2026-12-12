@@ -25,6 +25,12 @@ En la sala: **espacio** pausa, **R** vuelve a las 19:00, **+ / −** cambia la v
 
 Para seguir a otra pareja: `/?a=R066&b=R051`. Para el resumen de otra persona: `/movil?p=R004`.
 
+## La vista de la sala
+
+Por defecto, isométrica (`iso.js`, canvas 2D sin librerías), con la zona de entrada de la Nova House: hormigón pulido, ladrillo visto, ventanas de pavés y de marco negro, pilares, conducto de chapa, lámparas de campana, la pared verde, los sofás y la mesa de comida con sillas amarillas (la «barra» del simulador). La zona de la cámara (los 10 × 6 m del simulador) va marcada en el suelo y los muebles quedan fuera de ella. Sin el logo de Nova. Cada persona con nombre es una figura cuyo aspecto sale del kit: `genero`, `edad_rango` (canas desde 45), `seniority` (chaqueta para mánager, dirección y C-level) y `area` (color de la ropa). Piel, pelo y pantalón salen de un sorteo fijo por persona. Quien no tiene nombre es una silueta gris sin cara ni etiqueta. Mira al centro de su corrillo, anda cuando se mueve y gesticula de vez en cuando. Ignacio y Andrés llevan nombre, puesto y empresa (la empresa no sale si la persona es «discreta»).
+
+La tecla **V** cambia a la vista en plano, que es más fría pero se lee mejor; con `/?vista=plano` arranca en plano. Los datos de las figuras salen de `/api/figuras`.
+
 ## La cámara
 
 Todo pasa por `/ws/fuente`. Cualquier programa puede abrir ese WebSocket y mandar un JSON por mensaje, con el formato de posiciones o de anclajes de `arquitectura.md`. En cuanto llega el primero, la reproducción se para y el detector arranca de cero con lo que llega. Con `--camara` el servidor no reproduce nada y espera. La web no cambia.
