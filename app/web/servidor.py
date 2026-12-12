@@ -191,6 +191,23 @@ def api_sala(a: str = "R066", b: str = "R051"):
             "nombres": {x: noche.nombres.get(x, x) for x in (a, b)}}
 
 
+@app.get("/api/figuras")
+def api_figuras():
+    """Lo que hace falta para dibujar a cada persona en la sala, del kit y del motor. Solo se usa
+    para quien tiene nombre en ese momento; los puntos sin nombre se dibujan como silueta gris."""
+    kit = RAIZ / "kit" / "json"
+    resp = {r["id"]: r for r in leer(kit / "respuestas.json", [])}
+    empresa = {h["persona_id"]: h["empresa"] for h in leer(kit / "historial_laboral.json", []) if h.get("actual") == "Sí"}
+    out = {}
+    for p in leer(MOTOR / "perfiles.json", []):
+        r = resp.get(p["id"], {})
+        out[p["id"]] = {"nombre": p["nombre"], "rol": p.get("rol", ""), "area": p.get("area", ""),
+                        "genero": r.get("genero", ""), "edad": r.get("edad_rango", ""),
+                        "seniority": r.get("seniority", ""),
+                        "empresa": "" if p.get("discreto") else empresa.get(p["id"], "")}
+    return out
+
+
 @app.get("/api/persona/{pid}")
 def api_persona(pid: str):
     resumen = next((r for r in leer(MOTOR / "resumenes.json", []) if r["persona"] == pid), None)
