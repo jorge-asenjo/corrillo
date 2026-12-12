@@ -7,5 +7,5 @@ pruebas/modelos/
 *.mp4
 *.mov
 preparacion-jorge/
-app/*/salida/
+prompts/
 __pycache__/

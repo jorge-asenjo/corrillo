@@ -19,7 +19,9 @@ def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("pdf", nargs="?", type=Path, default=Path(__file__).with_name("tarjetas.pdf"))
     a.add_argument("--desde", type=int, default=1, help="ID de la primera hoja")
+    a.add_argument("--una-cara", action="store_true", help="el PDF tiene una hoja por tarjeta")
     args = a.parse_args()
+    caras = 1 if args.una_cara else 2
 
     aruco = cv2.aruco
     det = aruco.ArucoDetector(aruco.getPredefinedDictionary(aruco.DICT_5X5_50), aruco.DetectorParameters())
@@ -36,7 +38,7 @@ def main():
         leido = int(ids.flatten()[0])
         p = esquinas[0].reshape(4, 2)
         cm = np.mean([np.linalg.norm(p[i] - p[(i + 1) % 4]) for i in range(4)]) / PPP * 2.54
-        bien = leido == args.desde + n and abs(cm - LADO_CM) <= 0.05
+        bien = leido == args.desde + n // caras and abs(cm - LADO_CM) <= 0.05
         print(f"hoja {n + 1}: ID {leido}, lado {cm:.2f} cm, hoja {w_cm:.1f}x{h_cm:.1f} cm" + ("" if bien else "  <-- MAL"))
         mal += not bien
     print("TODO BIEN" if not mal else f"{mal} hojas con problemas")

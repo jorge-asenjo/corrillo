@@ -1,0 +1,61 @@
+{
+ "detector": {
+  "asistentes_con_nombre": 48,
+  "encuentros": 397,
+  "encuentros_nuevos": 305,
+  "encuentros_entre_conocidos": 92,
+  "pct_tiempo_con_conocidos": 35,
+  "personas_sin_nadie_nuevo": 0,
+  "personas_80pct_o_mas_con_conocidos": "menos de 5",
+  "personas_nuevas_por_asistente": {
+   "media": 12.7,
+   "mediana": 12.0
+  },
+  "parejas_que_ya_se_conocian_en_sala": 144,
+  "de_ellas_coincidieron": 92,
+  "parejas_con_empresa_objetivo_sin_conocerse": 45,
+  "de_ellas_coincidieron_empresa_objetivo": 16
+ },
+ "verdad": {
+  "asistentes_con_nombre": 48,
+  "encuentros": 278,
+  "encuentros_nuevos": 173,
+  "encuentros_entre_conocidos": 105,
+  "pct_tiempo_con_conocidos": 54,
+  "personas_sin_nadie_nuevo": 0,
+  "personas_80pct_o_mas_con_conocidos": "menos de 5",
+  "personas_nuevas_por_asistente": {
+   "media": 7.2,
+   "mediana": 7.0
+  },
+  "parejas_que_ya_se_conocian_en_sala": 144,
+  "de_ellas_coincidieron": 105,
+  "parejas_con_empresa_objetivo_sin_conocerse": 45,
+  "de_ellas_coincidieron_empresa_objetivo": 8
+ },
+ "evento": {
+  "pct_presente_en_corrillo": 90,
+  "pct_corrillo_con_algun_conocido": 74,
+  "pct_tiempo_en_pareja_con_conocidos": 54,
+  "conversacion_mediana_min": 6.5,
+  "corrillos_por_persona": 6.0,
+  "tamano_medio_corrillo": 2.8
+ },
+ "detector_enlace": {
+  "asistentes_con_nombre": 48,
+  "encuentros": 675,
+  "encuentros_nuevos": 560,
+  "encuentros_entre_conocidos": 115,
+  "pct_tiempo_con_conocidos": 26,
+  "personas_sin_nadie_nuevo": 0,
+  "personas_80pct_o_mas_con_conocidos": 0,
+  "personas_nuevas_por_asistente": {
+   "media": 23.3,
+   "mediana": 23.0
+  },
+  "parejas_que_ya_se_conocian_en_sala": 144,
+  "de_ellas_coincidieron": 115,
+  "parejas_con_empresa_objetivo_sin_conocerse": 45,
+  "de_ellas_coincidieron_empresa_objetivo": 24
+ }
+}

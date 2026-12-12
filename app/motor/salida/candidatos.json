@@ -1,0 +1,1190 @@
+{
+ "encuentros": "cf2e6ff4d6f1",
+ "personas": {
+  "R004": [
+   {
+    "persona": "R198",
+    "tiene_lo_que_buscas": "Fue responsable de RRHH de la oficina de Madrid de Lumio (2017-2019) y antes técnica de selección IT en Nubeca. Puede contarte cómo filtraba Lumio los perfiles técnicos y qué pesaba en sus procesos, aunque su información es de hace unos años y no te hará un simulacro de diseño de sistemas.",
+    "le_aportas": "Poco: ella busca gerentes de pymes industriales y perfiles de oficio, y ahí no tienes red.",
+    "te_contestaria": "Es probable si vas al grano: dice que contesta al candidato que explica qué busca sin rodeos. Recibe más de 50 mensajes al mes, así que conviene que sea breve.",
+    "como_empezar": "Pide a Silvia, a quien conocéis los dos, que os presente. Lleva una pregunta concreta: cómo era el proceso técnico de Lumio en Madrid y dónde se caían los candidatos.",
+    "mutuo": false,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R020",
+    "tiene_lo_que_buscas": "Gonzalo pasó de químico investigador a desarrollador front sin carrera de informática, con paso por Nubeca y dos startups. Puede contarte cómo afrontó los procesos técnicos sin esa base, aunque no ha estado en una gran tecnológica ni consta que haya entrevistado.",
+    "le_aportas": "Algo: él quiere llegar a senior sin título de informática, igual que tú, y tú sabes reciclarte pasados los 30. Pero busca sobre todo gente que venga de la ciencia.",
+    "te_contestaria": "No del todo: contesta sobre todo a quien viene de la ciencia, y tú vienes del periodismo. Una pregunta concreta sobre el reciclaje sin carrera te da más opciones.",
+    "como_empezar": "Ábrele con lo que compartís: cómo os preparasteis las pruebas técnicas sin haber estudiado informática.",
+    "mutuo": false,
+    "fuerza": "baja"
+   }
+  ],
+  "R005": [
+   {
+    "persona": "R023",
+    "tiene_lo_que_buscas": "Mateo fue engineering manager en Kubbo de 2018 a 2021, una de las empresas donde quieres tener a alguien. Antes pasó por otras grandes tecnológicas, así que conoce bien sus procesos de selección desde el lado de quien contrata.",
+    "le_aportas": "Poco por ahora. Ahora contrata, pero busca perfiles de machine learning con experiencia en entornos regulados, y tu perfil es backend.",
+    "te_contestaria": "Es difícil. Dice que en frío casi nunca contesta si no se lo presenta alguien de confianza, y no tenéis conocidos en común en la sala.",
+    "como_empezar": "Si escribes en frío, hazlo corto y con una sola pregunta concreta: cómo eran las entrevistas de backend en Kubbo cuando él estaba allí. Mientras tanto, busca a alguien de tu entorno que le conozca para que os presente.",
+    "mutuo": false,
+    "fuerza": "alta"
+   },
+   {
+    "persona": "R198",
+    "tiene_lo_que_buscas": "Beatriz fue responsable de RRHH de la oficina de Madrid de Lumio, otra de tus empresas objetivo. Antes hizo selección IT en una consultora tecnológica, así que sabe qué se busca en un perfil técnico y cómo se filtra.",
+    "le_aportas": "Poco. Ella busca gerentes de pymes industriales y gente de oficio, que no es tu terreno.",
+    "te_contestaria": "Probablemente sí. Contesta a quien le dice sin rodeos qué busca, y si llegas presentada por alguien que conoce, más todavía.",
+    "como_empezar": "Tenéis en común a Lucía, Álvaro y Begoña, a los tres ya los conoces. Pide a uno de ellos que os presente y lleva una pregunta concreta: cómo era el proceso de selección técnica en Lumio y qué le pedirían hoy a alguien con tu experiencia en backend.",
+    "mutuo": false,
+    "fuerza": "alta"
+   },
+   {
+    "persona": "R152",
+    "tiene_lo_que_buscas": "Óscar es latino, llegó a Madrid hace unos dos años y en poco tiempo pasó de SDR a ejecutivo de cuentas en una startup de software. No es desarrollador ni está en una empresa grande, pero sabe abrirse camino aquí sin red previa.",
+    "le_aportas": "Él quiere conocer gente de otras empresas tecnológicas de Madrid para no depender solo de su entorno de trabajo, y tú se lo puedes dar.",
+    "te_contestaria": "Es probable. Contesta cuando hay algo en común, como ser latinoamericano o haber llegado hace poco a Madrid.",
+    "como_empezar": "Abre con lo que compartís, haber empezado de cero en Madrid viniendo de Latinoamérica, y pregúntale cómo construyó su red fuera de su empresa.",
+    "mutuo": true,
+    "fuerza": "baja"
+   }
+  ],
+  "R006": [
+   {
+    "persona": "R023",
+    "tiene_lo_que_buscas": "Mateo fue engineering manager en Kubbo, una de las dos empresas donde quieres tener a alguien, y ahora es CTO y contrata. Es justo el perfil que ha estado al otro lado de la mesa en procesos de una grande.",
+    "le_aportas": "Poco directo: él busca perfiles de ML en entornos regulados y pares CTO. Tus cinco años de backend en una fintech de inversión le pueden interesar como contacto, pero no es lo que pide.",
+    "te_contestaria": "Difícil en frío: dice que casi nunca contesta salvo que alguien de confianza lo presente. No tenéis conocidos en común en la sala, así que tendrás que ganártelo con un mensaje muy concreto.",
+    "como_empezar": "Escríbele corto y al grano: que te tumban en la parte de comportamiento de los procesos de las grandes y que te vendría bien su visión de cómo se evaluaba eso en Kubbo. Pídele algo acotado, como media hora.",
+    "mutuo": false,
+    "fuerza": "alta"
+   },
+   {
+    "persona": "R198",
+    "tiene_lo_que_buscas": "Beatriz fue técnica de selección IT en Nubeca y responsable de RRHH de la oficina de Madrid de Lumio, una empresa de software. Conoce desde dentro cómo se evalúa a un candidato en la parte de comportamiento, que es donde tú fallas.",
+    "le_aportas": "Poco: ella busca gerentes de pymes industriales y perfiles de oficio, y ahí no encajas.",
+    "te_contestaria": "Probable si vas de su parte con lo que pide: decir claro qué buscas y desde cuándo. Además tenéis a Kevin, Julien y Sergio en común.",
+    "como_empezar": "Pide a Kevin, Julien o Sergio que te la presenten, y llega con lo concreto: dos procesos en los que te tumbaron en comportamiento y quieres entender qué buscaba el entrevistador.",
+    "mutuo": false,
+    "fuerza": "media"
+   }
+  ],
+  "R019": [
+   {
+    "persona": "R020",
+    "tiene_lo_que_buscas": "Gonzalo dejó la investigación en química tras el doctorado y en 2021 se reconvirtió a desarrollo web. Hoy lleva el front de una plataforma de software científico. Es justo el cambio tardío que te ha salido bien a ti, y en tu mismo oficio.",
+    "le_aportas": "Él busca gente que haya saltado de la ciencia al software y esté en un rol senior. Tú vienes de investigar con bases de datos geográficas en la universidad y llevas siete años de front en banca.",
+    "te_contestaria": "Es muy probable: dice que contesta a quien viene de la ciencia, y tu etapa de investigadora encaja.",
+    "como_empezar": "Escríbele mencionando tu etapa de investigación en la universidad y pregúntale cómo está decidiendo entre seguir en el nicho científico o volver a algo general.",
+    "mutuo": true,
+    "fuerza": "alta"
+   },
+   {
+    "persona": "R023",
+    "tiene_lo_que_buscas": "Mateo dirige tecnología en una empresa de IA aplicada a salud y lleva más de veinte años en ingeniería. Puede contarte de primera mano cómo está cambiando el trabajo con la IA, que es lo que te preocupa no perder.",
+    "le_aportas": "Banco Meridia, donde acabas de entrar en plantilla, está en su lista de empresas donde quiere tener a alguien. Tú conoces su área de tecnología desde dentro.",
+    "te_contestaria": "En frío casi nunca contesta. Responde si le presenta alguien de confianza o si le escribe alguien de ML.",
+    "como_empezar": "Busca a alguien que os pueda presentar. Si le escribes directamente, abre con que trabajas en tecnología en Banco Meridia, que es concreto y le interesa.",
+    "mutuo": true,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R021",
+    "tiene_lo_que_buscas": "Kevin cambió de profesión: pasó de hostelería y almacén a un bootcamp de full stack, y ahora hace proyectos como freelance. Te puede contar cómo está hoy la entrada de juniors al sector.",
+    "le_aportas": "Mucho. Busca desarrolladores con años que le revisen los proyectos, y tú revisas CV y portfolio. Además, estuviste siete años en Indarta, una de las empresas donde quiere tener a alguien.",
+    "te_contestaria": "Sí: dice que contesta a todo.",
+    "como_empezar": "Pídele a Sergio, que conocéis los dos, que os presente. También puedes ofrecerle directamente echar un vistazo a su portfolio.",
+    "mutuo": true,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R077",
+    "tiene_lo_que_buscas": "Irene es antropóloga. Pasó casi diez años en ONG y se reconvirtió al cine documental sin escuela de cine; hoy es jefa de producción. Es otra persona que cambió de profesión tarde y ha salido adelante.",
+    "le_aportas": "Poco directo, porque su sector es otro. Le puede servir tu experiencia de reinventarte sin red de partida, que es lo mismo que ella dice que le falta.",
+    "te_contestaria": "No encajas en lo que le hace contestar: alguien con quien haya rodado o una directora con su primer documental. Le llegan pocos mensajes, así que uno breve y concreto tiene opciones.",
+    "como_empezar": "Abre con lo que tenéis en común, cambiar de oficio sin escuela ni compañeros de promoción detrás, y pregúntale cómo se construyó la red nueva.",
+    "mutuo": false,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R170",
+    "tiene_lo_que_buscas": "Julián se reinventó pasados los 60: de director comercial pasó a headhunter independiente, y lleva un año viviendo de ello.",
+    "le_aportas": "Poco: él busca pymes que necesiten director comercial, y eso no es lo tuyo.",
+    "te_contestaria": "Dice que le contestan los que le conocían de antes. Con una presentación tendrías más opciones.",
+    "como_empezar": "Pídele a Sergio, que conocéis los dos, que os presente. El tema sería cómo se rehízo cuando el mercado le daba por amortizado.",
+    "mutuo": false,
+    "fuerza": "baja"
+   }
+  ],
+  "R020": [
+   {
+    "persona": "R019",
+    "tiene_lo_que_buscas": "Begoña empezó en investigación, con bases de datos geográficas en la universidad. Se pasó a programar pasados los 40 y lleva desde 2018 como desarrolladora front-end en banca. No es biotech ni un rol de liderazgo, pero sí es alguien que salió del mundo académico al software y sigue en el oficio.",
+    "le_aportas": "Ella busca justo gente que cambió de profesión tarde y le ha ido bien, y tú saliste del doctorado al desarrollo. Además le preocupa no quedarse atrás, y tú le puedes contar qué se mueve en una startup.",
+    "te_contestaria": "Lo que dice que le hace contestar es una mujer que se plantea reciclarse, y ese no es tu caso. Aun así, encajas de lleno en la gente que quiere conocer, así que es probable que te responda si lo dejas claro desde el principio.",
+    "como_empezar": "No tenéis conocidos en común en la sala. Abre con tu salto de la química al front y pregúntale cómo está planteando crecer en el oficio sin título de informática, que es tu mismo reto.",
+    "mutuo": true,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R004",
+    "tiene_lo_que_buscas": "Rafael pasó de periodista a desarrollador backend pasados los 30 y ofrece mentoría justo sobre ese cambio. No viene de la ciencia ni está en un rol senior, así que encaja con lo que buscas solo a medias.",
+    "le_aportas": "Compartís el reto de crecer sin la base de alguien que ha estudiado informática. Tú llevas más años en desarrollo y le puedes contar cómo lo has ido supliendo.",
+    "te_contestaria": "Contesta a preguntas concretas y le gusta hablar de cómo se recicló, así que si vas con algo preciso es probable que responda.",
+    "como_empezar": "Pregúntale algo concreto sobre cómo está cubriendo la parte de fundamentos de informática que no estudió, y cuéntale cómo lo resolviste tú viniendo del doctorado.",
+    "mutuo": true,
+    "fuerza": "baja"
+   }
+  ],
+  "R021": [
+   {
+    "persona": "R019",
+    "tiene_lo_que_buscas": "Begoña pasó siete años en Indarta como desarrolladora front-end, una de las empresas donde quieres tener a alguien. Además entró en programación con un bootcamp, como tú, y ofrece revisar CV y portfolio.",
+    "le_aportas": "Algo modesto: ella quiere que gente que acaba de entrar en el sector le cuente qué se está moviendo, y tú estás en plena búsqueda, con hackatones y proyectos recientes.",
+    "te_contestaria": "Recibe pocos mensajes y dice que contesta sobre todo a mujeres que se plantean reciclarse, que no es tu caso. Que alguien la presente es el camino más seguro.",
+    "como_empezar": "Pídele a Sergio, que os conoce a los dos, que te la presente. Con él de por medio, pregúntale cómo contrata Indarta a perfiles junior y si te mira el proyecto de hostelería.",
+    "mutuo": false,
+    "fuerza": "alta"
+   },
+   {
+    "persona": "R023",
+    "tiene_lo_que_buscas": "Mateo trabajó en Tallosol, otra de tus empresas objetivo, aunque fue entre 2001 y 2005. Es CTO, contrata ahora mismo y sabe de sobra qué hace que un desarrollador esté listo o no.",
+    "le_aportas": "Poco: busca perfiles senior de machine learning y CTOs con quienes hablar, y eso no es lo tuyo.",
+    "te_contestaria": "En frío casi nunca contesta. Responde cuando lo presenta alguien de confianza.",
+    "como_empezar": "Pídele a Beatriz, a la que conocéis los dos, que haga la presentación. Ve con una pregunta corta: si mirando tus proyectos te contrataría de junior y qué te falta.",
+    "mutuo": false,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R020",
+    "tiene_lo_que_buscas": "Gonzalo se reconvirtió a desarrollo web en 2021, viniendo de la química. Ha pasado por una gran consultora y por dos startups, así que conoce desde dentro procesos de junior en sitios distintos. Ofrece mentoría y presentarte a gente de su red.",
+    "le_aportas": "Poco: él busca perfiles senior que hayan saltado de la ciencia al software.",
+    "te_contestaria": "Dice que contesta a quien viene de la ciencia, que no es tu caso. Aun así, recuerda que a él le respondieron muchos cuando estaba buscando, y eso juega a tu favor si vas con algo concreto.",
+    "como_empezar": "Abre con su cambio de carrera: pregúntale cómo consiguió su primer puesto de front sin título de informática y pásale un proyecto para que te diga si estás listo.",
+    "mutuo": false,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R097",
+    "tiene_lo_que_buscas": "Claudia llegó a programar videojuegos sin carrera, viniendo de la recepción de un hotel. Un estudio pequeño, Estudio Cadelo, la contrató con ese perfil, que es justo el obstáculo que tú tienes.",
+    "le_aportas": "Tú puedes enseñar a montar proyectos de portfolio que parezcan trabajo real, y ella trabaja con portfolio y encargos freelance.",
+    "te_contestaria": "Recibe pocos mensajes. Contesta a quien se nota que ha mirado su portfolio, así que míralo antes de escribirle.",
+    "como_empezar": "Ábrele con algo concreto de su portfolio y pregúntale cómo convenció al estudio sin tener carrera. Ofrécele a cambio tu experiencia con proyectos propios.",
+    "mutuo": true,
+    "fuerza": "media"
+   }
+  ],
+  "R022": [
+   {
+    "persona": "R198",
+    "tiene_lo_que_buscas": "Beatriz fue técnica de selección IT en Nubeca, una de tus empresas objetivo, y responsable de RRHH de la oficina de Madrid de Lumio. Ahora trabaja por su cuenta seleccionando perfiles técnicos, sin la estructura de una firma grande de headhunting.",
+    "le_aportas": "Busca clientes para su selección técnica. Tú contratas ahora mismo, así que podrías ser uno. Ojo: ella se ha centrado en pymes industriales, no en startups de software.",
+    "te_contestaria": "Es probable. Busca clientes y responde a quien dice sin rodeos qué necesita. Tú llegas con puestos concretos que cubrir.",
+    "como_empezar": "Pide a Silvia o a Kevin, a quienes conocéis los dos, que os pongan en contacto. Llega con el perfil de backend que necesitas y pregúntale si trabajaría un encargo de una startup.",
+    "mutuo": true,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R026",
+    "tiene_lo_que_buscas": "Lucía pasó casi tres años en Nubeca, otra empresa de tu lista, como analista de consultoría tecnológica para el sector energía. Te puede contar cómo funciona aquello por dentro y cómo trabajan sus equipos técnicos. No consta que siga teniendo contactos allí.",
+    "le_aportas": "Le interesa mucho el sector energético y tiene Enercia en su lista. Tú estuviste allí dos años como científico de datos y puedes contarle cómo es desde dentro.",
+    "te_contestaria": "Probablemente sí. Contesta cuando hay algo en común, y vuestro paso por la energía y por empresas que le interesan lo es.",
+    "como_empezar": "Pide a Rubén, a quien conocéis los dos, que os presente. Abre con un intercambio: tu experiencia en Enercia a cambio de la suya en Nubeca.",
+    "mutuo": true,
+    "fuerza": "media"
+   }
+  ],
+  "R023": [
+   {
+    "persona": "R019",
+    "tiene_lo_que_buscas": "Begoña trabaja en Banco Meridia, una de las empresas donde quieres tener a alguien. Acaba de entrar en plantilla en el área de tecnología tras siete años allí como externa, así que conoce bien cómo funciona por dentro. No es CTO ni de ML: te sirve como puerta de entrada, no como par.",
+    "le_aportas": "Su reto es no quedarse atrás con la IA, y tú diriges tecnología en una empresa de IA aplicada a salud. Puedes contarle qué se está moviendo de verdad.",
+    "te_contestaria": "Responde sobre todo a mujeres que se plantean reciclarse, y tú no encajas ahí. Pero recibe pocos mensajes y quiere aprender de gente del sector. Una pregunta concreta sobre IA tiene opciones.",
+    "como_empezar": "No tenéis conocidos en común. Abre con lo que ella quiere aprender, la IA en el día a día de un equipo de desarrollo, y después pregúntale por cómo trabaja tecnología en el banco.",
+    "mutuo": true,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R028",
+    "tiene_lo_que_buscas": "Sergio es matemático y lleva cinco años haciendo modelos de riesgo y regulación para bancos en una consultora especializada. No es ML de salud, pero es modelización cuantitativa en un entorno regulado, el tipo de experiencia que te cuesta encontrar.",
+    "le_aportas": "Conoces banca y entornos regulados desde el lado de tecnología, y puedes contarle cómo se usan los modelos fuera de la consultoría. Es un aporte modesto.",
+    "te_contestaria": "Contesta si el mensaje es corto y dice qué quieres en la primera línea. Si lo mandas largo a última hora, no.",
+    "como_empezar": "Tenéis a Noelia en común en la sala: pídele que os presente. Si no, ve directo a su experiencia con modelos de riesgo regulados.",
+    "mutuo": false,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R047",
+    "tiene_lo_que_buscas": "Amparo es responsable de cumplimiento en una empresa de investigación clínica y se ha especializado en derecho digital e IA. Es alguien de una empresa regulada de salud con quien hablar de cómo aterriza la regulación de IA. No es CTO ni perfil de ML.",
+    "le_aportas": "Quiere conocer a gente de tecnológicas en Madrid. Tú pasaste por Kubbo y Vulnelia, dos empresas que le interesan, y diriges una empresa de IA en salud.",
+    "te_contestaria": "Contesta si se nota que has leído lo que escribe y le preguntas algo concreto. Una pregunta precisa sobre regulación de IA en salud encaja.",
+    "como_empezar": "No tenéis conocidos en común. Ábrele con una duda concreta sobre cómo se está aplicando la regulación de IA en una empresa de investigación clínica.",
+    "mutuo": true,
+    "fuerza": "media"
+   }
+  ],
+  "R026": [
+   {
+    "persona": "R022",
+    "tiene_lo_que_buscas": "Diego trabajó en Enercia como científico de datos de 2020 a 2022. Es una de las empresas de tu lista, y puede contarte cómo se trabaja dentro y cómo eran sus procesos de selección, aunque no estuvo en estrategia ni en sostenibilidad.",
+    "le_aportas": "Tú estuviste en Nubeca, una empresa donde él quiere tener a alguien. Puedes contarle cómo es por dentro y quizá a quién conocer allí.",
+    "te_contestaria": "Es probable. Recibe muchos mensajes, pero solo descarta los de ventas, y tú le llegas con algo que le interesa.",
+    "como_empezar": "Pide a Rubén, que os conoce a los dos, que os presente. Si no, abre con Nubeca a cambio de Enercia: una charla corta en la que cada uno cuente lo que sabe de la empresa del otro.",
+    "mutuo": true,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R081",
+    "tiene_lo_que_buscas": "Joaquín lleva la comunicación de una fundación del sector energético y lleva años escribiendo sobre energía y clima. Conoce bien quién se mueve en el sector en Madrid.",
+    "le_aportas": "Poco directo: él busca directores de comunicación que vengan del periodismo. Lo que compartís es que los dos habéis vivido fuera y os interesan Enercia y Solenta.",
+    "te_contestaria": "Sí, si le escribes como él pide: dos líneas que digan qué quieres y por qué a él.",
+    "como_empezar": "Claudia, que os conoce a los dos y trabaja en regulatorio de energía, puede presentaros. Si escribes tú, pregúntale qué perfiles ve moverse en estrategia y sostenibilidad en las energéticas.",
+    "mutuo": false,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R133",
+    "tiene_lo_que_buscas": "Inés lleva proyectos de sostenibilidad, como vías ciclistas e iluminación eficiente, después de muchos años en una consultora de infraestructuras. Además trabajó cinco años fuera, en Sudamérica. No está en energía, pero conoce bien el lado técnico de la sostenibilidad.",
+    "le_aportas": "Tú estás ahora en Lenbedia Consultores, una empresa donde ella quiere tener a alguien. Puedes contarle cómo es y qué tipo de proyectos lleva.",
+    "te_contestaria": "Es probable si no suena a venta ni a licitación y le preguntas algo concreto. Con Lenbedia de por medio, tienes una razón clara para escribirle.",
+    "como_empezar": "Julián os conoce a los dos y estuviste un buen rato cerca de él en el evento: pídele que os presente. Ofrécele hablar de Lenbedia y pregúntale por su paso a sostenibilidad.",
+    "mutuo": true,
+    "fuerza": "media"
+   }
+  ],
+  "R027": [
+   {
+    "persona": "R022",
+    "tiene_lo_que_buscas": "Diego es CTO de una startup de unas 20 personas en Madrid. Antes fue científico de datos en una consultora Big Four, así que ya hizo el salto de consultoría grande a startup que tú quieres hacer, aunque desde datos y no desde marketing.",
+    "le_aportas": "Poco por ahora. Él busca ingenieros y CTOs con experiencia. Tu visión de estrategia de marketing le encaja de lado, no en lo que pide.",
+    "te_contestaria": "Es probable. Dice que valora mucho que alguien le escriba primero, justo lo que te cuesta. Le llegan más de 50 mensajes al mes, así que conviene ir al grano.",
+    "como_empezar": "Pregúntale algo concreto: cómo vio él el paso de Big Four a startup y qué espera una startup como la suya de alguien que lleve growth. Así abres sin pedir trabajo de entrada.",
+    "mutuo": false,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R095",
+    "tiene_lo_que_buscas": "Adrián es cofundador de un estudio indie en Madrid y prevé contratar en los próximos seis meses. Ves desde dentro cómo una startup muy pequeña decide qué necesita. No es growth ni mentoría en marketing.",
+    "le_aportas": "Algo: está preparando su primer pitch para publishers y no sabe cómo plantearlo. Tu experiencia en estrategia de marketing puede ayudarle a contar el juego y su público.",
+    "te_contestaria": "No es seguro. Contesta rápido a otros devs indie y a gente de publishers, y tú no eres ninguna de las dos cosas. Una oferta concreta de ayuda con el pitch mejora mucho las opciones.",
+    "como_empezar": "Ofrécele echar un ojo a cómo presentan el juego y su público para el pitch, y a cambio pregúntale cómo se organizan sin equipo de marketing.",
+    "mutuo": false,
+    "fuerza": "baja"
+   }
+  ],
+  "R028": [
+   {
+    "persona": "R037",
+    "tiene_lo_que_buscas": "Carla pasó casi cuatro años en Banco Alcor como analista de banca de inversión, una de las dos empresas donde quieres tener a alguien. Puede contarte cómo se trabaja dentro y cómo son sus procesos.",
+    "le_aportas": "Poco directo. Ella busca mujeres senior en fondos y gente de fondos de impacto, y eso no lo tienes.",
+    "te_contestaria": "No encajas en lo que más le hace contestar, que es una chica que empieza en el sector, y recibe bastantes mensajes. Con una presentación tienes más opciones que en frío.",
+    "como_empezar": "Tenéis en común a Diego y a Lucía. Pide a uno de ellos que os presente y lleva una pregunta concreta sobre cómo es Banco Alcor por dentro.",
+    "mutuo": false,
+    "fuerza": "alta"
+   },
+   {
+    "persona": "R023",
+    "tiene_lo_que_buscas": "Mateo lideró ingeniería en una insurtech en pleno crecimiento y ahora dirige tecnología en una empresa de IA para salud, con equipo de datos. Contrata ahora mismo perfiles para entornos regulados. No es banco ni fintech, pero es un puesto de datos fuera de consultoría.",
+    "le_aportas": "Tu experiencia en modelos de riesgo y regulación para bancos se acerca a lo que busca, aunque él pide sobre todo perfiles de ML y en tu ficha eso no aparece.",
+    "te_contestaria": "En frío casi nunca contesta. Lo que le funciona es que se lo presente alguien de confianza.",
+    "como_empezar": "Noelia os conoce a los dos: pídele que os presente y abre preguntando qué valora de alguien que viene de modelos de riesgo regulados.",
+    "mutuo": false,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R038",
+    "tiene_lo_que_buscas": "Rubén es asociado de inversiones en una plataforma de inversión online, con trabajo de análisis. Puede contarte cómo es por dentro una empresa de ese tipo frente a la consultoría.",
+    "le_aportas": "A él le interesa preparar un caso de inversión para entrevistas, y tú ofreces preparar entrevistas. Es algo de valor real, aunque no sea tu especialidad.",
+    "te_contestaria": "Es probable: su único filtro es que no sea una venta, y lo tuyo no lo es.",
+    "como_empezar": "No tenéis conocidos en común. Escríbele con una pregunta concreta sobre su trabajo de análisis en la plataforma y ofrécele echar un ojo a su caso de inversión.",
+    "mutuo": true,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R026",
+    "tiene_lo_que_buscas": "Lucía empezó en una gran consultora y después pasó a una empresa como analista de operaciones. Ahora está en una consultora de regulación financiera, así que conoce tu mercado y ese paso de consultoría a empresa.",
+    "le_aportas": "Poco: lo que a ella le interesa es la energía y la sostenibilidad, que no es lo tuyo.",
+    "te_contestaria": "Contesta si hay algo en común, como la escuela o haber vivido fuera, o si el mensaje está trabajado. Lo primero no aparece en tu ficha, así que cuida lo segundo.",
+    "como_empezar": "Lucía, la que conocéis los dos, puede presentaros. Pregúntale cómo planteó el paso de consultora a empresa.",
+    "mutuo": false,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R046",
+    "tiene_lo_que_buscas": "Celia lleva el cumplimiento normativo dentro de una empresa pequeña de servicios financieros. Te puede dar una visión desde dentro de una financiera, aunque no sea banco ni fintech grande.",
+    "le_aportas": "Sabes de regulación y le podrías orientar sobre si tiene sentido especializarse, que es justo lo que se pregunta.",
+    "te_contestaria": "Le cuesta responder a perfiles senior y puede tardar días. Un mensaje corto y sencillo ayuda.",
+    "como_empezar": "Noelia os conoce a los dos y puede presentaros. Así el primer contacto le resultará menos frío.",
+    "mutuo": true,
+    "fuerza": "baja"
+   }
+  ],
+  "R029": [
+   {
+    "persona": "R022",
+    "tiene_lo_que_buscas": "Diego trabajó en Enercia como científico de datos y coincidisteis allí entre septiembre de 2020 y febrero de 2021, mientras tú hacías prácticas en la asesoría jurídica. Puede contarte cómo funciona la empresa por dentro, justo lo que te faltó en el proceso que salió mal.",
+    "le_aportas": "Poco directo. Él busca ingenieros backend y CTOs con experiencia. Le aportas sobre todo el vínculo de haber pasado por la misma casa.",
+    "te_contestaria": "Es posible, pero no seguro. Recibe más de 50 mensajes al mes y contesta sobre todo a candidatos que le escriben, y tú no lo eres para su startup. Un mensaje corto y concreto que mencione Enercia tiene más opciones.",
+    "como_empezar": "Abre con que los dos pasasteis por Enercia en la misma época y pídele quince minutos para que te cuente cómo es la cultura de la empresa y cómo se mueve la contratación. Haz la pregunta antes de que te llegue un proceso allí.",
+    "mutuo": false,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R081",
+    "tiene_lo_que_buscas": "Joaquín lleva años escribiendo sobre energía y clima y ahora lleva la comunicación de una fundación del sector energético. Conoce el panorama de las energéticas desde fuera y desde dentro de una fundación. Solenta y Enercia, tus dos empresas objetivo, también están en su lista.",
+    "le_aportas": "Estuviste en la asesoría jurídica de Enercia y conoces a fondo el regulatorio de energía. Te puede servir de fuente o de contexto para sus piezas y para su trabajo en la fundación.",
+    "te_contestaria": "Es probable si le escribes como él pide: dos líneas que digan qué quieres y por qué se lo pides a él. Con eso dice que contesta casi siempre, aunque tarde.",
+    "como_empezar": "Proponle un intercambio: tu visión del regulatorio energético a cambio de que te cuente qué sabe de cómo trabajan por dentro Solenta y Enercia y quién lleva los temas legales en cada una.",
+    "mutuo": true,
+    "fuerza": "media"
+   }
+  ],
+  "R030": [
+   {
+    "persona": "R151",
+    "tiene_lo_que_buscas": "Álvaro no es abogado, pero hasta hace poco fue account executive en empresas de software para el sector legal. Conoce desde dentro cómo funcionan esas empresas y qué perfiles contratan, que es justo lo que no sabes de legaltech.",
+    "le_aportas": "Poco directo: él busca directores comerciales de SaaS que le den encargos. Como mucho, puedes contarle cómo ve un abogado de firma grande el software que él vendía.",
+    "te_contestaria": "Responde a quien va con cifras y al grano. Tu caso no es comercial, así que mejor llegar por alguien conocido que en frío.",
+    "como_empezar": "Tenéis a Sergio y a Claudia como conocidos en común. Pídele a uno de los dos que os presente y abre con una pregunta concreta: qué perfiles no técnicos contratan las legaltech a las que vendía.",
+    "mutuo": false,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R022",
+    "tiene_lo_que_buscas": "Diego es CTO de una startup de Madrid y ofrece mentoría para pasar de empresa grande a startup, el salto que te planteas. Además estuvo en Vantel antes de irse a startups, así que sabe de qué carril sales.",
+    "le_aportas": "Poco por ahora: él busca ingenieros y CTOs con experiencia. Lo vuestro sería sobre todo una conversación de orientación.",
+    "te_contestaria": "Recibe muchísimos mensajes y prioriza a candidatos que le escriben primero; las ventas las descarta. Una presentación te ayudará a que no se pierda tu mensaje.",
+    "como_empezar": "Sergio os conoce a los dos: que os presente. La pregunta con la que abrir: si en una startup como la suya tendría sitio alguien de negocio o jurídico sin saber programar.",
+    "mutuo": false,
+    "fuerza": "media"
+   }
+  ],
+  "R031": [
+   {
+    "persona": "R047",
+    "tiene_lo_que_buscas": "Amparo ya hizo el camino que tú quieres hacer: casi veinte años de abogada externa en despacho y, pasados los 45, entró in-house como compliance officer y hoy es responsable del área. Puede contarte qué le pidieron y cómo presentó su perfil de despacho.",
+    "le_aportas": "Poco directo. Su interés va por el derecho digital y la IA, donde no coincidís. Como mucho, tu red de despacho internacional en Madrid.",
+    "te_contestaria": "Es probable si le haces una pregunta concreta sobre su paso de despacho a in-house. Dice que contesta cuando se nota que has leído lo que escribe y le preguntas algo preciso, no un saludo genérico.",
+    "como_empezar": "No tenéis conocidos en común. Escríbele en frío con una sola pregunta: cómo contó su experiencia de despacho para entrar in-house con más de 45 años. Así no tienes que dar detalles de tu situación.",
+    "mutuo": false,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R038",
+    "tiene_lo_que_buscas": "Rubén trabaja en el lado inversor del inmobiliario, como asociado en una plataforma de inversión, y antes pasó por una boutique que asesoraba en activos alternativos. No es un fondo ni un servicer, pero conoce de cerca ese mundo y puede darte una lectura de qué valoran ahí.",
+    "le_aportas": "Le interesan los fondos y cómo se prepara un caso de inversión. Tú llevas más de una década en operaciones de carteras de préstamos inmobiliarios para fondos y puedes contarle cómo trabajan por dentro.",
+    "te_contestaria": "Probablemente sí. Lo único que le frena es que el mensaje suene a venta, y lo tuyo no lo es. Además tenéis a Inés en común.",
+    "como_empezar": "Pide a Inés que os presente como dos personas que trabajan con fondos inmobiliarios desde lados distintos. Así abres conversación sin contar en tu entorno que buscas cambio.",
+    "mutuo": true,
+    "fuerza": "media"
+   }
+  ],
+  "R036": [
+   {
+    "persona": "R037",
+    "tiene_lo_que_buscas": "Carla es asociada en Parferel, uno de los dos fondos de tu lista. Es tu vía más directa para saber cómo se mueve ese equipo y quién decide allí.",
+    "le_aportas": "Poco en lo que ella busca, que son mujeres senior en fondos y gente de fondos de impacto. Lo que tenéis en común es el oficio: los dos sois asociados de PE mid-market.",
+    "te_contestaria": "No encajas en lo que más la mueve, que es ayudar a chicas que empiezan en el sector. Una presentación de alguien de confianza sí funciona con ella.",
+    "como_empezar": "Tenéis en común a Rubén, a Celia y a Sergio. Pide a uno de ellos que os presente y lleva una pregunta concreta sobre Parferel.",
+    "mutuo": false,
+    "fuerza": "alta"
+   },
+   {
+    "persona": "R022",
+    "tiene_lo_que_buscas": "Diego es CTO de una startup de unas 20 personas en Madrid desde 2025. No es fundador, pero es alguien de dentro del early stage con quien puedes construir una relación que vaya más allá de un evento.",
+    "le_aportas": "Poco directo: él busca CTOs que hayan escalado equipos e ingenieros backend. Tu lectura de inversor sobre su sector puede interesarle, pero no es lo que ha pedido.",
+    "te_contestaria": "Dice que contesta sobre todo a candidatos y nunca a ventas. Tú no eres ninguna de las dos cosas, así que en frío es incierto.",
+    "como_empezar": "Escríbele en frío con algo concreto: alguna de tus notas de tesis que toque su sector, y una pregunta sobre cómo vive el día a día de una startup alguien que viene de empresa grande.",
+    "mutuo": false,
+    "fuerza": "media"
+   }
+  ],
+  "R037": [
+   {
+    "persona": "R179",
+    "tiene_lo_que_buscas": "Tomás lleva más de veinte años entre fundaciones, la obra social de un banco y una ONGD grande en Madrid. No es de fondos de impacto, pero conoce el lado social e institucional en el que tú hoy no tienes red.",
+    "le_aportas": "Estuviste casi cuatro años en Banco Alcor, una empresa que le interesa, así que puedes contarle cómo es por dentro.",
+    "te_contestaria": "Contesta a desconocidos si se nota que han leído lo que ha hecho y no le piden trabajo en el primer mensaje. Con tu caso, eso es fácil de cumplir.",
+    "como_empezar": "No tenéis conocidos en común. Escríbele por su etapa en fundaciones y pregúntale qué perfiles financieros ve llegar al mundo del impacto social.",
+    "mutuo": true,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R036",
+    "tiene_lo_que_buscas": "Julien es asociado de private equity y está trabajando en dar el salto a otro tipo de fondo (VC). Es el mismo movimiento que tú te planteas hacia impacto y conoce de primera mano cómo se hace a base de contactos.",
+    "le_aportas": "Estás en Parferel, una de las dos empresas donde quiere tener a alguien. Además compartís oficio y podéis cruzar contactos fuera de lo transaccional.",
+    "te_contestaria": "Lo primero para él es una intro de alguien que conozca. Si no la hay, responde a tres líneas claras.",
+    "como_empezar": "Tenéis a Celia en común. Pídele que os presente y hablad de cómo se entra en un fondo distinto al vuestro cuando no hay ofertas publicadas.",
+    "mutuo": true,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R028",
+    "tiene_lo_que_buscas": "Sergio no tiene lo que buscas: es consultor de riesgos y regulación para banca, lejos de fondos de impacto y del MBA.",
+    "le_aportas": "Mucho para él: estuviste en Banco Alcor, una empresa que le interesa, y conoces la banca de inversión por dentro.",
+    "te_contestaria": "Sí, si el mensaje es corto y dice en la primera línea qué quieres.",
+    "como_empezar": "Tenéis a Lucía en común. Ella os puede presentar para hablar de banca.",
+    "mutuo": false,
+    "fuerza": "baja"
+   },
+   {
+    "persona": "R038",
+    "tiene_lo_que_buscas": "Poco para ti: Rubén es asociado de inversiones en una plataforma inmobiliaria y viene de arquitectura. No es de impacto ni mujer senior en fondos.",
+    "le_aportas": "Mucho para él: estás en Parferel, que es la empresa que tiene en su lista, y sabes cómo se analiza una inversión desde un fondo.",
+    "te_contestaria": "Sí, mientras no sea una venta.",
+    "como_empezar": "No tenéis conocidos en común. Si te apetece ayudarle, ofrécele contarle cómo se trabaja un caso de inversión en tu fondo.",
+    "mutuo": false,
+    "fuerza": "baja"
+   }
+  ],
+  "R038": [
+   {
+    "persona": "R037",
+    "tiene_lo_que_buscas": "Carla es asociada en Parferel, el fondo de tu lista, y ha preparado los procesos de entrada a private equity. Puede contarte cómo es el caso de inversión que piden allí.",
+    "le_aportas": "Poco: ella busca mujeres senior en fondos y gente de fondos de impacto, y tu perfil no encaja ahí. Como mucho, tu visión de inversión inmobiliaria desde una plataforma.",
+    "te_contestaria": "Dice que contesta siempre a chicas que empiezan en el sector, y tú no entras en eso. No es discreta y recibe bastantes mensajes, así que te contestará si vas al grano.",
+    "como_empezar": "Pregúntale algo concreto y corto: cómo es el caso práctico en los procesos de Parferel. Menciona tu curso de modelización para que vea que llegas preparado.",
+    "mutuo": false,
+    "fuerza": "alta"
+   },
+   {
+    "persona": "R031",
+    "tiene_lo_que_buscas": "Thomas lleva años en operaciones de carteras de préstamos inmobiliarios para fondos. Conoce desde el despacho cómo trabajan los fondos inmobiliarios, aunque no esté dentro de uno.",
+    "le_aportas": "Poco: tu experiencia analizando inversión inmobiliaria le da otra visión del lado del inversor, pero no cubre lo que él busca.",
+    "te_contestaria": "Contesta siempre si llegas recomendado por alguien que conoce, y Inés os conoce a los dos.",
+    "como_empezar": "Pide a Inés que os presente, con la idea de que te cuente cómo ven los fondos inmobiliarios los perfiles que vienen de fuera de las finanzas.",
+    "mutuo": false,
+    "fuerza": "baja"
+   }
+  ],
+  "R046": [
+   {
+    "persona": "R133",
+    "tiene_lo_que_buscas": "Inés pasa el día dentro del Ministerio llevando proyectos de sostenibilidad para la red de carreteras. Conoce desde dentro la Administración General del Estado, una de las dos casas donde quieres tener a alguien, y trabaja en algo cercano al ESG que te tienta.",
+    "le_aportas": "Poco: ella busca gente de movilidad sostenible y de ayuntamientos, y tu perfil no va por ahí.",
+    "te_contestaria": "Es probable, si le haces una pregunta concreta y no parece que le vendas nada. Tú no encajas en el perfil de movilidad al que ella invita a café, así que lo que te abre la puerta es lo concreto de la pregunta.",
+    "como_empezar": "No tenéis conocidos en común. Escríbele una pregunta corta y concreta: cómo se entra a trabajar con el Ministerio en sostenibilidad viniendo de otro campo como el tuyo.",
+    "mutuo": false,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R179",
+    "tiene_lo_que_buscas": "Tomás empezó en el área financiera de la obra social de un banco y lleva más de veinte años en cooperación internacional y fundaciones. Es justo el mundo internacional y de lo social que te planteas como alternativa al compliance.",
+    "le_aportas": "Poco: a él le interesa gente de fundaciones de empresa y de sostenibilidad social en grandes compañías, y ahí no tienes contactos.",
+    "te_contestaria": "Contesta a desconocidos si se nota que han leído lo que ha hecho y no le piden trabajo en el primer mensaje. Una pregunta sobre su paso de las finanzas a la cooperación cumple las dos cosas. Es muy senior, así que mejor que sea una pregunta acotada.",
+    "como_empezar": "No hay conocidos en común. Ábrele con su salto del área financiera a la cooperación y pregúntale qué perfil se valora hoy en ese sector para alguien que viene de Relaciones Internacionales.",
+    "mutuo": false,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R028",
+    "tiene_lo_que_buscas": "Sergio lleva cinco años en una consultora de riesgos y regulación para bancos. Puede decirte cómo es especializarse en regulación financiera, que es una de las dos opciones que no sabes si tomar.",
+    "le_aportas": "Puedes contarle cómo se lleva la regulación desde dentro de una empresa financiera pequeña, el lado que él ve como consultor.",
+    "te_contestaria": "Sí, si es corto y dice qué quieres en la primera línea. Eso te quita el miedo a molestar: con dos frases basta.",
+    "como_empezar": "Tenéis en común a Noelia. Pídele que os presente; si no, mándale una pregunta de una línea sobre si merece la pena especializarse en regulación financiera.",
+    "mutuo": true,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R081",
+    "tiene_lo_que_buscas": "Joaquín escribió años sobre política, energía y clima, y ahora lleva la comunicación de una fundación del sector energético. Conoce de cerca el terreno de las políticas públicas y la sostenibilidad, pero desde la comunicación, no desde el cumplimiento.",
+    "le_aportas": "Poco: busca directores de comunicación que vengan del periodismo.",
+    "te_contestaria": "Casi siempre, si le escribes como una persona: dos líneas, qué quieres y por qué él.",
+    "como_empezar": "No tenéis conocidos en común. Pregúntale qué perfiles ve entrar en las fundaciones y en las áreas de clima y energía.",
+    "mutuo": false,
+    "fuerza": "baja"
+   }
+  ],
+  "R047": [
+   {
+    "persona": "R023",
+    "tiene_lo_que_buscas": "Mateo dirige tecnología en una empresa de IA aplicada a salud y antes fue engineering manager en Kubbo y CTO en Vulnelia, dos de las empresas donde quieres tener a alguien.",
+    "le_aportas": "Monta equipos de ML en entornos regulados de salud. Tú llevas el cumplimiento en una empresa de investigación clínica y te has especializado en derecho digital e IA, justo el cruce en el que él trabaja.",
+    "te_contestaria": "No es fácil: dice que en frío casi nunca contesta y que prefiere que se lo presente alguien de confianza. No compartís conocidos en la sala, así que tendrás que entrar por el tema.",
+    "como_empezar": "Busca primero a alguien de tu entorno que le conozca. Si no aparece, escríbele en frío con una pregunta concreta sobre cómo aplica la regulación de IA a modelos de salud y enlaza alguno de tus posts sobre IA y cumplimiento como carta de presentación.",
+    "mutuo": true,
+    "fuerza": "alta"
+   },
+   {
+    "persona": "R022",
+    "tiene_lo_que_buscas": "Diego es CTO de una startup tecnológica en Madrid y viene de ciencia de datos en una gran energética y en una teleco. No lleva legal ni compliance, pero te puede contar cómo ve una empresa tecnológica pequeña la regulación de IA desde dentro.",
+    "le_aportas": "Poco directo: él busca ingenieros y mentoría como CTO. Como mucho, tu visión de qué exige la regulación de IA a quien trabaja con datos.",
+    "te_contestaria": "Recibe muchos mensajes y dice que contesta a candidatos que escriben primero y nunca a ventas. Una consulta corta y concreta tiene alguna opción.",
+    "como_empezar": "Pregúntale cómo se está preparando su startup para la regulación de IA y quién se ocupa de ello.",
+    "mutuo": false,
+    "fuerza": "baja"
+   }
+  ],
+  "R051": [
+   {
+    "persona": "R066",
+    "tiene_lo_que_buscas": "Poco de lo que buscas: Ignacio es psicólogo sanitario con consulta propia en Madrid desde hace doce años, pero no ha pasado por farma ni por salud digital. Lo que puede contarte es cómo se trabaja en salud fuera del sistema público.",
+    "le_aportas": "Mucho: busca médicos de familia que le deriven pacientes y tiene tu centro de salud en su lista de sitios donde quiere tener a alguien.",
+    "te_contestaria": "Casi seguro. Contesta a quien le escribe con nombre y una razón concreta, y un médico de familia de la zona es justo lo que busca.",
+    "como_empezar": "Pídele a Noelia o a Iker, a los que conocéis los dos, que os presenten. Puedes hablar de derivaciones y, de paso, preguntarle si en su red hay algún médico que trabaje en industria.",
+    "mutuo": false,
+    "fuerza": "baja"
+   },
+   {
+    "persona": "R004",
+    "tiene_lo_que_buscas": "Rafael fue periodista y pasó a desarrollador backend después de los 30, con una etapa de camarero mientras se reciclaba. Es otro sector, pero te sirve de referencia sobre cómo cambiar de profesión con la carrera ya hecha.",
+    "le_aportas": "Poco por tu parte. Lo que él busca es gente de grandes tecnológicas.",
+    "te_contestaria": "Es probable. Dice que si alguien viene de otra profesión y le pregunta cómo se recicló, le escribe largo.",
+    "como_empezar": "No tenéis conocidos en común. Escríbele con una pregunta concreta sobre cómo decidió si hacía falta formación reglada para cambiar, que es tu misma duda con el máster.",
+    "mutuo": false,
+    "fuerza": "baja"
+   }
+  ],
+  "R052": [
+   {
+    "persona": "R047",
+    "tiene_lo_que_buscas": "Amparo dirige el cumplimiento normativo de una empresa de investigación clínica, así que conoce desde dentro una empresa del sector sanitario fuera del hospital. Además cambió de carrera y de ciudad pasados los 45, y es justo lo que se ofrece a contar.",
+    "le_aportas": "Poco que ella haya pedido. Como mucho, la mirada de una clínica con 25 años de hospital, que en su empresa es el otro lado de la mesa.",
+    "te_contestaria": "Es probable si le haces una pregunta concreta y se nota que has leído su perfil; dice que los mensajes genéricos no le valen.",
+    "como_empezar": "Pregúntale qué perfiles médicos o clínicos ve en su empresa y qué valoran de alguien que viene del hospital, citando su paso del despacho al trabajo en empresa pasados los 45.",
+    "mutuo": false,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R019",
+    "tiene_lo_que_buscas": "Begoña cambió de profesión pasados los 40: pasó por trabajos de apoyo y hoy es desarrolladora en un banco. No es tu sector, pero ha vivido lo de reinventarse a una edad en la que parece que ya no toca, y sabe cómo venderse fuera de su mundo.",
+    "le_aportas": "Poco directo. Ella busca gente que cambió tarde y le fue bien; si das el paso, serás una de esas historias.",
+    "te_contestaria": "Sí: dice que a una mujer que se está pensando reciclarse le contesta siempre, porque se acuerda de su miedo a los 40.",
+    "como_empezar": "Escríbele contando que te planteas salir del hospital a los 50 y pregúntale qué le ayudó a contar su experiencia anterior en las entrevistas.",
+    "mutuo": false,
+    "fuerza": "media"
+   }
+  ],
+  "R053": [
+   {
+    "persona": "R180",
+    "tiene_lo_que_buscas": "No viene de salud digital, pero Júlia coordina proyectos de alfabetización digital con mayores y jóvenes en una fundación de Madrid. Sabe de primera mano cómo usa la gente mayor una herramienta digital, algo que pesa en la tele-rehabilitación y en las apps de ejercicio terapéutico que te interesan.",
+    "le_aportas": "Puedes darle la mirada clínica sobre qué necesita un paciente para seguir un programa de ejercicio en casa, que podría servir en sus talleres. Y busca conocer gente en Madrid; no es su sector, pero suma.",
+    "te_contestaria": "Probablemente sí. Contesta casi todo lo que le llega, sobre todo si le preguntan por sus proyectos.",
+    "como_empezar": "Escríbele preguntando por sus talleres con mayores: qué les cuesta más con el móvil o la tablet y qué les hace seguir. Es la pregunta concreta que conecta su trabajo con la tele-rehabilitación.",
+    "mutuo": false,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R019",
+    "tiene_lo_que_buscas": "Begoña cambió de profesión tarde: pasó de investigación y trabajos administrativos a desarrolladora front-end en banca tras un bootcamp. No es salud digital, pero puede contarte cómo se vive dejar un camino conocido por otro.",
+    "le_aportas": "Ella quiere gente joven que le cuente qué se está moviendo; puedes contarle lo que ves en salud digital desde la consulta. Es poco.",
+    "te_contestaria": "Dice que le cuesta contestar en frío salvo a mujeres que se plantean reciclarse, así que no encajas en lo que le hace responder.",
+    "como_empezar": "Si escribes, que sea una pregunta corta y concreta sobre cómo decidió dejar lo seguro para reciclarse.",
+    "mutuo": false,
+    "fuerza": "baja"
+   }
+  ],
+  "R066": [
+   {
+    "persona": "R051",
+    "tiene_lo_que_buscas": "Andrés es médico de familia en un centro de salud de la Comunidad de Madrid. Es justo el perfil que buscas para derivaciones y trabaja en el tipo de centro que tienes en tu lista. Su ficha no dice en qué zona está, así que conviene confirmarlo.",
+    "le_aportas": "Puedes ofrecerle un psicólogo de confianza al que mandar pacientes, algo útil para quien ve a 40-50 personas al día. Lo que él dice que busca va por otro lado y ahí no tienes mucho que darle.",
+    "te_contestaria": "A un desconocido le cuesta contestar: dice que responde siempre a médicos que vienen de fuera, y tú no encajas en eso. Por eso conviene que llegues a él por alguien que conozca.",
+    "como_empezar": "Tenéis en común a Iker, Noelia, Gonzalo y Beatriz. Lo más natural es pedir a Iker, que es médico, o a Noelia, que es psicóloga, que te lo presenten. Después puedes proponerle un café para conoceros como hacías con los médicos de tu zona.",
+    "mutuo": false,
+    "fuerza": "alta"
+   }
+  ],
+  "R067": [
+   {
+    "persona": "R198",
+    "tiene_lo_que_buscas": "No es lo que buscas: Beatriz no deriva pacientes ni es psicóloga. Hace selección y consultoría de RR. HH. para pymes industriales de Madrid, un posible canal hacia empresas, aunque su ficha no dice que ofrezca apoyo psicológico a plantillas.",
+    "le_aportas": "Poco directo. Ella busca gerentes de planta, profesores de FP y técnicos, y tú no encajas en eso.",
+    "te_contestaria": "Recibe más de 50 mensajes al mes y responde sobre todo a candidatos que van al grano. Un mensaje en frío tuyo lo tendría difícil; con una presentación cambia.",
+    "como_empezar": "Tenéis a Ignacio y a Andrés como conocidos en común. Pide a Ignacio, que es psicólogo como tú, que os presente, y pregúntale a Beatriz si alguna de sus pymes cliente ha pedido algo de bienestar para su plantilla.",
+    "mutuo": false,
+    "fuerza": "baja"
+   },
+   {
+    "persona": "R180",
+    "tiene_lo_que_buscas": "Tampoco es lo que buscas: Júlia es trabajadora social y coordina talleres de inclusión digital con mayores y jóvenes en una fundación de Madrid. No consta que derive casos de pareja o sexología.",
+    "le_aportas": "Algo de red sanitaria en Madrid, que ella quiere ampliar, aunque busca sobre todo gente del tercer sector.",
+    "te_contestaria": "Es probable: contesta casi todo lo que le llega si le preguntan por sus proyectos.",
+    "como_empezar": "Celia os conoce a las dos y puede presentaros. Si no, abre preguntándole por sus talleres con jóvenes y mayores.",
+    "mutuo": false,
+    "fuerza": "baja"
+   }
+  ],
+  "R076": [
+   {
+    "persona": "R077",
+    "tiene_lo_que_buscas": "Irene es jefa de producción en un programa de residencias de cine y puede dar trabajo o encargos. No viene de series, pero sí de cine. Además, Brújula Media también está en su lista: es una de tus dos productoras objetivo.",
+    "le_aportas": "Su contrato acaba en primavera y busca encadenar proyectos. Tú puedes presentarle gente de producción de eventos, teatro y audio, e influyes en las contrataciones de tu productora. No tienes contactos de coproducción internacional, que es lo que más busca.",
+    "te_contestaria": "Contesta seguro cuando le escribe alguien con quien ha rodado. Como no es tu caso, mejor que te presente alguien que os conozca a los dos.",
+    "como_empezar": "Tenéis en común a Lucía, a Adrián y a Noelia. Pide a Lucía o a Adrián que os presente. Para abrir, pregúntale cómo entró en producción de cine sin escuela detrás y qué puertas ve hacia Brújula Media.",
+    "mutuo": true,
+    "fuerza": "media"
+   }
+  ],
+  "R077": [
+   {
+    "persona": "R078",
+    "tiene_lo_que_buscas": "Marcos fue jefe de producción en Farlemar Producciones de 2013 a 2020 y antes ayudante de producción de entretenimiento en Brújula Media, las dos empresas donde quieres tener a alguien. Puede contarte por dentro cómo funcionan y quién decide.",
+    "le_aportas": "Tú influyes en contrataciones y puedes dar encargos de producción, y a él le interesa conocer gente del gremio que mueva equipos. Además compartís oficio de jefe de producción.",
+    "te_contestaria": "Sí: dice que contesta a todo lo que huela a trabajo, aunque sea un día suelto. Que vengas del mismo oficio y con posibles encargos encaja con eso.",
+    "como_empezar": "Tenéis en común a Lucía, Mercedes y Adrián; pide a Lucía o a Mercedes que os presente. Abre preguntándole por sus años en Farlemar y en Brújula Media y cómo se forman allí los equipos.",
+    "mutuo": true,
+    "fuerza": "alta"
+   },
+   {
+    "persona": "R076",
+    "tiene_lo_que_buscas": "Sergio es jefe de producción en una productora pequeña de Madrid (eventos, videoclips, teatro) y produce podcasts para un estudio de audio. Influye en a quién se contrata, así que es una vía más para encadenar proyectos en tu ciudad.",
+    "le_aportas": "Tú también influyes en contrataciones y has dirigido la producción de un festival de cine; puedes contarle cómo se mueve el documental y las residencias de cine.",
+    "te_contestaria": "Probablemente: contesta a gente del gremio que va al grano, diciendo qué necesita y para cuándo. Mensaje corto, nada de contar la historia entera.",
+    "como_empezar": "Tenéis en común a Noelia, Lucía y Adrián; lo más fácil es que Lucía os presente. Si escribes tú, plantéale en dos líneas intercambiar contactos de equipos de producción para próximos proyectos.",
+    "mutuo": true,
+    "fuerza": "media"
+   }
+  ],
+  "R078": [
+   {
+    "persona": "R077",
+    "tiene_lo_que_buscas": "Irene es jefa de producción en un programa de residencias de cine e influye en a quién se contrata; además quiere tener a alguien en Brújula Media y Farlemar Producciones, las dos casas donde tú trabajaste. No es entretenimiento de tele, pero es una puerta a más producción y a su red.",
+    "le_aportas": "Tú conoces por dentro Farlemar y Brújula Media, justo las productoras donde ella quiere tener contactos. Y tus casi veinte años moviendo equipos y presupuestos le sirven a alguien que encadena contratos por temporada.",
+    "te_contestaria": "Contesta seguro si le llega de alguien con quien ha rodado; en frío es menos claro. Con conocidos en común y la conexión de esas dos productoras, las opciones de que conteste suben bastante.",
+    "como_empezar": "Pide a Lucía, a Mercedes o a Adrián, que os conocen a los dos, que os presenten. Abre ofreciéndole contarle cómo se trabaja en Farlemar y Brújula Media, y pregúntale qué proyectos de producción tiene a la vista tras la primavera.",
+    "mutuo": true,
+    "fuerza": "media"
+   }
+  ],
+  "R081": [
+   {
+    "persona": "R029",
+    "tiene_lo_que_buscas": "Claudia estuvo en Enercia, en la asesoría jurídica, una de las dos empresas donde quieres tener a alguien. Además lleva años en regulatorio, sobre todo de energía, así que conoce cómo se mueven las energéticas por dentro.",
+    "le_aportas": "Tú conoces cómo cuentan los medios la energía y el clima, y ahora la comunicación de una fundación del sector. Ese ángulo puede interesarle a alguien que trabaja el regulatorio energético.",
+    "te_contestaria": "Probable si vas al grano: es lo que pide para contestar. No hay conocidos en común que os presenten.",
+    "como_empezar": "Escríbele corto preguntándole por su paso por Enercia y cómo se ve desde el regulatorio la comunicación de las energéticas.",
+    "mutuo": true,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R027",
+    "tiene_lo_que_buscas": "Daria es consultora de estrategia de marketing en una Big Four. Hacer planes y medir resultados, la parte del oficio que dices que nadie te ha enseñado, es su trabajo diario. No es dircom ni viene del periodismo.",
+    "le_aportas": "Poco de su campo. Lo que compartís es haber llegado a Madrid de fuera y sin red de facultad, y de eso puedes hablarle.",
+    "te_contestaria": "Muy probable: a otra persona de fuera le responde sí o sí, y prefiere mensajes cortos.",
+    "como_empezar": "Mándale dos líneas: que también llegaste de fuera y que te gustaría que te contara cómo plantean un plan de comunicación y sus indicadores.",
+    "mutuo": false,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R026",
+    "tiene_lo_que_buscas": "Lucía viene de energía y sostenibilidad: fue analista de consultoría tecnológica para el sector energía. No trabaja en comunicación, pero conoce el sector de tu fundación desde la estrategia.",
+    "le_aportas": "Tu conocimiento del sector energético y de cómo se cuenta el clima en los medios encaja con lo que más le interesa.",
+    "te_contestaria": "Probable: contesta si hay algo en común, como haber vivido fuera, y si se nota que el mensaje está trabajado.",
+    "como_empezar": "Lucía, la redactora freelance que conocéis los dos, puede presentaros. Si no, abre con energía y sostenibilidad y con haber vivido fuera.",
+    "mutuo": true,
+    "fuerza": "baja"
+   }
+  ],
+  "R082": [
+   {
+    "persona": "R170",
+    "tiene_lo_que_buscas": "Julián trabaja con dueños y gerentes de pymes y medianas empresas: vive, dice él, «de la agenda de toda una vida». Es justo el tipo de contacto que te puede llevar a pymes que necesiten comunicación.",
+    "le_aportas": "Él compite con firmas de headhunting grandes que tienen marca y él no. Tú sabes colar en la prensa local la noticia de una pyme sin pagar publicidad, y eso le puede dar visibilidad a él y a sus clientes.",
+    "te_contestaria": "Reconoce que en frío casi nadie le contesta a él, y que le responden los que ya le conocían. Una presentación le encaja mejor que un mensaje directo.",
+    "como_empezar": "Pilar y Álvaro, a quienes ya conoces, le conocen. Pídele a Pilar que os presente, porque ella también se mueve entre pymes, y ofrécele a Julián una idea concreta de cómo darse a conocer.",
+    "mutuo": true,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R095",
+    "tiene_lo_que_buscas": "Adrián es cofundador de un estudio indie en Madrid que está preparando la demo de su primer juego. Es un posible cliente pequeño que necesita que se hable de ellos.",
+    "le_aportas": "Puedes ayudarle a conseguir cobertura en prensa sin pagar publicidad justo cuando busca un publisher. Ten en cuenta que vive de ahorros, así que habría que plantearlo como un encargo pequeño.",
+    "te_contestaria": "Contesta enseguida a otros desarrolladores indie y a gente de publishers, y tú no eres ninguna de las dos cosas. Una presentación de alguien de confianza lo compensa.",
+    "como_empezar": "Joaquín, Irene y Marcos, a quienes conoces, también le conocen. Pídele a Joaquín una presentación y llega con una idea concreta de dónde podría salir la noticia de la demo.",
+    "mutuo": true,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R038",
+    "tiene_lo_que_buscas": "Rubén fue coordinador de eventos en Marenta Hoteles entre 2018 y 2019, una de las empresas donde quieres tener a alguien. Conoce cómo funcionan por dentro, aunque fue un trabajo de estudiante y hace años.",
+    "le_aportas": "Poco por tu lado: podrías revisarle el perfil o echarle una mano con la comunicación si la necesita.",
+    "te_contestaria": "Dice que responde si no es una venta. Si le planteas una pregunta concreta sobre Marenta, y no una oferta de servicios, es probable que conteste.",
+    "como_empezar": "Escríbele directamente con una pregunta breve sobre cómo se organizaban los eventos en Marenta y quién llevaba allí la comunicación.",
+    "mutuo": false,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R047",
+    "tiene_lo_que_buscas": "Amparo se ha especializado por su cuenta en derecho digital e IA y le interesa dar a conocer lo que escribe. Es un posible encargo de comunicación personal, aunque no una pyme cliente.",
+    "le_aportas": "Sabes colocar temas en prensa y moverte con medios, que es lo que ella necesita para que se conozca su trabajo.",
+    "te_contestaria": "Contesta si se nota que has leído lo que escribe y le preguntas algo concreto. El «me encanta tu contenido» no le vale.",
+    "como_empezar": "Lee lo que ha publicado sobre la regulación de IA y escríbele con una idea concreta de en qué medio podría tener sitio alguno de sus temas.",
+    "mutuo": true,
+    "fuerza": "baja"
+   },
+   {
+    "persona": "R133",
+    "tiene_lo_que_buscas": "Inés lleva proyectos de vías ciclistas e iluminación eficiente y quiere que la conozcan fuera del Ministerio. Podría dar temas para la sección de Madrid, pero no es una clienta.",
+    "le_aportas": "Puedes darle visibilidad con alguna pieza sobre movilidad sostenible en Madrid.",
+    "te_contestaria": "Contesta a preguntas concretas sobre movilidad, siempre que no huelan a licitación.",
+    "como_empezar": "Escríbele con una pregunta concreta sobre algún proyecto de vía ciclista que pudiera ser noticia local.",
+    "mutuo": true,
+    "fuerza": "baja"
+   }
+  ],
+  "R083": [
+   {
+    "persona": "R198",
+    "tiene_lo_que_buscas": "Beatriz es consultora de RR. HH. para pymes industriales de Madrid y trata a diario con quienes deciden en empresas medianas. Antes fue HR business partner en Cimenta Global entre 2020 y 2026, así que conoce tu casa por dentro.",
+    "le_aportas": "Ella busca gerentes y directores de planta de pymes industriales. Con tus años en una empresa de infraestructuras puedes abrirle alguna puerta. También puedes contarle cómo se comunica con plantillas en obra, algo útil para sus clientes.",
+    "te_contestaria": "Es probable. Compartisteis empresa seis años y tenéis conocidos en común. A ella le funciona que vayan al grano diciendo qué buscan.",
+    "como_empezar": "Pide a Joaquín que os presente, o escríbele directamente mencionando Cimenta Global y proponle una comida, el formato que a ti te funciona. Pregúntale qué pymes de su cartera están montando su área de personas o de comunicación.",
+    "mutuo": true,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R172",
+    "tiene_lo_que_buscas": "Tomás fue director de ventas en Dalsivia de 2011 a 2023, una de las empresas donde quieres tener a alguien. Puede contarte cómo funciona por dentro y quién decide.",
+    "le_aportas": "Poco directo. Él busca buenos vendedores de coches y formadores comerciales; como mucho, puedes pasarle algún contacto de tu red.",
+    "te_contestaria": "No del todo. Contesta sobre todo a gente del sector o a quien le manda la red de concesionarios, y tú no encajas ahí. Una pregunta concreta y corta sobre Dalsivia es tu mejor opción.",
+    "como_empezar": "Escríbele en dos líneas preguntándole cómo está organizada la comunicación en Dalsivia y a quién conviene conocer allí.",
+    "mutuo": false,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R170",
+    "tiene_lo_que_buscas": "Julián es headhunter independiente y trabaja con dueños de pymes y empresas medianas. Además mentoriza en reinventarse pasados los 55, justo cuando el mercado da a alguien por amortizado. No es especialista en comunicación, pero conoce bien cómo se mueven los perfiles senior.",
+    "le_aportas": "Él busca gerentes de pymes que necesiten un director comercial. Con tu red en una gran empresa y en comunicación puedes presentarle a alguien.",
+    "te_contestaria": "En frío le cuesta, pero tenéis a Mercedes como conocida en común. Una presentación suya cambia mucho las cosas.",
+    "como_empezar": "Pide a Mercedes que os presente. Pregúntale a Julián cómo contar una carrera larga en una sola empresa para que se entienda fuera y qué headhunters de comunicación conoce.",
+    "mutuo": true,
+    "fuerza": "media"
+   }
+  ],
+  "R095": [
+   {
+    "persona": "R082",
+    "tiene_lo_que_buscas": "No es de publishers, pero Lucía sabe colar en la prensa local la noticia de una pyme sin pagar publicidad. Si la demo sale en prensa, tienes algo más que enseñar cuando escribes a un publisher.",
+    "le_aportas": "Poco a corto plazo: busca clientes pymes y vosotros vivís de ahorros. Como mucho, un caso curioso para una pieza en la sección de Madrid.",
+    "te_contestaria": "Probablemente sí: contesta si le piden algo concreto, y tenéis seis conocidos en común en la sala.",
+    "como_empezar": "Pide a Claudia, que os conoce a los dos y es del sector, que os presente. Llévale una pregunta concreta: si la historia de tres socios con un estudio indie en Madrid tiene hueco en la prensa local.",
+    "mutuo": false,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R037",
+    "tiene_lo_que_buscas": "Carla trabaja en un fondo de private equity y antes estuvo en banca de inversión. Ve deals y modelos a diario y podría darte criterio sobre la parte de números del pitch, que es donde dices que no sabes cuánto pedir.",
+    "le_aportas": "Poco: ella busca mentoras senior y gente de fondos de impacto, y ahí no encajas.",
+    "te_contestaria": "Es dudoso: contesta sobre todo a chicas que empiezan en su sector. Tenéis a Mercedes en común, y una intro suya sería el camino.",
+    "como_empezar": "Pide a Mercedes que os presente y plantéale una sola pregunta: cómo justificar la cifra que pides en un deck. Ten en cuenta que su mundo es private equity, no publishers.",
+    "mutuo": false,
+    "fuerza": "baja"
+   },
+   {
+    "persona": "R027",
+    "tiene_lo_que_buscas": "Daria es consultora de estrategia de marketing y antes fue analista de marketing digital. Podría ayudarte con la parte de mercado y audiencia del deck, que es lo que suele mirar un publisher.",
+    "le_aportas": "Le interesa el growth en startups. Ver de cerca cómo un estudio pequeño intenta llegar a su público puede interesarle, aunque es poco.",
+    "te_contestaria": "No es seguro: contesta sí o sí a gente de fuera, y no es tu caso. Prefiere mensajes cortos.",
+    "como_empezar": "No tenéis conocidos en común. Mándale un mensaje muy breve preguntando cómo presentarías el público de tu juego en un pitch.",
+    "mutuo": false,
+    "fuerza": "baja"
+   }
+  ],
+  "R097": [
+   {
+    "persona": "R020",
+    "tiene_lo_que_buscas": "Gonzalo llegó a programar sin título de informática: venía de química y en cinco años ha encadenado puestos de front en una consultora grande y en dos startups. Es lo más cerca que hay en esta lista de tu reto de que te contraten sin carrera, aunque no es del mundo del videojuego ni de Unreal.",
+    "le_aportas": "Poco directo. Su duda es llegar a senior sin título; tu experiencia moviendo el portfolio y entrando así en un estudio le puede servir de contraste.",
+    "te_contestaria": "Es probable pero no seguro. Contesta sobre todo a quien viene de la ciencia y tú no vienes de ahí, aunque recibe pocos mensajes y dice que le toca devolver el favor a quien cambia de camino.",
+    "como_empezar": "No tenéis conocidos en común. Pregúntale algo concreto: cómo pasó los filtros que piden grado en informática cuando entró en la consultora.",
+    "mutuo": false,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R021",
+    "tiene_lo_que_buscas": "Kevin también entró a programar desde la hostelería, con un bootcamp. Se le da montar proyectos de portfolio que parezcan trabajo real, pero no está dentro de ningún estudio ni conoce pruebas técnicas de videojuegos.",
+    "le_aportas": "Bastante: busca a alguien con algo de recorrido que le revise los proyectos, y tú ya conseguiste trabajo gracias a tu portfolio.",
+    "te_contestaria": "Sí. Dice que contesta a todo.",
+    "como_empezar": "Tenéis a Pilar en común; puede presentaros. Si no, ofrécele un cambio de revisiones: tú miras sus proyectos y él los tuyos.",
+    "mutuo": true,
+    "fuerza": "baja"
+   }
+  ],
+  "R114": [
+   {
+    "persona": "R083",
+    "tiene_lo_que_buscas": "No es de moda ni de retail, pero Mercedes lleva casi veinte años en la central de una gran empresa española, donde dirige la comunicación interna. Puede explicarte qué quieren decir con «experiencia corporativa», lo que nadie te explicó tras la final, y ofrece preparar entrevistas.",
+    "le_aportas": "Poco. Lo que ella busca en su ficha no tiene que ver con tu perfil.",
+    "te_contestaria": "Es probable si te presenta alguien de confianza; dice que así contesta siempre. En frío solo responde a una petición pequeña y bien explicada.",
+    "como_empezar": "Joaquín, Lucía V. y Diego F. la conocen. Pídele a Joaquín o a Lucía, que son de comunicación como ella, que os presente. Plantéale una pregunta acotada: qué se entiende en una central por experiencia corporativa y cómo contarías tu trabajo de tienda en esos términos.",
+    "mutuo": false,
+    "fuerza": "media"
+   }
+  ],
+  "R115": [
+   {
+    "persona": "R083",
+    "tiene_lo_que_buscas": "Mercedes dirige la comunicación interna de una gran empresa española con miles de personas en obra que no miran el correo. Conoce desde dentro cómo una central llega a equipos que no están en la oficina, algo muy parecido a la formación de equipos de tienda que te interesa. No está en una marca de moda ni de deporte.",
+    "le_aportas": "Poco directo: puedes contarle cómo se vive desde una tienda grande lo que manda la central, desde el lado de quien lo recibe. Es una visión que ella no tiene de primera mano.",
+    "te_contestaria": "Sí, si llegas presentado. Dice que a quien le presenta alguien de confianza le contesta siempre, y que en frío solo contesta a peticiones pequeñas y bien explicadas.",
+    "como_empezar": "Tienes dos conocidos en común en la sala, Mercedes e Irene. Pide a una de ellas que os presente y llega con una pregunta concreta: cómo se forma y se comunica a equipos de primera línea desde una central.",
+    "mutuo": false,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R151",
+    "tiene_lo_que_buscas": "Álvaro cambió de carrera sin seguir la vía académica: pasó de banca a ventas y ahora a selección. Puede revisar CV y preparar entrevistas, y sabe cómo se filtran perfiles sin grado. No trabaja en retail ni en centrales de moda.",
+    "le_aportas": "Poco: él busca directores comerciales de software y perfiles de ventas SaaS, que no es tu terreno.",
+    "te_contestaria": "Probable si vas con cifras. Pide números concretos en dos líneas: ventas de tu tienda, tamaño del equipo y resultados.",
+    "como_empezar": "Escríbele con los números de tu tienda y pídele que te diga cómo presentar diez años de tienda y una FP para que no te filtren antes de la entrevista.",
+    "mutuo": false,
+    "fuerza": "baja"
+   },
+   {
+    "persona": "R152",
+    "tiene_lo_que_buscas": "Óscar empezó como vendedor de tienda y hoy trabaja en oficina, como ejecutivo de cuentas en una startup de software en Madrid. Puede contarte cómo dio ese paso, aunque no fue a la central de una marca.",
+    "le_aportas": "Poco: él busca a gente de otras startups de Madrid y a un mentor de ventas SaaS. Sí compartís haber empezado en tienda.",
+    "te_contestaria": "Puede que sí, porque contesta cuando hay algo en común y el pasado en tienda lo es, aunque no sea exactamente lo que él menciona.",
+    "como_empezar": "Ábrele por lo que tenéis en común, haber empezado vendiendo en tienda, y pregúntale qué le sirvió para que le tomaran en serio en un puesto de oficina.",
+    "mutuo": false,
+    "fuerza": "baja"
+   }
+  ],
+  "R131": [
+   {
+    "persona": "R026",
+    "tiene_lo_que_buscas": "No es ingeniera, pero conoce bien lo que te pasa: estuvo casi tres años fuera y sabe cómo es volver a Madrid sin red, que es justo lo que te frena.",
+    "le_aportas": "Poco y concreto: tu experiencia con ayuntamientos y administraciones, y tu visión de cómo se mueven los proyectos de infraestructuras.",
+    "te_contestaria": "Probable. Contesta cuando hay algo en común, como haber vivido fuera, y tus años en Canarias se acercan a eso. También contesta cuando se nota que el mensaje está trabajado.",
+    "como_empezar": "Pídele a Lucía, a quien conocéis los dos, que os presente. Puedes abrir preguntándole qué le funcionó para rehacer contactos al volver.",
+    "mutuo": false,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R185",
+    "tiene_lo_que_buscas": "Está en tu misma situación: volvió a Madrid tras años fuera y su red profesional aquí se ha quedado corta. No es del sector, así que no te acerca a proyectos de infraestructuras.",
+    "le_aportas": "Algo de intercambio entre dos que están rehaciendo su red en Madrid, poco más.",
+    "te_contestaria": "Difícil. Solo contesta a excompañeros o a quien ha trabajado fuera, y Canarias no entra en eso.",
+    "como_empezar": "Si escribes, abre con lo que compartís: haber vuelto a Madrid y tener que empezar de nuevo. Pregúntale algo concreto.",
+    "mutuo": false,
+    "fuerza": "baja"
+   }
+  ],
+  "R132": [
+   {
+    "persona": "R031",
+    "tiene_lo_que_buscas": "Thomas lleva más de diez años en un despacho internacional en Madrid llevando operaciones de carteras de préstamos inmobiliarios para fondos. No es el salto que buscas, pero conoce por dentro cómo trabajan los fondos con activos inmobiliarios, una de las salidas que te planteas.",
+    "le_aportas": "Poco directo. Como mucho, la visión de quien está en obra y sabe lo que cuesta sacar adelante una promoción.",
+    "te_contestaria": "Difícil en frío. Contesta sobre todo cuando le escribe alguien de parte de un conocido, y aquí no tenéis a nadie en común. Si le escribes, que sea breve, concreto y discreto.",
+    "como_empezar": "Hazle una sola pregunta concreta: cómo se apoyan los fondos con los que trabaja en gestores de proyecto o en project monitoring cuando hay obra detrás, y qué perfil técnico valoran.",
+    "mutuo": false,
+    "fuerza": "media"
+   }
+  ],
+  "R133": [
+   {
+    "persona": "R026",
+    "tiene_lo_que_buscas": "Lucía trabaja ahora en Lenbedia Consultores como consultora de estrategia y operaciones, una de las dos empresas donde quieres tener a alguien. Antes estuvo casi tres años en EE. UU. en operaciones y sostenibilidad, y su terreno es la energía y la sostenibilidad.",
+    "le_aportas": "Llevas proyectos de sostenibilidad en infraestructuras (vías ciclistas, iluminación eficiente), un tema que a ella le interesa. Y tienes más de diez años de experiencia en consultora y la vuelta de una etapa larga fuera.",
+    "te_contestaria": "Es probable. Contesta cuando hay algo en común, como haber vivido fuera, y tú pasaste cinco años en obra en Sudamérica.",
+    "como_empezar": "Pídele a Julián, que os conoce a las dos, que os presente. Si no, abre con tu etapa fuera y pregúntale cómo es Lenbedia por dentro.",
+    "mutuo": true,
+    "fuerza": "alta"
+   },
+   {
+    "persona": "R082",
+    "tiene_lo_que_buscas": "Lucía escribe para la sección local de Madrid de un periódico y se le da colar noticias en la prensa local. Te sirve para tu objetivo de ganar visibilidad fuera del Ministerio, aunque no es de movilidad ni de ayuntamiento.",
+    "le_aportas": "Tus proyectos de vías ciclistas e iluminación eficiente pueden ser tema para sus piezas sobre Madrid. Para lo que ella busca, que son empleo en comunicación de empresa y clientes pyme, le aportas poco.",
+    "te_contestaria": "Probablemente sí, si le preguntas algo concreto y se nota que la has leído, que es lo que le hace contestar.",
+    "como_empezar": "Pídele a Rubén, conocido de las dos, que os ponga en contacto. Lee antes alguna de sus piezas locales y llévale un proyecto concreto que pueda interesar en Madrid.",
+    "mutuo": false,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R083",
+    "tiene_lo_que_buscas": "Mercedes dirige la comunicación interna de Cimenta Global, donde estuvisteis a la vez entre 2008 y 2013. Te sirve para ampliar red en infraestructuras fuera del Ministerio, aunque no tiene relación con movilidad ni con ayuntamientos.",
+    "le_aportas": "Poco. Ella busca a directores de comunicación o de personas de empresas medianas, y tú no estás en ese terreno.",
+    "te_contestaria": "En frío solo contesta a peticiones pequeñas y bien explicadas. Con alguien de confianza en medio contesta siempre, pero no tenéis conocidos en común en la sala.",
+    "como_empezar": "Abre con vuestra etapa común en Cimenta Global y una pregunta corta y concreta sobre cómo comunica la empresa sus proyectos de sostenibilidad.",
+    "mutuo": false,
+    "fuerza": "baja"
+   }
+  ],
+  "R151": [
+   {
+    "persona": "R153",
+    "tiene_lo_que_buscas": "Rubén es AE en una empresa de software de gestión de alquileres. Entró de BDR y ya cierra cuentas. Quiere saltar a un SaaS más tecnológico con ticket más alto, justo el perfil que tú colocas. Entre las empresas donde quiere tener a alguien está Lumio, que también está en tu lista.",
+    "le_aportas": "Busca a alguien de selección que le diga con sinceridad si su perfil encaja, y cómo contar una carrera poco lineal para que sume. Tú haces eso a diario y además estuviste en su silla con cuota.",
+    "te_contestaria": "Muy probable. Pide mensajes concretos, del tipo «¿tienes diez minutos para…?», y lo que le ofreces es lo que él mismo busca. Recibe pocos mensajes, así que el tuyo no se pierde entre otros veinte.",
+    "como_empezar": "Kevin os conoce a los dos y puede presentaros. Si no, escríbele directo con una pregunta corta sobre su cuota y su ticket actual, y ofrécele tu opinión sobre cómo encaja su perfil en SaaS.",
+    "mutuo": true,
+    "fuerza": "alta"
+   },
+   {
+    "persona": "R030",
+    "tiene_lo_que_buscas": "Daniel no contrata ni es cliente tuyo. Es abogado de reestructuraciones y le atrae el legaltech, un mundo al que tú vendiste software durante años. Te sirve sobre todo como contacto en despachos.",
+    "le_aportas": "Quiere saber si un abogado pinta algo en una startup legaltech, en producto o en negocio. Tú conoces la parte comercial de ese sector desde dentro.",
+    "te_contestaria": "Probable. Contesta a quien ha coincidido con él en un evento, y los dos estuvisteis en este.",
+    "como_empezar": "Sergio o Claudia, a quienes conocéis los dos, pueden presentaros. Si no, abre citando este evento y contándole tu paso por la venta de software para despachos.",
+    "mutuo": false,
+    "fuerza": "baja"
+   },
+   {
+    "persona": "R172",
+    "tiene_lo_que_buscas": "Tomás es director de ventas en un concesionario y está contratando vendedores ahora mismo. No es software, así que queda fuera de lo que mueve tu boutique.",
+    "le_aportas": "Poco directo. Podrías pasarle algún perfil comercial que no te encaje en SaaS.",
+    "te_contestaria": "Difícil. Responde a gente del sector del automóvil o a quien llega por la red de concesionarios, y tú no vienes de ahí.",
+    "como_empezar": "Solo si te sale un buen vendedor que no encaje en software. Escríbele con ese nombre concreto.",
+    "mutuo": false,
+    "fuerza": "baja"
+   }
+  ],
+  "R152": [
+   {
+    "persona": "R153",
+    "tiene_lo_que_buscas": "Rubén empezó de cero en ventas de software: entró como BDR con casi 40 años en una empresa de gestión de alquileres de un grupo grande y ya cierra cuentas como AE. No es head of sales, pero ha recorrido hace poco el camino que te interesa y además quiere llegar, como tú, a Rutalia.",
+    "le_aportas": "Él busca gente con carrera poco lineal a la que le haya ido bien en ventas de software. Tu paso de tienda y closer en Venezuela a SDR y AE en pocos meses en Madrid encaja ahí, aunque lo que le puedes dar es sobre todo tu experiencia, no una puerta concreta.",
+    "te_contestaria": "Es probable si le preguntas algo concreto: dice que «¿tienes diez minutos para contarme cómo es X?» le vale y que «me encantaría conectar» no le dice nada.",
+    "como_empezar": "Tenéis a Diego en común y a ti lo que mejor te ha funcionado son las presentaciones, así que pídele a él que os presente. Si no, abre con una pregunta concreta sobre cómo cuenta él un CV de muchos sectores para vender a tickets más altos.",
+    "mutuo": true,
+    "fuerza": "media"
+   }
+  ],
+  "R153": [
+   {
+    "persona": "R151",
+    "tiene_lo_que_buscas": "Álvaro busca AEs, SDRs y jefes de ventas para empresas de software en una boutique de headhunting. También hizo una carrera poco lineal: pasó de cumplimiento normativo en banca a SDR, luego a AE y ahora a selección. Puede decirte con franqueza si tu perfil encaja en un SaaS de ticket más alto.",
+    "le_aportas": "Contrata ahora mismo, y tú eres justo el tipo de candidato que coloca: un AE en activo. Además los dos tenéis a Lumio en el punto de mira.",
+    "te_contestaria": "Es muy probable, si le das cifras: cuota, cuánto has cerrado y ticket medio. Con eso en dos líneas, según dice, ya le tienes.",
+    "como_empezar": "Pídele a Kevin, que os conoce a los dos, que os presente. Lleva preparados tus números como AE y la pregunta de cómo contar tu recorrido.",
+    "mutuo": true,
+    "fuerza": "alta"
+   },
+   {
+    "persona": "R198",
+    "tiene_lo_que_buscas": "Beatriz fue responsable de RRHH de la oficina de Madrid de Lumio, una de las empresas donde quieres tener a alguien. Antes hizo selección IT, así que sabe cómo filtra un recruiter interno de una empresa de software.",
+    "le_aportas": "Poco: lo que ella busca son gerentes de pymes industriales y perfiles técnicos de oficio, que quedan lejos de tu mundo.",
+    "te_contestaria": "Probablemente sí, si vas sin rodeos y le dices qué buscas y desde cuándo, que es lo que pide a un candidato.",
+    "como_empezar": "Kevin o Ignacio pueden presentaros. Pregúntale qué valoraba Lumio en un perfil comercial y si tu recorrido les habría encajado. Ten en cuenta que estuvo allí hasta 2019.",
+    "mutuo": false,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R152",
+    "tiene_lo_que_buscas": "Óscar llegó a ventas de software por un camino poco lineal: tienda y closer en Venezuela, luego SDR en una startup de Madrid, donde le subieron a ejecutivo de cuentas en pocos meses. Es un caso cercano de carrera no lineal que funciona en SaaS, aunque está empezando.",
+    "le_aportas": "Busca a alguien que empezó de cero y le oriente para crecer. Tú volviste a empezar de BDR con casi 40 y ya cierras cuentas como AE.",
+    "te_contestaria": "Sí: contesta cuando hay algo en común, como haber sido SDR o empezar de nuevo, y tú lo tienes.",
+    "como_empezar": "Diego, que es CTO de Bransera, donde trabaja Óscar, puede presentaros; Kevin también os conoce a los dos. Abrid con cómo dio cada uno el salto de SDR o BDR a AE.",
+    "mutuo": true,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R082",
+    "tiene_lo_que_buscas": "Lucía es redactora y consultora de comunicación, y ofrece revisar CV y perfiles. Te puede ayudar con lo que te frena: contar tu recorrido de eventos, inmobiliaria de lujo, negocio propio e inversión para que suene a ventaja.",
+    "le_aportas": "Poco por ahora. Ella busca clientes pymes y entender cómo es la comunicación en empresa, y tu red de inmobiliaria podría sumar algo.",
+    "te_contestaria": "Es probable, si le pides algo concreto y se nota que la has leído.",
+    "como_empezar": "Lucía, la conocida que tenéis en común, puede presentaros. Llévale una versión corta de tu historia profesional y pídele que te diga qué hilo la convierte en un argumento de venta.",
+    "mutuo": false,
+    "fuerza": "media"
+   }
+  ],
+  "R170": [
+   {
+    "persona": "R082",
+    "tiene_lo_que_buscas": "Lucía lleva como autónoma la comunicación de una asociación de empresarios. Es una vía directa hacia los dueños y gerentes de pymes que buscas como clientes.",
+    "le_aportas": "Ella busca clientes pymes. Con tu agenda puedes presentarle gerentes que necesiten comunicación, y de paso contarle cómo funciona el lado de la empresa.",
+    "te_contestaria": "Es probable. Contesta cuando le piden algo concreto, y en el día si huele a posible cliente.",
+    "como_empezar": "Tenéis en común a Pilar y a Beatriz, que ya te conocen. Pídele a una de ellas que os presente y propón un intercambio: tú le abres puertas a pymes y ella a los socios de la asociación.",
+    "mutuo": true,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R172",
+    "tiene_lo_que_buscas": "Tomás es director de ventas en un concesionario y lleva treinta años en concesiones del este de Madrid. Conoce bien la red de concesionarios, que son pymes que necesitan directores de ventas.",
+    "le_aportas": "Está montando desde cero un equipo comercial para una marca nueva y busca vendedores buenos. Tu agenda comercial le puede ahorrar tiempo.",
+    "te_contestaria": "Responde a la gente del sector o a quien le llega por la red de concesionarios. Tú no vienes del automóvil, pero si le ofreces candidatos estás hablando de lo que le urge.",
+    "como_empezar": "No tenéis conocidos en común. Llámalo, que es lo que te funciona, y empieza por los vendedores que podrías acercarle para su equipo. Después, pregúntale qué concesiones de su red andan sin director de ventas.",
+    "mutuo": true,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R036",
+    "tiene_lo_que_buscas": "Julien es asociado en el equipo ibérico de una gestora de private equity mid-market. Trabaja con empresas medianas, que son el tipo de cliente que buscas. Que esas participadas necesiten directores comerciales es algo que tendrías que comprobar con él.",
+    "le_aportas": "Poco. Él busca gente de venture capital y fundadores, y eso no es lo tuyo.",
+    "te_contestaria": "Lo primero para él es una intro de alguien que conozca. Si no, tres líneas claras y sin rodeos.",
+    "como_empezar": "Pilar, Sergio y Beatriz os conocen a los dos. Pide a uno de ellos que os presente y pregúntale directamente si en sus participadas hay hueco de dirección comercial.",
+    "mutuo": false,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R037",
+    "tiene_lo_que_buscas": "Carla es asociada en un fondo de private equity mid-market y antes pasó casi cuatro años en la banca de inversión de Banco Alcor. Está cerca de empresas medianas, aunque no consta que contrate directores comerciales.",
+    "le_aportas": "Poco. Ella busca mujeres senior en fondos y contactos en fondos de impacto.",
+    "te_contestaria": "A un desconocido le cuesta: contesta sobre todo a chicas que empiezan en el sector, y tú no encajas ahí.",
+    "como_empezar": "Lo mejor es que te presente Sergio, el conocido que tenéis en común, con una pregunta concreta sobre las participadas del fondo.",
+    "mutuo": false,
+    "fuerza": "baja"
+   }
+  ],
+  "R171": [
+   {
+    "persona": "R172",
+    "tiene_lo_que_buscas": "Tomás pasó dos años por su cuenta como formador de equipos comerciales del automóvil y él mismo dice que no consiguió clientes. Te puede contar con detalle qué falló en el camino que tú te planteas.",
+    "le_aportas": "Ahora tiene que montar desde cero el equipo comercial de una marca nueva, y eso es justo lo que tú sabes hacer en pymes. Además conoces el sector del automóvil desde tu consultora.",
+    "te_contestaria": "Es probable: contesta a quien es del sector, y tú llevas once años en una consultora del automóvil.",
+    "como_empezar": "No tenéis conocidos en común. Ábrele por su etapa de formador: pregúntale qué haría distinto para conseguir los primeros clientes, y ofrécele a cambio tu experiencia montando equipos comerciales desde cero.",
+    "mutuo": true,
+    "fuerza": "alta"
+   },
+   {
+    "persona": "R047",
+    "tiene_lo_que_buscas": "Amparo trabajó once años por cuenta propia como asesora externa de empresas industriales. Pasados los 45 cambió de ciudad y de papel, así que sabe lo que es buscarse clientes sin el paraguas de una empresa y reinventarse tarde.",
+    "le_aportas": "Poco y no muy directo: le interesa la regulación de IA y el compliance tecnológico, que no es tu terreno. Quizá algo de tu red o de tu experiencia en visibilidad.",
+    "te_contestaria": "Sí, si le preguntas algo concreto y se nota que has leído lo que escribe; el halago genérico no le vale.",
+    "como_empezar": "No tenéis conocidos en común. Lee antes lo que publica y escríbele con una pregunta precisa: cómo consiguió sus primeros clientes como asesora externa.",
+    "mutuo": false,
+    "fuerza": "media"
+   }
+  ],
+  "R172": [
+   {
+    "persona": "R171",
+    "tiene_lo_que_buscas": "Pilar sabe montar un equipo comercial en una pyme que nunca lo ha tenido, que es justo tu reto con la marca nueva. Además lleva once años dirigiendo la parte comercial de una consultora jurídica del sector del automóvil, así que conoce tu mundo desde otro lado.",
+    "le_aportas": "Tus treinta años en concesionarios y tus dos años formando equipos comerciales del sector: conocimiento de primera mano del día a día de las concesiones, que encaja con el sector para el que ella trabaja.",
+    "te_contestaria": "Es probable. Pide que le digas quién eres y por qué le escribes a ella, sin rodeos, y tú tienes una razón muy clara: el automóvil y montar equipos desde cero.",
+    "como_empezar": "Abre con tu caso concreto: un equipo comercial desde cero para una marca que acaba de llegar a España, y pregúntale qué le funcionó a ella al montar el suyo.",
+    "mutuo": true,
+    "fuerza": "alta"
+   },
+   {
+    "persona": "R170",
+    "tiene_lo_que_buscas": "Julián hizo lo que tú quieres volver a intentar: tras perder el cargo de director comercial se estableció por su cuenta y hoy vive de ello como headhunter de directores comerciales. Puede contarte cómo consigue clientes siendo independiente y sin el paraguas de una empresa.",
+    "le_aportas": "Tú estás contratando ahora y él vive de colocar perfiles comerciales; además conoces a mucha gente de concesionarios que puede necesitar un director de ventas.",
+    "te_contestaria": "Puede costar en frío: dice que a él le contestan sobre todo quienes ya le conocían. Pero tu historia se parece mucho a la suya y valora que le hablen con números y sin adornos.",
+    "como_empezar": "Cuéntale en dos líneas que pasaste dos años como formador por tu cuenta y no salían las cuentas, y pregúntale cómo consiguió sus primeros encargos a partir de su agenda.",
+    "mutuo": true,
+    "fuerza": "alta"
+   },
+   {
+    "persona": "R151",
+    "tiene_lo_que_buscas": "Álvaro es consultor en una boutique de headhunting que solo mueve perfiles comerciales y busca AEs, SDRs y jefes de ventas. No son vendedores de coches, pero conoce a muchos comerciales en Madrid y sabe cómo prepararlos.",
+    "le_aportas": "Él busca empresas que contraten comerciales y tú contratas ahora mismo, así que podrías ser un cliente o una fuente de encargos.",
+    "te_contestaria": "Sí, si le das cifras: cuántos vendedores necesitas, objetivos y condiciones. Con eso en dos líneas, según él, ya le tienes.",
+    "como_empezar": "Escríbele con los números del equipo que quieres montar (plazas, perfil, retribución) y pregúntale si en su cantera hay comerciales que pudieran pasar a la venta de coches.",
+    "mutuo": true,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R083",
+    "tiene_lo_que_buscas": "Poco de lo que buscas: Mercedes dirige la comunicación interna de una gran empresa de infraestructuras y no tiene relación con vendedores ni con la formación comercial.",
+    "le_aportas": "Estuviste doce años como director de ventas en Dalsivia, una empresa donde a ella le interesa tener a alguien.",
+    "te_contestaria": "En frío solo responde a peticiones pequeñas y bien explicadas; tu paso por Dalsivia le da un motivo claro para hacerlo.",
+    "como_empezar": "Si quieres ayudarla, ofrécele contarle cómo es Dalsivia por dentro; para lo que tú buscas, no es la prioridad.",
+    "mutuo": false,
+    "fuerza": "baja"
+   }
+  ],
+  "R179": [
+   {
+    "persona": "R037",
+    "tiene_lo_que_buscas": "Carla pasó casi cuatro años en la banca de inversión de Banco Alcor, una de las empresas de tu lista. Puede contarte cómo es la casa por dentro y a quién tendría sentido preguntar.",
+    "le_aportas": "Ella quiere conocer gente de fondos de impacto y le preocupa que su red sea solo transaccional. Tus años en cooperación y en la fundación de una gran empresa le dan una visión del lado social que hoy no tiene. Tú no estás en impacto, así que no le resuelves ese contacto, pero sí le aportas contexto.",
+    "te_contestaria": "Es probable, aunque no encajas en lo que más la mueve, que son chicas que empiezan en su sector. Recibe 21-50 mensajes al mes: cuanto más concreto seas, mejor.",
+    "como_empezar": "Escríbele en dos líneas. Ofrécele tu visión del mundo social y de las fundaciones para lo que está pensando a medio plazo, y pregúntale cómo se mueve Banco Alcor en lo social.",
+    "mutuo": true,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R022",
+    "tiene_lo_que_buscas": "Diego trabajó dos años en Enercia como científico de datos, una de las empresas donde quieres tener a alguien. Estuvo en el área técnica, no en la fundación, pero conoce la empresa por dentro.",
+    "le_aportas": "Poco: él busca ingenieros y CTOs, y tu perfil no le toca de cerca.",
+    "te_contestaria": "Es incierto. Recibe más de 50 mensajes al mes y contesta sobre todo a candidatos para su startup. Lo que juega a tu favor es que no le vas a vender nada.",
+    "como_empezar": "Hazle una sola pregunta concreta en la primera línea: si conoció el área de fundación o de sostenibilidad de Enercia y a quién le preguntarías por ella.",
+    "mutuo": false,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R029",
+    "tiene_lo_que_buscas": "Claudia hizo unas prácticas de seis meses en la asesoría jurídica de Enercia y ahora trabaja en regulatorio de energía. Conoce el sector, pero su paso por la empresa fue corto y queda lejos de la fundación.",
+    "le_aportas": "Poco directo. Tu trabajo no se cruza con el suyo.",
+    "te_contestaria": "Puede que sí, si vas al grano, aunque quizá tarde en responder.",
+    "como_empezar": "Pregúntale en dos líneas si mantiene algún contacto en Enercia que pueda orientarte sobre su fundación.",
+    "mutuo": false,
+    "fuerza": "baja"
+   },
+   {
+    "persona": "R180",
+    "tiene_lo_que_buscas": "Júlia coordina proyectos de inclusión digital en una fundación de Madrid. No es una fundación de empresa, así que te aporta poco para lo que buscas.",
+    "le_aportas": "Mucho: le interesa gente con años en ONG y fundaciones de Madrid que sepa cómo se mueven las cosas, y ese eres tú.",
+    "te_contestaria": "Sí. Contesta casi siempre a gente del sector.",
+    "como_empezar": "Si te apetece echar una mano, pregúntale por sus talleres con personas mayores.",
+    "mutuo": false,
+    "fuerza": "baja"
+   }
+  ],
+  "R180": [
+   {
+    "persona": "R179",
+    "tiene_lo_que_buscas": "Tomás lleva unos ocho años coordinando proyectos regionales en una ONGD grande de Madrid y antes pasó por varias fundaciones. Es justo el perfil que pides: alguien con años en el sector que sabe cómo se mueven las vacantes en Madrid.",
+    "le_aportas": "Poco que encaje con lo que él busca. Puedes contarle de primera mano cómo funcionan los proyectos de inclusión digital en una fundación madrileña y cómo se trabaja desde Cataluña.",
+    "te_contestaria": "Es probable si se nota que has mirado su trayectoria y no le pides trabajo en el primer mensaje. Eso te quita el corte que te da el «quiero trabajar en tu fundación».",
+    "como_empezar": "No tenéis conocidos en común. Abre con su recorrido: su paso de la obra social de un banco a la cooperación y a una ONGD grande. Pregúntale algo concreto, por ejemplo cómo se enteró él de los puestos que ha tenido en Madrid.",
+    "mutuo": false,
+    "fuerza": "alta"
+   },
+   {
+    "persona": "R077",
+    "tiene_lo_que_buscas": "Irene pasó casi diez años en fundaciones de cooperación y proyectos sociales como técnica, coordinadora y responsable de campañas. Conoce desde dentro cómo funcionan las fundaciones y cómo se cambia de puesto en ese mundo, aunque ahora trabaje en cine.",
+    "le_aportas": "Poco directo, porque ella busca productoras de documental. Le puedes contar cómo está hoy el trabajo de proyectos sociales en Madrid, un mundo que fue el suyo.",
+    "te_contestaria": "No encajas en lo que ella dice que le hace contestar: alguien con quien haya rodado o una directora con su primer documental. Aun así tenéis un origen común en lo social, y eso es tu mejor baza.",
+    "como_empezar": "Abre con lo que compartís, los proyectos sociales en fundaciones. Hazle una pregunta concreta: cómo encadenaba ella los puestos entre una fundación y otra.",
+    "mutuo": false,
+    "fuerza": "media"
+   }
+  ],
+  "R185": [
+   {
+    "persona": "R022",
+    "tiene_lo_que_buscas": "Diego trabajó en Enercia y en Vortel, las dos empresas donde quieres tener a alguien. Estuvo en datos, no en finanzas, pero puede contarte cómo son por dentro y a quién conviene conocer en cada una.",
+    "le_aportas": "Poco directo: busca CTOs, mentores e ingenieros backend, y tu perfil no encaja ahí. Como mucho, tu visión de proyectos de finanzas en banca y tu red.",
+    "te_contestaria": "Recibe más de 50 mensajes al mes y contesta sobre todo a candidatos para sus puestos, así que en frío es probable que tu mensaje se pierda. Con una presentación tienes más opciones.",
+    "como_empezar": "Óscar, al que ya conoces, trabaja en la misma startup que Diego: pídele que os presente. Ve con una pregunta concreta sobre cómo se trabaja en Enercia o en Vortel y con quién te convendría hablar en finanzas.",
+    "mutuo": false,
+    "fuerza": "alta"
+   }
+  ],
+  "R196": [
+   {
+    "persona": "R170",
+    "tiene_lo_que_buscas": "Julián es headhunter independiente y está buscando directores para pymes y empresas medianas ahora mismo. No está especializado en moda ni en compras, porque coloca sobre todo perfiles comerciales, pero vive de una agenda de toda una vida y sabe moverla.",
+    "le_aportas": "Tus veinte años en compras de moda y tu red de marcas y fábricas pueden servirle como fuente de candidatos y de posibles clientes en retail.",
+    "te_contestaria": "Es probable. A un candidato le pide los números sin adornos y que coja el teléfono, y él mismo pasó muchos meses buscando puesto de director, así que lo de 'estoy buscando' no le va a sonar raro.",
+    "como_empezar": "Beatriz os conoce a los dos: pídele que te lo presente. Llega con tus cifras (volumen de compra, equipo, márgenes) y pregúntale si mueve puestos de compras o a quién te derivaría.",
+    "mutuo": true,
+    "fuerza": "media"
+   }
+  ],
+  "R198": [
+   {
+    "persona": "R022",
+    "tiene_lo_que_buscas": "Diego es CTO de una startup de unas 20 personas y está contratando ahora mismo: su reto es encontrar buenos ingenieros sin poder pagar lo que pagan las grandes. No es una pyme industrial, pero es alguien que decide y necesita selección técnica ya.",
+    "le_aportas": "Tienes experiencia en selección IT en Nubeca y en RRHH en Lumio. Además, Nubeca es una de las empresas donde él quiere tener a alguien, así que puedes contarle cómo es por dentro.",
+    "te_contestaria": "Contesta a quien le escribe primero, pero dice que a las ventas nunca. Si le llega como una oferta de servicios, es probable que no responda.",
+    "como_empezar": "Pide a Kevin o a Silvia, que conocéis los dos, que os presente. O abre con lo que sabes de Nubeca y de cómo contratar ingenieros en una startup, y deja tu servicio para más adelante.",
+    "mutuo": true,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R083",
+    "tiene_lo_que_buscas": "Mercedes coincidió contigo en Cimenta Global entre 2020 y 2026, y no consta que os conozcáis. Lleva casi veinte años allí y puede presentarte a gente de su red. Los cafés con excompañeros son justo lo que te ha traído tus dos clientes.",
+    "le_aportas": "Tus clientes son pymes industriales con plantilla en planta. Ella sabe hacer comunicación interna para gente que no mira el correo y le interesa conocer a responsables de personas de empresas medianas.",
+    "te_contestaria": "Si se lo presenta alguien de confianza, contesta siempre. En frío, solo si es una petición pequeña y bien explicada.",
+    "como_empezar": "Pide a Diego S., que también viene de Cimenta Global, que os presente. Abre con vuestra etapa común allí.",
+    "mutuo": true,
+    "fuerza": "media"
+   },
+   {
+    "persona": "R133",
+    "tiene_lo_que_buscas": "Inés es ingeniera de caminos con dieciocho años en obra de carreteras y en asistencia técnica al Ministerio. Su red está en ese mundo, que no es el de las pymes industriales ni el de la gente de oficio que buscas. El motivo es flojo.",
+    "le_aportas": "Poco: ella busca gente de movilidad sostenible y de ayuntamientos, y eso no es lo tuyo.",
+    "te_contestaria": "Contesta si no huele a licitación y le preguntas algo concreto.",
+    "como_empezar": "Si quieres probar, que os presente Julián, al que conocéis las dos. Pregúntale si conoce empresas de mantenimiento o técnicos de obra que necesiten selección.",
+    "mutuo": false,
+    "fuerza": "baja"
+   }
+  ]
+ }
+}

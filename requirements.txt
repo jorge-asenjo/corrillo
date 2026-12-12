@@ -1,0 +1,11 @@
+anthropic
+pydantic
+numpy
+scipy
+opencv-python
+reportlab
+PyMuPDF
+fastapi
+uvicorn
+# Solo para la visión con la cámara (pesa unos 2 GB con torch):
+# ultralytics

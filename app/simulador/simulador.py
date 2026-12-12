@@ -39,10 +39,10 @@ VEZ_MIN = 20.0                   # una vez cuenta si dura al menos esto
 INICIO = datetime(2026, 12, 13, 19, 0, tzinfo=timezone(timedelta(hours=1)))   # domingo, 19:00 en Madrid
 
 AFIN_MEDIA, AFIN_DEBIL = 6.0, 3.0
-ENTRAR = {2: 1.0, 3: 0.6, 4: 0.3, 5: 0.12, 6: 0.04}     # ganas de entrar en un corrillo que se queda en ese tamaño
+ENTRAR = {2: 1.0, 3: 0.9, 4: 0.6, 5: 0.2, 6: 0.04}      # ganas de entrar en un corrillo que se queda en ese tamaño
 SEGUIR = {2: 1.0, 3: 0.9, 4: 0.7, 5: 0.45, 6: 0.25}     # ganas de seguir en uno de ese tamaño
 HUECO = 0.4                                              # metros libres entre dos corrillos vecinos
-APARTE = 0.6                                            # sacar a un conocido de su corrillo para hablar aparte
+APARTE = 0.15                                           # sacar a un conocido de su corrillo para hablar aparte
 
 
 def norma(v) -> float:
@@ -120,9 +120,9 @@ class Sala:
     def afinidad(self, p: Persona, q: Persona) -> float:
         c = self.kit.cercania.get(frozenset((p.id, q.id)))
         if c:
-            base, harto = (AFIN_MEDIA if c == "Media" else AFIN_DEBIL), 1500.0
+            base, harto = (AFIN_MEDIA if c == "Media" else AFIN_DEBIL), 2400.0
         else:
-            base, harto = 0.08 + 0.35 * p.abierta, 300.0
+            base, harto = 0.05 + 0.25 * p.abierta, 300.0
         return base / (1.0 + self.juntos.get(self.clave(p, q), 0.0) / harto)
 
     @staticmethod
@@ -132,7 +132,7 @@ class Sala:
     def estancia(self, p: Persona, g: Corrillo, quedarse: bool = False) -> float:
         otros = [m for m in g.miembros if m is not p]
         fr = sum(self.kit.se_conocen(p.id, m.id) for m in otros) / max(1, len(otros))
-        mediana = 200.0 if quedarse else 300.0 * (1 + 1.0 * fr)
+        mediana = 300.0 if quedarse else 360.0 * (1 + 1.0 * fr)
         return float(np.clip(mediana * math.exp(self.rng.normal(0, 0.55)), 40, 1500))
 
     def decidir(self, p: Persona, t: float) -> None:
@@ -148,7 +148,7 @@ class Sala:
                 d = norma(g.centro - yo)
                 extranos = sum(not self.kit.se_conocen(p.id, m.id) for m in g.miembros)
                 w = (sum(self.afinidad(p, m) for m in g.miembros) * ENTRAR[len(g.miembros) + 1] * math.exp(-d / 5)
-                     * (0.6 + 0.35 * p.abierta) ** extranos)     # un corrillo de desconocidos corta
+                     * (0.45 + 0.4 * p.abierta) ** extranos)     # un corrillo de desconocidos corta
                 if g.id in p.recientes:
                     w *= 0.25
                 opciones.append((w, "grupo", g))
@@ -163,7 +163,7 @@ class Sala:
                 continue
             d = norma(self.pos[q.i] - yo)
             opciones.append((f * self.afinidad(p, q) * math.exp(-d / 5), "persona", q))
-        opciones.append((0.2 if t - p.ultima_barra > 1200 else 0.02, "barra", None))
+        opciones.append((1.0 if t - p.ultima_barra > 900 else 0.05, "barra", None))
         opciones.append((0.1 + 0.25 * (1 - p.abierta), "solo", None))
 
         pesos = np.array([w for w, _, _ in opciones])
@@ -377,7 +377,7 @@ class Sala:
                 if p.destino == "puerta":
                     p.estado, p.pista, p.se_fue = "fuera", None, t
                 elif p.destino == "barra":
-                    p.estado, p.ultima_barra, p.proxima = "barra", t, t + float(rng.uniform(40, 100))
+                    p.estado, p.ultima_barra, p.proxima = "barra", t, t + float(rng.uniform(60, 150))
                 else:
                     p.estado, p.proxima = "solo", t + float(rng.uniform(30, 100))
                 p.destino = None
@@ -394,6 +394,7 @@ class Sala:
             if len(dentro) < 2:
                 continue
             for m in dentro:
+                self.tiempo[m.id]["tam_x_seg"] += DT * len(dentro)
                 if any(self.clave(m, o) in self.conoce for o in dentro if o is not m):
                     self.tiempo[m.id]["con_conocido"] += DT
             for p, q in combinations(dentro, 2):

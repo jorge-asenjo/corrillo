@@ -16,4 +16,4 @@ Con la persona girada 30° casi no cambia; con 50°, un metro menos.
 - En una esquina alta (unos 2,5 m), a una persona a 2-5 m se la ve desde 13-30° por encima: cae en la columna buena.
 - Usar el detector con `minMarkerPerimeterRate = 0.01`, como `probar.py`. Con el valor por defecto, el iPhone a 0,5x no lee a 6 m.
 - La simulación no incluye la tarjeta dada la vuelta, tapada con la mano o doblada, ni la luz de la sala. Falta probarla con una hoja impresa y la Imou.
-- Las tarjetas de cordón se dan la vuelta solas: conviene imprimir el marcador por las dos caras.
+- Las tarjetas de cordón se dan la vuelta solas. Por eso `tarjetas.pdf` trae dos hojas iguales por tarjeta (20 hojas). Para imprimirlas: a doble cara, girando por el borde largo; o a una cara, pegando las dos hojas espalda con espalda. `--una-cara` da el PDF de antes.

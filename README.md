@@ -12,6 +12,5 @@ Hackathon Claude Community × Nova, «Reinventing Networking» (Madrid, 11-13 di
 - `pruebas/`: visión (detección de cabezas, seguimiento, corrillos y prueba de la cámara IP).
 - `investigacion/`: visión, identificación y captura, competencia y legal.
 - `kit/`: los datos de la organización.
-- `prompts/`: el encargo de cada pieza.
 
 Los pesos de los modelos y los vídeos no están en el repo. Los comandos para bajarlos están en `investigacion/herramientas-vision.md`.

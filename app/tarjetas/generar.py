@@ -82,12 +82,16 @@ def dibujar_tarjeta(c, id_marcador):
     return x0, bloque_arriba
 
 
-def generar(desde, hasta, salida):
+def generar(desde, hasta, salida, caras=2):
+    """Con caras=2, cada tarjeta ocupa dos hojas iguales (delante y detrás): las de cordón
+    se dan la vuelta solas. A doble cara, girar por el borde largo; a una cara, pegar las
+    dos hojas espalda con espalda. Todo va centrado en horizontal, así que las caras casan."""
     c = canvas.Canvas(str(salida), pagesize=A4)
     c.setTitle(f"Tarjetas {desde}-{hasta}")
     for i in range(desde, hasta + 1):
-        dibujar_tarjeta(c, i)
-        c.showPage()
+        for _ in range(caras):
+            dibujar_tarjeta(c, i)
+            c.showPage()
     c.save()
 
 
@@ -96,11 +100,13 @@ def main():
     p.add_argument("--desde", type=int, default=1)
     p.add_argument("--hasta", type=int, default=10)
     p.add_argument("--salida", type=Path, default=Path(__file__).with_name("tarjetas.pdf"))
+    p.add_argument("--una-cara", action="store_true", help="una hoja por tarjeta, sin la de detrás")
     a = p.parse_args()
     if not (0 <= a.desde <= a.hasta <= MAX_ID):
         p.error(f"los IDs van de 0 a {MAX_ID} y desde <= hasta")
-    generar(a.desde, a.hasta, a.salida)
-    print(f"{a.salida} ({a.hasta - a.desde + 1} tarjetas, marcador de {LADO_MM / 10:g} cm)")
+    caras = 1 if a.una_cara else 2
+    generar(a.desde, a.hasta, a.salida, caras)
+    print(f"{a.salida} ({a.hasta - a.desde + 1} tarjetas a {caras} cara(s), marcador de {LADO_MM / 10:g} cm)")
 
 
 if __name__ == "__main__":
