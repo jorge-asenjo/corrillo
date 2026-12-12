@@ -1,0 +1,8 @@
+# ByteTrack de ultralytics para gente casi parada (ver investigacion/herramientas-vision.md).
+tracker_type: bytetrack
+track_high_thresh: 0.25
+track_low_thresh: 0.1
+new_track_thresh: 0.4 # que una detección floja no abra identidad nueva
+track_buffer: 180 # fotogramas ANALIZADOS que aguanta a alguien perdido: 30 s a 6 por segundo
+match_thresh: 0.9 # más permisivo al emparejar
+fuse_score: False # que una detección floja no empareje peor

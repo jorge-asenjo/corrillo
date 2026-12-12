@@ -1,0 +1,13 @@
+# BoT-SORT de ultralytics, cámara fija, con ReID del propio detector (plan B: personas enteras desde la esquina).
+tracker_type: botsort
+track_high_thresh: 0.25
+track_low_thresh: 0.1
+new_track_thresh: 0.4
+track_buffer: 180
+match_thresh: 0.9
+fuse_score: False
+gmc_method: none # cámara fija: sin compensación de movimiento
+proximity_thresh: 0.5
+appearance_thresh: 0.8
+with_reid: True
+model: auto # usa las características del detector
