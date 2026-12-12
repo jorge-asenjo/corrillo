@@ -39,6 +39,10 @@ No se guarda vídeo ni fotogramas. La vista de `--web` codifica en memoria y la 
 cd pruebas\modelos && ..\..\.venv\Scripts\python -c "from ultralytics import YOLO; YOLO('yolo11n.pt').export(format='openvino', imgsz=960, half=True)"
 ```
 
+## Grabar para el montaje
+
+`python -m app.vision.grabar` copia el vídeo de la cámara tal cual (HEVC 2880×1620 a 25/s y el audio), sin recomprimir, en trozos de 10 min en `Vídeos\corrillo`, fuera del repo. Unos 0,7 GB por hora. Va por su propia conexión: la visión en directo sigue a la vez. La organización dio permiso el 12-dic; lo que no se use para la presentación, se borra.
+
 ## La calibración
 
 `calibracion.json` es el modelo de la cámara: posición, rumbo, picado, giro, focal y barril de la lente. Lo ajusta `python -m app.vision.calibrar` con lo que hay en `puntos.json`:
