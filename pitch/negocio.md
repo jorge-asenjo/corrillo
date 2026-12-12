@@ -1,0 +1,62 @@
+# Negocio
+
+La rúbrica da un 25 % a esto y pide tres cosas: problema y usuario claros, quién paga y por qué, y por qué ahora. Las fuentes de cada cifra están en `investigacion/competencia.md` y en `ideas.md`.
+
+## En una frase
+
+Vas a un evento a conocer gente nueva y acabas con los de siempre. Corrillo te dice al salir a quién te faltó conocer, y al organizador, si su evento conectó a la gente.
+
+## El problema, con datos
+
+- **El organizador no sabe si su evento conectó a nadie.** Cuenta inscritos y encuestas, pero no lo que pasa en la sala. El 49 % de los profesionales de eventos dice que el networking es lo que más decide el éxito, y solo el 8 % le dedica más programa (Encore).
+- **Las apps de emparejar no funcionan bien.** Más de la mitad de las peticiones no se aceptan (Swapcard, 9 millones de peticiones). En la mayoría de eventos se aceptan entre el 15 y el 20 % (Brella).
+- **La memoria tampoco.** La gente solo apunta el 41 % de las personas con las que un sensor sí la vio (estudio de un instituto de Marsella).
+- **En el kit:** 63 de 200 se sienten incómodas haciendo networking, y 100 de 200 no pagarían por una herramienta. Quien paga no es el asistente.
+
+## Usuario y cliente
+
+- **Usuario:** el asistente. Al salir recibe con quién coincidió y de 3 a 5 personas que le faltó conocer, con el motivo y una presentación que tienen que aceptar los dos.
+- **Cliente (paga):** el organizador. Por este orden:
+  1. **Comunidades con eventos que se repiten:** Nova (más de 30 ciudades, 1 o 2 eventos al mes en cada una), antiguos alumnos, colegios profesionales y Claude Community. Es el hueco: de 50 a 300 personas por sala, donde una plataforma de 5.000 a 25.000 $ por evento no encaja.
+  2. **Eventos de startups e inversión,** como South Summit. Quien no gana el concurso de pitch solo tiene el networking para que le vea un inversor.
+  3. **Ferias y congresos,** más adelante. El expositor ya paga entre 255 y 685 $ por feria solo por capturar contactos.
+
+## Por qué paga
+
+- **Una cifra que hoy no tiene:** cuánta gente nueva se conoció, cuánto tiempo pasaron con conocidos y cuántas personas se fueron sin conocer a nadie. Con ella puede comparar eventos, ciudades, formatos y anfitriones, y enseñársela a los patrocinadores.
+- **Para Nova en concreto:** la cuota es un pago único de 79 €, así que no tiene una renovación que le diga si el miembro saca algo. Paga a sus City Leaders según el «engagement», pero no publica cómo lo mide en la sala. Y «a quién te faltó conocer» es justo lo que necesitan Gravity y Curated Matching para el siguiente emparejamiento. Hay que venderlo como el dato que le falta a su emparejamiento, no como una herramienta de eventos: en 2024 Nova escribió que los eventos ya no eran su principal fuente de valor.
+- **Para el asistente:** el «¿mereció la pena ir?». Ir a eventos cuesta, y la asistencia ya no crece sola.
+
+## Cuánto (propuesta nuestra, no un dato)
+
+| | Precio |
+|---|---|
+| Lo que ya paga el organizador por la app del evento | 4,50 € por asistente (EventMobi), 7-12 $ (Cvent) |
+| Por una acreditación inteligente | 20-30 € de alquiler por persona |
+| Por una cámara de analítica | Desde 750 $ por cámara y mes (Zenus) |
+| **Corrillo** | **3 € por asistente.** Una cámara por sala en lugar de un aparato por persona |
+| Lo que nos cuesta Claude | **0,08 $ por asistente,** medido: 3,97 $ para las 48 de Madrid |
+
+Cuenta para Nova: si un evento junta 50 personas (sin confirmar), son 150 € por evento. Con 360-720 eventos al año, entre 54.000 y 108.000 € al año.
+
+La cámara: llevamos el kit (una cámara wifi doméstica y un portátil o una caja pequeña) incluido en el precio. Si la sala ya tiene cámaras, se usan esas.
+
+## Por qué ahora
+
+- **Lo escrito ya no vale como señal.** El 81 % de los posts largos de LinkedIn parece escrito por IA (Originality.ai, el proveedor), y más de la mitad de las peticiones en apps no se aceptan. Lo presencial gana peso: el 95 % confía más en una marca tras verla en persona (Freeman). Nova dijo en 2024 que la IA no hará networking por ti. Estamos de acuerdo: aquí no lo hace, te dice a quién te faltó.
+- **La visión es barata.** Una caja que procesa 4 cámaras en local cuesta 249 $ (antes, 499 $).
+- **Claude lee lo que nadie leía.** Unos 1.700 caracteres de texto libre por persona, de toda la sala a la vez, y explica por qué esas dos personas tienen que hablar. Sin un equipo de datos.
+- **La ley empuja hacia «sin caras».** Las cámaras que leen caras o emociones van contra la Ley de IA. Esta solo ve posiciones desde arriba.
+
+## Lo que falta: una prueba real, hoy
+
+La rúbrica premia el negocio con prueba. Preguntad hoy a 3-5 organizadores que haya por la oficina (Geoffrey organiza eventos de founders, alguien de Nova que no sea del jurado, mentores):
+
+1. «¿Cómo sabes hoy si tu último evento conectó a la gente?»
+2. «Si al día siguiente te llegara esta cifra, y a cada asistente su lista de "te faltó conocer", ¿pagarías 3 € por asistente?»
+
+Apuntad las respuestas literales y quién las dio, con su permiso. Una frase de un organizador de verdad en la diapositiva de negocio vale más que todas las cifras de arriba.
+
+## Las preguntas difíciles
+
+Respuestas preparadas en `investigacion/competencia.md`, apartado 6: si hablaron o solo estaban cerca, para qué la cámara, si es legal, por qué no lo hacen Swapcard o Cvent, quién paga y de qué sirve después.
