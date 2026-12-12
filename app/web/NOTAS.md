@@ -21,7 +21,7 @@ Si falta `posiciones.jsonl`, el servidor la genera al arrancar (menos de un minu
 | Organizador | `/organizador` | 3 |
 | La del móvil de verdad (la abre el QR de la sala) | `http://<IP del portátil>:8000/movil?p=R066` | |
 
-En la sala: **D** convierte a las personas en datos (y otra vez D, al revés), **N** pasa a la vista real de la casa (y vuelve), **espacio** pausa, **R** vuelve a las 19:00, **+ / −** cambia la velocidad, **V** pasa al plano, **C** enseña la casa entera y **F** enseña el medidor de fluidez. Con `/?estilo=real` la sala arranca en la vista real, con `/?modo=datos` arranca ya en datos y con `/?gl=no`, sin WebGL. Opciones del servidor: `--vel 50` (por defecto: la hora en 72 s), `--vel 1` (tiempo real), `--puerto 8000` y `--camara`.
+En la sala: **D** convierte a las personas en datos (y otra vez D, al revés), **N** pasa a la vista real de la casa (y vuelve), **A** enciende o apaga la cámara de cine, **espacio** pausa, **R** vuelve a las 19:00, **+ / −** cambia la velocidad, **V** pasa al plano, **C** enseña la casa entera y **F** enseña el medidor de fluidez. Con `/?estilo=real` la sala arranca en la vista real, con `/?cine=1` arranca con la cámara de cine, con `/?modo=datos` arranca ya en datos y con `/?gl=no`, sin WebGL. Opciones del servidor: `--vel 50` (por defecto: la hora en 72 s), `--vel 1` (tiempo real), `--puerto 8000` y `--camara`.
 
 Para seguir a otra pareja: `/?a=R066&b=R051`. Para el resumen de otra persona: `/movil?p=R004`.
 
@@ -29,8 +29,9 @@ Para seguir a otra pareja: `/?a=R066&b=R051`. Para el resumen de otra persona: `
 
 ### En la demo, en este orden
 
+0. **Antes de empezar,** con la sala en el proyector: **N** (vista real) y **A** (cámara de cine). Mientras se presenta el problema, la sala gira sola, despacio.
 1. **Abrir la sala** (`/`). La gente sale como personas: piel, pelo y ropa (de color según su área en el kit, con chaqueta si es mánager o más). Arriba a la izquierda: «Lo que ve la cámara». Dejar que se vea un momento cómo se mueven y se juntan.
-2. **D.** La cámara de la esquina se enciende, abre sus cuatro rayos y una onda sale de ella y recorre la sala. A cada persona que toca, una franja de luz la recorre de la cabeza a los pies y la deja en lo que se guarda: una figura de luz, un punto en el suelo y, un momento, sus coordenadas («x 4,21 · y 3,80»). El rótulo cambia a «Lo que se guarda: un punto por persona… Ni caras ni imágenes». Después aparecen los corrillos y las líneas entre quienes coinciden. Unos 6 s en total.
+2. **D.** (Si la cámara de cine está en marcha, se puede dejar: el escaneo se ve igual. Para C y V conviene pararla con **A**.) La cámara de la esquina se enciende, abre sus cuatro rayos y una onda sale de ella y recorre la sala. A cada persona que toca, una franja de luz la recorre de la cabeza a los pies y la deja en lo que se guarda: una figura de luz, un punto en el suelo y, un momento, sus coordenadas («x 4,21 · y 3,80»). El rótulo cambia a «Lo que se guarda: un punto por persona… Ni caras ni imágenes». Después aparecen los corrillos y las líneas entre quienes coinciden. Unos 6 s en total.
 3. **Contar a Ignacio y Andrés** (siempre marcados, en ámbar y verde) mientras la noche avanza.
 4. **C.** La cámara se aleja hasta la casa entera en un plano de 2,4 s. **C** otra vez para volver.
 5. **V.** Vista desde arriba (1,7 s). Otra **V** para volver.
@@ -77,7 +78,18 @@ La misma casa, con sus colores, en vez del panel de líneas de luz. En 1,4 s pas
 - **Alfombras:** de color.
 - **Muebles:** macizos y con su sombra (los sofás de tela, la madera de mesas y bancos, los pilares de hormigón).
 
-Funciona con C y con V, y se puede combinar con D: la gente sigue igual. Las paredes y los muebles se pintan de atrás hacia delante, con las caras que dan a la cámara, en la misma capa WebGL. Por fotograma, JavaScript tarda como mucho 5 ms, también mientras cambia de estilo. Los fps no los he podido medir con la ventana oculta: hay que comprobarlos con **F**.
+Además:
+- **La luz sigue la hora de la noche.** A las 19:00 entra el atardecer por las ventanas y el pavés, en naranja. A las 20:00 el cristal es azul de noche, la sala está más oscura y las lámparas del techo están encendidas, con su luz en el suelo.
+- **Sombras.** Cada mueble y cada pilar echa una sombra en diagonal, más larga cuanto más alto es, y donde la pared toca el suelo hay menos luz.
+- **Detalle.** Sillas con asiento y respaldo, las pantallas de los bancos, cojines en los sofás, las paelleras con arroz en la mesa de la comida, la mesa redonda, el puf y las sillas mariposa. La pared verde es un jardín vertical con hojas, y el ladrillo lleva juntas.
+
+Funciona con C y con V, y se puede combinar con D: la gente sigue igual. Las paredes y los muebles se pintan de atrás hacia delante, con las caras que dan a la cámara, en la misma capa WebGL. La casa se repinta cuando se mueve la cámara y 30 veces a lo largo de la noche, para seguir la luz.
+
+### La cámara de cine (tecla A)
+
+La cámara se balancea sola alrededor de la vista, unos 40° a cada lado y algo arriba y abajo, con una vuelta cada 46 s. Arranca y para poco a poco (2,5 s). Se suma a la cámara de siempre, así que C, V y D siguen funcionando con ella en marcha. En la vista desde arriba se queda quieta.
+
+**Medido** (vista real y cámara de cine en marcha, 1920×1080, 48 personas): JavaScript tarda 2-2,5 ms por fotograma de mediana y menos de 9 ms en el p95, también durante C, D y N. Sin la cámara de cine, con la cámara quieta, baja a menos de 1 ms. Los fps no los he podido medir, porque con la ventana oculta el navegador limita la página a 30 fps: hay que comprobarlos con **F** en el portátil de Jorge y en el proyector.
 
 ### De personas a datos (tecla D)
 

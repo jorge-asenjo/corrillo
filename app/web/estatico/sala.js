@@ -9,6 +9,7 @@ const lienzo3d = document.getElementById("casa3d"), gl = q.get("gl") === "no" ? 
 if (gl) brillo.style.display = "none"; else lienzo3d.style.display = "none";
 ESCENA.empezarEn(q.get("modo"));
 if (q.get("estilo") === "real") ESCENA.cambiarEstilo(1);
+if (q.get("cine")) ESCENA.cine(true);
 // El rótulo de arriba: lo que ve la cámara o lo que se guarda.
 function rotulo(datos) {
   document.getElementById("hud-ve").classList.toggle("fuera", datos);
@@ -64,6 +65,7 @@ addEventListener("keydown", (e) => {
   else if (e.key === "f" || e.key === "F") medidor.style.display = medidor.style.display === "block" ? "" : "block";
   else if (e.key === "d" || e.key === "D") { const m = ESCENA.cambiarModo(); if (m) setTimeout(() => rotulo(m.modo === 1), m.cambio * 1000); }
   else if (e.key === "n" || e.key === "N") ESCENA.cambiarEstilo();
+  else if (e.key === "a" || e.key === "A") ESCENA.cine();
   else if (e.key === "v" || e.key === "V") ESCENA.ir((vista = vista === "iso" ? "plano" : "iso"), encuadre);
   else if (e.key === "c" || e.key === "C") ESCENA.ir(vista, (encuadre = encuadre === "zona" ? "casa" : "zona"));
   else if ((e.key === "+" || e.key === "=") && actual) orden({ orden: "vel", valor: actual.vel * 1.5 });
@@ -152,6 +154,6 @@ function dibujar(ms) {
     if (a && b) lineas.push({ a, b, seg: p.seg, al: Math.min(1, (ahora - p.nace) / 0.4) * (p.fin ? Math.max(0, 1 - (ahora - p.fin) / 0.4) : 1) });
   }
   // El segundo lienzo es el resplandor de la sala: la casa en pequeño, que la página desenfoca y suma encima (sala.html).
-  ESCENA.pintar(ctx, w, h, { casa, vista, encuadre, gente, grupos, pares: lineas, A, B, rastro, figuras, sim: actual.fuente !== "camara", t: ahora }, gl ? null : bctx, gl);
+  ESCENA.pintar(ctx, w, h, { casa, vista, encuadre, gente, grupos, pares: lineas, A, B, rastro, figuras, sim: actual.fuente !== "camara", t: ahora, hora: actual.t0 ? (actual.t - actual.t0) / 3600 : 0.5 }, gl ? null : bctx, gl);
 }
 requestAnimationFrame(dibujar);
