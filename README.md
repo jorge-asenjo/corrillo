@@ -274,7 +274,7 @@ The vision model weights and the videos are not in the repo. How to download the
 
 ## How we built it
 
-In 48 hours, with several Claude Code sessions in parallel, one per component, each on its own branch. The shared rules are in [`CLAUDE.md`](CLAUDE.md), and each component's `NOTAS.md` works as the handover between sessions: how to run it, what was decided and why, what is measured and what is missing. Every change goes in through a pull request with a "Verified" («Comprobado») section, and is reviewed by new sessions, without the context of whoever made it, scoring it against the jury's rubric.
+In 48 hours, with several Claude Code sessions in parallel, one per component, each on its own branch. The shared rules are in [`CLAUDE.md`](CLAUDE.md), and each component's `NOTAS.md` works as the handover between sessions: how to run it, what was decided and why, what is measured and what is missing. Every change goes in through a pull request with a "Verified" («Comprobado») section, and is reviewed by new sessions, without the context of whoever made it, scoring it against the hackathon rubric.
 
 <p align="center">
   <img alt="The work table with four laptops" src="docs/fotos/mesa.jpg" height="320">

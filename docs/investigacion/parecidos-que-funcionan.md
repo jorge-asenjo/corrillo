@@ -7,7 +7,7 @@ Productos parecidos al nuestro que ya funcionan. Complementa `competencia.md` y 
 
 ---
 
-## Respuestas de una línea para el juez que duda
+## Respuestas de una línea a las dudas habituales
 
 - **«Nadie paga por medir un evento con cámaras.»** IMEX renueva la analítica con cámaras de Zenus por cuarto año seguido (Frankfurt 2026), y ahora le añade un informe para cada expositor ([Exhibitor Online](https://www.exhibitoronline.com/news/article.asp?ID=25132)). Freeman, el mayor montador de ferias, la integra en su oferta y ganó un premio UFI con ella ([UFI](https://www.ufi.org/wp-content/uploads/2023/11/UFI_Awards-Ops-Service-winner_Freeman-Zenus_FINAL.pdf)).
 - **«El organizador no va a pagar por eso.»** PCMA (Convening Leaders 2025) pasó informes diarios de las cámaras a sus 4 patrocinadores principales ([TSNN](https://export.tsnn.com/node/1136946)). Es la doble venta del mentor: el organizador revende la cifra.

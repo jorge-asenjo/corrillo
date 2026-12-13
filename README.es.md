@@ -274,7 +274,7 @@ Los pesos de los modelos de visión y los vídeos no están en el repo. Cómo ba
 
 ## Cómo lo construimos
 
-En 48 horas, con varias sesiones de Claude Code en paralelo, una por pieza, cada una en su rama. Las reglas comunes están en [`CLAUDE.md`](CLAUDE.md), y el `NOTAS.md` de cada pieza hace de relevo entre sesiones: cómo se ejecuta, qué se decidió y por qué, qué está medido y qué falta. Cada cambio entra por pull request con una sección «Comprobado», y lo revisan sesiones nuevas, sin el contexto de quien lo hizo, puntuando con la rúbrica del jurado.
+En 48 horas, con varias sesiones de Claude Code en paralelo, una por pieza, cada una en su rama. Las reglas comunes están en [`CLAUDE.md`](CLAUDE.md), y el `NOTAS.md` de cada pieza hace de relevo entre sesiones: cómo se ejecuta, qué se decidió y por qué, qué está medido y qué falta. Cada cambio entra por pull request con una sección «Comprobado», y lo revisan sesiones nuevas, sin el contexto de quien lo hizo, puntuando con la rúbrica del hackathon.
 
 <p align="center">
   <img alt="La mesa de trabajo con cuatro portátiles" src="docs/fotos/mesa.jpg" height="320">
@@ -313,4 +313,4 @@ Código con licencia [MIT](LICENSE). Los datos de `kit/` son del hackathon (Nova
 
 Exact rules live in code (`app/motor/reglas.py`); Claude reads free text, decides and explains, always through validated structured output. Every Claude response is stored by a hash of what it saw, so the demo runs offline with no keys: `pip install -r requirements.txt` and `python app/web/servidor.py`, then open `http://localhost:8000/`. Built in 48 hours for the Claude Community × Nova hackathon (Madrid, December 2026). The pitch in English: [`pitch/slides-en.pdf`](pitch/slides-en.pdf), [`pitch/script-en.md`](pitch/script-en.md) and [`pitch/questions-en.md`](pitch/questions-en.md).
 
-Thank you to [Nova](https://novatalent.com) ([@Nova-Talent](https://github.com/Nova-Talent)), [Claude Community](https://claude.com/community) ([@anthropics](https://github.com/anthropics)) and [Karumi](https://karumi.ai) ([@karumi-inc](https://github.com/karumi-inc)) for the opportunity, and to the jury for their time. Photos of the weekend: [the camera going up](#qué-es-real-y-qué-es-simulado), [the table](#cómo-lo-construimos) and [the team](#gracias).
+Thank you to [Nova](https://novatalent.com) ([@Nova-Talent](https://github.com/Nova-Talent)), [Claude Community](https://claude.com/community) ([@anthropics](https://github.com/anthropics)) and [Karumi](https://karumi.ai) ([@karumi-inc](https://github.com/karumi-inc)) for the opportunity. Photos of the weekend: [the camera going up](#qué-es-real-y-qué-es-simulado), [the table](#cómo-lo-construimos) and [the team](#gracias).
