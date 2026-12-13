@@ -1,12 +1,13 @@
 {
  "cifras": {
   "Asistentes": "48",
+  "Conversaciones que valían la pena (las eligió Claude antes del evento) y pasaron": "22 de 65",
+  "Personas que se fueron sin ninguna de las conversaciones que valían la pena": "21 de 48",
+  "De las conversaciones que valían la pena y no pasaron, las que están en el «te faltó conocer» de alguno de los dos": "40 de 43",
   "Parejas que coincidieron un minuto o más": "397",
-  "Parejas que ya se conocían antes del evento": "92",
+  "Parejas que ya se conocían antes del evento y coincidieron": "92 de 144",
   "Parejas nuevas": "305",
-  "Parte del tiempo de coincidencia que fue con conocidos": "35 %",
   "Personas que no coincidieron con nadie nuevo": "0 de 48",
-  "Personas que coincidieron con 3 o más personas nuevas": "48 de 48",
   "Personas que tenían en la sala a alguien de una empresa donde quieren entrar, sin conocerlo": "30 de 48",
   "De esas, las que coincidieron con esa persona": "13 de 30",
   "Recomendaciones de «te faltó conocer» en total": "103",
@@ -24,15 +25,15 @@
   "Venían a: contratar talento": "5 de 48"
  },
  "lineas": [
-  "De las 397 parejas que coincidieron un minuto o más, 305 eran parejas nuevas y 92 ya se conocían antes del evento.",
-  "Aun así, el 35 % del tiempo de coincidencia fue con conocidos, así que los grupos de siempre se llevaron una parte notable de la jornada.",
-  "La mezcla llegó a todo el mundo: 48 de 48 personas coincidieron con 3 o más personas nuevas y 0 de 48 se fueron sin coincidir con nadie nuevo.",
-  "30 de 48 personas tenían en la sala a alguien de una empresa donde quieren entrar sin conocerlo, pero solo 13 de 30 llegaron a coincidir con esa persona.",
-  "Ese hueco importa porque el motivo más repetido era cambiar de trabajo (25 de 48), y 19 de 48 venían a preparar entrevistas con alguien de dentro.",
-  "Les siguen encontrar mentor/a (21 de 48), aprender de gente de su sector (18 de 48) y cambiar de sector (12 de 48), mientras que ganar visibilidad (10 de 48), conocer gente en su ciudad (7 de 48), conseguir clientes (7 de 48) y contratar talento (5 de 48) fueron motivos menos frecuentes.",
-  "Al salir se enviaron 103 recomendaciones de «te faltó conocer» en total, y más de 43 de 48 personas recibieron alguna.",
-  "9 de 48 personas recibieron 4 o 5 recomendaciones, siendo 5 el máximo, y en 14 parejas la recomendación va en los dos sentidos.",
-  "Para el próximo evento, conviene facilitar el encuentro con las empresas objetivo, por ejemplo con mesas o momentos por empresa, y atraer a más gente que venga a contratar, porque solo 5 de 48 venían a eso frente a 25 de 48 que buscan cambiar de trabajo.",
-  "Para reducir ese 35 % del tiempo con conocidos, también podría probar rondas guiadas que rompan los grupos de siempre en la primera parte del evento."
+  "De las 397 parejas que coincidieron un minuto o más, 305 eran parejas nuevas, así que la mayoría de las coincidencias fueron entre personas que no se conocían.",
+  "Nadie se quedó sin coincidir con alguien nuevo: 0 de 48 personas.",
+  "Aun así, 92 de 144 parejas que ya se conocían antes del evento acabaron coincidiendo, de modo que buena parte de los conocidos también se reencontraron.",
+  "De las conversaciones que valían la pena, elegidas antes del evento, pasaron 22 de 65.",
+  "21 de 48 personas se fueron sin ninguna de esas conversaciones que valían la pena.",
+  "De las que no pasaron, 40 de 43 aparecen en el «te faltó conocer» de alguno de los dos, así que casi todas pueden producirse todavía después del evento.",
+  "30 de 48 personas tenían en la sala a alguien de una empresa donde quieren entrar sin conocerlo, y solo 13 de 30 llegaron a coincidir con esa persona.",
+  "Se enviaron 103 recomendaciones de «te faltó conocer», que llegaron a más de 43 de 48 personas; 9 de 48 recibieron 4 o 5, y en 14 parejas la recomendación va en los dos sentidos.",
+  "Como el motivo más repetido fue cambiar de trabajo (25 de 48) y 19 de 48 venían a preparar entrevistas con alguien de dentro, en el próximo evento convendría presentar activamente a quienes quieren entrar en una empresa con la gente de esa empresa que asista.",
+  "También ayudaría alguna dinámica que mezcle a los grupos de conocidos, como rondas cortas por objetivos, para que más conversaciones que valían la pena lleguen a pasar en la propia sala."
  ]
 }
