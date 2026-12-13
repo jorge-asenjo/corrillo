@@ -101,7 +101,7 @@ Es un *double upsell*: le vendemos al organizador y él se lo vende a sus patroc
 > valor generado = conversaciones que valían la pena y pasaron × lo que cuesta conseguir un contacto así por otra vía
 
 - En una feria, cada contacto cuesta unos 112 $ (Cvent, el proveedor). Fuera de una feria, el primer contacto con un cliente sale por 1.039 $ (CEIR; el dato es antiguo, de hacia 2011).
-- En nuestra noche simulada: 22 conversaciones × 112 $ ≈ **2.500 $ en una hora con 48 personas**. Vision Network cobraría 144 € (3 € por asistente): unas 17 veces lo que cuesta. Es una referencia para el pitch, no una medida.
+- En nuestra noche simulada: 22 conversaciones × 112 $ ≈ **2.500 $ en una hora con 48 personas**. Con el precio por asistente que barajamos antes (3 €), serían 144 €: unas 17 veces lo que cuesta. Es una referencia para el pitch, no una medida.
 - Si la conversación es con alguien de la empresa a la que quieres entrar, vale más: una recomendación de alguien de dentro multiplica por 8 la probabilidad de que te contraten (1 de cada 25 frente a 1 de cada 200, Greenhouse vía Bloomberg).
 
 **Ojo, en contra:** menos del 10 % de los expositores descarga su informe de contactos en los 90 días siguientes (Swapcard). Un informe más no basta. Tiene que llegar hecho, con un número y con a quién escribir.
@@ -119,7 +119,7 @@ Es un *double upsell*: le vendemos al organizador y él se lo vende a sus patroc
    - **Startups e inversión:** South Summit. Se entiende al momento, pero no tenemos datos de inversores (en el kit solo 2 invierten).
    - **Comunidad que repite:** Nova por sí misma. Es el cliente más cercano, pero en 2024 escribió que los eventos ya no eran su principal fuente de valor.
 2. **El nombre del número.** «Conversaciones que valían la pena», «conexiones que valen» o algo más corto.
-3. **Cómo se cobra.** Por asistente (3 €, ver `negocio.md`), o por evento más un informe por patrocinador.
+3. **Cómo se cobra.** Decidido el 13-dic: 150 € por stand (`negocio.md`). Pagan las ferias y los foros de empleo; Nova es el socio del piloto.
 4. **Quién decide qué vale.** Decidido el 13-dic: Claude, antes del evento (apartado 2). Suma al 50 % de «buen uso de Claude»: Claude decide qué valía la pena, la cámara cuenta qué pasó y Claude explica qué faltó.
 
 ## Fuentes de las cifras nuevas
