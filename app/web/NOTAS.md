@@ -254,7 +254,9 @@ En `detector.py` he añadido solo lectura: `self.ultimo` (grupo de cada pista en
 
 ## La pantalla del organizador
 
-Arriba, el número del pitch: de las conversaciones que valían la pena, cuántas pasaron (coincidieron en un corrillo), en total y por motivo. Sale de `app/simulador/salida/valor.json` (`/api/organizador` → `valor`); si se regenera, basta con recargar. Una conversación puede valer por dos motivos, así que la suma por motivo pasa del total. Un motivo con menos de 5 conversaciones sale como «menos de 5». Debajo y a la derecha, las cifras de `informe.json` del motor.
+Arriba, el número del pitch: de las conversaciones que valían la pena, cuántas pasaron (coincidieron en un corrillo), en total y por motivo. Sale de `app/simulador/salida/valor.json` (`/api/organizador` → `valor`); si se regenera, basta con recargar. Una conversación puede valer por dos motivos, así que la suma por motivo pasa del total. Un motivo con menos de 5 conversaciones sale como «menos de 5». Debajo, las cifras de `informe.json` del motor.
+
+A la derecha, la sala como red (`estatico/red.js`, con [force-graph](https://github.com/vasturiano/force-graph), MIT, copiado en `estatico/vendor/` para que funcione sin internet). Cada punto es una persona sin nombre: `/api/organizador` → `valor.red` manda números barajados, no ids. Cada línea es una conversación que valía la pena. Al abrir la pantalla, todas salen apagadas; en unos 3 s se encienden en ámbar las 41 que pasaron, y al final salen en rojo los 6 que se fueron sin ninguna (unos 5 s en total). Teclas: **R** repite la secuencia y **T** cambia la red por las tablas de antes («A qué venían» y las cifras del motor). Los puntos se pueden arrastrar; no hay zoom ni etiquetas.
 
 ## Lo que falta de otras carpetas
 

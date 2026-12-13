@@ -41,6 +41,18 @@
   .resto li { list-style: none; display: flex; justify-content: space-between; gap: 24px; padding: 7px 0; border-bottom: 1px solid var(--linea); font-size: 16px; }
   .resto li span:last-child { font-family: var(--mono); white-space: nowrap; }
   .privado { margin-top: 18px; color: var(--tenue); font-size: 14px; line-height: 1.5; }
+  aside { display: flex; flex-direction: column; min-height: 0; }
+  #tablas[hidden], #red[hidden] { display: none; }
+  #red { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+  #red .lienzo { flex: 1; min-height: 520px; position: relative; }
+  #red .lienzo > div { position: absolute; inset: 0; }
+  .leyenda { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 10px; font-size: 17px; color: var(--suave); }
+  .leyenda span { display: inline-flex; align-items: center; gap: 10px; }
+  .leyenda b { font-weight: 600; color: var(--texto); font-variant-numeric: tabular-nums; }
+  .leyenda i { display: inline-block; width: 28px; height: 0; border-top: 3px solid var(--acento); }
+  .leyenda i.no { border-top: 2px dashed #6b6a63; }
+  .leyenda i.solo { width: 14px; height: 14px; border: 2.5px solid #e8604c; border-radius: 50%; }
+  .tecla { color: var(--tenue); font-family: var(--mono); font-size: 13px; margin-left: auto; }
 </style>
 </head>
 <body>
@@ -56,17 +68,38 @@
     <div class="grandes" id="grandes"></div>
   </section>
   <aside>
+    <div id="red">
+      <h2 class="etiqueta">La sala, como red · cada punto es una persona, sin nombre</h2>
+      <div class="lienzo"><div id="grafo"></div></div>
+      <div class="leyenda">
+        <span><i></i><b id="n-paso">0</b> pasaron</span>
+        <span><i class="no"></i><b id="n-no">0</b> se quedaron sin hacer</span>
+        <span><i class="solo"></i><b id="n-solo">0</b> se fueron sin ninguna</span>
+        <span class="tecla">T · cifras</span>
+      </div>
+    </div>
+    <div id="tablas" hidden>
     <h2 class="etiqueta">A qué venían</h2>
     <ul class="motivos" id="motivos"></ul>
     <ul class="resto" id="resto"></ul>
+    </div>
     <p class="privado">Sin nombres. Cualquier cifra de menos de 5 personas sale como «menos de 5». Se cuenta con quién coincidió cada uno en un corrillo, no de qué se habló.</p>
   </aside>
 </main>
 <script src="/estatico/comun.js"></script>
+<script src="/estatico/vendor/force-graph.min.js"></script>
+<script src="/estatico/red.js"></script>
 <script>
 navegacion("3");
+addEventListener("keydown", (e) => {
+  if (e.key !== "t" && e.key !== "T") return;
+  const tablas = document.getElementById("tablas"), red = document.getElementById("red");
+  tablas.hidden = !tablas.hidden; red.hidden = !tablas.hidden;
+});
 const cinco = (n) => (n < 5 ? "menos de 5" : String(n));
 fetch("/api/organizador").then((r) => r.json()).then(({ cifras, evento, valor: v }) => {
+  if (v && v.red && v.red.lineas.length) pintarRed(document.getElementById("grafo"), v.red);
+  else { document.getElementById("red").hidden = true; document.getElementById("tablas").hidden = false; }
   if (v && v.valian) {
     const motMax = Math.max(...v.motivos.map((m) => m[1]));
     document.getElementById("valor").innerHTML =
