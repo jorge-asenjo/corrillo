@@ -225,7 +225,7 @@ function pintarNova() {
       document.getElementById("ir-nova").hidden = false;
       caja.innerHTML = `
         <h2 class="etiqueta">Lo que no estaba en la sala</h2>
-        <p class="nova-falto">${esc(n.falto)} En Nova sí hay.</p>
+        <p class="nova-falto">${esc(n.falto)} Fuera de la sala, en Nova:</p>
         <ol class="nova">${n.perfiles.map((x) => `
           <li>
             <h3>${esc(x.nombre)}</h3>
