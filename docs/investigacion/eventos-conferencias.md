@@ -191,7 +191,7 @@ Evidencia
 - «Ask HN: Hackathons feel fake now», 4-may-2025, 213 puntos y 128 comentarios: 20 patrocinadores regalando créditos para que se use su herramienta y contarlo como adopción. Una respuesta: «Hackathons are meant as networking events where you might put together some simple prototype». [43889502](https://news.ycombinator.com/item?id=43889502), [43890044](https://news.ycombinator.com/item?id=43890044)
 - «HackEurope 2026: A short rant on AI and hackathons», 17-ago-2026, 57 puntos. El autor cuenta que, gracias a la gente que conoció allí, entró en Entrepreneur First ([49328178](https://news.ycombinator.com/item?id=49328178)). Otro: «most (on-site) Hackathons are best for networking and not for building great software» ([49328241](https://news.ycombinator.com/item?id=49328241)).
 - Encuesta de GitHub y el MLH de 2019: el 70 % conoció o trabajó con gente con la que no había trabajado antes. Vía buscador, antiguo. [GitHub](https://github.blog/developer-skills/career-growth/survey-results-better-computer-science-learning-through-hackathons/)
-- Los organizadores forman equipos por inscripción previa, por asignación o mezclando, a veces con canales de Discord por tema (artículo académico, [arXiv 2008.08025](https://arxiv.org/abs/2008.08025)). En este hackathon los forman ellos (`ficha-jurado.md`).
+- Los organizadores forman equipos por inscripción previa, por asignación o mezclando, a veces con canales de Discord por tema (artículo académico, [arXiv 2008.08025](https://arxiv.org/abs/2008.08025)). En este hackathon los forman ellos.
 
 Frecuencia o coste. Sin cifras de cuántos van solos ni de qué queda después.
 
