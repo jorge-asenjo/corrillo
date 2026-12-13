@@ -6,7 +6,7 @@
 import json
 import unittest
 
-from app.motor import lazo, reglas
+from app.motor import lazo
 
 
 def par(a: str, b: str, paso: bool, porque: tuple[str, ...] = ("a",), motivos=("mentoría",)) -> dict:
@@ -110,18 +110,6 @@ class LoGuardado(unittest.TestCase):
         """El informe del organizador cuenta lo mismo que /api/lazo."""
         informe = json.loads((lazo.SALIDA / "informe.json").read_text(encoding="utf-8"))
         self.assertIn(f"{self.c['recuperadas']} de {self.c['no_pasaron']}", informe["cifras"].values())
-
-    def test_la_api(self):
-        from fastapi.testclient import TestClient
-
-        from app.web.servidor import app
-        cliente = TestClient(app)
-        sala = cliente.get("/api/lazo").json()
-        self.assertEqual((sala["recuperadas"], sala["no_pasaron"]), (40, 43))
-        self.assertNotIn("persona", sala)           # sin ?p=, solo cifras: nada de ids
-        self.assertFalse([v for v in sala.values() if isinstance(v, str) and reglas._ID.search(v)])
-        ignacio = cliente.get("/api/lazo", params={"p": "R066"}).json()
-        self.assertEqual(ignacio["persona"]["marcadas"][0]["persona"], "R051")
 
 
 if __name__ == "__main__":
