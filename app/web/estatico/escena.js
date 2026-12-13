@@ -880,7 +880,7 @@ const ESCENA = (() => {
   const J = new Float32Array(22);
   // Dónde cae en pantalla cada articulación (J) y a qué escala (devuelve los píxeles por metro de la cabeza).
   // Cada articulación en 3D, de pie y sentado; se mezclan según a.sienta (0 de pie, 1 sentado) y luego se proyectan.
-  const P3 = new Float32Array(33), S3 = new Float32Array(33);
+  const P3 = new Float32Array(33), S3 = new Float32Array(33), U3 = new Float32Array(33);
   let PX = 0, PY = 0;                                          // dónde está el cuerpo (sentado, en su asiento)
   const giroA = (a, b) => { let d = (a - b) % 6.2832; if (d > 3.1416) d -= 6.2832; if (d < -3.1416) d += 6.2832; return d; };
   function pose(a, t, gesto) {
@@ -950,9 +950,11 @@ const ESCENA = (() => {
         if (k.tipo === "suelo") { sp(6, cx + q[0] * 0.85, cy + q[1] * 0.85, q[2] - 0.04); sp(7, cx + q[3] * 0.85, cy + q[4] * 0.85, q[5] - 0.04); }
       }
       sp(8, bxs + co * 0.03, bys + si * 0.03, zs + 0.21 * talla);
+      if (a.levanta != null) U3.set(P3);                      // de pie, para levantarse (abajo)
       for (let i = 0; i < 33; i++) P3[i] += (S3[i] - P3[i]) * s;
       PX = a.x + (cx - a.x) * s; PY = a.y + (cy - a.y) * s;
     }
+    if (a.levanta != null && k && s > 0) levantar(a, k, talla, ancho, co, si, lx, ly);
     // Solo en los vídeos (grabadora.js): el cuerpo echado hacia un lado, para que cabeza y hombros caigan donde los de la persona real.
     if (a.inclina) for (const [i, w] of [[4, 1], [5, 1], [8, 1], [6, 0.5], [7, 0.5]]) { P3[i * 3] += a.inclina[0] * w; P3[i * 3 + 1] += a.inclina[1] * w; }
     if (a.inclinaCabeza) { P3[24] += a.inclinaCabeza[0]; P3[25] += a.inclinaCabeza[1]; P3[26] += a.inclinaCabeza[2]; }     // la cabeza, aparte (cuello doblado)
@@ -960,6 +962,70 @@ const ESCENA = (() => {
     for (let i = 0; i < 11; i++) { pr(P3[i * 3], P3[i * 3 + 1], P3[i * 3 + 2]); J[i * 2] = X; J[i * 2 + 1] = Y; if (i === 8) q = Q; }
     Q = q;
     return Q;
+  }
+
+  // Levantarse como una persona, solo en los vídeos (grabadora.js pone a.levanta, de 0 sentado a 1 de pie; al
+  // sentarse va de 1 a 0). Posturas clave en el asiento (adelante, a la izquierda, arriba; m) unidas con una curva
+  // suave que pasa por todas, sin pararse en ninguna:
+  //   silla, puf, sofá y butaca: los pies atrás y las manos a los muslos, el tronco adelante, despega del asiento
+  //   empujando en las rodillas y se estira;
+  //   suelo: se echa a un lado y apoya la mano en el suelo, gira sobre una rodilla, planta el otro pie, apoya las
+  //   manos en esa rodilla, empuja y se pone de pie;
+  //   estirado: primero dobla las piernas y luego como en el suelo.
+  // Las rodillas, los pies y las manos van a mano; caderas, hombros y cabeza salen de la cadera y la inclinación
+  // del tronco, con su largo de siempre.
+  const C3 = [];
+  function levantar(a, k, T, W, co, si, lx, ly) {
+    const tipo = k.tipo, zs = k.z, lado = a.h % 2 ? 1 : -1;      // el lado de la mano que va al suelo
+    const P = (A, i, f, l, z) => { A[i * 3] = k.x + co * f + lx * l * lado; A[i * 3 + 1] = k.y + si * f + ly * l * lado; A[i * 3 + 2] = z; };
+    // Una postura: cadera [adelante, lado, alto], tronco echado adelante (rad) y de lado, rodillas, pies y manos
+    // ([f, l, z] de la pierna y la mano del lado +, después las del lado −; mano null: cuelga).
+    const pos = (cad, adel, ladeo, r1, r2, p1, p2, m1, m2) => {
+      const A = new Float32Array(33), [hf, hl, hz] = cad;
+      const df = Math.sin(adel), dl = Math.sin(ladeo), dz = Math.cos(adel) * Math.cos(ladeo), L = 0.52 * T;
+      const sf = hf + df * L, sl = hl + dl * L, sz = hz + dz * L;
+      // Lado +: cadera 0, pie 2, hombro 4, mano 6, rodilla 9. Lado −: 1, 3, 5, 7, 10 (con lado = -1, al revés).
+      const [i0, i1, i2, i3, i4, i5, i6, i7, i9, i10] = lado > 0 ? [0, 1, 2, 3, 4, 5, 6, 7, 9, 10] : [1, 0, 3, 2, 5, 4, 7, 6, 10, 9];
+      P(A, i0, hf, hl + 0.09, hz); P(A, i1, hf, hl - 0.09, hz);
+      P(A, i4, sf, sl + W, sz); P(A, i5, sf, sl - W, sz);
+      const ca = Math.min(1.1, adel * 1.05);
+      P(A, 8, sf + Math.sin(ca) * 0.21 * T + 0.03, sl + dl * 0.21 * T, sz + Math.cos(ca) * 0.21 * T);
+      P(A, i9, ...r1); P(A, i10, ...r2); P(A, i2, ...p1); P(A, i3, ...p2);
+      P(A, i6, ...(m1 || [sf + 0.06, sl + W + 0.03, sz - 0.44 * T])); P(A, i7, ...(m2 || [sf + 0.06, sl - W - 0.03, sz - 0.44 * T]));
+      return A;
+    };
+    let claves;
+    if (tipo === "suelo" || tipo === "estirado") {
+      const dl = 0.45;                                          // de pie, delante del asiento (grabadora.js, DELANTE)
+      claves = [
+        [0.18, pos([-0.02, -0.04, 0.12], 0.08, -0.28, [0.3, 0.12, 0.4], [0.27, -0.11, 0.36], [0.48, 0.14, 0.03], [0.45, -0.12, 0.03], [0.3, 0.14, 0.37], [-0.04, -0.4, 0.02])],
+        [0.38, pos([0.08, -0.13, 0.31], 0.42, -0.14, [0.38, 0.12, 0.38], [0.22, -0.2, 0.05], [0.5, 0.14, 0.03], [-0.2, -0.22, 0.04], [0.38, 0.1, 0.41], [0.12, -0.4, 0.02])],
+        [0.58, pos([0.16, -0.06, 0.5], 0.28, 0, [0.58, 0.12, 0.44], [0.24, -0.12, 0.05], [0.6, 0.13, 0.03], [-0.2, -0.12, 0.04], [0.55, 0.15, 0.48], [0.55, 0.01, 0.49])],
+        [0.8, pos([0.38, 0, 0.78], 0.42, 0, [0.62, 0.12, 0.47], [0.33, -0.12, 0.39], [0.6, 0.13, 0.03], [0.1, -0.12, 0.03], [0.55, 0.13, 0.6], [0.52, 0, 0.62])],
+      ];
+      if (tipo === "estirado")                                  // antes, de piernas estiradas a rodillas arriba
+        claves = [[0.22, pos([-0.04, 0, 0.12], 0.12, 0, [0.3, 0.12, 0.4], [0.28, -0.11, 0.38], [0.48, 0.14, 0.03], [0.46, -0.12, 0.03], [0.31, 0.13, 0.37], [0.29, -0.12, 0.35])],
+          ...claves.map(([t, A]) => [0.22 + t * 0.78, A])];
+      void dl;
+    } else {
+      const b = zs + 0.07;                                      // la cadera, sentada
+      claves = [
+        [0.16, pos([0.0, 0, b], 0.18, 0, [0.38, 0.11, zs + 0.1], [0.38, -0.1, zs + 0.1], [0.22, 0.12, 0.03], [0.22, -0.11, 0.03], [0.24, 0.16, zs + 0.17], [0.24, -0.15, zs + 0.17])],
+        [0.4, pos([0.04, 0, b], 0.58, 0, [0.38, 0.11, zs + 0.1], [0.38, -0.1, zs + 0.1], [0.22, 0.12, 0.03], [0.22, -0.11, 0.03], [0.36, 0.14, zs + 0.13], [0.36, -0.13, zs + 0.13])],
+        [0.55, pos([0.07, 0, Math.max(b + 0.1, 0.6)], 0.6, 0, [0.37, 0.11, 0.47], [0.37, -0.1, 0.47], [0.22, 0.12, 0.03], [0.22, -0.11, 0.03], [0.34, 0.14, 0.53], [0.34, -0.13, 0.53])],
+        [0.78, pos([0.15, 0, 0.8 * T], 0.3, 0, [0.28, 0.11, 0.47], [0.28, -0.1, 0.47], [0.22, 0.12, 0.03], [0.22, -0.11, 0.03], null, null)],
+      ];
+    }
+    // La curva: de S3 (sentado) a U3 (de pie), pasando por las claves; tangentes de Catmull-Rom, nulas en los extremos.
+    C3.length = 0; C3.push([0, S3], ...claves, [1, U3]);
+    const u = Math.max(0, Math.min(1, a.levanta));
+    let i = 0;
+    while (i < C3.length - 2 && u > C3[i + 1][0]) i++;
+    const [t0, A0] = C3[i], [t1, A1] = C3[i + 1], h = t1 - t0, x = h > 0 ? (u - t0) / h : 1;
+    const h00 = 2 * x ** 3 - 3 * x ** 2 + 1, h10 = x ** 3 - 2 * x ** 2 + x, h01 = -2 * x ** 3 + 3 * x ** 2, h11 = x ** 3 - x ** 2;
+    const tg = (j, c) => (j <= 0 || j >= C3.length - 1 ? 0 : (C3[j + 1][1][c] - C3[j - 1][1][c]) / (C3[j + 1][0] - C3[j - 1][0]));
+    for (let c = 0; c < 33; c++) P3[c] = h00 * A0[c] + h10 * h * tg(i, c) + h01 * A1[c] + h11 * h * tg(i + 1, c);
+    for (const j of [2, 3, 9, 10, 6, 7]) P3[j * 3 + 2] = Math.max(0.02, P3[j * 3 + 2]);
   }
 
   // Quien se queda quieto junto a un asiento libre (más de un segundo) se sienta; si echa a andar, se levanta.
