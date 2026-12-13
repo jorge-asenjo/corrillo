@@ -1,4 +1,7 @@
-"""Cliente mínimo del MCP de Nova Recruiter (HTTP con flujo de eventos), sin dependencias."""
+"""Cliente mínimo del MCP de Nova Recruiter (HTTP con flujo de eventos), sin dependencias.
+
+La dirección sale de NOVA_MCP_URL (ver app/nova/conectar.py); el token se renueva solo.
+"""
 from __future__ import annotations
 
 import json
@@ -36,6 +39,8 @@ class Nova:
             msg = json.loads(texto)
         else:
             datos = [l[5:].strip() for l in texto.splitlines() if l.startswith("data:")]
+            if not datos:
+                raise RuntimeError(f"Nova: respuesta sin datos a {metodo}: {texto[:200]!r}")
             msg = json.loads(datos[-1])
         if "error" in msg:
             raise RuntimeError(f"Nova: {msg['error']}")
