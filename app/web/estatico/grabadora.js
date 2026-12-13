@@ -44,7 +44,7 @@ const GRABADORA = (() => {
       const desvio = [antes[0] + (meta[0] - antes[0]) * r, antes[1] + (meta[1] - antes[1]) * r];
       x += desvio[0]; y += desvio[1];
       let a = gente.get(pista);
-      if (!a) { a = nuevo(pista, x, y, p); a.ropa = datos.ropa?.[pista]; a.inclina = datos.inclina?.[pista]; a.talla = datos.talla?.[pista]; gente.set(pista, a); }
+      if (!a) { a = nuevo(pista, x, y, p); a.ropa = datos.ropa?.[pista]; a.inclina = datos.inclina?.[pista]; a.talla = datos.talla?.[pista]; a.piernas = datos.piernas?.[pista]; gente.set(pista, a); }
       a.desvio = desvio;
       const vx = (x - a.x) / DT, vy = (y - a.y) / DT;
       a.vx += (vx - a.vx) * 0.35; a.vy += (vy - a.vy) * 0.35;           // las pistas ya vienen suavizadas: solo quita el temblor
@@ -83,7 +83,7 @@ const GRABADORA = (() => {
     const t = 100 + n * DT, { w, h } = medidas(), todos = [...gente.values(), ...idos];
     // Con &cuerpos=1 la gente va en 3D (cuerpos.js), encima de la sala; las figuras de líneas no se pintan.
     const en3d = window.CUERPOS?.listo();
-    ESCENA.pintar(ctx, w, h, { casa, vista, encuadre, gente: en3d ? [] : todos, grupos: [], pares: [], A, B, rastro: {}, figuras, sim: false, t, hora: 0.5 }, gl ? null : bctx, gl);
+    ESCENA.pintar(ctx, w, h, { casa, vista, encuadre, gente: en3d ? [] : todos, grupos: [], pares: [], A, B, rastro: {}, figuras, sim: false, t, hora: 0.5, limpio: true }, gl ? null : bctx, gl);
     if (en3d) CUERPOS.pintar(todos, DT);
     return true;
   }

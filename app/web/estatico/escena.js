@@ -910,6 +910,13 @@ const ESCENA = (() => {
         sp(9, cx + lx * 0.11 + co * 0.45, cy + ly * 0.11 + si * 0.45, 0.13); sp(10, cx - lx * 0.1 + co * 0.43, cy - ly * 0.1 + si * 0.43, 0.13);
         sp(2, cx + lx * 0.13 + co * 0.88, cy + ly * 0.13 + si * 0.88, 0.06); sp(3, cx - lx * 0.12 + co * 0.85, cy - ly * 0.12 + si * 0.85, 0.06);
       }
+      // Solo en los vídeos: rodillas y pies medidos en la imagen real, desde el asiento ([dx, dy, z] de cada rodilla, [dx, dy] de
+      // cada pie; primero la izquierda). En el suelo, las manos van a las rodillas.
+      if (a.piernas) {
+        const q = a.piernas;
+        sp(9, cx + q[0], cy + q[1], q[2]); sp(10, cx + q[3], cy + q[4], q[5]); sp(2, cx + q[6], cy + q[7], 0.03); sp(3, cx + q[8], cy + q[9], 0.03);
+        if (k.tipo === "suelo") { sp(6, cx + q[0] * 0.85, cy + q[1] * 0.85, q[2] - 0.04); sp(7, cx + q[3] * 0.85, cy + q[4] * 0.85, q[5] - 0.04); }
+      }
       sp(8, bxs + co * 0.03, bys + si * 0.03, zs + 0.21 * talla);
       for (let i = 0; i < 33; i++) P3[i] += (S3[i] - P3[i]) * s;
       PX = a.x + (cx - a.x) * s; PY = a.y + (cy - a.y) * s;
@@ -1231,7 +1238,7 @@ const ESCENA = (() => {
   function casaEntera(c, s) {
     suelos(c); zona(c, s, mono); paredes(c); muebles(c);
     c.font = `600 12px ${mono}`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = mz([196, 212, 222, 0.75], [70, 66, 60, 0.9]);
-    for (const n of G.numeros) { pr(n.x, n.y, n.z); c.fillText(n.t, X + 16 * plano, Y); }
+    if (!s.limpio) for (const n of G.numeros) { pr(n.x, n.y, n.z); c.fillText(n.t, X + 16 * plano, Y); }     // s.limpio: vídeos, sin números de pilar
     rotulos(c, mono);
   }
 
@@ -1278,7 +1285,7 @@ const ESCENA = (() => {
     }
     c.lineWidth = 2;
     for (const a of orden) {
-      if (a.dato < 0.01) continue;
+      if (a.dato < 0.01 || s.limpio) continue;                // en los vídeos, sin la marca de hacia dónde mira
       const co = Math.cos(a.ang), si = Math.sin(a.ang);
       c.strokeStyle = colorDe(a, s); c.globalAlpha = a.alfa * a.dato * 0.9;
       pr(a.x + co * 0.3, a.y + si * 0.3, 0.02); const x = X, y = Y; pr(a.x + co * 0.48, a.y + si * 0.48, 0.02); linea(c, x, y, X, Y);
