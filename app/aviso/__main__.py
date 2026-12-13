@@ -60,6 +60,8 @@ def linea(sala, a: Aviso) -> str:
 
 
 def main() -> None:
+    for flujo in (sys.stdout, sys.stderr):
+        flujo.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("orden", choices=["ver", "noche", "comprobar", "directo"])
     ap.add_argument("persona", nargs="?", default="R051")
