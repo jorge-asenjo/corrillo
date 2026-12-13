@@ -258,8 +258,10 @@ class Vigia:
         n = sum(1 for gg in det.ultimo.values() if gg == g)
         return f"en un corrillo de {n}", con
 
-    def foto(self, det, p: str, t: float) -> dict:
-        """La situación de este momento para la persona p: todo exacto, redondeado y en orden."""
+    def foto(self, det, p: str, t: float, nueva: bool = False) -> dict:
+        """La situación de este momento para la persona p: todo exacto, redondeado y en orden.
+        nueva: una pregunta suelta (la llamada en directo, que no se envía): sin los topes de a quién
+        se le propuso ya ni de a quién se le ha mandado gente."""
         s = self.sala
         x, y, _ = self.ahora[p]
         estado, con = self._estado(p, t, det)
@@ -278,9 +280,9 @@ class Vigia:
                 if self.permisos.ubicable(q):
                     conocidos.append({**base, "de_antes": q in s.conoce[p]})
                 continue
-            if not self.permisos.ubicable(q) or not self._objetivo_libre(q, t):
+            if not self.permisos.ubicable(q) or not (nueva or self._objetivo_libre(q, t)):
                 continue
-            if q in self.propuestos.get(p, ()):             # ya se le propuso: no se repite
+            if not nueva and q in self.propuestos.get(p, ()):   # ya se le propuso: no se repite
                 continue
             if motivo_fuera(s, self.vistos, p, q):         # discreción (ya conocidos y ya vistos, arriba)
                 continue
@@ -304,5 +306,5 @@ class Vigia:
 
     def foto_de(self, det, p: str) -> dict | None:
         """La foto de alguien ahora mismo, aunque no le toque aviso (para la llamada en directo)."""
-        return self.foto(det, p, self.t) if p in self.ahora else None
+        return self.foto(det, p, self.t, nueva=True) if p in self.ahora else None
 
