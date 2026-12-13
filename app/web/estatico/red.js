@@ -1,14 +1,16 @@
 // La red de la sala en la pantalla del organizador (force-graph de vasturiano, MIT, en vendor/).
 // Cada punto es una persona, sin nombre ni id: el servidor manda números barajados (red_anonima).
 // Cada línea, una conversación que valía la pena. Al abrir la pantalla todas salen apagadas, se
-// encienden en ámbar las que pasaron y al final se marcan en rojo los que se fueron sin ninguna.
+// encienden en blanco las que pasaron; las que faltaron quedan en rojo discontinuo, como en el plano de la
+// marca, y al final se marca con un círculo rojo a los que se fueron sin ninguna.
 // No hay etiquetas al pasar el ratón: el organizador solo ve cifras y formas, no personas.
 
 function pintarRed(caja, red) {
   const css = getComputedStyle(document.documentElement);
-  const AMBAR = css.getPropertyValue("--acento").trim() || "#f2b134";
-  const ROJO = "#e8604c";
-  const APAGADA = "rgba(160,159,150,0.5)";
+  const BLANCO = css.getPropertyValue("--vn-linea").trim() || "#EEF4FB";
+  const ROJO = css.getPropertyValue("--vn-rojo").trim() || "#FF7A6B";
+  const FALTA = "rgba(255,122,107,0.55)";   // lápiz rojo discontinuo: lo que faltó
+  const TENUE = "#8DAED3";
 
   const nodos = Array.from({ length: red.puntos }, (_, id) => ({ id, pasaron: 0, luz: 0, solo: false }));
   const lineas = red.lineas.map(([a, b, paso, motivo]) => ({ source: a, target: b, paso, motivo, luz: 0 }));
@@ -32,21 +34,21 @@ function pintarRed(caja, red) {
     .nodeLabel(() => "")
     .enableZoomInteraction(false).enablePanInteraction(false)
     .warmupTicks(60).cooldownTicks(160)
-    .linkColor((l) => (l.luz ? AMBAR : APAGADA))
-    .linkWidth((l) => (l.luz ? 1.6 + l.luz : 0.8))
+    .linkColor((l) => (l.luz ? BLANCO : FALTA))
+    .linkWidth((l) => (l.luz ? 1.8 + l.luz : 1))
     .linkLineDash((l) => (l.luz ? null : [3, 4]))
     .linkDirectionalParticles((l) => (l.luz ? 2 : 0))
     .linkDirectionalParticleWidth(2.6)
     .linkDirectionalParticleSpeed(0.005)
-    .linkDirectionalParticleColor(() => "#ffe3a3")
+    .linkDirectionalParticleColor(() => "#ffffff")
     .nodeCanvasObject((n, ctx, escala) => {
       const r = (3.2 + Math.min(n.pasaron, 5) * 0.9) / Math.sqrt(escala) * 1.6;
       if (n.luz) {
         ctx.beginPath(); ctx.arc(n.x, n.y, r * 2.4, 0, 2 * Math.PI);
-        ctx.fillStyle = `rgba(242,177,52,${0.12 * n.luz})`; ctx.fill();
+        ctx.fillStyle = `rgba(238,244,251,${0.1 * n.luz})`; ctx.fill();
       }
       ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 2 * Math.PI);
-      ctx.fillStyle = n.luz ? AMBAR : "#cfcdc4"; ctx.fill();
+      ctx.fillStyle = n.luz ? BLANCO : TENUE; ctx.fill();
       if (n.solo) {
         const latido = 1 + 0.25 * Math.sin((performance.now() - t0) / 260);
         ctx.beginPath(); ctx.arc(n.x, n.y, r * 2 * latido, 0, 2 * Math.PI);

@@ -4,7 +4,7 @@
 // que pasar de una vista a otra, o de la entrada a la casa entera, es un movimiento de cámara y
 // nunca un corte. Canvas 2D, sin librerías ni imágenes.
 // Qué significa cada cosa: figura blanca, alguien con nombre; figura hueca y gris, alguien sin él;
-// estela, por dónde acaba de pasar; línea ámbar entre dos, están en el mismo corrillo (de puntos
+// estela, por dónde acaba de pasar; línea blanca entre dos, están en el mismo corrillo (de puntos
 // hasta el minuto, que es cuando cuenta como encuentro, y más intensa cuanto más rato llevan).
 
 const ESCENA = (() => {
@@ -13,8 +13,8 @@ const ESCENA = (() => {
     iso: { az: -45 * GR, el: 32 * GR, fov: 30 * GR, margen: 28 },      // desde la esquina de la tele hacia la puerta
     plano: { az: 90 * GR, el: 90 * GR, fov: 0, margen: 46 },           // cenital y sin perspectiva; el pavés, abajo
   };
-  const LINEA = "150,186,204", AMBAR = "242,177,52";
-  const COLOR = { gente: "#e4f0f5", sinNombre: "#7f888e", A: "#f2b134", B: "#6fc3b2" };
+  const LINEA = "170,198,228", AMBAR = "238,244,251";
+  const COLOR = { gente: "#C4D6EC", sinNombre: "#8DAED3", A: "#FFFFFF", B: "#FF7A6B" };
 
   // Estilo de la casa: 0, panel de luz sobre fondo oscuro; 1, la casa real (tecla N). Entre medias, mezcla.
   let real = 0, realDe = 0, realA = 0, realT0 = -1e9;
@@ -796,8 +796,8 @@ const ESCENA = (() => {
     const esquinas = [T(0, 0), T(ev.ancho, 0), T(ev.ancho, ev.alto), T(0, ev.alto)];
     if (CAM) {                                                 // el suelo que ve la cámara, siempre a media luz
       c.save(); camino(c, G.hormigon); c.clip();
-      camino(c, CAM.huella); c.fillStyle = `rgba(111,195,178,${(0.03 + 0.04 * plano).toFixed(3)})`; c.fill();
-      c.setLineDash([3, 6]); c.strokeStyle = `rgba(111,195,178,${(0.22 + 0.25 * plano).toFixed(3)})`; c.lineWidth = 1;
+      camino(c, CAM.huella); c.fillStyle = `rgba(198,220,245,${(0.03 + 0.04 * plano).toFixed(3)})`; c.fill();
+      c.setLineDash([3, 6]); c.strokeStyle = `rgba(198,220,245,${(0.22 + 0.25 * plano).toFixed(3)})`; c.lineWidth = 1;
       camino(c, CAM.huella); c.stroke();
       c.setLineDash([]); c.restore();
     }
@@ -813,14 +813,14 @@ const ESCENA = (() => {
     if (cm) {
       const zc = cm.z * (1 - plano), r = cm.rumbo * GR, dx = Math.cos(r), dy = Math.sin(r);
       pr(cm.x, cm.y, zc); const px = X, py = Y;
-      pr(cm.x, cm.y, 0); c.strokeStyle = "rgba(111,195,178,0.35)"; c.lineWidth = 1; linea(c, X, Y, px, py);
+      pr(cm.x, cm.y, 0); c.strokeStyle = "rgba(198,220,245,0.35)"; c.lineWidth = 1; linea(c, X, Y, px, py);
       // El cuerpo de la cámara, apuntando adonde apunta, y su brazo hasta el techo.
-      c.strokeStyle = "rgba(150,230,215,0.9)"; c.lineWidth = 1.2;
+      c.strokeStyle = "rgba(214,230,250,0.9)"; c.lineWidth = 1.2;
       if (plano < 0.9) { pr(cm.x - dx * 0.04, cm.y - dy * 0.04, G.casa.techo * (1 - plano)); linea(c, X, Y, px, py); }
       const v8 = [];
       for (const [u, v, w] of [[-0.07, -0.06, -0.05], [0.1, -0.06, -0.05], [0.1, 0.06, -0.05], [-0.07, 0.06, -0.05], [-0.07, -0.06, 0.05], [0.1, -0.06, 0.05], [0.1, 0.06, 0.05], [-0.07, 0.06, 0.05]]) { pr(cm.x + dx * u - dy * v, cm.y + dy * u + dx * v, zc + w); v8.push(X, Y); }
       for (const [i, j] of [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]]) linea(c, v8[i * 2], v8[i * 2 + 1], v8[j * 2], v8[j * 2 + 1]);
-      c.fillStyle = "#6fc3b2"; c.beginPath(); c.arc(px, py, 4.5, 0, 7); c.fill();
+      c.fillStyle = "#EEF4FB"; c.beginPath(); c.arc(px, py, 4.5, 0, 7); c.fill();
       c.textAlign = "right"; c.fillText("CÁMARA", px - 10, py - 7);
     }
   }
@@ -1105,22 +1105,22 @@ const ESCENA = (() => {
     const vis = suave(0.45, 1.05, te) * (1 - suave(fin - 2.2, fin, te));
     c.save(); camino(c, G.hormigon); c.clip();
     // El trozo de suelo que ve la cámara: se enciende y lo recorren líneas de exploración.
-    camino(c, CAM.huella); c.fillStyle = `rgba(111,195,178,${(0.085 * vis).toFixed(3)})`; c.fill();
+    camino(c, CAM.huella); c.fillStyle = `rgba(198,220,245,${(0.085 * vis).toFixed(3)})`; c.fill();
     c.save(); c.clip();
     const [ab0, ab1] = CAM.abre;
     c.lineWidth = 1;
     for (let r = 1; r < 22; r += 1) {
       const fase = ((r - te * 1.6) % 3 + 3) % 3, al = 0.05 + 0.13 * suave(2.2, 3, fase);
-      c.strokeStyle = `rgba(111,195,178,${(al * vis).toFixed(3)})`; arco(c, r, ab0, ab1); c.stroke();
+      c.strokeStyle = `rgba(198,220,245,${(al * vis).toFixed(3)})`; arco(c, r, ab0, ab1); c.stroke();
     }
     c.restore();
-    c.strokeStyle = `rgba(111,195,178,${(0.75 * vis).toFixed(3)})`; c.lineWidth = 1.4; camino(c, CAM.huella); c.stroke();
+    c.strokeStyle = `rgba(198,220,245,${(0.75 * vis).toFixed(3)})`; c.lineWidth = 1.4; camino(c, CAM.huella); c.stroke();
     // La onda: sale de la cámara y recorre la sala a 4,4 m/s.
     const r = (te - ENCIENDE) * VELO;
     if (r > 0 && r < EF.R + 1.5) {
       const ap = 1 - suave(EF.R - 0.5, EF.R + 1.5, r), a0 = -25 * GR, a1 = 115 * GR;
-      for (let k = 6; k >= 1; k--) { c.strokeStyle = `rgba(150,230,215,${(0.16 * (1 - k / 7) * ap).toFixed(3)})`; c.lineWidth = 2; arco(c, Math.max(0.05, r - k * 0.22), a0, a1); c.stroke(); }
-      c.strokeStyle = `rgba(150,230,215,${(0.2 * ap).toFixed(3)})`; c.lineWidth = 12; arco(c, r, a0, a1); c.stroke();
+      for (let k = 6; k >= 1; k--) { c.strokeStyle = `rgba(214,230,250,${(0.16 * (1 - k / 7) * ap).toFixed(3)})`; c.lineWidth = 2; arco(c, Math.max(0.05, r - k * 0.22), a0, a1); c.stroke(); }
+      c.strokeStyle = `rgba(214,230,250,${(0.2 * ap).toFixed(3)})`; c.lineWidth = 12; arco(c, r, a0, a1); c.stroke();
       c.strokeStyle = `rgba(225,255,248,${(0.95 * ap).toFixed(3)})`; c.lineWidth = 2.4; arco(c, r, a0, a1); c.stroke();
     }
     c.restore();
@@ -1134,15 +1134,15 @@ const ESCENA = (() => {
     pr(...CAM.lente); const lx = X, ly = Y;
     // Rayos de las cuatro esquinas de la imagen, que salen de la lente.
     for (const [ancho, al] of [[8, 0.13], [1.6, 0.85]]) {
-      c.lineWidth = ancho; c.strokeStyle = `rgba(150,230,215,${(al * vis).toFixed(3)})`;
+      c.lineWidth = ancho; c.strokeStyle = `rgba(214,230,250,${(al * vis).toFixed(3)})`;
       for (const f of CAM.rayos) { pr(CAM.lente[0] + (f[0] - CAM.lente[0]) * crece, CAM.lente[1] + (f[1] - CAM.lente[1]) * crece, CAM.lente[2] + (f[2] - CAM.lente[2]) * crece); linea(c, lx, ly, X, Y); }
     }
     // Pulsos en la lente mientras trabaja.
     for (let k = 0; k < 3; k++) {
       const f = ((te * 1.2 - k / 3) % 1 + 1) % 1, al = (1 - f) * 0.8 * vis * suave(0, 0.2, te);
-      c.strokeStyle = `rgba(150,230,215,${al.toFixed(3)})`; c.lineWidth = 1.5; c.beginPath(); c.arc(lx, ly, 6 + f * 42, 0, 7); c.stroke();
+      c.strokeStyle = `rgba(214,230,250,${al.toFixed(3)})`; c.lineWidth = 1.5; c.beginPath(); c.arc(lx, ly, 6 + f * 42, 0, 7); c.stroke();
     }
-    c.globalAlpha = vis; c.fillStyle = "#e9fffa"; c.beginPath(); c.arc(lx, ly, 3.5 + 1.5 * Math.sin(te * 9), 0, 7); c.fill();
+    c.globalAlpha = vis; c.fillStyle = "#ffffff"; c.beginPath(); c.arc(lx, ly, 3.5 + 1.5 * Math.sin(te * 9), 0, 7); c.fill();
     const cm = CAM.cm, izq = lx > ANCHO - 300;                // cerca del borde derecho, el rótulo va a la izquierda
     c.font = `600 12px ${mono}`; c.textAlign = izq ? "right" : "left"; c.textBaseline = "alphabetic"; c.fillStyle = "rgba(170,240,225,0.95)";
     c.fillText(`CÁMARA · ${String(cm.z).replace(".", ",")} m · ${cm.fov}° × ${cm.fov_vertical || 45}°`, lx + (izq ? -16 : 16), ly - 14);
@@ -1165,7 +1165,7 @@ const ESCENA = (() => {
     pr(a.x, a.y, zs); const q = Q;
     c.globalAlpha = a.alfa;
     c.beginPath(); c.ellipse(X, Y, 0.36 * q, Math.max(1, 0.36 * q * Math.abs(fz)), 0, 0, 6.2832);
-    c.strokeStyle = "rgba(150,230,215,0.25)"; c.lineWidth = 7; c.stroke();
+    c.strokeStyle = "rgba(214,230,250,0.25)"; c.lineWidth = 7; c.stroke();
     c.strokeStyle = "rgba(225,255,248,0.95)"; c.lineWidth = 1.6; c.stroke();
     c.fillStyle = "rgba(190,250,236,0.9)";
     for (let i = 0; i < 9; i++) {
@@ -1204,7 +1204,7 @@ const ESCENA = (() => {
     c.fillRect(sx - w / 2, top - hh, w, hh); c.fillRect(sx - 0.5, top, 1, 7);
     if (grande) { c.fillStyle = color; c.fillRect(sx - w / 2, top - hh, 3, hh); c.fillRect(sx - 0.5, top, 1, 7); }
     c.font = f1; c.fillStyle = grande ? color : "#dfe8ec"; c.fillText(nombre, sx, top - hh + (grande ? 22 : 16));
-    if (lin2) { c.font = f2; c.fillStyle = "#aab3b8"; c.fillText(lin2, sx, top - 10); }
+    if (lin2) { c.font = f2; c.fillStyle = "#B8CFEA"; c.fillText(lin2, sx, top - 10); }
     c.globalAlpha = 1;
   }
 
@@ -1262,11 +1262,11 @@ const ESCENA = (() => {
     c.setLineDash([]);
 
     // Por dónde han ido los dos que seguimos y la estela corta de quien anda.
-    for (const [id, rgb] of [[s.A, AMBAR], [s.B, "111,195,178"]]) {
+    for (const [id, rgb] of [[s.A, AMBAR], [s.B, "255,122,107"]]) {
       const a = s.gente.find((a) => a.persona === id);
       rastroSuelo(c, s.rastro[id] || [], rgb, 2.2, 0.5 * (a ? a.dato : 1), a, 48);
     }
-    for (const a of s.gente) if (a.estela.length > 1 && a.dato > 0.01) rastroSuelo(c, a.estela, a.persona === s.A ? AMBAR : a.persona === s.B ? "111,195,178" : a.persona ? "228,240,245" : "127,136,142", 2.6, 0.55 * a.alfa * a.dato, a, 5);
+    for (const a of s.gente) if (a.estela.length > 1 && a.dato > 0.01) rastroSuelo(c, a.estela, a.persona === s.A ? AMBAR : a.persona === s.B ? "255,122,107" : a.persona ? "196,214,236" : "141,174,211", 2.6, 0.55 * a.alfa * a.dato, a, 5);
 
     // En el suelo: dónde está cada uno (lo que sabe el sistema) y una marca hacia donde mira. A los dos que
     // seguimos se les marca siempre.

@@ -1,24 +1,62 @@
+/* Vision Network: los valores de marca (marca/marca.css y marca/manual.html), aplicados a la demo.
+   Un plano en cianotipo: mucho azul, línea blanca y el rojo solo para lo que faltó. Una sola letra,
+   Archivo: estrecha para títulos, cifras y notas; normal para leer. Esquinas rectas en todo. */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&display=swap');
+
 :root {
-  --fondo: #111210;
-  --capa: #1a1b18;
-  --linea: #2c2d29;
-  --texto: #ecebe4;
-  --suave: #8f8e86;
-  --tenue: #5a5a54;
-  --acento: #f2b134;   /* Ignacio */
-  --otro: #6fc3b2;     /* Andrés */
-  --corrillo: #f2b134;
-  --letra: "Helvetica Neue", "Inter", "Segoe UI", system-ui, sans-serif;
-  --mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --vn-azul: #1D4E89;   /* azul de Prusia, fondo */
+  --vn-hondo: #153C6B;  /* bandas y zonas dentro del azul */
+  --vn-linea: #EEF4FB;  /* línea, texto y trazo */
+  --vn-tenue: #8DAED3;  /* línea tenue, cotas */
+  --vn-rojo: #FF7A6B;   /* lápiz rojo: lo que faltó */
+
+  /* Los nombres que usa la demo, con los valores de la marca */
+  --fondo: var(--vn-azul);
+  --capa: var(--vn-hondo);
+  --linea: #4A74A6;     /* separadores: tenue sobre azul, a media fuerza */
+  --texto: var(--vn-linea);
+  --suave: #B8CFEA;     /* texto secundario (5,3:1 sobre el azul; el tenue de marca se queda en 3,7:1) */
+  --tenue: var(--vn-tenue);
+  --acento: var(--vn-linea); /* lo que pasó y la persona que se sigue: en blanco */
+  --otro: var(--vn-rojo);    /* lo que faltó, y la persona que le faltó conocer */
+  --rojo: var(--vn-rojo);
+  --corrillo: var(--vn-linea);
+  --letra: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: var(--letra);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { background: var(--fondo); color: var(--texto); font-family: var(--letra); -webkit-font-smoothing: antialiased; }
+html, body { background: var(--fondo); color: var(--texto); font-family: var(--letra); font-stretch: 100%; -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
-.marca { font-weight: 700; letter-spacing: -0.02em; }
-.marca i { font-style: normal; color: var(--acento); }
-.etiqueta { font-family: var(--mono); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--suave); }
-nav.pantallas { display: flex; gap: 4px; font-family: var(--mono); font-size: 13px; }
-nav.pantallas a { text-decoration: none; color: var(--suave); padding: 6px 10px; border: 1px solid var(--linea); }
-nav.pantallas a[aria-current] { color: var(--fondo); background: var(--texto); border-color: var(--texto); }
-nav.pantallas kbd { color: var(--tenue); margin-right: 6px; font-family: inherit; }
-nav.pantallas a[aria-current] kbd { color: var(--fondo); }
+:focus-visible { outline: 3px solid var(--rojo); outline-offset: 3px; }
+button, input, textarea { font-family: inherit; border-radius: 0; }
+::selection { background: var(--vn-linea); color: var(--vn-azul); }
+
+/* Estilos de marca */
+.vn-titulo, h1 { font-stretch: 75%; font-weight: 700; line-height: 1.05; letter-spacing: 0; }
+.vn-cifra { font-stretch: 75%; font-weight: 800; line-height: .9; font-variant-numeric: tabular-nums; }
+.vn-nota { font-stretch: 75%; font-weight: 500; font-style: italic; }
+
+/* El logotipo, en trazos (se ve igual sin la letra instalada) */
+.logo { display: block; height: 30px; width: auto; flex: none; }
+.logo.chico { height: 22px; }
+
+/* Etiqueta: la cota del plano, en cursiva estrecha. Sin mayúsculas sostenidas. */
+.etiqueta { font-stretch: 75%; font-style: italic; font-weight: 500; font-size: 16px; letter-spacing: 0.01em; color: var(--suave); }
+
+/* Cabecera común de las tres pantallas */
+nav.pantallas { display: flex; gap: 0; font-size: 14px; border: 1.5px solid var(--vn-linea); }
+nav.pantallas a { text-decoration: none; color: var(--texto); padding: 7px 14px; font-weight: 500; }
+nav.pantallas a + a { border-left: 1.5px solid var(--vn-linea); }
+nav.pantallas a:hover { background: var(--capa); }
+nav.pantallas a[aria-current] { color: var(--fondo); background: var(--texto); }
+nav.pantallas kbd { color: var(--tenue); margin-right: 8px; font-family: inherit; font-stretch: 75%; font-style: italic; }
+nav.pantallas a[aria-current] kbd { color: var(--fondo); opacity: .6; }
+
+/* Botones: rectos, blanco sobre azul o en línea */
+.btn { display: inline-flex; align-items: center; gap: 8px; background: var(--vn-linea); color: var(--vn-azul); border: 0; padding: 10px 16px; min-height: 40px; font-weight: 600; font-size: 15px; cursor: pointer; text-decoration: none; }
+.btn:hover { background: #fff; }
+.btn.linea { background: transparent; color: var(--vn-linea); box-shadow: inset 0 0 0 1.5px var(--vn-linea); }
+.btn.linea:hover { background: var(--capa); }
+.btn kbd { font-family: inherit; font-stretch: 75%; font-style: italic; opacity: .65; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
