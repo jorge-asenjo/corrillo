@@ -61,7 +61,7 @@ Fuente: reseñas públicas de 1-3 estrellas. Solo dolores de usuarios, no ideas 
   - Shapr (justuseapp, sin fecha, probablemente 2019-2022): «my likelihood of interacting with someone in person is in the single digits.» https://justuseapp.com/en/app/859091569/shapr-business-networking/reviews
 - **Frecuencia o coste:** 1 respuesta de unos 12 matches (Lunchclub, 2025). 17 conversaciones que se apagan (BFF, 2026). 4 citas reprogramadas (Lunchclub, 2023).
 - **Salida de hoy:** irse a LinkedIn: «Get ready for no shows … Waste of time Just go to LinkedIn and message people» (Lunchclub, 1★, 23-ene-2023, id 9539603851). Multas: Clockout cobra 10 $ por no presentarse. Un usuario de Lunchclub propone un plazo para confirmar y suspender a quien falla.
-- **¿Resuelto?** No. La multa de Clockout genera quejas nuevas: «If you click the RSVP for an event it auto YES RSVPs then if you want to change to NO it's a ten dollar fee» (1★, 7-ago-2026, id 14399709242). Un anfitrión no pudo marcar la asistencia, «which may have caused people who attended to be incorrectly charged a $10 no-show fee» (1★, 3-sep-2026, id 14508245966). Nova dice haber reducido los plantones con valoraciones y reprogramación (no comprobado).
+- **¿Resuelto?** No. La multa de Clockout genera quejas nuevas: «If you click the RSVP for an event it auto YES RSVPs then if you want to change to NO it's a ten dollar fee» (1★, 7-ago-2026, id 14399709242). Un anfitrión no pudo marcar la asistencia, «which may have caused people who attended to be incorrectly charged a $10 no-show fee» (1★, 3-sep-2026, id 14508245966).
 - **Dónde vive:** entre el «sí» y la cita: comprometerse no le cuesta nada a quien falla, y sí a quien se presenta.
 
 ### 2. Red vacía en tu ciudad: los mismos 3-5 perfiles, o gente a cientos de kilómetros
@@ -133,7 +133,7 @@ Fuente: reseñas públicas de 1-3 estrellas. Solo dolores de usuarios, no ideas 
   - 1★, 7-ago-2026: «I always get matches or people saying Hi 👋🏼 but NEVER get replies to my messages». (id 14400590999)
 - **Frecuencia o coste:** 20 saludos sin contestar; 17 conversaciones apagadas (dolor 1).
 - **Salida de hoy:** no contestar, borrar la app.
-- **¿Resuelto?** No comprobado.
+- **¿Resuelto?**
 - **Dónde vive:** en el primer mensaje: abrir con muchos a la vez cansa, y la charla no pasa del «hola».
 
 ### 7. Cuadrar el 1-a-1: franjas, calendario, contrapropuesta y compañeros del mismo equipo
@@ -145,7 +145,6 @@ Fuente: reseñas públicas de 1-3 estrellas. Solo dolores de usuarios, no ideas 
   - 5★, 16-jul-2025: pide «un calendario per la disponibilità per i gravity» (id 12897830099).
   - Lunchclub, Product Hunt (hace «4 years»): las franjas horarias van ligadas a la ubicación y limitan.
 - **Salida de hoy:** una hoja de Excel compartida, escribir directamente a la persona, invitar por Zoom.
-- **¿Resuelto?** No comprobado en las versiones actuales.
 - **Dónde vive:** en la logística del 1-a-1, fuera de la conversación: cuándo, dónde y quién del equipo va.
 
 ### 8. No sé quién va a estar, ni si es quien dice ser
@@ -156,7 +155,7 @@ Fuente: reseñas públicas de 1-3 estrellas. Solo dolores de usuarios, no ideas 
   - 1★, 17-sep-2026: los miembros que se anuncian son, en gran parte, antiguos (id 14559833507).
   - 1★, 18-sep-2026: «Fake approval process (it's just a 24hr timer).» (id 14563990792)
 - **Salida de hoy:** pagar la suscripción o ir a ciegas.
-- **¿Resuelto?** No comprobado.
+- **¿Resuelto?**
 - **Dónde vive:** antes del evento: la lista de asistentes y su verificación están ocultas o no existen. Ojo: en Meetup se mezcla con el precio.
 
 ### Contraste: lo que sí funciona, según las reseñas
