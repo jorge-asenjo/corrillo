@@ -1,6 +1,6 @@
 # Visión: notas
 
-Carril A de `arquitectura.md`. De la Imou a puntos en metros sobre el plano de `app/web/casa.json`, que entran en el servidor por `ws://127.0.0.1:8000/ws/fuente` con el formato de posiciones.
+Pieza 2 de `docs/arquitectura.md`. De la Imou a puntos en metros sobre el plano de `app/web/casa.json`, que entran en el servidor por `ws://127.0.0.1:8000/ws/fuente` con el formato de posiciones.
 
 ## Cómo se arranca
 
@@ -41,6 +41,8 @@ cd pruebas\modelos && ..\..\.venv\Scripts\python -c "from ultralytics import YOL
 
 ## Grabar para el montaje
 
+Los `video_*.py` y `grabar.py` son herramientas para montar el vídeo de la presentación. No forman parte del producto, que no guarda vídeo.
+
 `python -m app.vision.grabar` copia el vídeo de la cámara tal cual (HEVC 2880×1620 a 25/s y el audio), sin recomprimir, en trozos de 10 min en `Vídeos\corrillo`, fuera del repo. Unos 0,7 GB por hora. Va por su propia conexión: la visión en directo sigue a la vez. La organización dio permiso el 12-dic; lo que no se use para la presentación, se borra.
 
 ## La calibración
@@ -57,8 +59,8 @@ cd pruebas\modelos && ..\..\.venv\Scripts\python -c "from ultralytics import YOL
 
 **Lo que no cuadra:** para casar con la medida del pilar a la pared de pavés, el ajuste pone la cámara a 1 m de esa pared, no a 15 cm. O esa medida de la app está desviada o la pared no es recta. Como los pilares sí cuadran, el plano se ha ajustado a ellos.
 
-## Lo que falta
+## Siguientes pasos
 
-- La entrada y la pared verde de `casa.json` siguen a ojo. Delante del sofá de la pared verde, la cámara pone a Jorge en (10,4 · 2,3), y el plano dibuja ahí la pared en diagonal de la entrada.
+- Medir la entrada y la pared verde de `casa.json`, que siguen a ojo. Delante del sofá de la pared verde, la cámara pone a Jorge en (10,4 · 2,3), y el plano dibuja ahí la pared en diagonal de la entrada.
 - Con mucha gente, los de delante tapan los pies de los de detrás: entonces se sitúan por la cabeza, con más error (unos 40 cm a 8 m).
-- Las tarjetas (anclajes) no están: el servidor ya acepta anclajes por el mismo WebSocket.
+- Unir las tarjetas (anclajes) a la visión: el servidor ya los acepta por el mismo WebSocket.

@@ -25,9 +25,9 @@ En `salida/`:
 
 | Archivo | Qué es |
 |---|---|
-| `perfiles.json` | Un perfil por persona, formato de arquitectura.md |
+| `perfiles.json` | Un perfil por persona, formato de docs/arquitectura.md |
 | `candidatos.json` | Lo que devolvió Claude: hasta 8 por persona, con el porqué de cada regla, `mutuo` y `fuerza` |
-| `recomendaciones.json` | Lista plana con el formato de arquitectura.md, después del tope |
+| `recomendaciones.json` | Lista plana con el formato de docs/arquitectura.md, después del tope |
 | `resumenes.json` | Por persona: `frase`, `coincidiste`, `te_falto`, `personas_conocidas`, `personas_nuevas` |
 | `informe.json` | `cifras` (etiqueta → valor ya redactado) y `lineas` (el texto de Claude) |
 | `marcas.json` | Lo que no pasó la validación, por paso. Vacío si todo fue bien |
@@ -51,8 +51,8 @@ En `salida/`:
 
 ## Para quien toque los formatos
 
-- El perfil lleva `ofrece_texto` y `contrata`, que están en la tabla de arquitectura.md pero no en su ejemplo.
-- `resumenes.json` e `informe.json` no estaban definidos en arquitectura.md. Su forma está en `esquemas.py` (`Resumen`, `Informe`).
+- El perfil lleva `ofrece_texto` y `contrata`, que están en la tabla de docs/arquitectura.md pero no en su ejemplo.
+- `resumenes.json` e `informe.json` no estaban definidos en docs/arquitectura.md. Su forma está en `esquemas.py` (`Resumen`, `Informe`).
 - El motor cree lo que diga `encuentros.json`: cualquier pareja que aparezca cuenta como «ya coincidieron» y queda fuera. Si el detector saca parejas de más, quedan menos candidatos por persona.
 
 ## Qué conversaciones valían la pena (`valor.py`, 13-dic)
@@ -69,7 +69,7 @@ El número del organizador («de las que valían la pena, cuántas pasaron») ne
 
 Lo que salió con las 48 de Madrid: valen 65 de las 984 parejas que no se conocían (las reglas daban 135) y pasaron 22 (34 %). Ignacio y Andrés valen («alta», para Ignacio: busca médicos de familia que le deriven pacientes) y no pasaron. Costó 3,65 $ en 49 llamadas, pruebas incluidas, sin ningún reintento por validación. La primera pasada se cortó a mitad por el límite de gasto de la Consola (10 $ al mes); se subió a 20 $ y se relanzó lo que faltaba: por las huellas, solo se pidieron las 29 personas que quedaban.
 
-**¿Sale lo mismo si se le pide otra vez?** Se pidió otra pasada entera igual (`--repeticion`, guardada en `salida/valor_claude_repeticion.json`, no cuenta para el número). Coinciden 1.959 de 1.968 veredictos (99,5 %): 65 parejas en la primera y 62 en la segunda, 61 en las dos, y las 15 de nivel alto en las dos. Ignacio y Andrés valen en las dos. Ojo: esa repetición se lanzó dos veces a la vez por error y se gastó una de más (3,44 $); el archivo quedó con la segunda, completa.
+**¿Sale lo mismo si se le pide otra vez?** Se pidió otra pasada entera igual (`--repeticion`, guardada en `salida/valor_claude_repeticion.json`, no cuenta para el número). Coinciden 1.959 de 1.968 veredictos (99,5 %): 65 parejas en la primera y 62 en la segunda, 61 en las dos, y las 15 de nivel alto en las dos. Ignacio y Andrés valen en las dos.
 
 ## Coste (pasada del 12-dic, 10:46 a 10:52, con las 48 de Madrid)
 
