@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <a href="https://vision-network.space">Web</a> ·
+  <a href="https://jorge-asenjo.github.io/vision-network/">Web</a> ·
   <a href="https://jorge-asenjo.github.io/vision-network/demo/">Demo en el navegador</a> ·
   <a href="pitch/diapositivas.pdf">Diapositivas</a> (<a href="pitch/slides-en.pdf">EN</a>) ·
   <a href="docs/arquitectura.md">Arquitectura</a> ·
@@ -251,7 +251,7 @@ docs/            arquitectura, cómo llegamos a la idea, investigación previa y
 kit/             los datos del hackathon (200 respuestas a la encuesta de Nova)
 pitch/           diapositivas, guion, negocio y preguntas probables (también en inglés)
 marca/           manual de marca, estilos y logos
-web-marca/       la web pública (vision-network.space) y la demo en el navegador
+web-marca/       la web pública (en GitHub Pages) y la demo en el navegador
 pruebas/         las pruebas de visión de antes de llegar a la sala
 ```
 
