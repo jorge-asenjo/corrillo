@@ -150,7 +150,7 @@ Evidencia
 - HN, «Ask HN: Are Tech Meetups Dead?», may-2026: grupos abandonados que buscan organizador ([48303792](https://news.ycombinator.com/item?id=48303792)) y empresas que ya no ceden sitio ([48305746](https://news.ycombinator.com/item?id=48305746)).
 - HN, «Show HN: Radius», una alternativa a Meetup, sep-2026, 169 puntos: preguntan cómo evitar que la gente se apunte y no vaya ([49783566](https://news.ycombinator.com/item?id=49783566)), y otro que hace una app parecida lucha contra spam y estafadores ([49786349](https://news.ycombinator.com/item?id=49786349)).
 - HN, «Want to meet people, try charging them for it?», jun-2025, 192 puntos: cobrar cambia la conducta, porque crea la expectativa de que habrá respuesta ([44420882](https://news.ycombinator.com/item?id=44420882)).
-- Lo mismo en apps 1-a-1: Lunchclub, la multa de 10 $ de Clockout y los plantones de Nova Gravity (`foros-resenas.md`, dolor 1 y N2).
+- Lo mismo en apps 1-a-1: Lunchclub y la multa de 10 $ de Clockout (`foros-resenas.md`, dolor 1).
 
 Frecuencia o coste. Del 25 al 50 % en eventos gratis, según la fuente.
 
@@ -172,7 +172,7 @@ Evidencia
   - fuera de San Francisco están casi muertos, y los de IA son «100% fluff» ([48305746](https://news.ycombinator.com/item?id=48305746)).
 - HN, ago-2025: «The only in-person events worth going to are those that have some kind of a filter on attendance» ([45041017](https://news.ycombinator.com/item?id=45041017)).
 - HN, sep-2026: uno recibe «100+ random things every week» ([49780878](https://news.ycombinator.com/item?id=49780878)) y otro no encuentra nada interesante en su ciudad ([49777964](https://news.ycombinator.com/item?id=49777964)).
-- La red vacía según la ciudad, en apps: `foros-resenas.md`, dolores 2 y N1.
+- La red vacía según la ciudad, en apps: `foros-resenas.md`, dolor 2.
 
 Frecuencia o coste. Sin cifras. Depende mucho de la ciudad. Madrid: [POR CONFIRMAR].
 

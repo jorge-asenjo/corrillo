@@ -1,6 +1,5 @@
-# Competencia, mercado y preguntas del jurado
+# Competencia y mercado
 
-Investigación del 12-dic-2026 para la entrega del domingo 13.
 Producto: encuesta corta antes, cámara alta sin caras durante, y después «con quién estuviste» y «a quién te faltó conocer».
 
 Cómo leerlo
@@ -11,16 +10,15 @@ Cómo leerlo
 
 ---
 
-## Lo que cambia el pitch (6 líneas)
+## Lo que cambia el pitch (5 líneas)
 
 1. **Dónde somos distintos.** No encontré ningún producto que le diga al asistente a quién no llegó a conocer a partir de lo que pasó en la sala. Las apps emparejan por lo que declaras. Las acreditaciones registran a quién «clicas». Las cámaras de eventos (Zenus, WildView, Emogg) miden atención en agregado y presumen de no saber quién es quién.
 2. **El modelo actual falla, y lo dicen sus propios datos.** Más de la mitad de las peticiones en apps no se aceptan (Swapcard, 9 millones de peticiones). La mayoría de eventos se queda en un 15-20 % de reuniones aceptadas (Brella). Y la gente solo apunta el 41 % de las personas con las que un sensor sí la vio (estudio en un instituto de Marsella; ver el matiz en el apartado 6).
 3. **Quién paga: el organizador.** Ya paga unos 4,5 € a 12 $ por asistente por la app, entre 7 £ y 30 € por acreditación inteligente y desde 750 $ al mes por cámara de analítica. Nosotros no ponemos hardware por persona.
-4. **Por qué Nova.** Vende «the right people in the right room» en más de 30 ciudades, con City Leaders a tiempo parcial pagados por «engagement and growth». No publica ninguna medida de si un evento conectó a la gente. Nosotros le damos esa cifra por evento y por ciudad.
-5. **Por qué ahora.** Un equipo que procesa hasta 4 cámaras en local cuesta 249 $ desde dic-2024 (antes, 499 $). El 81 % de los posts largos de LinkedIn parece escrito con IA (Originality.ai, jul-2026, cifra del proveedor). Y el 95 % confía más en una marca tras verla en persona (Freeman, 2025).
-6. **Lo que hay que decir antes de que lo pregunten.** Privacidad: la AEPD multó al Mobile con 200.000 € por una evaluación de impacto «meramente nominal», aunque el reconocimiento facial era opcional. Precisión: decimos «estuviste con», no «hablaste con». Lo fiable es lo contrario: con quién no estuviste.
+4. **Por qué ahora.** Un equipo que procesa hasta 4 cámaras en local cuesta 249 $ desde dic-2024 (antes, 499 $). El 81 % de los posts largos de LinkedIn parece escrito con IA (Originality.ai, jul-2026, cifra del proveedor). Y el 95 % confía más en una marca tras verla en persona (Freeman, 2025).
+5. **Lo que hay que decir antes de que lo pregunten.** Privacidad: la AEPD multó al Mobile con 200.000 € por una evaluación de impacto «meramente nominal», aunque el reconocimiento facial era opcional. Precisión: decimos «estuviste con», no «hablaste con». Lo fiable es lo contrario: con quién no estuviste.
 
-El antecedente más parecido es Proxfinity (2018): encuesta antes, acreditación con luces durante y, después, un correo con cada conexión y cuánto duró. Pedía una acreditación por persona, no decía a quién te faltó y su web ya no responde. Conviene nombrarlo nosotros antes de que lo haga el jurado.
+El antecedente más parecido es Proxfinity (2018): encuesta antes, acreditación con luces durante y, después, un correo con cada conexión y cuánto duró. Pedía una acreditación por persona, no decía a quién te faltó y su web ya no responde.
 
 ---
 
@@ -184,25 +182,6 @@ Para el pitch
 Una cuenta para la diapositiva (es mía, es un techo, no una previsión)
 - 2,58 millones de participantes en Madrid × 4,50 € por asistente ≈ 11,6 millones de euros al año, solo en Madrid.
 
-### 4.3 Por qué le importa a Nova
-
-Hechos
-- «Active in 30+ cities». «25,000+ professionals from 80+ nationalities». Eventos fuertes en Madrid, Barcelona y Milán. [novatalent.com](https://novatalent.com/).
-- Su frase: «Growth accelerates when you're connected to the right people in the right room.»
-- Cuota: 79 € en un solo pago, «no renewals, forever». Gravity y la mentoría entran solo los 3 primeros meses.
-- «Hundreds of members have gotten their membership sponsored by their employer.»
-- City Leaders (nov-2024): a tiempo parcial y pagados según «the engagement and growth of their local sub-communities». Eventos presenciales «once or twice a month» por mercado. [Talent First](https://talentfirst.substack.com/p/nova-expands-through-europe-launching).
-- Sus fundadores, en oct-2024: la IA «will not be able to network the way humans do» y «Quality beats quantity». [Talent First](https://talentfirst.substack.com/p/ai-will-never-be-able-to-network). Lo firma Ramón Rodrigáñez.
-
-Lo que saco de ahí (inferencia mía)
-- Con pago único no hay renovación que le diga a Nova si el miembro recibe valor. Necesita otra señal.
-- Paga a sus City Leaders por «engagement», pero no publica cómo lo mide en la sala.
-- La central no está en 30 salas a la vez. Una cifra por evento («gente nueva que se conoció», «corrillos cerrados») le deja comparar ciudades y anfitriones.
-- Serían entre 360 y 720 eventos al año: 30 ciudades por 1 o 2 al mes. Estimación mía.
-- «A quién te faltó conocer» alimenta lo que ya tiene: Gravity y Curated Matching. El kit del hackathon trae 415 relaciones, que es el «a quién conoces ya».
-
-Ojo
-- En ese mismo texto de nov-2024, Nova dice que «events are not anymore the main source of value». Mejor no venderlo solo como herramienta de eventos. Venderlo como el dato que le falta a su emparejamiento.
 
 ---
 
@@ -219,10 +198,8 @@ Ojo
 ### 5.2 Lo escrito ya no vale como señal
 
 - **81,2 %** de 5.000 posts largos y públicos de LinkedIn salen como «Likely AI». [Originality.ai, 30-jul-2026](https://originality.ai/blog/linkedin-ai-study-engagement). Es un detector comercial: cifra del proveedor.
-- El mismo proveedor daba 53,7 % en 2025, con otra muestra (vía buscador).
 - Pangram: más del 40 % de los posts largos de LinkedIn son IA de principio a fin. Es la plataforma más saturada de las que midió. [Fast Company](https://www.fastcompany.com/91571983/linkedin-is-the-most-ai-saturated-platform) (vía buscador).
 - En las apps de eventos, más de la mitad de las peticiones ya no se acepta (apartado 3.2).
-- Nova lo escribió en 2024: la IA no hará networking por ti.
 
 ### 5.3 Lo presencial aguanta
 
@@ -306,7 +283,6 @@ Hechos
 - Paga el organizador. Hoy ya paga 4,5 € a 12 $ por asistente por la app, 7 £ a 30 € por acreditación y desde 750 $ al mes por cámara.
 - El 49 % de los profesionales de eventos dice que el networking es lo que más decide el éxito, y solo el 8 % le dedica más programa (Encore, en `eventos-conferencias.md`, E3).
 - Los expositores pagan 255-685 $ por feria solo por capturar contactos.
-- Nova: más de 30 ciudades, anfitriones pagados por «engagement» y ninguna medida pública de lo que pasa en la sala.
 
 Cómo lo cerramos
 - Precio por evento o por asistente, por debajo de la acreditación y cerca de la app. Es una propuesta nuestra, no un dato.
@@ -333,22 +309,3 @@ Cómo lo cerramos
 
 ---
 
-## 7. Lo que no pude comprobar
-
-- **Que nadie más lo haga.** No encontré ningún producto con «a quién no conociste» basado en la sala. Es ausencia de evidencia.
-- **Nearcast.** Ningún resultado.
-- **Proxfinity.** Si sigue operando. La web da 404.
-- **Blendology.** Estado real y precios actuales. Los que hay no tienen fecha o son de 2013.
-- **Klik.** Precio por asistente. Solo «a medida».
-- **Crowd Connected.** Precio visto solo vía buscador.
-- **South Summit.** Que el proveedor actual sea inwink (inferencia). Si la app de 2026 escanea QR. La guía de 2024 no abrió. Precios por tipo de entrada.
-- **Uso real.** Qué parte de los asistentes usa las funciones de networking. Solo hay descargas y casos sueltos.
-- **Brella.** Su informe de 2026 solo enseña dos cifras sin registrarse.
-- **Europa.** Tamaño del mercado de eventos profesionales.
-- **Emogg.** Que analice la postura. El artículo de Emprendedores no abrió.
-- **Emotion Research Lab.** Si la marca sigue viva dentro de Uniphore.
-- **Freeman 95 %.** La nota no abrió. Visto vía buscador.
-- **ConcordApp.** El artículo no abrió.
-- **Humanyze.** La venta a LiveChain, vista vía buscador.
-- **Detección de corrillos en 2023-2025.** No encontré resultados más nuevos que los de ConfLab.
-- **Precios de Converve.** Son de un competidor y son estimaciones.
