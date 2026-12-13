@@ -147,6 +147,99 @@ def corrillos(datos):
     return out
 
 
+# Cuánto se tarda en levantarse (o sentarse) desde cada asiento, en segundos: silla, suelo, puf, sofá, estirado, butaca.
+DURA = {1: 2.4, 2: 4.0, 3: 2.8, 4: 2.8, 5: 5.0, 6: 2.8}
+# Dónde queda de pie, delante del asiento (m): sobre sus pies, que antes de levantarse se echan hacia atrás.
+DELANTE = {1: 0.22, 2: 0.45, 3: 0.3, 4: 0.3, 5: 0.45, 6: 0.3}
+
+
+def levantar(datos, conf, desde: float):
+    """Quién se levanta (o se sienta) y cuándo, para que grabadora.js lo anime como una persona y no de golpe.
+    La postura de las pistas va a saltos: los ratos sentado o de pie de menos de 2,5 s no cuentan. Mientras se
+    levanta sigue en su asiento; después queda de pie delante de él y echa a andar hacia su pista.
+    conf (ajustes «levantar»):
+      suelo ["HH:MM:SS", s]: los del suelo que se levantan empiezan a la vez, dentro de esa ventana.
+      pistas {"900": "HH:MM:SS"}: cuándo empieza a levantarse alguien (también los extra, que no tienen pista).
+      fin {"900": "HH:MM:SS"}: desde cuándo ya no está (sale de la imagen)."""
+    cuadros, tipos, pos = datos["cuadros"], datos.get("tipos", {}), datos.get("pos", {})
+    foco, angs = datos.get("foco"), datos.get("angulos", {})
+    a_k = lambda h: round((a_segundos(h) - desde) * FPS)
+    fin = {int(n): a_k(h) for n, h in conf.get("fin", {}).items()}
+    filas = {}
+    for k in range(len(cuadros)):
+        cuadros[k] = [f for f in cuadros[k] if k < fin.get(f[0], 1 << 30)]
+        for f in cuadros[k]:
+            if f[3] > 0 and str(f[0]) in tipos:
+                f[3] = tipos[str(f[0])]
+            f.append(k)                                        # f[4]: el fotograma, mientras se prepara
+            filas.setdefault(f[0], []).append(f)
+    MIN = round(2.5 * FPS)
+    grupo = (a_k(conf["suelo"][0]), round(conf["suelo"][1] * FPS)) if conf.get("suelo") else None
+    manual = {int(n): a_k(h) for n, h in conf.get("pistas", {}).items()}
+
+    def tramos(sent):
+        t, i = [], 0
+        while i < len(sent):
+            j = i
+            while j < len(sent) and sent[j] == sent[i]:
+                j += 1
+            t.append((i, j, sent[i]))
+            i = j
+        return t
+
+    eventos = {}
+    for n, fs in filas.items():
+        sent = [f[3] > 0 for f in fs]
+        while True:                                            # los tramos cortos del medio, al estado de al lado
+            cortos = [r for r in tramos(sent)[1:-1] if r[1] - r[0] < MIN]
+            if not cortos:
+                break
+            r = min(cortos, key=lambda r: r[1] - r[0])
+            sent[r[0]:r[1]] = [not r[2]] * (r[1] - r[0])
+        t, lista = tramos(sent), []
+        for idx, (i0, i1, s) in enumerate(t):
+            if not s:
+                for f in fs[i0:i1]:
+                    f[3] = 0
+                continue
+            ps = [f[3] for f in fs[i0:i1] if f[3] > 0] or [tipos.get(str(n), 1)]
+            tipo = max(set(ps), key=ps.count)
+            sx, sy = pos.get(str(n)) or np.median([[f[1], f[2]] for f in fs[i0:i1]], axis=0).tolist()
+            ang = angs.get(str(n))
+            if ang is None:
+                ang = float(np.arctan2(foco[1] - sy, foco[0] - sx)) if foco else 0.0
+            px, py = sx + np.cos(ang) * DELANTE[tipo], sy + np.sin(ang) * DELANTE[tipo]
+            d = round(DURA[tipo] * (0.9 + 0.2 * ((n * 2654435761) % 1000) / 1000) * FPS)
+            ultimo, k_ini = idx == len(t) - 1, fs[i0][4]
+            sube = not ultimo or n in manual
+            if sube:
+                k0 = fs[i1][4] - round(0.55 * d) if not ultimo else k_ini
+                if n in manual:
+                    k0 = manual[n]
+                elif grupo and tipo in (2, 5) and k_ini <= grupo[0] + grupo[1]:
+                    k0 = grupo[0] + round(grupo[1] * ((n * 40503) % 997) / 997)
+                k0 = max(k0, k_ini)
+                lista.append([k0, d, 1, tipo, round(sx, 3), round(sy, 3)])
+            if idx > 0:
+                lista.append([k_ini - round(0.6 * d), d, -1, tipo, round(sx, 3), round(sy, 3)])
+            for f in fs[i0:i1]:
+                if sube and f[4] >= k0 + d:                    # ya de pie, delante del asiento
+                    f[1], f[2], f[3] = round(px, 3), round(py, 3), 0
+                else:
+                    f[1], f[2], f[3] = round(sx, 3), round(sy, 3), tipo
+            if sube and not ultimo:                            # si se levanta más tarde que la pista, sigue sentado hasta entonces
+                for f in fs[i1:]:
+                    if f[4] >= k0 + d:
+                        break
+                    f[1], f[2], f[3] = round(sx, 3), round(sy, 3), tipo
+        if lista:
+            eventos[str(n)] = lista
+    for c in cuadros:
+        for f in c:
+            del f[4:]
+    datos["eventos"] = eventos
+
+
 def preparar(pistas, desde: str, hasta: str, ajustes=None, foco=None, alejar=None):
     """Lo que se le pasa a GRABADORA.cargar: los fotogramas y los ajustes a mano del vídeo.
     alejar "HH:MM:SS,segundos": desde cuándo y en cuánto pasa la cámara de la Imou a la vista de la demo,
@@ -175,6 +268,8 @@ def preparar(pistas, desde: str, hasta: str, ajustes=None, foco=None, alejar=Non
                 datos["inclina"][str(900 + i)] = resto[1]
     if foco:
         datos["foco"] = [float(v) for v in foco.split(",")]
+    if aj.get("levantar") is not None:
+        levantar(datos, aj["levantar"], a_segundos(desde))
     if alejar:
         t, dur = alejar.split(",")
         k0 = round((a_segundos(t) - a_segundos(desde)) * FPS)

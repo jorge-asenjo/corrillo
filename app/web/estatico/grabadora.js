@@ -14,6 +14,11 @@ const GRABADORA = (() => {
   // puf, sofá (algo echado hacia atrás), estirado en el suelo y butaca baja con las piernas largas.
   const ASIENTO = { 1: 0.45, 2: 0.05, 3: 0.3, 4: 0.42, 5: 0.05, 6: 0.4 };
   const FORMA = { 2: "suelo", 4: "sofa", 5: "estirado", 6: "butaca" };
+  // Con eventos (video_digital.levantar): dónde queda de pie, delante del asiento (m), igual que DELANTE allí.
+  const DELANTE = { 1: 0.22, 2: 0.45, 3: 0.3, 4: 0.3, 5: 0.45, 6: 0.3 };
+  // Y de pie, cómo va hasta su pista: a lo sumo 1,5 m/s y 2,5 m/s² (sin saltos aunque la pista salte).
+  const VMAX = 1.5, ACEL = 2.5, TAU = 0.35;
+  const evento = (pista, n) => (datos.eventos?.[pista] || []).find((e) => n >= e[0] && n < e[0] + e[1]);
   let datos = null, k = -1, DT = 1 / 25, gente = new Map(), idos = [], pares = new Map();
 
   const hash = (s) => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
@@ -46,7 +51,7 @@ const GRABADORA = (() => {
   }
 
   // Un paso de 1/25 s: cada pista a su sitio del fotograma, con la velocidad que sale de moverse.
-  function paso(cuadro, t) {
+  function paso(cuadro, t, n) {
     const vistos = new Set();
     for (let [pista, x, y, p] of cuadro) {
       vistos.add(pista);
@@ -61,6 +66,36 @@ const GRABADORA = (() => {
       let a = gente.get(pista);
       if (!a) { a = nuevo(pista, x, y, p); a.ropa = datos.ropa?.[pista]; a.inclina = datos.inclina?.[pista]; a.talla = datos.talla?.[pista]; a.piernas = datos.piernas?.[pista]; a.piernasPie = datos.piernas_pie?.[pista]; a.inclinaCabeza = datos.inclina_cabeza?.[pista]; a.ancho = datos.ancho?.[pista]; gente.set(pista, a); }
       a.desvio = desvio;
+      // Levantarse y sentarse como una persona (escena.js, a.levanta): mientras dura, quieto en su asiento.
+      if (datos.eventos) {
+        const ev = evento(pista, n);
+        if (ev) {
+          const u = (n - ev[0]) / ev[1], dl = DELANTE[ev[3]] ?? 0.3, c = Math.cos(a.ang), s = Math.sin(a.ang);
+          if (ev[2] < 0 && !a.bajar) a.bajar = { x: a.x - c * dl, y: a.y - s * dl };      // se sienta donde está
+          const sx = ev[2] > 0 ? ev[4] : a.bajar.x, sy = ev[2] > 0 ? ev[5] : a.bajar.y;
+          a.levanta = ev[2] > 0 ? u : 1 - u; a.sienta = 1; p = ev[3];
+          a.sitio.x = sx; a.sitio.y = sy; a.sitio.z = ASIENTO[p] ?? 0.45; a.sitio.tipo = FORMA[p] || "silla";
+          a.x = sx + c * dl; a.y = sy + s * dl; a.vx = a.vy = a.vel = 0; a.sv = { x: 0, y: 0 }; a.p = p; a.quieto = true;
+          a.alfa = Math.min(1, a.alfa + DT * 2.5);
+          continue;
+        }
+        a.levanta = null;
+        if (p > 0) {                                                     // sentado: en su asiento, sin moverse
+          if (a.bajar) { x = a.bajar.x; y = a.bajar.y; }
+          a.sienta = 1; a.sitio.x = x; a.sitio.y = y; a.sitio.z = ASIENTO[p] ?? 0.45; a.sitio.tipo = FORMA[p] || "silla";
+          a.vx = a.vy = a.vel = 0; a.x = x; a.y = y; a.p = p; a.quieto = true; a.sv = { x: 0, y: 0 };
+          a.alfa = Math.min(1, a.alfa + DT * 2.5);
+          continue;
+        }
+        a.bajar = null; a.sienta = 0;
+        // De pie: hacia su pista, con velocidad y aceleración de persona.
+        const sv = (a.sv ||= { x: 0, y: 0 }), dx = x - a.x, dy = y - a.y, d = Math.hypot(dx, dy);
+        const quiere = Math.min(VMAX, d / TAU), wx = d > 1e-6 ? (dx / d) * quiere : 0, wy = d > 1e-6 ? (dy / d) * quiere : 0;
+        let ax = wx - sv.x, ay = wy - sv.y; const am = Math.hypot(ax, ay), lim = ACEL * DT;
+        if (am > lim) { ax *= lim / am; ay *= lim / am; }
+        sv.x += ax; sv.y += ay;
+        x = a.x + sv.x * DT; y = a.y + sv.y * DT;
+      }
       const vx = (x - a.x) / DT, vy = (y - a.y) / DT;
       a.vx += (vx - a.vx) * 0.35; a.vy += (vy - a.vy) * 0.35;           // las pistas ya vienen suavizadas: solo quita el temblor
       a.x = x; a.y = y; a.p = p;
@@ -74,10 +109,12 @@ const GRABADORA = (() => {
       else if (datos.foco && (p || a.quieto)) quiere = Math.atan2(datos.foco[1] - a.y, datos.foco[0] - a.x);
       if (quiere !== null) { const d = giro(quiere, a.ang), lim = (a.vel > 0.3 ? GIRO : 1.2) * DT; a.ang += Math.max(-lim, Math.min(lim, d * 7 * DT)); }
       a.fase += a.vel * DT * (2 * Math.PI / ZANCADA);
-      // Sentarse y levantarse en 0,9 s, en el sitio donde está.
-      a.sienta = Math.max(0, Math.min(1, a.sienta + (p ? 1 : -1) * DT / 0.9));
-      a.sitio.x = x; a.sitio.y = y;
-      if (p) { a.sitio.z = ASIENTO[p] ?? 0.45; a.sitio.tipo = FORMA[p] || "silla"; }
+      // Sentarse y levantarse en 0,9 s, en el sitio donde está (sin eventos: los vídeos de antes).
+      if (!datos.eventos) {
+        a.sienta = Math.max(0, Math.min(1, a.sienta + (p ? 1 : -1) * DT / 0.9));
+        a.sitio.x = x; a.sitio.y = y;
+        if (p) { a.sitio.z = ASIENTO[p] ?? 0.45; a.sitio.tipo = FORMA[p] || "silla"; }
+      }
       if (a.vel > 0.2 && t - a.tEstela > 0.07) { a.estela.push({ x, y, t }); a.tEstela = t; }
       while (a.estela.length && t - a.estela[0].t > ESTELA) a.estela.shift();
     }
@@ -94,7 +131,7 @@ const GRABADORA = (() => {
     if (!datos || !casa) return false;
     if (n < k) { gente = new Map(); idos = []; pares = new Map(); k = -1; }
     // Al primer fotograma, ya en su sitio y del todo visibles: es el que se funde con la imagen real.
-    while (k < n) { k++; paso(datos.cuadros[k] || [], 100 + k * DT); juntar(k); if (k === 0) for (const a of gente.values()) a.alfa = 1; }
+    while (k < n) { k++; paso(datos.cuadros[k] || [], 100 + k * DT, k); juntar(k); if (k === 0) for (const a of gente.values()) a.alfa = 1; }
     const t = 100 + n * DT, { w, h } = medidas(), todos = [...gente.values(), ...idos];
     // El alejamiento y, ya en la vista de la demo, lo que calcula el sistema, que se enciende en 1,5 s.
     const al = datos.alejar;
