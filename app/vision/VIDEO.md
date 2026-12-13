@@ -40,3 +40,24 @@ El clip principal no debe ser de la gente sentada, sino de **casi el final, cuan
 - `~/corrillo-video/clips/final2_195405.mp4` (19:54:05-19:55:05): siguen los corros y empieza a irse gente.
 - Suavizado más fuerte (q = 0,35) y rastro de 6 s: antes los rastros zigzagueaban.
 - Falta revisarlos fotograma a fotograma. La detección de 19:55-19:57 está en marcha (`det/log2.txt`).
+
+## Segunda mitad del vídeo, en digital (13-dic)
+`video_digital.py` pinta la sala desde el encuadre de la Imou con los muñecos de bloques (`?vista=camara&modo=datos&grabar=1`, `grabadora.js`). Para la segunda mitad:
+
+- **Se levantan como personas** (`levantar` en `escena.js`, solo con la grabadora). Posturas clave unidas con una curva suave, desde el asiento:
+  - silla, puf, sofá y butaca: pies atrás, manos a los muslos, tronco adelante, despega empujando y se estira (2,4-2,8 s);
+  - suelo: se echa a un lado con la mano en el suelo, gira sobre una rodilla, planta el otro pie, manos en esa rodilla y arriba (4 s);
+  - estirado: primero dobla las piernas y luego como en el suelo (5 s).
+  Sentarse es lo mismo al revés.
+- **Cuándo** (`video_digital.levantar`, clave `levantar` de los ajustes): la postura de las pistas va a saltos, así que los ratos sentado o de pie de menos de 2,5 s no cuentan. Cada uno empieza a levantarse un poco antes de que la pista lo dé de pie, y mientras se levanta sigue en su asiento. `suelo: ["19:53:05", 4]` hace que los del suelo se levanten a la vez en esa ventana; `pistas` da la hora a mano (también a los `extra`) y `fin`, desde cuándo alguien ya no está. Los `tipos` y `pos` de los ajustes solo valen para el primer rato sentado: quien se vuelve a sentar lo hace donde y como dice su pista.
+- **De pie, hasta su pista** a 1,5 m/s y 2,5 m/s² como mucho: sin deslizarse ni saltar cuando la pista se pierde.
+- **Alejamiento** (`--alejar 19:53:45,7`): en `pr()` se proyecta cada punto con la Imou y con la vista iso y se mezclan (curva de quinto grado), así que sala y gente van a su sitio a la vez. Al llegar se encienden en 1,5 s las marcas del suelo, los corrillos (del `Detector` de `app/simulador`, con las posiciones que se pintan) y las líneas entre los que están juntos (de puntos hasta 60 s juntos).
+- **Paleta:** la charla digital se grabó antes del rediseño, en gris oscuro. Para que case, lo de la segunda mitad se graba con la web de antes del rediseño (`git archive` del commit de `--alejar` anterior al rebase, fuera del repo) y los cambios de arriba aplicados encima.
+
+Ajustes de B (fuera del repo, `ajustes_B2.json`): los de `ajustes_B.json` más `quitar [7]` (aparece sentada a mitad y se pierde), `unir {"65": 33}` y `levantar` con los del suelo a las 19:53:05 en 4 s y los tres extra (solo piernas) de 19:53:06 a 19:53:09, que salen a las 19:53:17-21.
+
+```
+python app/web/servidor.py --camara --puerto 8010
+python -m app.vision.video_digital B_levantan.npz 4_digital.mp4 --desde 19:52:55 --hasta 19:54:30 --foco 2.0,5.5 --ajustes ajustes_B2.json --alejar 19:53:45,7
+```
+Unos 0,5 s por fotograma (20 min para los 95 s). Paso de la charla (19:48:00) a B (19:52:55): fundido de 2 s entre el último fotograma de la charla y el primero de B, con un reloj que corre de una hora a la otra (ffmpeg, `xfade` y `drawtext`).
