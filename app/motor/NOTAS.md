@@ -55,9 +55,9 @@ En `salida/`:
 - `resumenes.json` e `informe.json` no estaban definidos en docs/arquitectura.md. Su forma está en `esquemas.py` (`Resumen`, `Informe`).
 - El motor cree lo que diga `encuentros.json`: cualquier pareja que aparezca cuenta como «ya coincidieron» y queda fuera. Si el detector saca parejas de más, quedan menos candidatos por persona.
 
-## Qué conversaciones valían la pena (`valor.py`, 13-dic)
+## Qué conversaciones valían la pena (`valor.py`)
 
-El número del organizador («de las que valían la pena, cuántas pasaron») necesita una lista de parejas que valen. La hace Claude antes del evento; antes la hacían cinco reglas fijas sobre las casillas (siguen en `app/simulador/valor.py --reglas`).
+El número del organizador («de las que valían la pena, cuántas coincidieron en un corrillo 60 s o más») necesita una lista de parejas que valen. La hace Claude antes del evento; antes la hacían cinco reglas fijas sobre las casillas (siguen en `app/simulador/valor.py --reglas`).
 
 - **Qué ve Claude:** las fichas de toda la sala (las mismas de «te faltó conocer», con el texto libre) y, por cada persona lectora, la lista de las que no conoce, con el hecho de la P26 ya calculado. No ve los encuentros.
 - **Qué devuelve:** un veredicto por candidato (`persona`, `porque`, `motivos`, `nivel` alta, media o no). 48 llamadas, unas 41 personas por llamada, 1.968 veredictos. Cada pareja se juzga desde los dos lados; vale si vale para uno.
@@ -67,9 +67,9 @@ El número del organizador («de las que valían la pena, cuántas pasaron») ne
 - **Lo guardado:** `salida/valor_claude.json`. `app/simulador/valor.py` lo lee y escribe `valor.json` sin llamar a la API; la demo no llama a Claude.
 - **Comparación con las reglas:** `app/simulador/valor_comparar.py` → `app/simulador/salida/valor_comparacion.md`. Pruebas: `app/simulador/probar_valor.py`.
 
-Lo que salió con las 48 de Madrid: valen 65 de las 984 parejas que no se conocían (las reglas daban 135) y pasaron 22 (34 %). Ignacio y Andrés valen («alta», para Ignacio: busca médicos de familia que le deriven pacientes) y no pasaron. Costó 3,65 $ en 49 llamadas, pruebas incluidas, sin ningún reintento por validación. La primera pasada se cortó a mitad por el límite de gasto de la Consola (10 $ al mes); se subió a 20 $ y se relanzó lo que faltaba: por las huellas, solo se pidieron las 29 personas que quedaban.
+Lo que salió con las 48 de Madrid: valen 65 de las 984 parejas que no se conocían (las reglas daban 135) y coincidieron en un corrillo 60 s o más 22 (34 %). Ignacio y Andrés valen («alta», para Ignacio: busca médicos de familia que le deriven pacientes) y no coincidieron. Costó 3,65 $ en 49 llamadas, pruebas incluidas, sin ningún reintento por validación. La primera pasada se cortó a mitad; al relanzarla, por las huellas, solo se pidieron las 29 personas que quedaban.
 
-**¿Sale lo mismo si se le pide otra vez?** Se pidió otra pasada entera igual (`--repeticion`, guardada en `salida/valor_claude_repeticion.json`, no cuenta para el número). Coinciden 1.959 de 1.968 veredictos (99,5 %): 65 parejas en la primera y 62 en la segunda, 61 en las dos, y las 15 de nivel alto en las dos. Ignacio y Andrés valen en las dos.
+**¿Sale lo mismo si se le pide otra vez?** Se pidió otra pasada entera igual (`--repeticion`, guardada en `salida/valor_claude_repeticion.json`, no cuenta para el número). Las dos pasadas dan el mismo veredicto en 1.959 de 1.968 (99,5 %); esto mide la repetibilidad, no el acierto: 65 parejas en la primera y 62 en la segunda, 61 en las dos, y las 15 de nivel alto en las dos. Ignacio y Andrés valen en las dos.
 
 ## Coste (pasada del 12-dic, 10:46 a 10:52, con las 48 de Madrid)
 
@@ -95,7 +95,7 @@ Unos 5 minutos y medio. Casi todo el coste de las recomendaciones es la salida d
 ## El informe del organizador y el lazo (13-dic, rama s3-organizador)
 
 **Qué ha cambiado en el informe (`reglas.cifras_informe`).**
-- Empieza por el número de la pantalla, contado con los encuentros de la noche: 22 de 65 conversaciones que valían la pena pasaron, 21 de 48 personas se fueron sin ninguna y 40 de 43 de las que no pasaron están en el «te faltó conocer» de alguno de los dos (`cifras_valor`, con `lazo.py`).
+- Empieza por el número de la pantalla, contado con los encuentros de la noche: 22 de 65 conversaciones que valían la pena coincidieron en un corrillo 60 s o más, 21 de 48 personas se fueron sin ninguna (6 de ellas no tenían ninguna) y 40 de 43 de las que no coincidieron están en el «te faltó conocer» de alguno de los dos (`cifras_valor`, con `lazo.py`).
 - El tiempo con conocidos sigue, porque lo leen «Comparar ediciones» y las ideas del organizador (`/tiempo de coincidencia.*conocidos/i`). Es el de los encuentros que detectó la cámara (35 %, igual que `detector.pct_tiempo_con_conocidos` de `app/simulador/salida/cifras.json`), y la etiqueta lo dice y avisa de que se queda corto. La verdad del simulador es el 54 %: lo que el detector se inventa es casi siempre un desconocido del corrillo de al lado.
 - Fuera «Personas que coincidieron con 3 o más personas nuevas» (48 de 48): decía que la mezcla fue mejor de lo que fue.
 - «Parejas que ya se conocían antes del evento» pasa a «… y coincidieron: 92 de 144». Es la cifra que menos se desvía de la verdad (105).
