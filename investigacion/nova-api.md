@@ -129,21 +129,13 @@ Curated Matching, en piloto
   - enlace al perfil: `app.novatalent.com/members/<id>`.
 - Los commits muestran en qué se fijan: lo que se sugiere y luego se hace, no saturar a los miembros más pedidos, ser honestos cuando relajan un filtro y que sea la persona quien envía la petición.
 
-## 5. Un endpoint público que existe y que no hay que usar
-
-- `[dirección retirada]` devuelve un evento de Nova sin pedir clave. Lo encontré en las notas públicas de un ponente de un evento de Nova de jun-2026 (repo [repo retirado]).
-- Lo abrí una vez, con el evento de ese repo. Devuelve el título, las fechas, el formato, las entradas y el mercado.
-- Pero también devuelve datos personales del anfitrión (nombre y correo) y el enlace de la videollamada de un evento solo para miembros.
-- No lo he vuelto a llamar, ni con otros números, ni he guardado esos datos aquí.
-- No sirve para el hackathon y no conviene usarlo. Si acaso, se le puede contar a Nova en privado, con el OK de Jorge.
-
-## 6. Lo que no es Nova Talent
+## 5. Lo que no es Nova Talent
 
 - `nova.dweet.com` y `docs.nova.dweet.com` son «Nova», de Dweet, otra empresa de búsqueda de talento con API. No tiene nada que ver.
 - La «Talent API» de Talent Protocol es otra cosa (Web3).
 - Hay repos llamados «nova-talent» que son agencias de modelos u otros proyectos.
 
-## 7. Preguntas sobre la API para el viernes a las 18:30
+## 6. Preguntas sobre la API para el viernes a las 18:30
 
 1. ¿La API es la búsqueda de Nova Recruiter (perfiles públicos) o la de los miembros de la red Nova?
 2. ¿El dataset es de miembros reales, anonimizado o sintético? ¿Qué campos tiene?
