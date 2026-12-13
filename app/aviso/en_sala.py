@@ -6,6 +6,7 @@ y el aviso sale cuando llega la respuesta. Si no hay red, ese disparo se queda s
 
 Nada de aquí puede parar la sala: si algo falla, el aviso se apaga y la noche sigue.
 """
+import logging
 import math
 import traceback
 from collections import deque
@@ -15,6 +16,9 @@ from app.motor.kit import cargar
 
 from .decidir import MODELO, Grabacion, preguntar, sistema
 from .vigia import PENDIENTE, Aviso, Permisos, Resultado, Vigia, clave, de_simulador_a_casa
+
+# Hijo de vision_network: el servidor lo engancha al registro, así que sus fallos salen en la pestaña de logs.
+avisos_py = logging.getLogger("vision_network.aviso")
 
 
 def iniciales(nombre: str) -> str:
@@ -48,7 +52,7 @@ class Avisos:
             self.vig.paso(det, msg)
         except Exception:
             self.roto = traceback.format_exc(limit=3)
-            print("El aviso se apaga por un error (la sala sigue):\n" + self.roto)
+            avisos_py.exception("El aviso se apaga por un error (la sala sigue)")
 
     def _decidir(self, aviso: Aviso):
         r = self.grabacion.buscar(aviso)

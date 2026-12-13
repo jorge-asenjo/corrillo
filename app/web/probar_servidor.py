@@ -301,5 +301,234 @@ class Errores(Base):
         self.assertNotIn("sk-123", r.text)
 
 
+# --- El chat apunta lo que cuesta (con un cliente falso: sin llamar a Claude) ---------------------------
+class FlujoChat:
+    """Lo que devuelve client.beta.messages.stream(...) para el chat: el texto por trozos y el mensaje final."""
+
+    def __init__(self, trozos, final):
+        self.text_stream, self.final = iter(trozos), final
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def get_final_message(self):
+        return self.final
+
+
+class ClienteChat:
+    def __init__(self, respuesta):
+        self.respuesta, self.peticiones = respuesta, []
+        self.beta = types.SimpleNamespace(messages=self)
+
+    def stream(self, **peticion):
+        self.peticiones.append(peticion)
+        if isinstance(self.respuesta, BaseException):
+            raise self.respuesta
+        return self.respuesta
+
+
+def final_chat(modelo="claude-fable-5-2", stop="end_turn", **uso):
+    u = {"input_tokens": 1200, "output_tokens": 300, "cache_creation_input_tokens": 5000, "cache_read_input_tokens": 20000, **uso}
+    return types.SimpleNamespace(model=modelo, stop_reason=stop, usage=types.SimpleNamespace(**u))
+
+
+class Chat(Base):
+    PREGUNTA = {"mensajes": [{"role": "user", "content": "¿Cuántas pasaron?"}]}
+
+    def preguntar(self, respuesta):
+        from unittest import mock
+        from app.motor import llm
+        self.falso = ClienteChat(respuesta)
+        with mock.patch.object(llm, "cliente", lambda: self.falso):
+            return self.c.post("/api/preguntar", json=self.PREGUNTA)
+
+    def llamadas(self) -> list[dict]:
+        ruta = servidor.SALIDA / "llamadas.jsonl"
+        return [json.loads(l) for l in ruta.read_text(encoding="utf-8").splitlines()] if ruta.exists() else []
+
+    def test_cada_respuesta_apunta_tokens_y_dolares(self):
+        r = self.preguntar(FlujoChat(["Pasaron ", "22 de 65."], final_chat()))
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r.text, "Pasaron 22 de 65.")
+        [fila] = self.llamadas()
+        self.assertEqual((fila["paso"], fila["modelo"]), ("chat", "claude-fable-5-2"))
+        self.assertEqual((fila["entrada"], fila["salida"], fila["cache_escritura"], fila["cache_lectura"]), (1200, 300, 5000, 20000))
+        precio = servidor.PRECIO_CHAT["claude-fable-5-2"]
+        esperado = (1200 * precio["entrada"] + 300 * precio["salida"] + 5000 * precio["cache_escritura"]
+                    + 20000 * precio["cache_lectura"]) / 1_000_000
+        self.assertAlmostEqual(fila["dolares"], esperado, places=6)
+        # El modelo, el esfuerzo y los tokens del chat no cambian.
+        pet = self.falso.peticiones[0]
+        self.assertEqual((pet["model"], pet["max_tokens"], pet["output_config"]), ("claude-fable-5-2", 16000, {"effort": "high"}))
+
+    def test_otro_modelo_por_fallback_se_cobra_a_su_precio(self):
+        self.preguntar(FlujoChat(["Hola."], final_chat(modelo="claude-opus-5-5", cache_creation_input_tokens=None)))
+        [fila] = self.llamadas()
+        self.assertEqual(fila["cache_escritura"], 0)
+        self.assertAlmostEqual(fila["dolares"], (1200 * 4.00 + 300 * 20.00 + 20000 * 0.20) / 1_000_000, places=6)
+
+    def test_sin_credenciales_un_mensaje_claro(self):
+        from app.motor.llm import SinCredenciales
+        for error in (TypeError("Could not resolve authentication method. Expected either api_key or auth_token to be set."),
+                      SinCredenciales("No hay credenciales.")):
+            with self.subTest(error=type(error).__name__):
+                r = self.preguntar(error)
+                self.assertEqual(r.status_code, 200)
+                self.assertIn("No se puede preguntar a Claude", r.text)
+                self.assertIn("credenciales", r.text)
+        self.assertEqual(self.llamadas(), [])                 # sin respuesta, nada que cobrar
+
+    def test_otro_error_no_corta_la_respuesta(self):
+        r = self.preguntar(RuntimeError("se cae la red"))
+        self.assertEqual(r.status_code, 200)
+        self.assertIn("No se ha podido responder", r.text)
+        self.assertNotIn("se cae la red", r.text)
+
+
+# --- El ritmo de la sala en /api/logs y los fallos al registro --------------------------------------------
+class Logs(Base):
+    def test_api_logs_da_el_ritmo_del_bucle(self):
+        with TestClient(servidor.app) as c:                    # con «with»: arranca el bucle de la sala
+            self.assertTrue(esperar(lambda: c.get("/api/logs?n=1").json()["estado"]["fps"] > 0, 4))
+            fps = c.get("/api/logs?n=1").json()["estado"]["fps"]
+        self.assertGreater(fps, servidor.FPS / 2)
+
+    def test_los_fallos_salen_en_el_registro(self):
+        with TestClient(servidor.app):                         # el arranque engancha el registro
+            antes = servidor.log.n
+            import logging
+            logging.getLogger("vision_network.aviso").error("El aviso se apaga por un error (la sala sigue)")
+            servidor.avisos_py.warning("casa.json no se puede leer")
+        mensajes = [e["msg"] for e in servidor.log.ultimas(50, antes)]
+        self.assertIn("El aviso se apaga por un error (la sala sigue)", mensajes)
+        self.assertIn("casa.json no se puede leer", mensajes)
+
+    def test_el_aviso_que_se_apaga_va_al_logger(self):
+        from app.aviso.en_sala import Avisos
+
+        class Roto:
+            def paso(self, det, msg):
+                raise ValueError("foto rara")
+        a = Avisos.__new__(Avisos)
+        a.roto, a.vig = None, Roto()
+        with self.assertLogs("vision_network.aviso", "ERROR") as visto:
+            a.paso(None, {})
+        self.assertIn("se apaga", visto.output[0])
+        self.assertIn("foto rara", a.roto)
+
+    def test_casa_rota_va_al_logger(self):
+        antes = servidor.RUTA_CASA
+        roto = Path(self.tmp.name) / "casa.json"
+        roto.write_text("{roto", encoding="utf-8")
+        servidor.RUTA_CASA = roto
+        try:
+            with self.assertLogs("vision_network.servidor", "WARNING"):
+                servidor.cargar_casa()
+        finally:
+            servidor.RUTA_CASA = antes
+        self.assertTrue(servidor.CASA)                         # sigue con el plano anterior
+
+    def test_las_consultas_periodicas_no_llenan_el_registro(self):
+        antes = servidor.log.n
+        for ruta in ("/api/avisos/R066", "/api/presentaciones/R066", "/api/organizador"):
+            self.assertEqual(self.c.get(ruta).status_code, 200)
+        self.assertEqual([e for e in servidor.log.ultimas(50, antes) if e["fuente"] == "http"], [])
+
+
+# --- Ediciones: cifras de valor.json y del informe, enteras y nunca None ---------------------------------
+class Ediciones(Base):
+    def test_una_edicion_nueva_lleva_todas_sus_cifras(self):
+        for pid in sorted(servidor.noche.nombres)[:5]:              # con 5 valoraciones ya hay nota media
+            self.assertEqual(self.c.post("/api/valoracion", json={"persona": pid, "nota": 4}).status_code, 200)
+        r = self.c.post("/api/ediciones", json={"nombre": "prueba"})
+        cifras = r.json()["ediciones"][-1]["cifras"]
+        nulas = [k for k, v in cifras.items() if v is None]
+        self.assertEqual(nulas, [], f"cifras que salen None: {nulas}")
+        for k in ("asistentes", "pasaron", "valian", "parejas_nuevas", "pct_conocidos", "valoraciones", "presentaciones"):
+            self.assertIs(type(cifras[k]), int, k)
+        # Lo que enseña «Comparar ediciones» con los datos de la demo (Con conocidos 35 %).
+        self.assertEqual((cifras["asistentes"], cifras["pct_conocidos"], cifras["parejas_nuevas"]), (48, 35, 305))
+
+    def test_si_falta_el_informe_saca_las_cifras_del_detector(self):
+        antes = servidor.MOTOR
+        servidor.MOTOR = Path(self.tmp.name)                   # sin informe.json
+        try:
+            cifras = servidor.resumen_edicion()
+        finally:
+            servidor.MOTOR = antes
+        self.assertEqual((cifras["pct_conocidos"], cifras["parejas_nuevas"]), (35, 305))
+
+    def test_numero(self):
+        self.assertEqual([servidor.numero(x) for x in ("305", "35 %", "1,8", "sin datos", None, 7)], [305, 35, 1.8, None, None, 7])
+
+
+# --- Persistencia: cerrojo, escritura atómica y JSON roto al registro ---------------------------------------
+class Persistencia(Base):
+    def test_valoraciones_a_la_vez_no_se_pierden(self):
+        import threading
+        pids = sorted(servidor.noche.nombres)[:40]
+        errores = []
+
+        def valorar(pid):
+            try:
+                if self.c.post("/api/valoracion", json={"persona": pid, "nota": 3}).status_code != 200:
+                    errores.append(pid)
+            except Exception as e:
+                errores.append(repr(e))
+        hilos = [threading.Thread(target=valorar, args=(pid,)) for pid in pids]
+        for h in hilos:
+            h.start()
+        for h in hilos:
+            h.join()
+        self.assertEqual(errores, [])
+        guardadas = json.loads((servidor.SALIDA / "valoraciones.json").read_text(encoding="utf-8"))
+        self.assertEqual(sorted(guardadas), pids)
+
+    def test_leer_cambiar_escribir_con_el_cerrojo(self):
+        import threading
+
+        def sumar():
+            for _ in range(50):
+                with servidor.CERROJO:
+                    n = servidor.leer(servidor.SALIDA / "cuenta.json", 0)
+                    servidor.guardar("cuenta.json", n + 1)
+        hilos = [threading.Thread(target=sumar) for _ in range(6)]
+        for h in hilos:
+            h.start()
+        for h in hilos:
+            h.join()
+        self.assertEqual(servidor.leer(servidor.SALIDA / "cuenta.json"), 300)
+        self.assertEqual(list(servidor.SALIDA.glob("*.tmp")), [])      # ningún temporal a medias
+
+    def test_json_roto_se_registra(self):
+        (servidor.SALIDA / "valoraciones.json").write_text("{roto", encoding="utf-8")
+        with self.assertLogs("vision_network.servidor", "ERROR") as visto:
+            self.assertEqual(servidor.leer(servidor.SALIDA / "valoraciones.json", {}), {})
+        self.assertIn("JSON roto", visto.output[0])
+        self.assertIn("Traceback", visto.output[0])            # con la excepción, no tragada
+
+
+# --- El arranque: la noche se prepara antes y sin hilo ---------------------------------------------------
+class Arranque(unittest.TestCase):
+    def test_la_noche_no_avanza_hasta_estar_lista(self):
+        n = servidor.Noche(50.0, camara=True)
+        n.camara, n.lista = False, False
+        n.mensajes = [{"t": 0.0, "puntos": [{"pista": 1, "x": 1.0, "y": 1.0}]}, {"t": 1.0, "puntos": [{"pista": 1, "x": 1.0, "y": 1.0}]}]
+        n.reiniciar(apuntar=False)
+        n.avanzar(10)
+        self.assertEqual(n.i, 0)
+        n.preparar()
+        self.assertTrue(n.lista and n.preparada)
+        n.avanzar(10)
+        self.assertEqual(n.i, 2)
+
+    def test_sin_hilo_de_preparar(self):
+        import threading
+        self.assertNotIn("preparar-noche", [t.name for t in threading.enumerate()])
+
+
 if __name__ == "__main__":
     unittest.main()

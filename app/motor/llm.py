@@ -158,6 +158,9 @@ def pedir(
             raise
 
         cuenta.sumar(paso, persona, intento, mensaje.usage)
+        if mensaje.stop_reason == "refusal":
+            # Una negativa no es un corte: repetir la misma petición son llamadas pagadas para nada.
+            return None, [f"Claude se ha negado a responder ({mensaje.stop_reason})"]
         if mensaje.stop_reason != "end_turn":
             errores = [f"la respuesta se cortó ({mensaje.stop_reason})"]
         else:
