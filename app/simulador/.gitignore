@@ -1,3 +1,6 @@
 # Se rehace con ejecutar.py en 40 s; pesa unos 24 MB.
 salida/posiciones.jsonl
+# La noche de la demo, comprimida (unos 3 MB): sí va al repo, para que en cualquier máquina
+# se vea la misma sala (en Linux o Mac el simulador saca otra noche).
+!salida/posiciones.jsonl.gz
 __pycache__/
