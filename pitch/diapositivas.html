@@ -152,6 +152,10 @@ html.pdf #stage { left: 0; top: 0; transform: none; }
 
 /* Sin movimiento: para el PDF y las capturas */
 #stage.quieto *, #stage.quieto *::before, #stage.quieto *::after { animation-duration: 0s !important; animation-delay: 0s !important; transition: none !important; }
+
+.ahora { position: absolute; left: 672px; bottom: 262px; width: 1140px; font-size: 29px; line-height: 1.3; color: var(--tenue); }
+.ahora .cita { display: block; color: var(--texto, #EEF4FB); font-style: italic; margin-bottom: 4px; }
+.ahora .cita:empty { display: none; }
 </style>
 </head>
 <body>
@@ -184,7 +188,8 @@ html.pdf #stage { left: 0; top: 0; transform: none; }
     <p class="tx cap in" style="--d:.3s">conversaciones que valían la pena pasaron</p>
     <p class="nota capn in" style="--d:.4s">Nova House, noche simulada con 48 personas.</p>
     <svg id="pares" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 600" aria-label="65 conversaciones que valían la pena: 22 pasaron"></svg>
-    <div class="pago" data-k="1"><span class="t" data-box="3">Paga el organizador</span><i class="sep"></i><span class="cifra" data-box="4">3 € por asistente</span><span class="nota">La app del evento ya cuesta 4,50 €.</span></div>
+    <p class="ahora" data-k="1"><span class="cita" id="cita"></span><span>Por qué ahora: lo escrito ya es ruido de IA. Lo presencial vuelve a ser la señal.</span></p>
+    <div class="pago" data-k="1"><span class="t" data-box="3">Pagan las ferias</span><i class="sep"></i><span class="cifra" data-box="4">150 € por stand</span><span class="nota">Para retener expositores:<br>cada año se va un 25-35 %.</span></div>
   </section>
 
   <section class="sl" data-n="5" data-hoja="Siguientes pasos">
@@ -266,6 +271,9 @@ const f2 = n => (+n).toFixed(3);
 }
 
 // ---- Las conversaciones que valían la pena y las que pasaron (app/simulador/salida/valor.json)
+// La frase de un organizador de verdad, con su permiso. Vacía, no sale.
+const CITA = '', QUIEN = '';
+if (CITA) document.getElementById('cita').textContent = '«' + CITA + '»' + (QUIEN ? ' — ' + QUIEN : '');
 const TOTAL = 65, PASARON = 22;
 const pares = document.getElementById('pares'), n41 = document.getElementById('n41');
 {
