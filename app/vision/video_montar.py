@@ -314,7 +314,7 @@ def poner_etiquetas(pil_dr, etiquetas, esc, x_off=0, ancho=None):
         pil_dr.text((u, v - 15), txt, font=f, fill=(17, 18, 16), anchor="mm")
 
 
-def dibujar_plano(plano: Plano, gente, pistas, t, rastro_s=10.0):
+def dibujar_plano(plano: Plano, gente, pistas, t, rastro_s=6.0):
     img = plano.fondo.copy()
     for g in gente:
         p = g["p"]
@@ -358,7 +358,7 @@ def cabecera(dr, t, plano_x, n_gente, n_pie, hueco):
     dr.ellipse([x + 130, y, x + 152, y + 22], fill=(17, 18, 16), outline=(242, 177, 52), width=4)
     dr.text((x + 162, y + 11), "sentado", font=f3, fill=(200, 199, 192), anchor="lm")
     dr.line([x + 270, y + 11, x + 320, y + 11], fill=(120, 100, 60), width=3)
-    dr.text((x + 330, y + 11), "rastro, 10 s", font=f3, fill=(200, 199, 192), anchor="lm")
+    dr.text((x + 330, y + 11), "rastro, 6 s", font=f3, fill=(200, 199, 192), anchor="lm")
     if hueco:
         dr.rounded_rectangle([28, ALTO - 74, 470, ALTO - 30], radius=8, fill=(17, 18, 16))
         dr.text((46, ALTO - 52), "La cámara no mandó imagen: la última", font=fuente(21), fill=(236, 235, 228), anchor="lm")

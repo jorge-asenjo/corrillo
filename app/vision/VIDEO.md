@@ -34,3 +34,9 @@ Todo lo generado está en `~/corrillo-video` (fuera del repo). El entorno es arm
 
 ## Prioridad nueva (pedida el 13-dic)
 El clip principal no debe ser de la gente sentada, sino de **casi el final, cuando todos se levantan y hablan entre ellos**: hay que ver cómo caminan y cómo se juntan en grupos. Las ventanas son 19:53:10-19:56:00 (detecciones `19-51-05_0120` y siguientes). El clip B (19:52:55) ya está en esa línea; conviene alargarlo o añadir otro de 19:54-19:56.
+
+## Clips de la charla de pie (13-dic)
+- `~/corrillo-video/clips/final1_195305.mp4` (19:53:05-19:54:05): todos se levantan, caminan y se juntan en corros.
+- `~/corrillo-video/clips/final2_195405.mp4` (19:54:05-19:55:05): siguen los corros y empieza a irse gente.
+- Suavizado más fuerte (q = 0,35) y rastro de 6 s: antes los rastros zigzagueaban.
+- Falta revisarlos fotograma a fotograma. La detección de 19:55-19:57 está en marcha (`det/log2.txt`).

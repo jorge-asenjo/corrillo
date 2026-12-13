@@ -663,7 +663,7 @@ def posicion_pista(d, cam, sit, idx):
     prev = np.clip(cerca - 1, 0, len(k) - 1)
     mejor = np.where(np.abs(k[prev] - np.arange(len(tq))) < np.abs(k[cerca] - np.arange(len(tq))), prev, cerca)
     postura_q = est[mejor]
-    sx = rts(tq, zz, rr, q=0.9)
+    sx = rts(tq, zz, rr, q=0.35)
     # Sentado: no se mueve. Cada rato sentado de más de 2 s queda en su sitio (mediana), con 0,6 s de
     # transición a cada lado para que no salte.
     sentado = postura_q > 0
