@@ -105,14 +105,20 @@ Promise.all([fetch("/api/persona/" + encodeURIComponent(pid)).then((r) => (r.ok 
       const texto = b.closest("li").querySelector(".empezar").dataset.texto;
       try { await navigator.clipboard.writeText(texto); aviso("Copiado"); } catch { aviso("No se pudo copiar"); }
     }));
+    hoja.addEventListener("click", async (ev) => {      // el mensaje de la presentación (se repinta cada 4 s)
+      const b = ev.target.closest("[data-copiar-mensaje]"); if (!b) return;
+      const texto = b.closest(".presentada").querySelector(".mensaje p").textContent;
+      try { await navigator.clipboard.writeText(texto); aviso("Mensaje copiado"); } catch { aviso("No se pudo copiar"); }
+    });
     hoja.querySelectorAll("[data-pedir]").forEach((b) => b.addEventListener("click", async () => {
       const para = b.dataset.pedir, ya = pres.enviadas.find((x) => x.para === para);
-      if (ya?.estado === "aceptada") return;
+      if (hechas().has(para)) return;
       b.disabled = true;
       try {
         pres = await api("/api/presentacion", { de: pid, para, accion: ya ? "anular" : "pedir" });
         const ahora = pres.enviadas.find((x) => x.para === para);
-        aviso(!ahora ? "Petición retirada" : ahora.estado === "aceptada" ? `¡${b.dataset.nombre} también quería conocerte!` : `Pedida. Si ${b.dataset.nombre} acepta, os presentamos`);
+        if (hechas().has(para)) presentadas?.add(para);     // el aviso ya lo da este botón
+        aviso(hechas().has(para) ? `¡${b.dataset.nombre} también quería conocerte!` : !ahora ? "Petición retirada" : `Pedida. Si ${b.dataset.nombre} acepta, os presentamos`);
       } catch { aviso("No se pudo enviar. Prueba otra vez"); }
       b.disabled = false;
       pintarPresentaciones();
@@ -122,6 +128,7 @@ Promise.all([fetch("/api/persona/" + encodeURIComponent(pid)).then((r) => (r.ok 
       b.disabled = true;
       try {
         pres = await api("/api/presentacion", { de: pid, para: b.dataset.de, accion: b.dataset.responder });
+        presentadas?.add(b.dataset.de);
         aviso(b.dataset.responder === "aceptar" ? "Hecho: os presentamos" : "Vale. No le llegará ningún «no»");
       } catch { aviso("No se pudo enviar. Prueba otra vez"); }
       pintarPresentaciones();
@@ -159,39 +166,78 @@ function tarjeta(x, i) {
         ${x.como_empezar ? `<button class="btn linea chico" type="button" data-copiar>Copiar</button>` : ""}
       </div>
       <p class="pedida-nota" hidden></p>
+      <div class="presentada" hidden></div>
     </li>`;
 }
 
 // Presentaciones con doble sí. Pedida: le llega a la otra persona; si acepta, os presentamos.
 // Si dice que no, aquí sigue saliendo como pendiente: nadie se entera de un no.
+let presentadas = null;     // con quién había ya doble sí, para avisar solo de los nuevos
 async function actualizarPresentaciones() {
-  try { pres = await api("/api/presentaciones/" + encodeURIComponent(pid)); pintarPresentaciones(); } catch {}
+  try {
+    pres = await api("/api/presentaciones/" + encodeURIComponent(pid));
+    const ahora = hechas(), nuevas = presentadas ? [...ahora.keys()].filter((p) => !presentadas.has(p)) : [];
+    presentadas = new Set([...(presentadas || []), ...ahora.keys()]);
+    if (nuevas.length) aviso(`${ahora.get(nuevas[0]).nombre.split(" ")[0]} ha dicho que sí: os presentamos`);
+    pintarPresentaciones();
+  } catch {}
 }
+// Con quién hay doble sí: la pedí yo y aceptó, o la pidió la otra persona y acepté (o la pedimos los dos).
+function hechas() {
+  const h = new Map();
+  pres.enviadas.forEach((x) => x.estado === "aceptada" && h.set(x.para, x));
+  pres.recibidas.forEach((x) => x.estado === "aceptada" && h.set(x.de, x));
+  return h;
+}
+const pintado = new WeakMap();      // se repinta cada 4 s: solo si cambia, para no perder la selección ni el foco
+const pintar = (el, html) => { if (pintado.get(el) !== html) { pintado.set(el, html); el.innerHTML = html; } };
 function pintarPresentaciones() {
+  const h = hechas();
   hoja.querySelectorAll("[data-pedir]").forEach((b) => {
-    const e = pres.enviadas.find((x) => x.para === b.dataset.pedir)?.estado, li = b.closest("li"), nota = li.querySelector(".pedida-nota");
+    const para = b.dataset.pedir, e = h.has(para) ? "aceptada" : pres.enviadas.find((x) => x.para === para)?.estado;
+    const li = b.closest("li"), nota = li.querySelector(".pedida-nota"), caja = li.querySelector(".presentada");
     b.classList.toggle("pedida", e === "pendiente");
     b.classList.toggle("hecha", e === "aceptada");
     b.textContent = e === "aceptada" ? "Os presentamos ✓" : e === "pendiente" ? "Pedida · retirar" : "Pedir presentación";
-    nota.hidden = !e;
-    nota.textContent = e === "aceptada" ? `Los dos habéis dicho que sí. La organización os pondrá en contacto.`
-      : `Le ha llegado a ${b.dataset.nombre}. Si acepta, os presentamos; si no, no te llegará ningún «no».`;
+    nota.hidden = e !== "pendiente";
+    nota.textContent = `Le ha llegado a ${b.dataset.nombre}. Si acepta, os presentamos; si no, no te llegará ningún «no».`;
+    if (e === "aceptada" && caja.hidden) li.querySelector("details").open = true;     // el porqué, a la vista
+    caja.hidden = e !== "aceptada";
+    pintar(caja, e === "aceptada" ? presentacion(para, h.get(para), true) : "");
   });
   const caja = hoja.querySelector("#recibidas"), rec = pres.recibidas;
   caja.hidden = !rec.length;
   if (!rec.length) return;
   const pendientes = rec.filter((r) => r.estado === "pedida").length;
-  caja.innerHTML = `
+  pintar(caja, `
     <h2 class="etiqueta">Quieren conocerte${pendientes ? ` · ${pendientes}` : ""}</h2>
     <p>Han pedido que os presenten. Si dices que no, no se lo decimos.</p>
     <ol class="recibidas">${rec.map((r) => `
       <li class="panel ${r.estado === "aceptada" ? "" : "marcas"}">
         <h3>${esc(r.nombre)}</h3><div class="rol">${esc(r.rol)}</div>
-        ${r.estado === "aceptada" ? `<p class="hecho">Aceptada. La organización os pondrá en contacto.</p>`
+        ${r.estado === "aceptada" ? `<div class="presentada">${presentacion(r.de, r, false)}</div>`
           : `<div class="botones"><button class="btn chico" type="button" data-responder="aceptar" data-de="${esc(r.de)}">Aceptar</button>
              <button class="btn linea chico" type="button" data-responder="rechazar" data-de="${esc(r.de)}">Ahora no</button></div>`}
       </li>`).join("")}
-    </ol>`;
+    </ol>`);
+}
+
+// La presentación, tras el doble sí. La da /api/presentaciones solo para las aceptadas por los dos:
+// el porqué de esa pareja (mi recomendación sobre la otra persona o, si no la tengo, la suya sobre mí,
+// entre comillas porque está escrita para ella), la gente en común y un primer mensaje para copiar.
+function presentacion(otro, { nombre, presentacion: p = {} }, enTarjeta) {
+  const pila = esc((nombre || otro).split(" ")[0]), comun = p.en_comun || [];
+  const fila = (dt, dd, cita) => (dd ? `<dt>${dt}</dt><dd${cita ? ` class="cita"` : ""}>${cita ? `«${esc(dd)}»` : esc(dd)}</dd>` : "");
+  const filas = enTarjeta ? "" : p.voz === "mia"     // en la tarjeta, el porqué ya está arriba
+    ? fila("Tiene lo que buscas", p.tiene_lo_que_buscas) + fila("Tú le aportas", p.le_aportas)
+    : p.voz === "suya" ? fila(`Lo que le contamos a ${pila} de ti`, p.tiene_lo_que_buscas, true) + fila("Lo que le dijimos que te aporta", p.le_aportas, true) : "";
+  const comunes = !enTarjeta && comun.length ? `<dt>Conocéis los dos a</dt><dd class="comun">${comun.map((n) => `<span class="chip">${esc(n)}</span>`).join("")}</dd>` : "";
+  return `
+    <div class="etiqueta">Os presentamos</div>
+    <p class="lead">${enTarjeta ? `${pila} también ha dicho que sí.` : `Los dos habéis dicho que sí.`} Ya podéis hablar.</p>
+    ${filas || comunes ? `<dl>${filas}${comunes}</dl>` : ""}
+    ${p.mensaje ? `<div class="mensaje"><span>Tu primer mensaje a ${pila}</span><p>${esc(p.mensaje)}</p></div>
+    <button class="btn chico" type="button" data-copiar-mensaje>Copiar mensaje</button>` : ""}`;
 }
 
 // Valorar la noche: una nota del 1 al 5, que se puede cambiar.
