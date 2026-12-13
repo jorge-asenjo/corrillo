@@ -947,6 +947,18 @@ def qr(texto: str):
     return Response(buf.getvalue(), media_type="image/svg+xml")
 
 
+@app.get("/api/lazo")
+def api_lazo(p: str = ""):
+    """La lista de antes del evento cruzada con el «te faltó conocer» (app/motor/lazo.py), sin Claude.
+    Para toda la sala, solo cifras; con ?p=, además, qué recomendaciones de esa persona estaban en la lista."""
+    from app.motor import lazo
+    valor, recs, candidatos = lazo.entradas()
+    out = lazo.calcular(valor, recs, candidatos)
+    if p:
+        out["persona"] = lazo.de_persona(valor, recs, p)
+    return out
+
+
 for ruta, archivo in {"/": "sala.html", "/movil": "movil.html", "/organizador": "organizador.html", "/logs": "logs.html"}.items():
     app.add_api_route(ruta, (lambda a: lambda: FileResponse(WEB / a))(archivo), include_in_schema=False)
 app.mount("/estatico", StaticFiles(directory=WEB), name="estatico")
