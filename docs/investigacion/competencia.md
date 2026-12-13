@@ -170,9 +170,8 @@ Para el pitch
 - **IFEMA, 2025.** 216,8 millones de ingresos. 75 ferias, 14 congresos y 566 convenciones y otros eventos. [Nota de IFEMA](https://www.ifema.es/notas-prensa/ifema-madrid-crecimiento-facturacion-2025).
 - **Mundo.** 1,3 billones de dólares de gasto directo en eventos de negocio en 2025. Events Industry Council y Oxford Economics, [may-2026](https://blog.iavm.org/eic-releases-2026-global-economic-significance-of-business-events-executive-summary/).
 - **Ferias, mundo.** 368.000 millones de euros de producción total en 2024. [UFI y Oxford Economics](https://www.ufi.org/wp-content/uploads/2025/05/UFI_OE_Global_Economic_Impact_2025.pdf).
-- **Europa.** No encontré una cifra limpia.
 
-Una cuenta para la diapositiva (es mía, es un techo, no una previsión)
+Techo de mercado en Madrid (un máximo, no una previsión)
 - 2,58 millones de participantes en Madrid × 4,50 € por asistente ≈ 11,6 millones de euros al año, solo en Madrid.
 
 
