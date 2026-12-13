@@ -1,0 +1,60 @@
+name: pruebas
+
+# En cada push (así cada rama ve sus pruebas antes del PR) y en los PR a main. Sin claves:
+# nada de esto llama a Claude ni a Nova; tira de lo grabado en las carpetas salida/.
+on:
+  push:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pruebas-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pruebas:
+    name: pruebas (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Instalar las versiones de la demo
+        run: python -m pip install -r requirements.txt pytest==9.0.2
+
+      - name: La noche simulada sale igual que la guardada
+        # posiciones.jsonl no va al repo (24 MB). Se rehace con la semilla 7 y lo que sí está en git
+        # (anclajes y verdad) tiene que salir idéntico.
+        run: |
+          python app/simulador/simulador.py
+          git diff --stat --exit-code -- app/simulador/salida
+
+      - name: Pruebas (python -m pytest)
+        run: python -m pytest
+
+      - name: El motor cumple sus reglas (python -m app.motor comprobar)
+        run: |
+          python -m app.motor comprobar | tee "$RUNNER_TEMP/motor.txt"
+          grep -q "todo en orden" "$RUNNER_TEMP/motor.txt"
+          ! grep -q "ROTA" "$RUNNER_TEMP/motor.txt"
+
+      - name: Cada aviso de la noche tiene su decisión grabada (python -m app.aviso comprobar)
+        timeout-minutes: 5
+        run: python -m app.aviso comprobar
