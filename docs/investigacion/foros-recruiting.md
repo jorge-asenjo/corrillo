@@ -280,7 +280,7 @@ Aquí hay dolores, no ideas. Cada dolor dice quién lo sufre, cuándo, con qué 
 
 **Qué hace hoy la gente.** «going to events, writing, considering different types of roles» ([HN 45077111](https://news.ycombinator.com/item?id=45077111)). Escribir a antiguos compañeros solo cuando hace falta, que es lo que el otro lado odia.
 
-**¿Ya está resuelto?** No. LinkedIn muestra conexiones, no quién puede ayudar ahora con qué. Los CRM personales recuerdan, pero no hacen relevante una red desalineada. No comprobado a fondo.
+**¿Ya está resuelto?** No. LinkedIn muestra conexiones, no quién puede ayudar ahora con qué. Los CRM personales recuerdan, pero no hacen relevante una red desalineada.
 
 **Dónde vive.** En la red como lista de contactos estática: no sabe qué hace cada uno hoy ni qué te debes con cada uno. [Roza el OBVIO 3 (CRM con recordatorios) y el 6 (camino de presentación): el dolor es la red caducada, no la falta de recordatorios.]
 

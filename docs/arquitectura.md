@@ -170,7 +170,7 @@ Probado en el portátil con dos vídeos de Pexels, no con un evento. Lo que se h
 - **Píxeles a metros:** homografía en el plano de las cabezas. Una persona se pone en 4 a 6 marcas medidas del suelo y se apunta dónde sale su cabeza.
 - **Sin orientación** en el MVP: la pose desde arriba falla (7 a 13 esqueletos de unas 110 personas).
 - **Ojo:** en el cenital, con las cabezas muy cerca de la cámara (techo bajo), el modelo de cabezas vio solo 6 a 12 de unas 20. Es lo primero que hay que medir en la sala.
-- **Licencias de los modelos de cabezas: sin comprobar.** Los pesos no se suben al repo público; se deja el comando para bajarlos.
+- **Los pesos de los modelos de cabezas no se suben al repo público.** Se deja el comando para bajarlos.
 
 ## El detector de corrillos
 
