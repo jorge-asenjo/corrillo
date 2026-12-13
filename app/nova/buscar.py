@@ -145,6 +145,18 @@ def _criterios_limpios(c: dict) -> dict:
             "companies": {}, "languages": {}, "educations": {}}
 
 
+def _ejecutar(nova: Nova, search_id, intentos: int = 3) -> dict:
+    """search_execute, con otra oportunidad si a Nova se le acaba el tiempo (pasa con varias a la vez)."""
+    for intento in range(intentos):
+        try:
+            return nova.herramienta("search_execute", searchId=search_id, limit=15)
+        except RuntimeError as e:
+            if "timed out" not in str(e).lower() or intento == intentos - 1:
+                raise
+            time.sleep(10 * (intento + 1))
+    raise AssertionError("inalcanzable")
+
+
 def buscar(pid: str, guardar: bool = True) -> dict:
     inicio = time.time()
     cuenta = Cuenta()
@@ -157,7 +169,7 @@ def buscar(pid: str, guardar: bool = True) -> dict:
     titulo = agente["criteria"].get("general", {}).get("searchName", encargo.pedido_a_nova)[:80]
     nova.herramienta("search_update", searchId=agente["searchId"], title=f"Vision Network · {titulo}",
                      searchCriteria=criterios)
-    hallado = nova.herramienta("search_execute", searchId=agente["searchId"], limit=15)
+    hallado = _ejecutar(nova, agente["searchId"])
     candidatos = [{"profile_id": str(p["profileId"]), "nombre": p["fullName"], "puesto": p.get("title", ""),
                    "titular": p.get("headline", ""), "ciudad": p.get("location", ""),
                    "empresa": (p.get("latestExperience") or {}).get("company", ""),

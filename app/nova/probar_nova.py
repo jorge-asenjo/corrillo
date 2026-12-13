@@ -73,8 +73,8 @@ HALLADOS = [perfil(1, ANDRES, "Médico de familia"), perfil(2, "Álvaro m", "Hea
 
 
 class NovaFalsa:
-    def __init__(self):
-        pass
+    agotados = 0              # cuántas veces dice «timed out» search_execute antes de contestar
+    ejecuciones_total = 0
 
     def herramienta(self, nombre, **args):
         if nombre == "agent_search_criteria":
@@ -83,6 +83,9 @@ class NovaFalsa:
         if nombre == "search_update":
             return {}
         if nombre == "search_execute":
+            NovaFalsa.ejecuciones_total += 1
+            if NovaFalsa.ejecuciones_total <= NovaFalsa.agotados:
+                raise RuntimeError("Nova search_execute: Failed to execute search: Search execution timed out")
             return {"data": HALLADOS, "search": {"totalResults": 500}}
         raise AssertionError(f"herramienta inesperada: {nombre}")
 
@@ -152,6 +155,14 @@ class Reintento(ConFalsos):
         self.assertEqual([(l["paso"], l["persona"]) for l in lineas], [("nova", IGNACIO)] * 2)
         self.assertAlmostEqual(res["dolares"], sum(l["dolares"] for l in lineas), places=4)
         self.assertGreater(res["dolares"], 0)
+
+    def test_si_nova_tarda_demasiado_se_le_pide_otra_vez(self):
+        claude = ClaudeFalso([mensaje(ENCARGO_BIEN)], [mensaje(eleccion("p3", "p4", "p5"))])
+        with mock.patch.object(NovaFalsa, "agotados", 2), mock.patch.object(NovaFalsa, "ejecuciones_total", 0), \
+                mock.patch.object(buscar.time, "sleep", lambda s: None):
+            res = self.correr(claude)
+            self.assertEqual(NovaFalsa.ejecuciones_total, 3)
+        self.assertEqual(len(res["perfiles"]), 3)
 
     def test_si_falla_tres_veces_da_un_error_claro(self):
         claude = ClaudeFalso([mensaje(None)] * 3, [])
