@@ -399,7 +399,7 @@ Promise.all([fetch("/api/organizador").then((r) => r.json()), lazo]).then(([{ ci
     ...(recuperadas != null ? [[null, "de las que faltaron, ya van en su «te faltó conocer»", false, `${recuperadas} de ${l.no_pasaron}`]] : []),
     [coger(/^Parejas nuevas$/i), "parejas nuevas que coincidieron"],
     [coger(/ya se conocían antes del evento y coincidieron/i), "parejas que ya se conocían coincidieron en un corrillo"],
-    [coger(/Recomendaciones.*total/i), "recomendaciones «te faltó conocer» enviadas"],
+    ...(recuperadas != null ? [] : [[coger(/Recomendaciones.*total/i), "recomendaciones «te faltó conocer» enviadas"]]),
   ].filter(([k, , , dato]) => k || dato);
   document.getElementById("grandes").innerHTML = grandes.map(([k, txt, ac, dato]) =>
     `<div><b class="vn-cifra ${ac ? "rojo" : ""}">${esc(dato ?? cifras[k])}</b><span>${esc(txt)}</span></div>`).join("");
