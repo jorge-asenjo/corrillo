@@ -4,6 +4,12 @@
 
 Abre el navegador; se entra con la cuenta de Nova y se pulsa «Permitir». El .env no se sube
 al repo. El acceso caduca: `token()` lo renueva solo con el refresh token.
+
+El .env también lleva la clave de Claude, y `token()` se llama a la vez desde varios hilos (el
+servidor y las búsquedas en paralelo). Por eso se lee y se escribe con un cerrojo, la escritura es
+atómica (archivo temporal y os.replace) y solo un hilo renueva el acceso cada vez.
+
+La dirección del MCP sale de NOVA_MCP_URL (entorno o .env); por defecto, el staging de Nova.
 """
 from __future__ import annotations
 
@@ -12,6 +18,8 @@ import hashlib
 import json
 import os
 import secrets
+import tempfile
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -22,17 +30,21 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
 ENV = RAIZ / ".env"
-BASE = "https://staging-parallax.preview.novatalent.com"
-MCP_URL = f"{BASE}/recruiter/mcp"
 PUERTO = 8765
 REDIRECT = f"http://127.0.0.1:{PUERTO}/callback"
+MCP_POR_DEFECTO = "https://staging-parallax.preview.novatalent.com/recruiter/mcp"
+
+# Reentrante: token() lo coge para renovar y, dentro, _guardar_env vuelve a cogerlo.
+_cerrojo = threading.RLock()
 
 
 def _leer_env() -> dict[str, str]:
-    if not ENV.exists():
-        return {}
+    with _cerrojo:
+        if not ENV.exists():
+            return {}
+        texto = ENV.read_text(encoding="utf-8")
     out = {}
-    for linea in ENV.read_text(encoding="utf-8").splitlines():
+    for linea in texto.splitlines():
         k, igual, v = linea.strip().partition("=")
         if igual:
             out[k] = v.strip().strip("\"'")
@@ -40,10 +52,36 @@ def _leer_env() -> dict[str, str]:
 
 
 def _guardar_env(nuevos: dict[str, str]) -> None:
-    lineas = ENV.read_text(encoding="utf-8").splitlines() if ENV.exists() else []
-    lineas = [l for l in lineas if l.partition("=")[0].strip() not in nuevos]
-    lineas += [f"{k}={v}" for k, v in nuevos.items()]
-    ENV.write_text("\n".join(lineas) + "\n", encoding="utf-8")
+    """Cambia solo las claves de `nuevos` y deja el resto de líneas como estaban.
+
+    Se escribe un temporal en la misma carpeta y se cambia por el .env de una vez: si el proceso
+    se corta a medias, el .env sigue entero."""
+    with _cerrojo:
+        lineas = ENV.read_text(encoding="utf-8").splitlines() if ENV.exists() else []
+        lineas = [l for l in lineas if l.partition("=")[0].strip() not in nuevos]
+        lineas += [f"{k}={v}" for k, v in nuevos.items()]
+        fd, tmp = tempfile.mkstemp(prefix=".env.", suffix=".tmp", dir=ENV.parent)
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as f:
+                f.write("\n".join(lineas) + "\n")
+                f.flush()
+                os.fsync(f.fileno())
+            for intento in range(20):
+                try:
+                    os.replace(tmp, ENV)
+                    break
+                except PermissionError:  # Windows: otro proceso tiene el .env abierto un instante
+                    if intento == 19:
+                        raise
+                    time.sleep(0.05)
+        except BaseException:
+            Path(tmp).unlink(missing_ok=True)
+            raise
+
+
+MCP_URL = os.environ.get("NOVA_MCP_URL") or _leer_env().get("NOVA_MCP_URL") or MCP_POR_DEFECTO
+_url = urllib.parse.urlsplit(MCP_URL)
+BASE = f"{_url.scheme}://{_url.netloc}"   # el servidor de OAuth es el mismo que el del MCP
 
 
 def _post(url: str, datos: dict, como_json: bool = False) -> dict:
@@ -60,27 +98,42 @@ def _post(url: str, datos: dict, como_json: bool = False) -> dict:
 
 
 def _guardar_tokens(t: dict, client_id: str, secreto: str) -> None:
-    _guardar_env({
-        "NOVA_CLIENT_ID": client_id,
-        "NOVA_CLIENT_SECRET": secreto,
-        "NOVA_ACCESS_TOKEN": t["access_token"],
-        "NOVA_REFRESH_TOKEN": t.get("refresh_token", _leer_env().get("NOVA_REFRESH_TOKEN", "")),
-        "NOVA_CADUCA": str(int(time.time()) + int(t.get("expires_in", 3600)) - 60),
-    })
+    with _cerrojo:
+        _guardar_env({
+            "NOVA_CLIENT_ID": client_id,
+            "NOVA_CLIENT_SECRET": secreto,
+            "NOVA_ACCESS_TOKEN": t["access_token"],
+            "NOVA_REFRESH_TOKEN": t.get("refresh_token", _leer_env().get("NOVA_REFRESH_TOKEN", "")),
+            "NOVA_CADUCA": str(int(time.time()) + int(t.get("expires_in", 3600)) - 60),
+        })
+
+
+def _vigente(env: dict[str, str]) -> str | None:
+    if "NOVA_ACCESS_TOKEN" not in env:
+        raise RuntimeError("Nova sin conectar: .venv\\Scripts\\python -m app.nova.conectar")
+    if int(env.get("NOVA_CADUCA", "0") or 0) > time.time():
+        return env["NOVA_ACCESS_TOKEN"]
+    return None
 
 
 def token() -> str:
-    """El access token vigente; lo renueva si ha caducado."""
-    env = _leer_env()
-    if "NOVA_ACCESS_TOKEN" not in env:
-        raise RuntimeError("Nova sin conectar: .venv\\Scripts\\python -m app.nova.conectar")
-    if int(env.get("NOVA_CADUCA", "0")) > time.time():
-        return env["NOVA_ACCESS_TOKEN"]
-    t = _post(f"{BASE}/oauth/token", {"grant_type": "refresh_token", "refresh_token": env["NOVA_REFRESH_TOKEN"],
-                                      "client_id": env["NOVA_CLIENT_ID"], "client_secret": env.get("NOVA_CLIENT_SECRET", ""),
-                                      "resource": MCP_URL})
-    _guardar_tokens(t, env["NOVA_CLIENT_ID"], env.get("NOVA_CLIENT_SECRET", ""))
-    return t["access_token"]
+    """El access token vigente; lo renueva si ha caducado.
+
+    Si varios hilos lo piden caducado a la vez, renueva solo el primero y los demás, al entrar,
+    ya leen el nuevo: dos renovaciones con el mismo refresh token pueden invalidarse entre sí."""
+    vigente = _vigente(_leer_env())
+    if vigente:
+        return vigente
+    with _cerrojo:
+        env = _leer_env()
+        vigente = _vigente(env)
+        if vigente:
+            return vigente
+        t = _post(f"{BASE}/oauth/token", {"grant_type": "refresh_token", "refresh_token": env["NOVA_REFRESH_TOKEN"],
+                                          "client_id": env["NOVA_CLIENT_ID"],
+                                          "client_secret": env.get("NOVA_CLIENT_SECRET", ""), "resource": MCP_URL})
+        _guardar_tokens(t, env["NOVA_CLIENT_ID"], env.get("NOVA_CLIENT_SECRET", ""))
+        return t["access_token"]
 
 
 def conectar() -> None:
