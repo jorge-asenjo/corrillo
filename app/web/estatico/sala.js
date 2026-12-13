@@ -205,12 +205,12 @@ const coma = (n, d = 1) => (n == null ? "–" : Number(n).toFixed(d).replace("."
 function pintarAviso(av) {
   if (!av) { cajaAviso.className = ""; ultimaTarjeta = ""; return; }
   const t = av.tarjeta, c = av.cuenta;
-  const lista = av.lista.filter((x) => !t || x.t !== t.t || x.para !== t.para_nombre).slice(0, 3)
+  const lista = av.lista.filter((x) => !t || x.t !== t.t || x.para !== t.para_nombre).slice(0, 2)
     .map((x) => `${hora(x.t)} · ${esc(x.para)} → ${x.persona ? esc(x.persona) : x.estado}`).join("<br>");
-  const pie = `<div class="lista">${c.disparos} veces alguien llevaba 4 min solo · ${c.avisos} avisos · ${c.no} sin aviso, porque nadie encajaba · ${coma(c.dolares, 2)} $${lista ? "<br>" + lista : ""}</div>`;
+  const pie = `<div class="lista">${c.disparos} veces alguien llevaba 4 min solo o con un conocido · ${c.avisos} avisos · ${c.no} sin aviso · ${coma(c.dolares, 2)} $${lista ? "<br>" + lista : ""}</div>`;
   if (!t) {
     cajaAviso.className = "ver";
-    cajaAviso.innerHTML = `<div class="cab"><i></i>Aviso en directo</div><div class="sin">Encendido. Cuando alguien lleve 4 minutos solo, Claude mirará la sala.</div>${pie}`;
+    cajaAviso.innerHTML = `<div class="cab"><i></i>Aviso en directo</div><div class="sin">Encendido. Cuando alguien lleve 4 minutos solo o con alguien que ya conocía, Claude mirará la sala.</div>${pie}`;
     ultimaTarjeta = "";
     return;
   }
@@ -231,7 +231,7 @@ function pintarAviso(av) {
           <div class="nombre">${esc(t.nombre)}</div><div class="rol">${esc(t.rol)}${t.empresa ? " · " + esc(t.empresa) : ""}</div></div>
         <div class="frase">${esc(t.frase)}</div>
       </div>
-      <div class="datos">A ${coma(t.entonces_m)} m cuando le llegó · ahora a <b>${coma(t.ahora_m)} m</b> · juntos esta noche: <b>${coma(t.juntos_min)} min</b></div>
+      <div class="datos">A ${coma(t.entonces_m)} m cuando le llegó · ahora a <b>${coma(t.ahora_m)} m</b> · juntos esta noche: <b>${coma(t.juntos_min, 0)} min</b></div>
       <div class="porque"><span>Por qué</span>${esc(t.por_que)}</div>`;
   }
   const medida = t.estado === "pensando" ? "" :
