@@ -24,3 +24,10 @@ Todo lo generado está en `~/corrillo-video` (fuera del repo). El entorno es arm
 - Error estimado: unos 0,3-0,5 m de cerca y más de 1 m al fondo (x > 9). La calibración solo usa 2 pilares, así que los bordes de la imagen están extrapolados.
 - Web como plano: descartada, porque sienta a la gente en el asiento libre más cercano y mueve sus posiciones.
 - Al final, borrar lo que no se use de `~/corrillo-video` (avisando antes).
+
+## Revisión del primer render de A (antes de quitar las cajas repetidas)
+- El grupo sentado entre los pilares, junto a la silla de oficina, tenía 6-8 números para 3-4 personas. Debería arreglarlo `quitar_repetidas`, pero hay que comprobarlo.
+- Un número fantasma que salta de persona en persona y llega a ponerse sobre la lámpara.
+- La persona sentada en el suelo abajo a la izquierda (borde) salta 1-2 m y sale de pie.
+- Hay 3 personas sin marcar abajo a la izquierda, junto a la cámara, y 2 sentadas contra el pavés a las que no se les ve la etiqueta (ya arreglado: ahora siempre se pone).
+- Hay unas 27-28 personas reales y el sistema marcaba entre 31 y 33.
