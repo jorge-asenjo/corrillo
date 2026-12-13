@@ -1,0 +1,15 @@
+{
+ "nota": "Simulado para la demo: el kit no trae permisos. En el producto salen de dos casillas de la inscripción, sin marcar por defecto: «Quiero avisos en directo durante el evento» y «Se puede decir a otro asistente dónde estoy, para presentarnos». Ignacio y Andrés, los de la demo, han dicho que sí a las dos; el resto se ha sorteado (semilla 13).",
+ "sin_avisos": [
+  "R027",
+  "R030",
+  "R037"
+ ],
+ "no_ubicable": [
+  "R029",
+  "R038",
+  "R047",
+  "R179",
+  "R185"
+ ]
+}
