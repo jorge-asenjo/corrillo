@@ -96,7 +96,7 @@ Lo que no hay
 Gravity
 - Un 1-a-1 de 30 minutos, cada semana o cada dos, con un miembro al que no conocerías de otra forma.
 - Nova dice que lo empareja una IA según tus objetivos, necesidades e intereses, y que aprende de lo que valoras.
-- Su página de membresía dice que las valoraciones y la opción de reprogramar «have reduced no-shows significantly». Es decir, los plantones eran un problema (ver `foros-resenas.md`, N2).
+- Su página de membresía dice que las valoraciones y la opción de reprogramar «have reduced no-shows significantly».
 - Va incluido en la cuota: 199 € al año o 499 € de por vida (precios de 2025).
 
 El directorio de miembros (newsletter de los fundadores, 8-nov-2024, [Talent First](https://talentfirst.substack.com/p/the-directory-our-final-move-to-become))
