@@ -1,0 +1,84 @@
+{
+ "persona": "R038",
+ "falto": "Hablaste con Julien y te faltó Carla, pero no había nadie de un fondo con perfil de ingeniero o arquitecto.",
+ "pedido_a_nova": "Investment fund associates or investment managers with engineering or architecture backgrounds in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Simón R.",
+   "puesto": "Venture Capital Associate",
+   "empresa": "Grow Venture Partners",
+   "ciudad": "Madrid",
+   "por_que": "Simón es bioquímico y entró en Grow Venture Partners: puede contarte cómo llegó con perfil atípico."
+  },
+  {
+   "nombre": "Ángela O.",
+   "puesto": "Investment Associate",
+   "empresa": "ALAS Social Impact Capital",
+   "ciudad": "Madrid",
+   "por_que": "Ángela invierte en real estate en ALAS Capital; puede ayudarte con un caso inmobiliario para entrevistas."
+  },
+  {
+   "nombre": "Remedios H.",
+   "puesto": "Investment Manager",
+   "empresa": "AEW",
+   "ciudad": "Madrid",
+   "por_que": "Remedios es Investment Manager en AEW, fondo inmobiliario: buena mentora para dar el salto desde construcción."
+  }
+ ],
+ "search_id": 4606,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Investment Associate",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Investment Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Private Equity Associate",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Venture Capital Associate",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Investment Analyst",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Private Equity Manager",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 99,
+ "uso": {
+  "entrada": 6216,
+  "salida": 467,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0342
+ },
+ "dolares": 0.0342
+}

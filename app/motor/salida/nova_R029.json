@@ -1,0 +1,80 @@
+{
+ "persona": "R029",
+ "falto": "Faltaron abogados in-house de energéticas; Amparo hizo el salto a in-house, pero en sanidad.",
+ "pedido_a_nova": "In-house lawyers or legal counsel at energy or utility companies in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Alberto D.",
+   "puesto": "Lead Legal Advisor M&A",
+   "empresa": "Q ENERGY",
+   "ciudad": "Madrid",
+   "por_que": "Abogado in-house de M&A en Q ENERGY: te cuenta qué buscan las renovables y cuánto pagan."
+  },
+  {
+   "nombre": "David A.",
+   "puesto": "Legal Counsel/Legal Advisor",
+   "empresa": "Sector Energía",
+   "ciudad": "Madrid",
+   "por_que": "Asesor jurídico en el sector energía con paso por despachos internacionales: conoce bien ese salto."
+  },
+  {
+   "nombre": "Nicolás F.",
+   "puesto": "M&A and Corporate Counsel",
+   "empresa": "ACCIONA",
+   "ciudad": "Madrid",
+   "por_que": "Counsel corporativo en ACCIONA: puede orientarte sobre entrevistas y salarios en una gran energética."
+  }
+ ],
+ "search_id": 4602,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Legal Counsel",
+     "temporal": "CURRENT"
+    },
+    {
+     "value": "In-house Lawyer",
+     "temporal": "CURRENT"
+    },
+    {
+     "value": "In-house Counsel",
+     "temporal": "CURRENT"
+    },
+    {
+     "value": "Corporate Counsel",
+     "temporal": "CURRENT"
+    },
+    {
+     "value": "Legal Advisor",
+     "temporal": "CURRENT"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 123,
+ "uso": {
+  "entrada": 6379,
+  "salida": 452,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0346
+ },
+ "dolares": 0.0346
+}

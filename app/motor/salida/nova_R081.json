@@ -1,0 +1,80 @@
+{
+ "persona": "R081",
+ "falto": "Viniste a conocer directores de comunicación venidos del periodismo y no coincidiste con ninguno.",
+ "pedido_a_nova": "Communications directors in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Víctor U.",
+   "puesto": "Director of Communications",
+   "empresa": "Telefónica",
+   "ciudad": "Madrid",
+   "por_que": "Dirige comunicación corporativa en Telefónica con 34 años de carrera; pregúntale cómo dio el salto a empresa."
+  },
+  {
+   "nombre": "Jacobo O.",
+   "puesto": "Communications Director",
+   "empresa": "InfoJobs",
+   "ciudad": "Madrid",
+   "por_que": "Director de comunicación, asuntos públicos y RSC en InfoJobs; buen mentor si quieres cambiar de trabajo."
+  },
+  {
+   "nombre": "Gregorio Z.",
+   "puesto": "Communications Director",
+   "empresa": "AMC Networks International Southern Europe",
+   "ciudad": "Madrid",
+   "por_que": "Director de comunicación en AMC Networks, cerca de tu sector cultural y de medios en Madrid."
+  }
+ ],
+ "search_id": 4619,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Communications Director",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Director of Communications",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Head of Communications",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Communications Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "VP of Communications",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 240,
+ "uso": {
+  "entrada": 5359,
+  "salida": 372,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0289
+ },
+ "dolares": 0.0289
+}

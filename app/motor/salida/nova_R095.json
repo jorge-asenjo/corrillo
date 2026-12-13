@@ -1,0 +1,84 @@
+{
+ "persona": "R095",
+ "falto": "Viniste a buscar scouts y business developers de publishers y fundadores de estudios ya firmados; no había ninguno.",
+ "pedido_a_nova": "Publisher scouts, publisher business developers or indie game studio founders in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Luisa L.",
+   "puesto": "Cofundador",
+   "empresa": "Erre que Erre",
+   "ciudad": "Madrid",
+   "por_que": "Cofundó PlayFilm, contenido interactivo audiovisual; te cuenta cómo negoció distribución y acuerdos en medios."
+  },
+  {
+   "nombre": "Ulises G.",
+   "puesto": "Co-Founder",
+   "empresa": "Cue Music",
+   "ciudad": "Madrid",
+   "por_que": "Cofundador de Cue Music, entretenimiento digital y eventos; puede abrirte contactos con distribuidores del sector."
+  },
+  {
+   "nombre": "Nuria I.",
+   "puesto": "Co-founder and Business Developer",
+   "empresa": "Colchón Morfeo",
+   "ciudad": "Madrid",
+   "por_que": "Cofundadora y business developer; te explica cómo cerrar acuerdos de distribución siendo un equipo pequeño."
+  }
+ ],
+ "search_id": 4618,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Publisher Scout",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Game Scout",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Business Developer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Business Development Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Founder",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Co-Founder",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 139,
+ "uso": {
+  "entrada": 5385,
+  "salida": 432,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0302
+ },
+ "dolares": 0.0302
+}

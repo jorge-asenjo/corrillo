@@ -1,0 +1,84 @@
+{
+ "persona": "R028",
+ "falto": "Begoña pasó de consultora a banco desde tecnología; faltó alguien que diera ese paso desde riesgos y regulación.",
+ "pedido_a_nova": "Risk managers or regulatory compliance managers in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Yolanda L.",
+   "puesto": "Regulatory Compliance Manager",
+   "empresa": "Revolut",
+   "ciudad": "Madrid",
+   "por_que": "Pasó de regulación financiera en Deloitte Legal a Revolut: justo el salto de consultora a fintech."
+  },
+  {
+   "nombre": "Gustavo S.",
+   "puesto": "Regulatory Compliance Manager at Revolut Europe Bank",
+   "empresa": "Revolut",
+   "ciudad": "Madrid",
+   "por_que": "Regulatory Compliance Manager en Revolut Europe Bank; te puede orientar sobre entrevistas en banca digital."
+  },
+  {
+   "nombre": "Mónica S.",
+   "puesto": "Chief Risk Officer",
+   "empresa": "A&G Banca Privada",
+   "ciudad": "Madrid",
+   "por_que": "CRO de A&G Banca Privada: sabe qué perfiles de riesgos busca un banco al contratar."
+  }
+ ],
+ "search_id": 4599,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Risk Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Regulatory Compliance Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Compliance Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Risk Officer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Compliance Officer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Risk and Compliance Manager",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 189,
+ "uso": {
+  "entrada": 6946,
+  "salida": 426,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0363
+ },
+ "dolares": 0.0363
+}

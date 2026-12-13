@@ -1,0 +1,80 @@
+{
+ "persona": "R179",
+ "falto": "Joaquín e Irene conocen fundaciones; faltó alguien de sostenibilidad social en una gran compañía en activo.",
+ "pedido_a_nova": "Corporate foundation managers or corporate social responsibility managers in Madrid",
+ "total": 296,
+ "perfiles": [
+  {
+   "nombre": "Concepción M.",
+   "puesto": "Sustainability Manager - HHRR Social & Impact",
+   "empresa": "ACCIONA Energía",
+   "ciudad": "Madrid",
+   "por_que": "Lleva impacto social en sostenibilidad de ACCIONA Energía; puede decirte si tu perfil de cooperación encaja."
+  },
+  {
+   "nombre": "Isabel R.",
+   "puesto": "Corporate Social Responsibility Manager",
+   "empresa": "MUFG",
+   "ciudad": "Madrid",
+   "por_que": "Responsable de RSC en MUFG; te cuenta qué busca un banco grande al contratar."
+  },
+  {
+   "nombre": "Manuela R.",
+   "puesto": "Corporate Social Responsibility Manager",
+   "empresa": "Société Générale",
+   "ciudad": "Madrid",
+   "por_que": "Dirige RSC en Société Générale; puede ayudarte a preparar entrevistas desde dentro."
+  }
+ ],
+ "search_id": 4639,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Corporate Foundation Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Corporate Social Responsibility Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "CSR Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Sustainability Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Corporate Citizenship Manager",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 52,
+ "uso": {
+  "entrada": 6478,
+  "salida": 443,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0348
+ },
+ "dolares": 0.0348
+}

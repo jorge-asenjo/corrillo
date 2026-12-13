@@ -1,0 +1,92 @@
+{
+ "persona": "R021",
+ "falto": "Hubo desarrolladores como Gonzalo o Yanelis, pero faltaron recruiters técnicos y responsables de equipo que contraten juniors.",
+ "pedido_a_nova": "Tech recruiters or engineering managers in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Antonia Z.",
+   "puesto": "Software Engineering Manager",
+   "empresa": "Uber ",
+   "ciudad": "Madrid",
+   "por_que": "Engineering manager en Uber con 23 años: puede revisar tus proyectos y decirte si estás listo."
+  },
+  {
+   "nombre": "Mateo U.",
+   "puesto": "Senior Software Engineering Manager",
+   "empresa": "AILY LABS",
+   "ciudad": "Madrid",
+   "por_que": "Dirige ingeniería en AILY LABS; sabe qué pide a un junior y puede prepararte entrevistas técnicas."
+  },
+  {
+   "nombre": "Emma F.",
+   "puesto": "Technical Talent Acquisition Specialist",
+   "empresa": "Indra",
+   "ciudad": "Madrid",
+   "por_que": "Recluta perfiles técnicos en Indra, que contrata juniors; te dirá cómo pasar sus filtros."
+  }
+ ],
+ "search_id": 4595,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Technical Recruiter",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "IT Recruiter",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Tech Recruiter",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Talent Acquisition Specialist",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Engineering Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Software Engineering Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "VP of Engineering",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Director of Engineering",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 221,
+ "uso": {
+  "entrada": 7096,
+  "salida": 683,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.042
+ },
+ "dolares": 0.042
+}

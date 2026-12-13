@@ -1,0 +1,84 @@
+{
+ "persona": "R020",
+ "falto": "Begoña dio el salto de la investigación al código, pero faltó alguien con perfil científico liderando tecnología en biotech o farma.",
+ "pedido_a_nova": "Engineering managers, heads of engineering or tech leads in biotech in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Virginia F.",
+   "puesto": "Director of Engineering",
+   "empresa": "Clue",
+   "ciudad": "Madrid",
+   "por_que": "Dirige ingeniería en Clue, app de salud femenina: lo más cercano a biotech para tu mentoría."
+  },
+  {
+   "nombre": "Sofía R.",
+   "puesto": "Head of Engineering",
+   "empresa": "MITO AI",
+   "ciudad": "Madrid",
+   "por_que": "Head of Engineering en MITO AI en Madrid; puede orientarte hacia liderazgo técnico."
+  },
+  {
+   "nombre": "Rocío S.",
+   "puesto": "Senior Engineering Manager | Head of Engineering Spain",
+   "empresa": "Betterfly",
+   "ciudad": "Madrid",
+   "por_que": "Dirige ingeniería en Betterfly, insurtech de salud y bienestar; buena mentora para crecer a senior."
+  }
+ ],
+ "search_id": 4620,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Engineering Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Head of Engineering",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Tech Lead",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Engineering Lead",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Director of Engineering",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Technical Lead",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 129,
+ "uso": {
+  "entrada": 6104,
+  "salida": 392,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0323
+ },
+ "dolares": 0.0323
+}

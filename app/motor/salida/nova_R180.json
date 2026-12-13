@@ -1,0 +1,88 @@
+{
+ "persona": "R180",
+ "falto": "Hablaste con Tomás, de cooperación, pero te faltó alguien con años dirigiendo en ONG o fundaciones de Madrid.",
+ "pedido_a_nova": "NGO directors or foundation program managers in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Mateo M.",
+   "puesto": "NGO Director",
+   "empresa": "Imagina MÁS",
+   "ciudad": "Madrid",
+   "por_que": "Dirige la ONG Imagina MÁS en Madrid; sabe cómo se mueven las vacantes en el sector."
+  },
+  {
+   "nombre": "Gloria R.",
+   "puesto": "Director of Programs",
+   "empresa": "Synergía - Initiatives for Human Rights",
+   "ciudad": "Madrid",
+   "por_que": "Directora de programas en Synergía, ONG de derechos humanos en Madrid; posible mentora para tu cambio."
+  },
+  {
+   "nombre": "Florencia C.",
+   "puesto": "Director de Programas",
+   "empresa": "Ministerio de Fomento",
+   "ciudad": "Madrid",
+   "por_que": "Lleva 25 años dirigiendo programas en el Ministerio; conoce bien el sector público madrileño."
+  }
+ ],
+ "search_id": 4643,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "NGO Director",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Foundation Program Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Program Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Executive Director",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Director of Programs",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Director de ONG",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Director de Programas",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 163,
+ "uso": {
+  "entrada": 5880,
+  "salida": 449,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0325
+ },
+ "dolares": 0.0325
+}

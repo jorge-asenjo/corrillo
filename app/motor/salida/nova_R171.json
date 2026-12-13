@@ -1,0 +1,80 @@
+{
+ "persona": "R171",
+ "falto": "Faltaron gerentes de pymes sin director comercial y mujeres que cambiaran de carrera pasados los 50.",
+ "pedido_a_nova": "SME general managers or small business owners in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Rubén N.",
+   "puesto": "Gerente general",
+   "empresa": "Neopatini, S.L.",
+   "ciudad": "Parla",
+   "por_que": "Rubén gerencia Neopatini, una pyme en Parla que podría necesitar dirección comercial a tiempo parcial."
+  },
+  {
+   "nombre": "Julián U.",
+   "puesto": "Gerente general",
+   "empresa": "Serbis Pocería",
+   "ciudad": "Madrid",
+   "por_que": "Julián dirige Serbis Pocería en Madrid, pyme de servicios típica sin director comercial fijo."
+  },
+  {
+   "nombre": "Roberto U.",
+   "puesto": "Gerente general",
+   "empresa": "BODEGAS GALLEGO LAPORTE WORLD WINES, SL",
+   "ciudad": "Madrid",
+   "por_que": "Roberto gerencia una bodega distribuidora en Madrid; puede necesitarte para ordenar su venta."
+  }
+ ],
+ "search_id": 4633,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "General Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Small Business Owner",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Managing Director",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Director General",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Gerente",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 189,
+ "uso": {
+  "entrada": 6639,
+  "salida": 412,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0348
+ },
+ "dolares": 0.0348
+}
