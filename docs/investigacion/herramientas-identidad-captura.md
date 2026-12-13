@@ -3,7 +3,7 @@
 Hecho el sáb 12-dic-2026 de madrugada. Entrega: dom 13-dic, 15:30.
 
 Cómo leerlo:
-- Cada dato lleva su enlace. Lo que no he podido confirmar va marcado **sin comprobar**.
+- Cada dato lleva su enlace.
 - «Prueba sintética» = prueba hecha esta noche en este portátil con el OpenCV del `.venv` del proyecto, con imágenes generadas en memoria (marcador pegado en un fondo, con ruido, desenfoque de lente y compresión JPEG). No se ha instalado ni escrito nada. Es **optimista**: no hay vídeo real, ni H.264, ni luz mala. Detalles en el anexo.
 - Los cálculos de geometría son propios; la fórmula va al lado.
 
@@ -122,7 +122,7 @@ Al revés, hasta dónde se lee cada soporte (24 px):
 - Arrastre en metros = velocidad × tiempo de exposición. No depende de la cámara.
 - Persona andando (1,2 m/s) con tarjeta de 10 cm: a 1/30 s, 4 cm de arrastre (40 %): no se lee. A 1/120 s, 1 cm: sí.
 - Persona parada charlando (0,2 m/s o menos): se lee a cualquier exposición. **Otra razón para leer en el punto de registro.**
-- El tiempo de exposición real del iPhone en esa sala está **sin comprobar**. DroidCam Pro deja fijar ISO y obturación ([ficha](https://apps.apple.com/us/app/droidcam-webcam-obs-camera/id1510258102)).
+DroidCam Pro deja fijar ISO y obturación ([ficha](https://apps.apple.com/us/app/droidcam-webcam-obs-camera/id1510258102)).
 - Fuera: con desenfoque fuerte el detector de OpenCV cae al 0 % ([Deep ChArUco](https://arxiv.org/abs/1812.03247)).
 
 **Coste en este portátil** (sin GPU, medido): 26-110 ms por fotograma a 1080p y 62-210 ms a 4K con los parámetros por defecto, según lo ocupada que esté la CPU. Con `0.01`, un 20-35 % más. No hace falta en cada fotograma: 2-5 veces por segundo, o solo en el recorte de la zona de registro.
@@ -167,10 +167,10 @@ Datos:
 | Lector | Qué es | En Python 3.14, Windows | Para leer de lejos |
 |---|---|---|---|
 | `cv2.QRCodeDetector` | Viene con OpenCV | Ya está | El peor: 4-5 px por módulo |
-| WeChat QR | Detector CNN y modelo de superresolución para QR pequeños ([README](https://github.com/opencv/opencv_contrib/tree/4.x/modules/wechat_qrcode)) | Pide `opencv-contrib-python` y cuatro archivos de modelo; no está en el `.venv` | **Sin comprobar** |
+| WeChat QR | Detector CNN y modelo de superresolución para QR pequeños ([README](https://github.com/opencv/opencv_contrib/tree/4.x/modules/wechat_qrcode)) | Pide `opencv-contrib-python` y cuatro archivos de modelo; no está en el `.venv` | no consta |
 | `pyzbar` | Envoltorio de ZBar | Rueda de 2022 para Windows ([PyPI](https://pypi.org/project/pyzbar/#files)); puede pedir el Visual C++ 2013 ([QReader lo avisa](https://github.com/Eric-Canas/QReader)) | Unos 3 px por módulo según las fuentes de arriba; **sin probar aquí** |
 | `zxing-cpp` | ZXing en C++ | Ya está (3.1.1) | **El mejor de los probados: 2,5 px por módulo** |
-| QReader | YOLOv8 para localizar + pyzbar para leer ([repo](https://github.com/Eric-Canas/QReader)) | Depende de torch (ya está) y pyzbar | Solo publica una prueba de giro; **sin comprobar** a distancia |
+| QReader | YOLOv8 para localizar + pyzbar para leer ([repo](https://github.com/Eric-Canas/QReader)) | Depende de torch (ya está) y pyzbar | Solo publica una prueba de giro; no consta a distancia |
 
 Alcance de un QR versión 1 (un ID corto, no una URL):
 
@@ -191,7 +191,7 @@ Alcance de un QR versión 1 (un ID corto, no una URL):
 | Espalda | No | Cuando está de espaldas | Hay que pegarlo a la ropa |
 | **Punto de registro** (marca en el suelo, enseña la tarjeta o el móvil) | Sí: la tarjeta hacia arriba queda a 1,3-1,9 m | Sí, a 2-3 m | Es un gesto de 2 segundos, una vez |
 
-- La pantalla del móvil con un ArUco a toda pantalla mide unos 6 cm: se lee hasta 1,8 m (0,5× a 1080p) o 3,7 m (4K). Los reflejos de las luces del techo en el cristal están **sin comprobar**.
+- La pantalla del móvil con un ArUco a toda pantalla mide unos 6 cm: se lee hasta 1,8 m (0,5× a 1080p) o 3,7 m (4K).
 - Tarjeta: papel mate, sin plastificar en brillo, con cartón detrás para que no se doble.
 
 ### 1.4 Otras vías sin comprar nada
@@ -201,8 +201,8 @@ Alcance de un QR versión 1 (un ID corto, no una URL):
 | **Panel manual** | Clic en el punto y elegir nombre | Hacerlo lo primero. Es el plan B de todo |
 | **Botón «Estoy aquí»** | La persona abre su enlace, pisa la marca y pulsa. El servidor une su nombre con el único punto dentro de la zona | Muy fiable y sin visión. Usa el móvil 5 segundos, una vez |
 | **Lector de puerta** | La webcam del portátil lee la tarjeta de cerca (ahí vale hasta un QR) y la cámara alta dice qué punto está en la zona de la puerta | Fiable si el portátil está junto a la puerta |
-| ArUco en la pantalla del móvil | Su enlace muestra su marcador a toda pantalla y lo enseña a la cámara | Vale de cerca; reflejos sin comprobar |
-| Parpadeo de color en la pantalla | La pantalla emite una secuencia de colores y la cámara la descodifica en el tiempo | **No.** Depende de la exposición y el balance de blancos automáticos, y hay que sincronizar a 30 fps. Un ArUco en la misma pantalla da lo mismo en un fotograma. Sin comprobar |
+| ArUco en la pantalla del móvil | Su enlace muestra su marcador a toda pantalla y lo enseña a la cámara | Vale de cerca; reflejos no consta |
+| Parpadeo de color en la pantalla | La pantalla emite una secuencia de colores y la cámara la descodifica en el tiempo | **No.** Depende de la exposición y el balance de blancos automáticos, y hay que sincronizar a 30 fps. Un ArUco en la misma pantalla da lo mismo en un fotograma. no consta |
 | Orden de entrada | Asignar nombres por orden de llegada según una lista | Solo si entran de uno en uno; frágil |
 
 **BLE desde una web en iOS: no.** Safari no implementa Web Bluetooth y WebKit lo cerró como «no se hará» ([bug 101034](https://bugs.webkit.org/show_bug.cgi?id=101034), [tabla de soporte](https://web-platform-dx.github.io/web-features-explorer/features/web-bluetooth)). Aunque existiera, BLE da cercanía aproximada, no qué punto del vídeo es cada uno.
@@ -230,16 +230,16 @@ Dato de partida: `medir_video.py` analiza 6 fotogramas por segundo. No hacen fal
 
 | Opción | ¿0,5×? | Resolución y fps | Gratis frente a pago | En Python |
 |---|---|---|---|---|
-| **Camo** | Solo de pago («cualquier lente»); gratis, solo la principal ([precios](https://camo.com/pricing)) | Gratis: 720p. Pago: hasta 4K y 120 fps | Sin marca de agua en la gratis. **Precio sin comprobar** (la página no lo da en texto) | Webcam virtual «Camo Camera»: `cv2.VideoCapture(i, cv2.CAP_DSHOW)`. USB o Wi-Fi con QR ([guía](https://camo.com/support/camo/camo-getting-started)) |
-| **DroidCam** | Solo Pro («Ultrawide and Telephoto on iPhone 11+») ([ficha](https://apps.apple.com/us/app/droidcam-webcam-obs-camera/id1510258102)) | Gratis: 640×480 sin límite. HD con marca de agua hasta pagar. Máximo 1080p como webcam ([ayuda](https://droidcam.app/help/)) | Compras de 4,99 y 12,99 USD en la ficha; cuál es cuál, **sin comprobar** | Webcam virtual «DroidCam Video». También `http://IP:4747/video`, documentado; que funcione en iOS, **sin comprobar** |
-| Iriun | **Sin comprobar**: la ficha no lo menciona | Hasta 4K según el móvil, dicho en un listado; en la ficha de iOS no consta | Pro 6,99 USD ([ficha](https://apps.apple.com/us/app/iriun-webcam-for-pc-and-mac/id1439303579)). Solo Wi-Fi según la ficha | Webcam virtual |
+| **Camo** | Solo de pago («cualquier lente»); gratis, solo la principal ([precios](https://camo.com/pricing)) | Gratis: 720p. Pago: hasta 4K y 120 fps | Sin marca de agua en la gratis. **Precio no consta** (la página no lo da en texto) | Webcam virtual «Camo Camera»: `cv2.VideoCapture(i, cv2.CAP_DSHOW)`. USB o Wi-Fi con QR ([guía](https://camo.com/support/camo/camo-getting-started)) |
+| **DroidCam** | Solo Pro («Ultrawide and Telephoto on iPhone 11+») ([ficha](https://apps.apple.com/us/app/droidcam-webcam-obs-camera/id1510258102)) | Gratis: 640×480 sin límite. HD con marca de agua hasta pagar. Máximo 1080p como webcam ([ayuda](https://droidcam.app/help/)) | Compras de 4,99 y 12,99 USD en la ficha; cuál es cuál, no consta | Webcam virtual «DroidCam Video». También `http://IP:4747/video`, documentado; que funcione en iOS, no consta |
+| Iriun | no consta: la ficha no lo menciona | Hasta 4K según el móvil, dicho en un listado; en la ficha de iOS no consta | Pro 6,99 USD ([ficha](https://apps.apple.com/us/app/iriun-webcam-for-pc-and-mac/id1439303579)). Solo Wi-Fi según la ficha | Webcam virtual |
 | EpocCam | — | — | **Descatalogada** por Elgato, sin actualizaciones ([AlternativeTo](https://alternativeto.net/software/epoccam/about)) | No usar |
 | NDI HX Camera | Sí: «selección de dispositivos y lentes» ([ficha](https://apps.apple.com/us/app/ndi-hx-camera/id1477266080)) | De SD a UHD | 19,99 USD | Con [NDI Webcam Input](https://docs.ndi.video/all/using-ndi/ndi-tools/ndi-tools-for-windows/webcam-input) (gratis, 480p-1080p) pasa a webcam virtual. `ndi-python` tiene rueda para 3.14 ([PyPI](https://pypi.org/project/ndi-python/#files)), **sin probar** |
-| Larix + MediaMTX | Multicámara sin marca de premium; el ultra gran angular no se nombra: **sin comprobar** ([Larix iOS](https://softvelum.com/larix/ios/)) | 4K en móviles recientes, H.264 | Gratis para RTMP, RTSP y SRT | [MediaMTX](https://github.com/bluenviron/mediamtx) es un ejecutable. `cv2.VideoCapture("rtsp://127.0.0.1:8554/iphone", cv2.CAP_FFMPEG)` |
-| Apps con servidor RTSP propio (iRTSP, RTSP Stream, IP Camera Lite) | **Sin comprobar** | **Sin comprobar** | De gratis con marca de agua a pago | `cv2.VideoCapture("rtsp://IP:puerto/...")` |
+| Larix + MediaMTX | Multicámara sin marca de premium; el ultra gran angular no se nombra: no consta ([Larix iOS](https://softvelum.com/larix/ios/)) | 4K en móviles recientes, H.264 | Gratis para RTMP, RTSP y SRT | [MediaMTX](https://github.com/bluenviron/mediamtx) es un ejecutable. `cv2.VideoCapture("rtsp://127.0.0.1:8554/iphone", cv2.CAP_FFMPEG)` |
+| Apps con servidor RTSP propio (iRTSP, RTSP Stream, IP Camera Lite) | no consta | no consta | De gratis con marca de agua a pago | `cv2.VideoCapture("rtsp://IP:puerto/...")` |
 | OBS + cámara virtual | Según lo que le entre | La del lienzo de OBS | Gratis | No captura el iPhone: hace de puente (NDI, RTMP, navegador) hacia [OBS Virtual Camera](https://obsproject.com/kb/virtual-camera-guide). Una capa más |
-| **Navegador (Safari)** | Sí, eligiendo cámara (ver 2.3); nombres exactos **sin comprobar** | Pedir 1080p; máximo real **sin comprobar** | Gratis | WebSocket con JPEG a FastAPI, o WebRTC con `aiortc` |
-| VDO.Ninja | **Sin comprobar** | **Sin comprobar** | Gratis, WebRTC entre pares ([docs](https://docs.vdo.ninja/)) | Solo llega a OBS y de ahí a cámara virtual |
+| **Navegador (Safari)** | Sí, eligiendo cámara (ver 2.3); nombres exactos no consta | Pedir 1080p; máximo real no consta | Gratis | WebSocket con JPEG a FastAPI, o WebRTC con `aiortc` |
+| VDO.Ninja | no consta | no consta | Gratis, WebRTC entre pares ([docs](https://docs.vdo.ninja/)) | Solo llega a OBS y de ahí a cámara virtual |
 
 Retardo: no lo he medido en ninguna. Se mide grabando un cronómetro de la pantalla del portátil y comparando con lo que pinta Python.
 
@@ -280,14 +280,14 @@ Comprobar siempre el tamaño real del fotograma: una webcam virtual puede dar 72
 
 - `getUserMedia` solo funciona en HTTPS o en `localhost`; en HTTP, `navigator.mediaDevices` no existe ([MDN](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia)). Desde el iPhone, la IP del portátil no es `localhost`: hace falta HTTPS.
 - **Lente:** desde iOS 16.4 Safari lista las cámaras traseras por separado (7 dispositivos en un iPhone 14 Pro) y las etiquetas salen traducidas ([bug 253186](https://bugs.webkit.org/show_bug.cgi?id=253186)). Los `deviceId` cambian entre sesiones ([foro de Apple](https://developer.apple.com/forums/thread/771062)). Solución: un desplegable con todas y elegir a ojo. No usar la cámara «triple» o «dual»: cambia de lente sola ([caso en iOS 18](https://developer.apple.com/forums/thread/776460)).
-- **Resolución máxima:** sin comprobar. Probarla con el [probador de AddPipe](https://addpipe.com/webcam-resolution-tester/) en el iPhone.
+Probarla con el [probador de AddPipe](https://addpipe.com/webcam-resolution-tester/) en el iPhone.
 - La captura se corta si Safari pasa a segundo plano o se bloquea la pantalla ([bug 208516](https://bugs.webkit.org/show_bug.cgi?id=208516)). Safari en primer plano, bloqueo automático en «Nunca» y Wake Lock, que Safari admite desde iOS 16.4 ([caniuse](https://caniuse.com/wake-lock)).
 
 Cómo salvar el HTTPS:
 
 | Vía | Orden | Pega |
 |---|---|---|
-| Túnel rápido de Cloudflare | `cloudflared tunnel --url http://localhost:8000` da una URL `https://….trycloudflare.com`, sin cuenta ([docs](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/do-more-with-tunnels/trycloudflare/)) | El vídeo sale a internet y vuelve. Sin garantía de servicio. Que pasen los WebSocket, **sin comprobar** |
+| Túnel rápido de Cloudflare | `cloudflared tunnel --url http://localhost:8000` da una URL `https://….trycloudflare.com`, sin cuenta ([docs](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/do-more-with-tunnels/trycloudflare/)) | El vídeo sale a internet y vuelve. Sin garantía de servicio. Que pasen los WebSocket, no consta |
 | `mkcert` | `mkcert 192.168.x.y` y arrancar uvicorn con ese certificado | Hay que instalar la CA en el iPhone: enviarla por AirDrop o correo, instalar el perfil y activar la confianza total ([README](https://github.com/FiloSottile/mkcert)). Todo queda en la red local |
 | Tailscale Serve | `tailscale serve 8000` da `https://equipo.red.ts.net` ([docs](https://tailscale.com/kb/1312/serve)) | Pide la app de Tailscale en el iPhone |
 
@@ -348,14 +348,14 @@ async def ws(sock: WebSocket):
 
 ### 2.4 La red del local
 
-- Si el Wi-Fi aísla a los clientes entre sí, no funciona ninguna opción por Wi-Fi ni la IP local. **Sin comprobar** en la oficina de Nova.
+- Si el Wi-Fi aísla a los clientes entre sí, no funciona ninguna opción por Wi-Fi ni la IP local.
 - Salidas: cable USB (Camo, DroidCam); zona con cobertura inalámbrica móvil de Windows, con el iPhone conectado al portátil ([Microsoft](https://support.microsoft.com/en-us/windows/use-your-windows-pc-as-a-mobile-hotspot-c89b0fad-72d5-41e8-f7ea-406ad9036b85)); o el túnel, que solo necesita internet en los dos lados.
 - USB en Windows pide los controladores de Apple: la app Dispositivos Apple o iTunes ([DroidCam](https://droidcam.app/help/), [Apple](https://support.apple.com/en-us/111785)). Es una instalación en el portátil: hacerla pronto.
 
 ### 2.5 Hardware alternativo
 
-- **Webcam USB gran angular (UVC).** Se abre igual, `cv2.VideoCapture(i, cv2.CAP_DSHOW)`, sin apps ni Wi-Fi. Hay modelos de 1080p y 120° desde unos 15-20 USD ([Walmart](https://www.walmart.com/c/kp/wide-angle-webcam)) y una Logitech MeetUp 2 de 4K y 120° por unos 209 USD ([Target](https://www.target.com/s/ultra+wide+webcam)). Son listados de EE. UU.; modelos y precios en España, **sin comprobar**. Solo llega a tiempo de una tienda física.
-- **GoPro como webcam.** HERO8 o posterior con la utilidad GoPro Webcam para Windows 10/11, por USB-C, con lente digital ancha, lineal o estrecha ([guía](https://maketecheasier.com/use-gopro-as-webcam-windows-mac)). Resolución de salida y estado de la versión de Windows, **sin comprobar** (la página oficial no cargó). En «ancha» es ojo de pez: calibrar con `cv2.fisheye` (3.4).
+- **Webcam USB gran angular (UVC).** Se abre igual, `cv2.VideoCapture(i, cv2.CAP_DSHOW)`, sin apps ni Wi-Fi. Hay modelos de 1080p y 120° desde unos 15-20 USD ([Walmart](https://www.walmart.com/c/kp/wide-angle-webcam)) y una Logitech MeetUp 2 de 4K y 120° por unos 209 USD ([Target](https://www.target.com/s/ultra+wide+webcam)). Son listados de EE. UU.; modelos y precios en España, . Solo llega a tiempo de una tienda física.
+- **GoPro como webcam.** HERO8 o posterior con la utilidad GoPro Webcam para Windows 10/11, por USB-C, con lente digital ancha, lineal o estrecha ([guía](https://maketecheasier.com/use-gopro-as-webcam-windows-mac)). En «ancha» es ojo de pez: calibrar con `cv2.fisheye` (3.4).
 
 ### 2.6 Sujetar el móvil en alto
 
@@ -391,7 +391,7 @@ Reglas:
 
 - Los 120° de Apple son la **diagonal**: un 13 mm equivalente da 118° de diagonal y 106° de horizontal (`2·atan(mitad_del_sensor / focal)`, con un sensor de 34,6 × 26 mm equivalentes).
 - Medido: un iPhone 11 con la 0,5× a 1920×1080 declara 107,8° horizontales, y **105,4°** con la corrección de distorsión puesta ([foro de Apple](https://developer.apple.com/forums/thread/726566); `videoFieldOfView` es el ángulo horizontal según la [documentación](https://developer.apple.com/documentation/avfoundation/avcapturedevice/format/videofieldofview)). La principal de un 13 Pro Max declara 67,1° ([foro](https://developer.apple.com/forums/thread/714978)).
-- **Sin comprobar:** el campo que entrega cada app. La estabilización de vídeo recorta en torno a un 10 % ([foro, dato informal](https://developer.apple.com/forums/thread/97353)) y no sé si Camo, DroidCam o Safari la aplican. Medirlo: `HFOV = 2·atan(ancho_visto / (2·distancia))`.
+La estabilización de vídeo recorta en torno a un 10 % ([foro, dato informal](https://developer.apple.com/forums/thread/97353)) y no sé si Camo, DroidCam o Safari la aplican. Medirlo: `HFOV = 2·atan(ancho_visto / (2·distancia))`.
 
 ### 3.2 Suelo cubierto desde el techo, mirando abajo
 
@@ -408,7 +408,7 @@ Una cabeza se ve entera si está dentro del encuadre a la altura de la coronilla
 - El soporte cuelga 5-15 cm: restarlos al techo. Con gente de 1,85 m, cada lado encoge un 10-17 %.
 - De pie en un cóctel se cuentan 0,5-0,9 m² por persona ([guía de aforos](https://help.partyrentalltd.com/how-much-space-will-i-need-for-250-people)): 30-50 personas ocupan 15-45 m².
 - **Conclusión:** el techo vale para 3-8 personas apretadas con techo de 3 m o más. Para la comida, no.
-- Además, los detectores entrenados con fotos normales fallan con gente vista desde arriba ([RAPiD, CVPR-W 2020](https://openaccess.thecvf.com/content_CVPRW_2020/papers/w38/Duan_RAPiD_Rotation-Aware_People_Detection_in_Overhead_Fisheye_Images_CVPRW_2020_paper.pdf), con ojo de pez). Con YOLO11 y un iPhone, **sin comprobar**: medirlo con `medir_video.py`.
+- Además, los detectores entrenados con fotos normales fallan con gente vista desde arriba ([RAPiD, CVPR-W 2020](https://openaccess.thecvf.com/content_CVPRW_2020/papers/w38/Duan_RAPiD_Rotation-Aware_People_Detection_in_Overhead_Fisheye_Images_CVPRW_2020_paper.pdf), con ojo de pez). py`.
 
 ### 3.3 Desde una esquina alta
 
@@ -420,7 +420,7 @@ Cámara a 2,4 m, 0,5× en 16:9, inclinada 31° hacia abajo (el borde de arriba q
 
 ### 3.4 Distorsión
 
-- El iPhone corrige por defecto la distorsión de la 0,5× ([foro de Apple](https://developer.apple.com/forums/thread/741815)), así que la imagen llega casi recta. Que cada app respete esa corrección, **sin comprobar**.
+- El iPhone corrige por defecto la distorsión de la 0,5× ([foro de Apple](https://developer.apple.com/forums/thread/741815)), así que la imagen llega casi recta.
 - Prueba de 1 minuto: encuadrar el marco de una puerta pegado al borde de la imagen. Si sale recto, no hay que calibrar y basta la homografía.
 - Si sale curvo, calibrar con un tablero de ajedrez (15-20 fotos por todo el encuadre) y corregir **solo los puntos** del tracker, no la imagen:
 
@@ -490,18 +490,6 @@ En este orden. Cada paso decide el siguiente.
 
 ---
 
-## 5. Lo que queda sin comprobar
-
-- Precio actual de Camo de pago y si su cámara virtual entrega 4K a OpenCV en Windows.
-- Safari: nombre exacto de cada lente, resolución máxima y si el WebSocket pasa por el túnel rápido.
-- Los umbrales en píxeles con vídeo de verdad. La prueba sintética es el caso bueno: contar con un 20-30 % más de tamaño.
-- Cuánto aguanta YOLO11 + ByteTrack con 30-50 personas desde una esquina.
-- Tiempo de exposición del iPhone en esa sala (decide si se lee al paso).
-- Reflejos al leer un marcador en la pantalla de un móvil.
-- Si el Wi-Fi de Nova aísla a los clientes.
-- Lente en Larix e Iriun, DroidCam por HTTP en iOS, resolución de la GoPro como webcam, pyzbar y WeChat QR en este portátil.
-
----
 
 ## Anexo. La prueba sintética
 

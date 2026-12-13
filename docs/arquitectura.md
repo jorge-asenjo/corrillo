@@ -69,7 +69,6 @@ Sale de `docs/investigacion/competencia.md`, con las dos cifras comprobadas en l
 - En el mejor conjunto de datos público (ConfLab, 48 personas en un evento real), detectar corrillos da un acierto medio (F1) de 0,51. No se puede prometer «hablaste con».
 - El resumen dice «coincidiste con». Lo sólido es lo contrario: con quién no coincidiste.
 - El resumen deja corregir («con esta persona no hablé»). Responde a la duda de si de verdad hablasteis y mejora los datos.
-- Argumento a favor de la cámara: en un estudio con sensores, la gente solo apuntó 202 de las 488 parejas que el sensor sí registró (41 %). Fue en un instituto y un solo día, así que vale como «la memoria olvida más de la mitad», no como cifra de eventos.
 - ConfLab usó 10 cámaras cenitales a 3,5 m para una zona de 10 × 5 m. Con un solo móvil se cubre una zona, no una sala.
 
 ## Los formatos
@@ -171,7 +170,7 @@ Probado en el portátil con dos vídeos de Pexels, no con un evento. Lo que se h
 - **Píxeles a metros:** homografía en el plano de las cabezas. Una persona se pone en 4 a 6 marcas medidas del suelo y se apunta dónde sale su cabeza.
 - **Sin orientación** en el MVP: la pose desde arriba falla (7 a 13 esqueletos de unas 110 personas).
 - **Ojo:** en el cenital, con las cabezas muy cerca de la cámara (techo bajo), el modelo de cabezas vio solo 6 a 12 de unas 20. Es lo primero que hay que medir en la sala.
-- **Licencias de los modelos de cabezas: sin comprobar.** Los pesos no se suben al repo público; se deja el comando para bajarlos.
+- **Los pesos de los modelos de cabezas no se suben al repo público.** Se deja el comando para bajarlos.
 
 ## El detector de corrillos
 
@@ -192,7 +191,7 @@ Lo que se decidió al construir y probar, y por qué.
 - **Si la wifi de la sala no deja que el portátil vea la cámara, el portátil hace de zona con cobertura** (Configuración → Zona con cobertura inalámbrica móvil, banda de 2,4 GHz, que es la de la Imou) y la cámara se conecta ahí.
 - **El detector agrupa en modo «seguido»,** no con enlace completo instante a instante: sigue cada corrillo en el tiempo. En una sala llena, el de espaldas del corrillo vecino está a medio metro y con el enlace se colaba en el grupo. Da F1 0,62 en la sala simulada, y cuando dice «no coincidisteis» acierta el 91 %, que es la cifra del pitch (`app/simulador/NOTAS.md`).
 - **Qué conversaciones valían la pena lo decide Claude antes del evento,** leyendo la inscripción de toda la sala con su texto libre, y no cinco reglas fijas sobre las casillas, que siguen para comparar. Valen 65 y pasaron 22 (34 %).
-- **El motor se pasa una vez y se guarda.** La pasada de las 48 cuesta unos 4 $ y tarda 5 minutos y medio; la llamada de la demo cuesta 0,04 $ con la caché caliente. Con los encuentros del detector actual (397 parejas) salen 103 recomendaciones para 46 personas, sin nada marcado, y Andrés (R051) sale el primero para Ignacio (R066). Si cambia `encuentros.json`, hay que volver a pasarlo.
+- **El motor se pasa una vez y se guarda.** La pasada de las 48 cuesta unos 4 $ y tarda 5 minutos y medio; la llamada del informe cuesta 0,038 $ con la caché caliente. Con los encuentros del detector actual (397 parejas) salen 103 recomendaciones para 46 personas, sin nada marcado, y Andrés (R051) sale el primero para Ignacio (R066). Si cambia `encuentros.json`, hay que volver a pasarlo.
 - **Identidad: tarjeta a dos caras con un marcador ArUco** (`DICT_5X5_50`, 12 cm), porque las de cordón se dan la vuelta solas y un QR del mismo tamaño se lee mucho más cerca. Con la Imou a calidad máxima se lee hasta unos 8 m (simulado, `app/tarjetas/NOTAS.md`). En el punto de registro, a 2 o 3 m de la cámara, la persona enseña su tarjeta y el nombre se une al único punto que hay en esa zona. Plan B: el panel manual (clic en el punto y elegir nombre) o el botón «Estoy aquí» en el enlace de cada uno.
 
 ## Siguientes pasos

@@ -360,7 +360,7 @@ function pintarAviso(av) {
 if (q.get("vivo") === "1") {
   const fila = document.createElement("div");
   fila.className = "kpis kpi-vivo";
-  fila.innerHTML = `<div><b id="n-valian">–</b><span>valían la pena y ya han pasado, en directo</span></div>`;
+  fila.innerHTML = `<div><b id="n-valian">–</b><span>valían la pena y ya han coincidido</span></div>`;
   document.querySelector(".kpis").after(fila);
   const cifra = fila.querySelector("b");
   const pedir = async () => {
