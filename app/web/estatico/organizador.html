@@ -64,6 +64,9 @@
   .reparto i span { position: absolute; inset: 0 auto 0 0; background: var(--texto); }
   .comentarios { list-style: none; margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
   .comentarios li { font-size: 15px; border-left: 3px solid var(--linea); padding-left: 10px; color: var(--suave); }
+  #lineas { list-style: none; }
+  #lineas li { padding: 11px 0; border-bottom: 1px solid var(--linea); font-size: 16px; line-height: 1.45; }
+  #lineas li:last-child { border-bottom: 0; padding-bottom: 0; }
   .poco { color: var(--suave); font-size: 15px; font-style: italic; font-stretch: 75%; }
   .mini { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5px; background: var(--linea); border: var(--borde); margin-top: 14px; }
   .mini > div { background: var(--fondo); padding: 10px 14px; }
@@ -190,6 +193,10 @@
     <section class="panel">
       <div class="cab"><h2>Para la próxima edición</h2><span class="etiqueta">sale de las cifras de esta noche</span></div>
       <ol id="ideas"></ol>
+    </section>
+    <section class="panel" id="lineas-panel" hidden>
+      <div class="cab"><h2>La noche, en frases</h2><span class="etiqueta">con las mismas cifras de esta pantalla</span></div>
+      <ul id="lineas"></ul>
     </section>
   </div>
   <div class="col">
@@ -358,9 +365,17 @@ hilo.querySelectorAll(".sugerencias button").forEach((b) => (b.onclick = () => p
 // Las cifras
 const cinco = (n) => (n < 5 ? "menos de 5" : String(n));
 const coma = (x) => String(x).replace(".", ",");
-fetch("/api/organizador").then((r) => r.json()).then(({ cifras, evento, valor: v, valoraciones, presentaciones }) => {
+const lazo = fetch("/api/lazo").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+Promise.all([fetch("/api/organizador").then((r) => r.json()), lazo]).then(([{ cifras, lineas, evento, valor: v, valoraciones, presentaciones }, l]) => {
   if (v && v.red && v.red.lineas.length) pintarRed(document.getElementById("grafo"), v.red);
   else { vista(true); document.querySelector(".vista").hidden = true; }
+  // El informe en frases: lo escrito con las cifras de informe.json, que son las de esta pantalla.
+  if (lineas?.length) {
+    document.getElementById("lineas").innerHTML = lineas.map((t) => `<li>${esc(t)}</li>`).join("");
+    document.getElementById("lineas-panel").hidden = false;
+  }
+  // Las que no pasaron pero le llegan a alguno de los dos en su «te faltó conocer» (app/motor/lazo.py).
+  const recuperadas = v && l.no_pasaron === v.valian - v.pasaron ? l.recuperadas : null;
   if (v && v.valian) {
     const motMax = Math.max(...v.motivos.map((m) => m[1]));
     document.getElementById("valor").innerHTML =
@@ -375,13 +390,16 @@ fetch("/api/organizador").then((r) => r.json()).then(({ cifras, evento, valor: v
   pintarValoraciones(valoraciones, presentaciones);
   const usadas = new Set();
   const coger = (re) => { const k = Object.keys(cifras).find((k) => re.test(k) && !usadas.has(k)); if (k) usadas.add(k); return k; };
+  // Lo que ya está arriba, en el número (el informe lleva las mismas cifras), no se repite en la tabla.
+  [/^Conversaciones que valían la pena/i, /sin ninguna de las conversaciones/i, /no pasaron, las que están/i].forEach(coger);
   const grandes = [
     [coger(/^Asistentes$/i), "asistentes"],
     ...(v && v.valian ? [[null, "se fueron sin ninguna de las suyas", true, cinco(v.sin_ninguna)],
       [null, "pendientes por persona, de media: su «te faltó conocer»", true, coma(v.pendientes_media)]] : []),
+    ...(recuperadas != null ? [[null, "de las que faltaron, ya van en su «te faltó conocer»", false, `${recuperadas} de ${l.no_pasaron}`]] : []),
     [coger(/^Parejas nuevas$/i), "parejas nuevas que coincidieron"],
-    [coger(/tiempo de coincidencia.*conocidos/i), "del tiempo en corrillo fue con gente que ya se conocía"],
-    [coger(/Recomendaciones.*total/i), "recomendaciones «te faltó conocer» enviadas"],
+    [coger(/ya se conocían antes del evento y coincidieron/i), "parejas que ya se conocían coincidieron en un corrillo"],
+    ...(recuperadas != null ? [] : [[coger(/Recomendaciones.*total/i), "recomendaciones «te faltó conocer» enviadas"]]),
   ].filter(([k, , , dato]) => k || dato);
   document.getElementById("grandes").innerHTML = grandes.map(([k, txt, ac, dato]) =>
     `<div><b class="vn-cifra ${ac ? "rojo" : ""}">${esc(dato ?? cifras[k])}</b><span>${esc(txt)}</span></div>`).join("");
@@ -395,6 +413,7 @@ fetch("/api/organizador").then((r) => r.json()).then(({ cifras, evento, valor: v
   }).join("");
 
   const resto = Object.keys(cifras).filter((k) => !usadas.has(k)).map((k) => [k, cifras[k]]);
+  if (l.recomendaciones) resto.push(["Recomendaciones que ya estaban en la lista de antes del evento", `${l.recomendaciones_en_lista} de ${l.recomendaciones}`]);
   if (evento.conversacion_mediana_min != null) resto.push(["Duración mediana de un corrillo", `${coma(evento.conversacion_mediana_min)} min`]);
   if (evento.tamano_medio_corrillo != null) resto.push(["Personas por corrillo, de media", coma(evento.tamano_medio_corrillo)]);
   document.getElementById("resto").innerHTML = resto.map(([k, x]) => `<li><span>${esc(k)}</span><span>${esc(x)}</span></li>`).join("");
