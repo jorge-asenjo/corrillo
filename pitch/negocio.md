@@ -22,15 +22,16 @@ La lista del asistente es lo que hace subir la cifra del organizador. Con ella, 
 - **El organizador no sabe si su evento conectó a nadie.** Cuenta inscritos y encuestas, pero no lo que pasa en la sala. El 49 % de los profesionales de eventos dice que el networking es lo que más decide el éxito, y solo el 8 % le dedica más programa (Encore).
 - **Las apps de emparejar no funcionan bien.** Más de la mitad de las peticiones no se aceptan (Swapcard, 9 millones de peticiones). En la mayoría de eventos se aceptan entre el 15 y el 20 % (Brella).
 - **La memoria tampoco.** La gente solo apunta el 41 % de las personas con las que un sensor sí la vio (estudio de un instituto de Marsella).
-- **En el kit:** 63 de 200 se sienten incómodas haciendo networking, y 100 de 200 no pagarían por una herramienta. Quien paga no es el asistente.
+- **En el kit (respuestas simuladas, no sirven de prueba):** 63 de 200 se sienten incómodas haciendo networking, y 100 de 200 no pagarían por una herramienta. Apunta a que quien paga no es el asistente, pero hay que contrastarlo con gente de verdad (`kit/LEEME.md`).
 
 ## Usuario y cliente
 
 - **Usuario:** el asistente. Al salir recibe con quién coincidió y de 3 a 5 personas que le faltó conocer, con el motivo y una presentación que tienen que aceptar los dos.
-- **Cliente (paga):** el organizador. Por este orden:
-  1. **Comunidades con eventos que se repiten:** Nova (más de 30 ciudades, 1 o 2 eventos al mes en cada una), antiguos alumnos, colegios profesionales y Claude Community. Es el hueco: de 50 a 300 personas por sala, donde una plataforma de 5.000 a 25.000 $ por evento no encaja.
-  2. **Eventos de startups e inversión,** como South Summit. Quien no gana el concurso de pitch solo tiene el networking para que le vea un inversor.
-  3. **Ferias y congresos,** más adelante. El expositor ya paga entre 255 y 685 $ por feria solo por capturar contactos.
+- **Cliente (paga):** el organizador que vende stands. Decidido el 13-dic: el dinero está en los stands, así que paga quien los vende. Por este orden:
+  1. **Foros de empleo de universidad:** Forempleo (UC3M), 158 stands a 3.000 €. Las conversaciones que valen la pena son un candidato y la empresa que contrata lo que él es, que es justo lo que trae el kit (25 de 48 quieren cambiar de trabajo y 8 contratan).
+  2. **Ferias y congresos:** el expositor ya paga entre 255 y 685 $ por feria solo por capturar contactos.
+  3. **Eventos de startups e inversión,** como South Summit, más adelante.
+- **Nova: socio del piloto, no cliente.** Tiene eventos que se repiten en más de 30 ciudades con gente que puede decir que sí, que es donde se prueba. No tiene stands, así que no es quien paga.
 
 ## Por qué paga
 
@@ -47,14 +48,16 @@ Cómo se convierte en dinero para el organizador, con precios reales y la cuenta
 | Lo que ya paga el organizador por la app del evento | 4,50 € por asistente (EventMobi), 7-12 $ (Cvent) |
 | Por una acreditación inteligente | 20-30 € de alquiler por persona |
 | Por una cámara de analítica | Desde 750 $ por cámara y mes (Zenus) |
-| **Vision Network** | **3 € por asistente.** Una cámara por sala en lugar de un aparato por persona |
+| **Vision Network** | **150 € por stand.** Un 5 % sobre un stand de 3.000 €. Una cámara por zona en lugar de un aparato por persona |
 | Lo que nos cuesta Claude | **0,16 $ por asistente,** medido con las 48 de Madrid: 3,65 $ la lista de antes del evento y 3,97 $ lo de después |
 
-Cuenta para Nova: si un evento junta 50 personas (sin confirmar), son 150 € por evento. Con 360-720 eventos al año, entre 54.000 y 108.000 € al año.
+Cuenta para Forempleo: 158 stands × 150 € = 23.700 € por edición. El organizador lo puede repercutir en el precio del stand.
+
+Por qué no por asistente: en una feria de 7.000 visitantes al día, 3 € por asistente son 21.000 € al día, más de lo que gana el organizador reteniendo expositores (15.000 € al año en la cuenta de `pizarra.md`). Por asistente solo encaja en eventos pequeños sin stands.
 
 Dos formas de cobrar:
-- **Evento suelto** (un congreso, un foro de empleo): por asistente.
-- **Quien repite** (Nova, coworkings, universidades): como Whoop, el kit se paga una vez y el software es una cuota mensual.
+- **Ferias y foros de empleo:** por stand.
+- **Quien repite sin stands** (comunidades, coworkings): por asistente o cuota mensual, más adelante.
 
 La cámara: llevamos el kit (una cámara wifi doméstica y un portátil o una caja pequeña) incluido en el precio. Si la sala ya tiene cámaras, se usan esas.
 
@@ -66,7 +69,7 @@ La cámara: llevamos el kit (una cámara wifi doméstica y un portátil o una ca
    - tu historial de un evento a otro;
    - quién de tu lista va al próximo evento.
 
-   El kit lo respalda: 81 de 200 pagarían algo (40 hasta 10 € al mes, 35 entre 10 y 30 €, 6 más de 30). Otros 19 solo si paga su empresa, y 100 no pagarían. Encaja en quien va a eventos a menudo, como los miembros de Nova. Se puede vender como una mejora de la entrada a través del organizador o directamente en comunidades que repiten.
+   En el kit, 81 de 200 pagarían algo, pero las respuestas del kit son simuladas: no se usa como prueba en el pitch (40 hasta 10 € al mes, 35 entre 10 y 30 €, 6 más de 30). Otros 19 solo si paga su empresa, y 100 no pagarían. Encaja en quien va a eventos a menudo, como los miembros de Nova. Se puede vender como una mejora de la entrada a través del organizador o directamente en comunidades que repiten.
 
 Sobre el país: no hemos dicho que sea solo para España ni para Europa. En EE. UU. no hay una ley federal como el RGPD, pero sí leyes de algunos estados (California para vender datos personales, Illinois para la biometría; nosotros no usamos caras). El diseño con consentimiento vale en los dos sitios. Para el pitch, mejor «funciona con consentimiento y ya cumple en Europa, que es lo más exigente» que «vamos donde la ley es más laxa».
 
@@ -82,9 +85,9 @@ Sobre el país: no hemos dicho que sea solo para España ni para Europa. En EE. 
 La rúbrica premia el negocio con prueba. Preguntad hoy a 3-5 organizadores de eventos que haya por la oficina:
 
 1. «¿Cómo sabes hoy si tu último evento conectó a la gente?»
-2. «Si al día siguiente te llegara esta cifra, y a cada asistente su lista de "te faltó conocer", ¿pagarías 3 € por asistente?»
+2. «Si al día siguiente te llegara esta cifra, y a cada asistente su lista de "te faltó conocer", ¿pagarías 150 € por stand?»
 
-Apuntad las respuestas literales y quién las dio, con su permiso. Una frase de un organizador de verdad en la diapositiva de negocio vale más que todas las cifras de arriba.
+Apuntad las respuestas literales y quién las dio, con su permiso. Una frase de un organizador de verdad en la diapositiva de negocio vale más que todas las cifras de arriba. Ya tiene su hueco: la línea `const CITA = '', QUIEN = '';` de `diapositivas.html` y `slides-en.html`.
 
 ## Las preguntas difíciles
 

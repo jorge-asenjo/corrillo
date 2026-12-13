@@ -1,5 +1,7 @@
 # Guion del pitch (5 minutos)
 
+En inglés: `pitch/script-en.md`, `pitch/slides-en.html` y `pitch/questions-en.md`. Si se consigue la frase de un organizador de verdad, va en la línea `const CITA = '', QUIEN = '';` de las dos diapositivas (vacía, no sale).
+
 Diapositivas: `pitch/diapositivas.html`, 5 hojas (problema, usuario, producto, negocio y siguientes pasos). Es un solo archivo que funciona sin internet; el PDF de la entrega es `pitch/diapositivas.pdf`. La demo va en directo sobre la sala (`http://localhost:8000/`), no en vídeo, y lleva una llamada a Claude en directo (tecla **L**). Teclas de la sala: `app/web/NOTAS.md`.
 
 Las cifras salen de `app/simulador/salida/valor.json`, `cifras.json`, `comparacion.json`, `valor_comparacion.json` y `app/motor/salida/informe.json`. Las diapositivas leen `valor.json` al montarse: si se vuelve a pasar el motor o el simulador, hay que volver a montarlas y repasar las cifras de este guion antes de ensayar.
@@ -21,7 +23,7 @@ Las cifras salen de `app/simulador/salida/valor.json`, `cifras.json`, `comparaci
 ## Teclas de las diapositivas
 
 - **→**, espacio, Enter o el botón de avanzar del mando: siguiente paso. **←**: el anterior.
-- En todo el pitch son 6 pulsaciones. La 2 y la 4 tienen un paso dentro (Andrés y «Paga el organizador»).
+- En todo el pitch son 6 pulsaciones. La 2 y la 4 tienen un paso dentro (Andrés y «Pagan las ferias»).
 - **1** a **5**: salta a esa hoja. Para las preguntas, **4** deja el número en pantalla.
 - No hay nada que pulsar con el ratón, y el cursor no se ve.
 
@@ -40,7 +42,7 @@ Las cifras salen de `app/simulador/salida/valor.json`, `cifras.json`, `comparaci
 | 2:20–2:45 | Móvil de Ignacio | Ignacio sale del evento y le llega esto. Con quién coincidió y, primero de la lista, Andrés: por qué, qué le aporta él y cómo empezar. Claude propone que se lo presente Noelia, que es psicóloga y conoce a los dos. Claude no envía nada: decide Ignacio. Si queréis, el QR de la sala os abre el vuestro. | **2** |
 | 2:45–3:10 | Organizador | Y esto es lo que paga el organizador. De las conversaciones que valían la pena en esta sala, cuántas pasaron. La cámara dice 22 de 65, y cuenta de más: en la noche simulada sabemos la verdad, y fueron 17. Al menos veintiuna personas se fueron sin ninguna. Hoy esa cifra nadie la tiene. | **3** |
 | 3:10–3:30 | 4 · El negocio | Ese es el número. De las conversaciones que valían la pena, pasó como mucho una de cada tres. En blanco, las que pasaron; en rojo, las que faltaron. A cada asistente le quedan unas dos pendientes, y esa lista es la que tiene que hacer subir el número en el siguiente evento. | **Ctrl+Tab** a las diapositivas y **→** (el número sube solo) |
-| 3:30–4:05 | 4 · El negocio, quién paga | Paga el organizador. Empezamos por comunidades que repiten eventos, como Nova o los foros de empleo, de 50 a 300 personas. Tres euros por asistente; la app del evento ya le cuesta 4,50. A nosotros, Claude nos cuesta menos de veinte centavos de dólar por persona, medido. Y con el informe de su stand, el organizador tiene con qué retener a los expositores, que cada año se le van entre un 25 y un 35 %. ¿Por qué ahora? Porque lo escrito ya no es señal y lo presencial vuelve a pesar. | **→** (sale «Paga el organizador») |
+| 3:30–4:05 | 4 · El negocio, quién paga | Pagan las ferias. En una feria, el 60 % de lo que ingresa sale de los stands, y cada año no vuelve entre un cuarto y un tercio de los expositores, porque no saben medir lo que se llevan. Hoy el stand del año siguiente se vende a ojo. Le damos al organizador la prueba: en un foro de empleo, las conversaciones que valen la pena son un candidato y la empresa que contrata lo que él es. El mismo motor. Empezamos por los foros de empleo de universidad: Forempleo, en la UC3M, tiene 158 stands a 3.000 euros. Cobramos 150 euros por stand, un 5 % sobre lo que ya cuesta. El expositor ya paga hasta 685 dólares por feria solo por escanear acreditaciones. Y Claude nos cuesta menos de veinte centavos de dólar por asistente, medido. ¿Por qué ahora? Porque lo escrito se ha vuelto ruido de IA y lo presencial vuelve a ser la señal. | **→** (sale «Pagan las ferias») |
 | 4:05–4:45 | 5 · Siguientes pasos | Según la cámara, Ignacio y Andrés no coincidieron en toda la noche. Y no prometemos lo que no sabemos: no decimos «hablasteis», decimos «coincidisteis». Al organizador, solo cifras de cinco personas o más. El siguiente paso es un evento de Nova de verdad, solo con quien diga que sí. Convertimos el networking de una promesa en algo que se mide. Somos Jorge, Keneth, Leticia e Ignacio. Gracias. | **→** |
 
 La privacidad ya no tiene diapositiva propia. Va en la 3 (sin caras, sin audio y sin vídeo guardado), en la sala con la tecla D (lo que se guarda es un punto) y en la 5 (coincidisteis, no hablasteis; solo con quien diga que sí).
