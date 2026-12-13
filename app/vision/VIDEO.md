@@ -31,3 +31,6 @@ Todo lo generado está en `~/corrillo-video` (fuera del repo). El entorno es arm
 - La persona sentada en el suelo abajo a la izquierda (borde) salta 1-2 m y sale de pie.
 - Hay 3 personas sin marcar abajo a la izquierda, junto a la cámara, y 2 sentadas contra el pavés a las que no se les ve la etiqueta (ya arreglado: ahora siempre se pone).
 - Hay unas 27-28 personas reales y el sistema marcaba entre 31 y 33.
+
+## Prioridad nueva (pedida el 13-dic)
+El clip principal no debe ser de la gente sentada, sino de **casi el final, cuando todos se levantan y hablan entre ellos**: hay que ver cómo caminan y cómo se juntan en grupos. Las ventanas son 19:53:10-19:56:00 (detecciones `19-51-05_0120` y siguientes). El clip B (19:52:55) ya está en esa línea; conviene alargarlo o añadir otro de 19:54-19:56.
