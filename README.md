@@ -32,7 +32,7 @@ Quien organiza un evento paga por juntar a la gente en una sala y no sabe si se 
 - **a cada asistente**, a quién le faltó conocer, por qué y quién puede presentarlos;
 - **durante el evento**, a quien lleva un rato solo le puede llegar un aviso con alguien de la sala que le interesa.
 
-Hecho en 48 horas para el hackathon **Claude Community × Nova, «Reinventing Networking»** (Nova House, Madrid, 11-13 de diciembre de 2026).
+Hecho en 48 horas para el hackathon **[Claude Community](https://claude.com/community) × [Nova](https://novatalent.com), «Reinventing Networking»** (Nova House, Madrid, 11-13 de diciembre de 2026).
 
 ## Índice
 
@@ -49,6 +49,7 @@ Hecho en 48 horas para el hackathon **Claude Community × Nova, «Reinventing Ne
 - [Estructura del repositorio](#estructura-del-repositorio)
 - [Documentación](#documentación)
 - [Cómo lo construimos](#cómo-lo-construimos)
+- [Gracias](#gracias)
 - [Equipo y licencia](#equipo-y-licencia)
 
 ## El resultado, en una noche
@@ -230,6 +231,12 @@ Las fuentes y lo que no se ha podido medir están en el `NOTAS.md` de cada pieza
 
 La noche simulada sabe quién estuvo de verdad con quién, y eso es lo que permite medir cuánto acierta el detector.
 
+<p align="center">
+  <img alt="Subiendo la cámara Imou a la esquina de la Nova House" src="docs/fotos/subiendo-la-camara.jpg" height="320">
+  <img alt="Un portátil con la imagen de la Imou y la calibración de la sala encima" src="docs/fotos/noche.jpg" height="320">
+</p>
+<p align="center"><sub>La cámara de verdad: subiéndola a la esquina de la Nova House y, ya de noche, su imagen en el portátil con la calibración encima (la rejilla del suelo y los pilares)</sub></p>
+
 ## Estructura del repositorio
 
 ```
@@ -241,7 +248,7 @@ app/
 ├── nova/        la búsqueda en Nova Recruiter por su MCP
 ├── web/         el servidor (FastAPI y WebSocket) y las pantallas, sin compilación
 └── tarjetas/    las tarjetas con marcador ArUco para que la cámara ponga nombre a quien quiere
-docs/            arquitectura, cómo llegamos a la idea e investigación previa
+docs/            arquitectura, cómo llegamos a la idea, investigación previa y fotos del hackathon
 kit/             los datos del hackathon (200 respuestas a la encuesta de Nova)
 pitch/           diapositivas, guion, negocio y preguntas probables (también en inglés)
 marca/           manual de marca, estilos y logos
@@ -269,9 +276,34 @@ Los pesos de los modelos de visión y los vídeos no están en el repo. Cómo ba
 
 En 48 horas, con varias sesiones de Claude Code en paralelo, una por pieza, cada una en su rama. Las reglas comunes están en [`CLAUDE.md`](CLAUDE.md), y el `NOTAS.md` de cada pieza hace de relevo entre sesiones: cómo se ejecuta, qué se decidió y por qué, qué está medido y qué falta. Cada cambio entra por pull request con una sección «Comprobado», y lo revisan sesiones nuevas, sin el contexto de quien lo hizo, puntuando con la rúbrica del jurado.
 
+<p align="center">
+  <img alt="La mesa de trabajo con cuatro portátiles" src="docs/fotos/mesa.jpg" height="320">
+  <img alt="Comprando cinta en un bazar para sujetar la cámara" src="docs/fotos/comprando-cinta.jpg" height="320">
+</p>
+<p align="center"><sub>Cuatro portátiles y varias sesiones de Claude Code en paralelo · y lo que no hace el código: ir a por cinta para sujetar la cámara</sub></p>
+
+## Gracias
+
+<p align="center">
+  <img alt="El equipo colocando la cámara en la Nova House" src="docs/fotos/selfie-camara.jpg" width="640">
+</p>
+
+Gracias a **[Nova](https://novatalent.com)** ([@Nova-Talent](https://github.com/Nova-Talent)), a **[Claude Community](https://claude.com/community)** ([@anthropics](https://github.com/anthropics)) y a **[Karumi](https://karumi.ai)** ([@karumi-inc](https://github.com/karumi-inc)) por esta oportunidad: un fin de semana en la Nova House para construir algo de verdad, con datos reales, créditos de Claude, buena comida y la paciencia de dejarnos subir una cámara a la pared.
+
+Y gracias al jurado, Javier Vadillo (Karumi), Ramón y Cristian (Nova) y Eduardo (Claude Community Madrid), por su tiempo.
+
 ## Equipo y licencia
 
-Jorge, Keneth, Leticia e Ignacio.
+<div align="center">
+<table>
+  <tr>
+    <td align="center"><a href="https://github.com/jorge-asenjo"><img src="https://github.com/jorge-asenjo.png?size=160" width="80" alt=""><br><b>Jorge</b></a><br><sub>@jorge-asenjo</sub></td>
+    <td align="center"><a href="https://github.com/kenethruizbg"><img src="https://github.com/kenethruizbg.png?size=160" width="80" alt=""><br><b>Keneth</b></a><br><sub>@kenethruizbg</sub></td>
+    <td align="center"><a href="https://github.com/letiletsgo"><img src="https://github.com/letiletsgo.png?size=160" width="80" alt=""><br><b>Leticia</b></a><br><sub>@letiletsgo</sub></td>
+    <td align="center"><a href="https://github.com/ignaciojc020-cmd"><img src="https://github.com/ignaciojc020-cmd.png?size=160" width="80" alt=""><br><b>Ignacio</b></a><br><sub>@ignaciojc020-cmd</sub></td>
+  </tr>
+</table>
+</div>
 
 Código con licencia [MIT](LICENSE). Los datos de `kit/` son del hackathon (Nova). La sala usa [force-graph](https://github.com/vasturiano/force-graph) (MIT), copiado en `app/web/estatico/vendor/` para que funcione sin internet.
 
@@ -282,3 +314,5 @@ Código con licencia [MIT](LICENSE). Los datos de `kit/` son del hackathon (Nova
 **Vision Network** tells event organisers whether their event actually connected people. A home wifi camera in a corner turns each person into a point on the floor (no faces, no audio, no stored video) and detects who spent time with whom. Before the event, Claude reads what every attendee came looking for and decides which conversations were worth having. Afterwards, the organiser gets the number they are missing (of the conversations worth having, how many happened: 22 of 65 in our simulated night with the 48 Madrid attendees from the Nova kit), and each attendee gets who they missed, why, and who can introduce them. During the event, someone who has been alone for a while can get a nudge about someone in the room.
 
 Exact rules live in code (`app/motor/reglas.py`); Claude reads free text, decides and explains, always through validated structured output. Every Claude response is stored by a hash of what it saw, so the demo runs offline with no keys: `pip install -r requirements.txt` and `python app/web/servidor.py`, then open `http://localhost:8000/`. Built in 48 hours for the Claude Community × Nova hackathon (Madrid, December 2026). The pitch in English: [`pitch/slides-en.pdf`](pitch/slides-en.pdf), [`pitch/script-en.md`](pitch/script-en.md) and [`pitch/questions-en.md`](pitch/questions-en.md).
+
+Thank you to [Nova](https://novatalent.com) ([@Nova-Talent](https://github.com/Nova-Talent)), [Claude Community](https://claude.com/community) ([@anthropics](https://github.com/anthropics)) and [Karumi](https://karumi.ai) ([@karumi-inc](https://github.com/karumi-inc)) for the opportunity, and to the jury for their time. Photos of the weekend: [the camera going up](#qué-es-real-y-qué-es-simulado), [the table](#cómo-lo-construimos) and [the team](#gracias).
