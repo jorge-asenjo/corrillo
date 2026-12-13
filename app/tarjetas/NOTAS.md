@@ -1,4 +1,4 @@
-# Tarjetas: notas de la prueba (sáb 12-dic)
+# Tarjetas: notas de la prueba
 
 `verificar.py`: las 10 hojas leen bien su ID y el marcador mide 12,00 cm.
 
