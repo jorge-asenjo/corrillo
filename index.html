@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vision Network, todo lo que te perdiste en un evento</title>
+<meta name="description" content="Una cámara en el techo ve los corrillos de un evento, sin caras ni audio. El organizador sabe cuántas conversaciones que valían la pena pasaron y cada asistente, a quién le faltó conocer.">
+<meta name="theme-color" content="#1D4E89">
+<link rel="icon" href="logo/icono-app.svg" type="image/svg+xml">
+<meta property="og:title" content="Vision Network">
+<meta property="og:description" content="Cuántas conversaciones pasaron en tu evento y cuáles faltaron.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="marca.css?v=20261213">
+<link rel="stylesheet" href="estilo.css?v=20261213">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<a class="saltar" href="#como">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="in">
+    <a href="#" class="logo" aria-label="Vision Network, inicio"><img src="logo/logo-blanco.svg" alt="Vision Network" width="174" height="30"></a>
+    <nav aria-label="Principal"><a href="#noche">La noche</a><a href="#como">Cómo funciona</a><a href="#numero">El número</a><a href="#privacidad">Privacidad</a></nav>
+    <a class="btn chico" href="https://demo.vision-network.space/">Ver la demo</a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="titulo">
+  <div class="in">
+    <div class="hero-texto">
+      <p class="sello vn-nota">Madrid · Nova House · diciembre de 2026</p>
+      <h1 id="titulo" class="vn-titulo">Cuántas conversaciones pasaron en tu evento y <span class="subraya">cuáles faltaron<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 60 7, 120 16, 180 10 S 270 8, 297 12"/></svg></span></h1>
+      <p class="entrada">En un evento acabas hablando con quien ya conocías. Vision Network ve los corrillos desde el techo y, al salir, le dice a cada asistente a quién le faltó conocer.</p>
+      <div class="acciones">
+        <a class="btn" href="https://demo.vision-network.space/">Ver la demo en directo</a>
+        <a class="btn linea" href="#noche">Ver la noche entera</a>
+      </div>
+    </div>
+    <figure class="hero-plano">
+      <div class="lamina">
+        <canvas id="plano-hero" aria-label="Plano de la Nova House con las 48 personas de la noche simulada moviéndose y sus corrillos" role="img"></canvas>
+        <div class="reloj vn-cifra" aria-hidden="true"><span id="reloj-hero">19:00</span></div>
+      </div>
+      <figcaption class="vn-nota">Nova House, planta del evento. Las 48 personas del kit de Madrid en una noche simulada: cada punto es alguien y cada recuadro, un corrillo.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="noche" id="noche" aria-labelledby="t-noche">
+  <div class="fijo">
+    <div class="in noche-rejilla">
+      <div class="noche-texto">
+        <h2 id="t-noche" class="vn-titulo">Una hora en la Nova House</h2>
+        <p class="pista vn-nota" id="pista">Baja despacio. Es la noche entera, de las 19:00 a las 20:00.</p>
+        <ol class="momentos" id="momentos">
+          <li class="activo"><b class="vn-nota">19:00</b>Se abre la puerta. La cámara lee el número de cada acreditación una vez y desde ahí solo ve un punto.</li>
+          <li><b class="vn-nota">19:15</b>Los primeros corrillos se hacen con quien ya conocías. Es lo normal, y es justo el problema.</li>
+          <li><b class="vn-nota">19:30</b>Cada línea blanca es una conversación que valía la pena y pasó: no se conocían y uno tenía lo que el otro buscaba.</li>
+          <li><b class="vn-nota">19:45</b>Los corrillos se cierran. Cuanto más avanza la noche, más cuesta entrar en uno.</li>
+          <li><b class="vn-nota">20:00</b>En rojo, las que no pasaron. Estaban en la misma sala y nadie lo supo.</li>
+        </ol>
+        <div class="marcador">
+          <div><span class="vn-cifra" id="cuenta">0</span><span class="vn-titulo de">de 65</span></div>
+          <p class="vn-nota">conversaciones que valían la pena y pasaron</p>
+          <p class="faltan vn-titulo" id="faltan">43 se quedaron sin hacer</p>
+        </div>
+      </div>
+      <div class="noche-plano">
+        <div class="lamina">
+          <canvas id="plano-noche" role="img" aria-label="La noche simulada minuto a minuto: corrillos, conversaciones que pasaron y las que faltaron"></canvas>
+          <div class="reloj vn-cifra" aria-hidden="true"><span id="reloj-noche">19:00</span></div>
+        </div>
+        <div class="barra-noche" aria-hidden="true"><i id="avance"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="como" aria-labelledby="t-como">
+  <div class="in">
+    <h2 id="t-como" class="vn-titulo revela">Cómo funciona</h2>
+    <p class="lead revela">Llegamos, montamos y nos vamos. No hay que instalar ninguna app ni escanear nada durante el evento.</p>
+    <div class="pasos">
+      <article class="paso revela">
+        <svg class="dibujo" viewBox="0 0 120 80" aria-hidden="true"><rect x="34" y="8" width="52" height="66"/><line x1="52" y1="8" x2="52" y2="2"/><line x1="68" y1="8" x2="68" y2="2"/><text x="60" y="52" text-anchor="middle">48</text></svg>
+        <div class="n vn-nota">01 · al entrar</div>
+        <h3 class="vn-titulo">Una acreditación con número</h3>
+        <p>Cada asistente lleva un número grande en la tarjeta. La cámara lo lee una vez y desde ahí lo sigue como un punto.</p>
+      </article>
+      <article class="paso revela">
+        <svg class="dibujo" viewBox="0 0 120 80" aria-hidden="true"><line x1="10" y1="6" x2="110" y2="6"/><rect x="52" y="6" width="16" height="10"/><path class="cono" d="M54 16 L22 74 M66 16 L98 74"/><circle cx="44" cy="62" r="3.5"/><circle cx="54" cy="66" r="3.5"/><circle cx="76" cy="60" r="3.5"/></svg>
+        <div class="n vn-nota">02 · durante</div>
+        <h3 class="vn-titulo">Una cámara en el techo</h3>
+        <p>Ve dónde está cada punto, con quién forma corrillo y durante cuánto rato. Nada más.</p>
+      </article>
+      <article class="paso revela">
+        <svg class="dibujo" viewBox="0 0 120 80" aria-hidden="true"><rect x="40" y="4" width="40" height="72"/><line x1="48" y1="20" x2="72" y2="20"/><line x1="48" y1="32" x2="68" y2="32"/><line x1="48" y1="44" x2="72" y2="44"/><line class="rojo" x1="48" y1="56" x2="64" y2="56"/></svg>
+        <div class="n vn-nota">03 · al día siguiente</div>
+        <h3 class="vn-titulo">El número y la lista</h3>
+        <p>El organizador recibe cuántas conversaciones que valían la pena pasaron. Cada asistente, a quién le faltó conocer y por qué.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="numero" id="numero" aria-labelledby="t-numero">
+  <div class="in">
+    <div class="cifra-caja revela">
+      <div class="cifra-linea"><span class="vn-cifra cifra" data-hasta="22">22</span><span class="vn-titulo de">de 65</span></div>
+      <div class="cuadros" id="cuadros" aria-hidden="true"></div>
+      <p class="vn-nota pie">34 % de las conversaciones que valían la pena. Las otras 43, en rojo.</p>
+    </div>
+    <div class="revela">
+      <h2 id="t-numero" class="vn-titulo">Un número que hoy ningún organizador tiene</h2>
+      <p class="lead">Antes del evento cruzamos las inscripciones y marcamos qué parejas valdría la pena que se conocieran, y por qué. Durante, la cámara cuenta cuáles pasaron. En nuestra noche simulada con las 48 personas de Madrid del kit de Nova, pasaron 22 de 65.</p>
+      <p class="lead">Con ese número se puede comparar una edición con la siguiente, y saber si mover la barra o cambiar el formato sirvió de algo.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="t-quien">
+  <div class="in">
+    <h2 id="t-quien" class="vn-titulo revela">Para quién</h2>
+    <div class="quien">
+      <div class="revela"><span class="vn-nota">A</span><h3 class="vn-titulo">Organizador</h3><p>El número, el mapa de la sala y la comparación con el evento anterior. Para renovar patrocinadores y vender la próxima edición.</p></div>
+      <div class="revela"><span class="vn-nota">B</span><h3 class="vn-titulo">Asistente</h3><p>Al día siguiente, a quién le faltó conocer y por qué le conviene escribirle. Gratis.</p></div>
+      <div class="revela"><span class="vn-nota">C</span><h3 class="vn-titulo">Expositor</h3><p>Quién paró en su stand y cuánto rato. Con nombre, solo si cada persona dice que sí.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="privacidad" id="privacidad" aria-labelledby="t-priv">
+  <div class="in">
+    <h2 id="t-priv" class="vn-titulo revela">Lo que la cámara no hace</h2>
+    <p class="lead revela">Ve puntos en un plano. Quién es cada punto solo se sabe si esa persona enseña su acreditación.</p>
+    <ul class="nunca">
+      <li class="revela"><span class="tachado vn-titulo">Caras<svg viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12 C 30 6, 60 15, 98 8"/></svg></span><small>No hay reconocimiento facial</small></li>
+      <li class="revela"><span class="tachado vn-titulo">Audio<svg viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 35 15, 65 5, 98 12"/></svg></span><small>No escucha conversaciones</small></li>
+      <li class="revela"><span class="tachado vn-titulo">Vídeo<svg viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 11 C 25 7, 70 14, 98 9"/></svg></span><small>No se guarda ninguna imagen</small></li>
+      <li class="revela"><span class="tachado vn-titulo">Emociones<svg viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 10 C 40 14, 60 5, 98 11"/></svg></span><small>No interpreta gestos ni caras</small></li>
+    </ul>
+  </div>
+</section>
+
+<section class="cierre" aria-labelledby="t-cierre">
+  <div class="in">
+    <h2 id="t-cierre" class="vn-titulo revela">Míralo funcionar</h2>
+    <p class="lead revela">La sala en directo, la pantalla del asistente al salir y la del organizador.</p>
+    <div class="acciones revela"><a class="btn grande" href="https://demo.vision-network.space/">Abrir la demo</a><a class="btn linea grande" href="demo/">Ver la demo</a></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="in">
+    <img src="logo/logo-blanco.svg" alt="Vision Network" width="140" height="24">
+    <table class="vn-nota"><tr><td>Hackathon Claude Community × Nova</td><td>Madrid, diciembre de 2026</td></tr></table>
+  </div>
+</footer>
+
+<script src="plano.js?v=20261213" defer></script>
+<script src="noche.js?v=20261213" defer></script>
+<script src="main.js?v=20261213" defer></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vision Network · La demo</title>
+<meta name="description" content="La noche simulada de 48 personas en la Nova House, con lo que ve cada asistente al salir y lo que ve el organizador.">
+<meta name="theme-color" content="#1D4E89">
+<link rel="icon" href="/vision-network/logo/icono-app.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/vision-network/marca.css?v=20261213">
+<link rel="stylesheet" href="/vision-network/estilo.css?v=20261213">
+<style>
+  .demo .in { padding-top: 72px; padding-bottom: 96px; max-width: 880px; }
+  .demo h1 { font-size: clamp(40px, 5.6vw, 68px); }
+  .demo .entrada { max-width: 56ch; }
+  .pantallas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1.5px solid var(--vn-linea); margin: 8px 0 28px; }
+  @media (max-width: 680px) { .pantallas { grid-template-columns: minmax(0, 1fr); } .pantallas a + a { border-left: 0 !important; border-top: 1.5px solid var(--vn-linea); } }
+  .pantallas a { display: block; padding: 26px 24px 28px; text-decoration: none; transition: background .2s; }
+  .pantallas a + a { border-left: 1.5px solid var(--vn-linea); }
+  .pantallas a:hover { background: rgba(238,244,251,.06); }
+  .pantallas .vn-nota { color: var(--vn-tenue); font-size: 15px; }
+  .pantallas h2 { font-size: clamp(28px, 3vw, 38px); margin: 6px 0 10px; }
+  .pantallas p { color: var(--vn-tenue); }
+  .pantallas .ir { display: inline-block; margin-top: 16px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+  .aparte { color: var(--vn-tenue); font-size: 15px; max-width: 62ch; }
+  .aparte + .aparte { margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="in">
+    <a href="/vision-network/" class="logo" aria-label="Vision Network, inicio"><img src="/vision-network/logo/logo-blanco.svg" alt="Vision Network" width="174" height="30"></a>
+    <a class="btn chico linea" href="https://github.com/jorge-asenjo/vision-network">El código</a>
+  </div>
+</header>
+
+<main class="demo">
+  <div class="in">
+    <p class="sello vn-nota">Demo publicada · noche simulada</p>
+    <h1 class="vn-titulo">Una noche en la Nova House, ya calculada</h1>
+    <p class="entrada">48 personas del kit de Nova en Madrid, una hora de evento simulada y lo que el sistema sacó de ella. Estas son las dos pantallas que salen al final de la noche.</p>
+
+    <div class="pantallas">
+      <a href="/vision-network/demo/movil.html?p=R066&amp;marco=1">
+        <span class="vn-nota">Al salir · el asistente</span>
+        <h2 class="vn-titulo">El móvil de Ignacio</h2>
+        <p>A quién le faltó conocer y por qué, cómo empezar la conversación y con quién coincidió.</p>
+        <span class="ir">Abrir</span>
+      </a>
+      <a href="/vision-network/demo/organizador.html">
+        <span class="vn-nota">Al día siguiente · el organizador</span>
+        <h2 class="vn-titulo">El organizador</h2>
+        <p>Cuántas de las conversaciones que valían la pena pasaron, la red de la sala y el mapa de calor.</p>
+        <span class="ir">Abrir</span>
+      </a>
+    </div>
+
+    <p class="aparte">Pide una presentación desde el móvil de Ignacio y abre <a href="/vision-network/demo/movil.html?p=R051&amp;marco=1">el de Andrés</a>: le llega a él. Lo que hagas aquí se queda en esta pestaña.</p>
+    <p class="aparte">La sala en directo, la cámara y las preguntas del organizador, que se responden en el momento, solo están en la demo del portátil. El código está en <a href="https://github.com/jorge-asenjo/vision-network">GitHub</a>.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="in">
+    <img src="/vision-network/logo/logo-blanco.svg" alt="Vision Network" width="140" height="24">
+    <table class="vn-nota"><tr><td>Hackathon Claude Community × Nova</td><td>Madrid, diciembre de 2026</td></tr></table>
+  </div>
+</footer>
+</body>
+</html>

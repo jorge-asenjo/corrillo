@@ -1,0 +1,21 @@
+/* Vision Network, valores de marca. Fuente única, Archivo (Google Fonts). */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&display=swap');
+
+:root {
+  --vn-azul: #1D4E89;      /* Azul de Prusia, fondo principal */
+  --vn-hondo: #153C6B;     /* Azul hondo, bandas y zonas dentro del azul */
+  --vn-linea: #EEF4FB;     /* Línea, texto y trazo sobre azul */
+  --vn-tenue: #8DAED3;     /* Línea tenue, cotas y texto secundario sobre azul */
+  --vn-rojo: #FF7A6B;      /* Lápiz rojo, lo que faltó (sobre azul) */
+  --vn-rojo-papel: #C8392C;/* Lápiz rojo sobre papel blanco */
+  --vn-papel: #FFFFFF;     /* Papel, impresos, acreditación, documentos */
+
+  --vn-letra: 'Archivo', system-ui, sans-serif;
+  --vn-borde: 1.5px solid currentColor;
+  --vn-radio: 0;           /* Esquinas rectas en todo */
+}
+
+.vn-titulo { font-family: var(--vn-letra); font-stretch: 75%; font-weight: 700; line-height: 1.05; letter-spacing: 0; }
+.vn-nota   { font-family: var(--vn-letra); font-stretch: 75%; font-weight: 500; font-style: italic; }
+.vn-texto  { font-family: var(--vn-letra); font-stretch: 100%; font-weight: 400; line-height: 1.55; }
+.vn-cifra  { font-family: var(--vn-letra); font-stretch: 75%; font-weight: 800; line-height: .9; font-variant-numeric: tabular-nums; }
