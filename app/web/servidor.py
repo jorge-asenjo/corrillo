@@ -6,7 +6,7 @@
     .venv/bin/python app/web/servidor.py --avisos   # con el aviso en directo encendido (o la tecla S en la sala)
 
 La fuente: cualquier programa puede mandar por WebSocket a /ws/fuente mensajes con el formato de
-posiciones o de anclajes de arquitectura.md (uno por mensaje). En cuanto llega uno, la reproducción
+posiciones o de anclajes de docs/arquitectura.md (uno por mensaje). En cuanto llega uno, la reproducción
 se para y manda la cámara. La web no cambia.
 """
 import argparse

@@ -1,17 +1,17 @@
 # Ideas (11-dic-2026, viernes noche)
 
-Pedidas por Jorge con el equipo ya formado. Salen del kit de datos (200 personas, 415 relaciones) y de `dolores.md`. Las cifras son conteos míos sobre el kit; las de texto libre están contadas por palabras y son aproximadas. El kit es simulado: sirven para elegir problema, no como prueba.
+Pedidas por Jorge con el equipo ya formado. Salen del kit de datos (200 personas, 415 relaciones) y de las quejas de foros y reseñas recogidas en `docs/investigacion/`. Las cifras son conteos míos sobre el kit; las de texto libre están contadas por palabras y son aproximadas. El kit es simulado: sirven para elegir problema, no como prueba.
 
 ## Lo que puntúa (bases del 11-dic)
 
 - 50 % MVP: funciona en directo, profundidad técnica, buen uso de Claude y uso real de los datos.
 - 25 % negocio: problema y usuario claros, quién paga y por qué, y por qué ahora.
 - 25 % pitch: historia clara, demo en directo (no vídeo) y en tiempo.
-- 5 minutos de demo y 3 de preguntas. Jurado: Javier Vadillo (Karumi), Ramón y Cristian (Nova) y Eduardo (Claude Community Madrid).
+- 5 minutos de demo y 3 de preguntas.
 
 ## El suelo de esta sala (no construir)
 
-Los tres ejemplos que dan los organizadores en la diapositiva 5, más lo de `lo-obvio.md`:
+Los tres ejemplos que dan los organizadores en la diapositiva 5, más lo que saldría de pedirle a cualquier modelo «reinventa el networking»:
 
 1. Agrupar las frustraciones de P12 en 5 problemas y enseñar un panel.
 2. «Quién de mi red conoce a alguien dentro de mis empresas objetivo» (P26 + relaciones).
@@ -75,7 +75,7 @@ Todas las herramientas ayudan a mandar más mensajes. Esta trabaja para quien lo
 
 El líder local que falta: un agente que monta grupos de 6 en tu ciudad y los mantiene vivos cada mes.
 
-- **Por qué:** es un dolor de Nova. Su red está viva o muerta según haya un líder local (`dolores.md`, fila 17).
+- **Por qué:** es un dolor de Nova. Su red está viva o muerta según haya un líder local (lo responde Nova a una reseña: `docs/investigacion/foros-resenas.md`).
 - **Riesgo:** la menos vistosa en 5 minutos y a medio camino del emparejamiento.
 
 ## Dos trucos que valen para cualquiera
@@ -195,17 +195,16 @@ Para quien no tiene LinkedIn: 30 segundos de vídeo de tus manos trabajando, má
 
 ## Lo que decidió el equipo (11-dic, 22:30)
 
-Fuente: 10 minutos grabados por Jorge. La transcripción en bruto está en OneDrive, carpeta «2026-12-11 Reunión equipo hackathon Nova»; no se copia aquí.
+De una reunión del equipo de 10 minutos.
 
 - **Base del producto:** vas a un evento, hablas con 3 o 4 personas y, al salir, la aplicación te dice las 4 o 5 con las que deberías haber hablado y no hablaste, para escribirles.
 - **A la vez:** con quién hablaste y cuánto. Son los mismos datos vistos al revés.
 - **Más adelante, fuera del MVP:** avisos en directo («llevas 40 minutos con la misma persona») y el pinganillo.
-- **De dónde sale el ángulo:** «con quién no hablaste» lo sugirió alguien de Karumi, y Karumi está en el jurado.
 - **Privacidad:** sin caras ni emociones, por la Ley de IA. Cámara solo de cabezas, QR para identificar, el modelo de visión en local y fuera solo salen los datos de cada persona, seudonimizados.
-- **Ya existe:** una empresa española que analiza expresiones y postura del público en eventos. Casi seguro Emogg Analytics (Rubí, 2020; activa en 2026). Mide atención en agregado, sin saber quién es quién. Detalle en `investigacion/competencia.md`, apartado 2.
-- **Posible cliente:** eventos de startups, donde quien no gana el concurso de pitch solo tiene el networking para que le vea un inversor. El ejemplo es South Summit, al que fue el equipo (confirmado por Jorge).
+- **Ya existe:** una empresa española que analiza expresiones y postura del público en eventos. Casi seguro Emogg Analytics (Rubí, 2020; activa en 2026). Mide atención en agregado, sin saber quién es quién. Detalle en `docs/investigacion/competencia.md`, apartado 2.
+- **Posible cliente:** eventos de startups, donde quien no gana el concurso de pitch solo tiene el networking para que le vea un inversor. El ejemplo es South Summit, al que fue el equipo.
 - **Calendario:** producto terminado el sábado por la noche. El domingo, solo guion y ensayo.
-- **Sin cerrar:** si la cámara sigue en el MVP (en la grabación hay un momento de confusión), qué ve el cliente final y dónde se aloja.
+- **Sin cerrar:** si la cámara sigue en el MVP, qué ve el cliente final y dónde se aloja.
 
 ### Respuesta a sus dos preguntas
 
@@ -227,9 +226,7 @@ Dos frenos: un tope por persona, para no mandar a todos al mismo; y discreción,
 
 En las 48 de Madrid: 30 tienen a alguien de una empresa objetivo a quien no conocen; 12 de los 21 que buscan mentor tienen a alguien de su área con más nivel a quien no conocen; y los 19 que quieren preparar entrevistas tienen en la sala a alguien que las prepara.
 
-### Segunda grabación del equipo (11-dic, 22:54)
-
-16 minutos; solo los 8 primeros son del proyecto. Misma carpeta de OneDrive.
+### Segunda reunión del equipo (11-dic, 22:54)
 
 - **La cámara se queda.** Un compañero preguntó si hace falta la visión «si yo sé con quién hablé», y el equipo la defendió: con 20 conversaciones no te acuerdas. En South Summit, o en otro evento al que fueron, había que escanear un QR después de cada conversación; se les olvidaba y la aplicación moría al acabar el evento.
 - **Pregunta que esperan del jurado:** «¿cómo sabéis que hablaron y no solo que estaban cerca?». Respuesta del equipo: no hace falta saberlo. El resumen dice «estuviste en un grupo con estas personas», y no se entra en la conversación, también por el RGPD. La visión mide proximidad, orientación y duración.
@@ -239,25 +236,22 @@ En las 48 de Madrid: 30 tienen a alguien de una empresa objetivo a quien no cono
 - **Sin cerrar:** si hay que vender las cámaras con el producto. En un evento grande ya las hay; en uno cualquiera, no.
 - **Frase para el pitch que salió:** «Has pagado por estar en la sala. ¿Conociste a las personas indicadas?».
 - **Cómo lo van a construir:** con Claude Code trabajando en bucle. Un compañero monta en su trabajo cadenas de agentes (lee la tarea, programa, abre el PR, pasa pruebas y fusiona, con revisión humana al final).
-- **Dato útil:** alguien del equipo es miembro de Nova. Quién: por confirmar.
+- **Dato útil:** alguien del equipo es miembro de Nova.
 
-### Tercera grabación del equipo (12-dic, 9:49)
-
-17 minutos; los 4 primeros no son del proyecto. Carpeta de OneDrive «2026-12-12 Reunión equipo hackathon Nova».
+### Tercera reunión del equipo (12-dic, 9:49)
 
 - **Cámara:** hay una cámara wifi de 360° (la Imou) que llega después de comer. Hasta entonces, avanzar con lo demás y conectarla por la tarde. Un amigo tiene una cámara panorámica de mano; el equipo cree que es difícil seguir a la gente con ella.
 - **Quién es quién, dos propuestas del equipo:**
-  - Punto fijo en la entrada: la persona que escanea los QR está apartada del resto, la cámara la sigue y une el QR al que tiene al lado. Es el «punto de registro» de `investigacion/herramientas-identidad-captura.md`.
+  - Punto fijo en la entrada: la persona que escanea los QR está apartada del resto, la cámara la sigue y une el QR al que tiene al lado. Es el «punto de registro» de `docs/investigacion/herramientas-identidad-captura.md`.
   - Un número grande colgado del cuello en vez del QR, porque la cámara no lee un QR de lejos. Es la tarjeta ArUco del mismo informe.
-- **Tarjetas con sensor de proximidad:** salió la idea y se dejó, porque sería otro producto y no da la posición ni con quién del corrillo hablas. Además ya existen (Klik, Blendology, Proxfinity: `investigacion/competencia.md`).
+- **Tarjetas con sensor de proximidad:** salió la idea y se dejó, porque sería otro producto y no da la posición ni con quién del corrillo hablas. Además ya existen (Klik, Blendology, Proxfinity: `docs/investigacion/competencia.md`).
 - **Lo que sigue abierto para el equipo:** cómo saber con quién se habló de verdad y no solo quién estaba cerca. Ideas que salieron: ordenar por probabilidad de conversación larga, un mapa de calor, y que lo sólido es «con quién no estuviste nunca». Piden una respuesta corta para el jurado.
-- **Demo:** probarlo en la comida o la cena y, al final, en directo en la sala de la presentación, con un cuadrado en cada persona. Alguien citó a Ramón (Nova, jurado) sobre si la cámara tiene que funcionar de verdad; en el audio no se entiende qué dijo exactamente.
+- **Demo:** probarlo en la comida o la cena y, al final, en directo en la sala de la presentación, con un cuadrado en cada persona.
 - **Rastreo del COVID:** alguien lo estaba mirando como antecedente (Bluetooth del móvil).
-- **Lo que hay en el equipo:** tienen sala propia para trabajar.
 
-### Cuarta y quinta grabación del equipo (12-dic, 10:07 y 11:19)
+### Cuarta y quinta reunión del equipo (12-dic, 10:07 y 11:19)
 
-72 y 56 minutos, en la misma carpeta de OneDrive. Lo que sirve para el proyecto:
+Lo que sirve para el proyecto:
 
 - **Tarjetas por las dos caras.** Las acreditaciones se dan la vuelta solas. Ya están hechas así (`app/tarjetas/`).
 - **Identificar una vez y seguir.** Se lee el código al entrar y luego se sigue a la persona por su forma; si la cámara vuelve a ver el código, sirve de comprobación.
@@ -267,17 +261,17 @@ En las 48 de Madrid: 30 tienen a alguien de una empresa objetivo a quien no cono
 - **Quién paga:** el organizador del evento (B2B). Debate sin cerrar sobre cómo se le traduce en dinero: «mejorar la experiencia» les parecía flojo.
 - **Tipos de evento:** South Summit, foros de empleo (Jorge insiste: el alumno que no pasó por el stand de una empresa) y congresos. Un recinto como IFEMA, más difícil: las cámaras se instalan y se recogen en cada evento.
 - **Modelo de cobro tipo Whoop:** el kit se paga una vez y el software es una cuota.
-- **Mentor de Karumi (Javier), lo que dijo:**
-  - Vende un número. Su ejemplo: «te ha costado 100.000 € y has sacado 20 veces eso», y que el cliente lo pueda contrastar con lo suyo.
+- **Qué se vende:**
+  - Un número. Del tipo «te ha costado 100.000 € y has sacado 20 veces eso», y que el cliente lo pueda contrastar con lo suyo.
   - Cada persona tiene un valor según el tipo de evento: en un foro de universidades, el padre que paga; en el Mobile, el que decide.
-  - Quiere ver la simulación: un plano, gente moviéndose y el número subiendo, como la bolsa.
+  - En la demo, la simulación: un plano, gente moviéndose y el número subiendo, como la bolsa.
   - Lo que se vende al organizador es una cifra que él revende a sus patrocinadores (*double upsell*). Un patrocinador grande quiere saber qué valor se llevó de su stand.
-  - Para él, nombres y apellidos valen más que lo anónimo. Respuesta nuestra: solo con el sí de cada persona (`pitch/pizarra.md`, apartado 6).
+  - Un dato con nombre y apellidos vale más que uno anónimo, pero solo con el sí de cada persona (`pitch/pizarra.md`, apartado 6).
   - Montaje *plug and play*: entras, te sientas y funciona.
 - **Lo que quedó pendiente:** bajar a tierra qué datos se cogen y cómo se convierten en dinero. Respuesta en `pitch/pizarra.md`.
-- **La vista de la sala de Kenet** es una primera versión: el equipo la quiere en 3D, con figuras de persona en vez de puntos.
+- **La vista de la sala de Keneth** es una primera versión: el equipo la quiere en 3D, con figuras de persona en vez de puntos.
 
-### Charla con un juez y un embajador de Anthropic (12-dic, tarde)
+### Dinero y país (12-dic, tarde)
 
-- Dos vías de dinero que salen de la charla. Una, que los expositores y patrocinadores repitan: cada año se va entre el 25 y el 35 %. Otra, un premium para el asistente con más datos. Detalle en `pitch/negocio.md`.
-- El embajador apunta que en EE. UU. la ley es menos estricta que el RGPD. No hemos atado el producto a España ni a Europa.
+- Dos vías de dinero. Una, que los expositores y patrocinadores repitan: cada año se va entre el 25 y el 35 %. Otra, un premium para el asistente con más datos. Detalle en `pitch/negocio.md`.
+- En EE. UU. la ley es menos estricta que el RGPD. No hemos atado el producto a España ni a Europa.

@@ -1,6 +1,6 @@
 # Negocio
 
-La rúbrica da un 25 % a esto y pide tres cosas: problema y usuario claros, quién paga y por qué, y por qué ahora. Las fuentes de cada cifra están en `investigacion/competencia.md` y en `ideas.md`.
+La rúbrica da un 25 % a esto y pide tres cosas: problema y usuario claros, quién paga y por qué, y por qué ahora. Las fuentes de cada cifra están en `docs/investigacion/competencia.md` y en `docs/ideas.md`.
 
 ## En una frase
 
@@ -34,7 +34,7 @@ La lista del asistente es lo que hace subir la cifra del organizador. Con ella, 
 
 ## Por qué paga
 
-Cómo se convierte en dinero para el organizador, con precios reales y la cuenta del mentor: `pizarra.md`.
+Cómo se convierte en dinero para el organizador, con precios reales y la cuenta del retorno: `pizarra.md`.
 
 - **Una cifra que hoy no tiene:** cuánta gente nueva se conoció, cuánto tiempo pasaron con conocidos, cuántas personas se fueron sin conocer a nadie, cuántos founders coincidieron con un inversor y en qué zona de la sala se hace el networking (para el layout y los stands del año siguiente). Con ella puede comparar eventos, ciudades, formatos y anfitriones, y enseñársela a los patrocinadores.
 - **Para Nova en concreto:** la cuota es un pago único de 79 €, así que no tiene una renovación que le diga si el miembro saca algo. Paga a sus City Leaders según el «engagement», pero no publica cómo lo mide en la sala. Y «a quién te faltó conocer» es justo lo que necesitan Gravity y Curated Matching para el siguiente emparejamiento. Hay que venderlo como el dato que le falta a su emparejamiento, no como una herramienta de eventos: en 2024 Nova escribió que los eventos ya no eran su principal fuente de valor.
@@ -58,7 +58,7 @@ Dos formas de cobrar:
 
 La cámara: llevamos el kit (una cámara wifi doméstica y un portátil o una caja pequeña) incluido en el precio. Si la sala ya tiene cámaras, se usan esas.
 
-## Las dos vías de dinero (12-dic, tras hablar con un juez y un embajador de Anthropic)
+## Las dos vías de dinero
 
 1. **Que los expositores y patrocinadores repitan.** Cada año se va entre el 25 y el 35 % de los expositores (Map Your Show, el proveedor), y la mitad no sabe medir lo que se lleva. Con el informe de su stand, el organizador tiene con qué retenerlos. Cuenta con el foro de la UC3M en `pizarra.md`.
 2. **Premium para el asistente.** La parte básica sigue gratis, porque es la que hace subir el número del organizador: de 3 a 5 personas que te faltó conocer. El premium da más:
@@ -68,7 +68,7 @@ La cámara: llevamos el kit (una cámara wifi doméstica y un portátil o una ca
 
    El kit lo respalda: 81 de 200 pagarían algo (40 hasta 10 € al mes, 35 entre 10 y 30 €, 6 más de 30). Otros 19 solo si paga su empresa, y 100 no pagarían. Encaja en quien va a eventos a menudo, como los miembros de Nova. Se puede vender como una mejora de la entrada a través del organizador o directamente en comunidades que repiten.
 
-Sobre el país: no hemos dicho que sea solo para España ni para Europa. En EE. UU. no hay una ley federal como el RGPD, pero sí leyes de algunos estados (California para vender datos personales, Illinois para la biometría; nosotros no usamos caras). El diseño con consentimiento vale en los dos sitios. Para el pitch, mejor «funciona con consentimiento y ya cumple en Europa, que es lo más exigente» que «vamos donde la ley es más laxa»: el jurado es de aquí.
+Sobre el país: no hemos dicho que sea solo para España ni para Europa. En EE. UU. no hay una ley federal como el RGPD, pero sí leyes de algunos estados (California para vender datos personales, Illinois para la biometría; nosotros no usamos caras). El diseño con consentimiento vale en los dos sitios. Para el pitch, mejor «funciona con consentimiento y ya cumple en Europa, que es lo más exigente» que «vamos donde la ley es más laxa».
 
 ## Por qué ahora
 
@@ -79,7 +79,7 @@ Sobre el país: no hemos dicho que sea solo para España ni para Europa. En EE. 
 
 ## Lo que falta: una prueba real, hoy
 
-La rúbrica premia el negocio con prueba. Preguntad hoy a 3-5 organizadores que haya por la oficina (Geoffrey organiza eventos de founders, alguien de Nova que no sea del jurado, mentores):
+La rúbrica premia el negocio con prueba. Preguntad hoy a 3-5 organizadores de eventos que haya por la oficina:
 
 1. «¿Cómo sabes hoy si tu último evento conectó a la gente?»
 2. «Si al día siguiente te llegara esta cifra, y a cada asistente su lista de "te faltó conocer", ¿pagarías 3 € por asistente?»
@@ -88,4 +88,4 @@ Apuntad las respuestas literales y quién las dio, con su permiso. Una frase de 
 
 ## Las preguntas difíciles
 
-Respuestas preparadas en `investigacion/competencia.md`, apartado 6: si hablaron o solo estaban cerca, para qué la cámara, si es legal, por qué no lo hacen Swapcard o Cvent, quién paga y de qué sirve después.
+Respuestas preparadas en `docs/investigacion/competencia.md`, apartado 6: si hablaron o solo estaban cerca, para qué la cámara, si es legal, por qué no lo hacen Swapcard o Cvent, quién paga y de qué sirve después.

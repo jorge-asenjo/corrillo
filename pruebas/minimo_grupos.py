@@ -3,7 +3,7 @@
 Uso:
     .venv\\Scripts\\python.exe pruebas\\minimo_grupos.py VIDEO [--pesos ...] [--lado 960] [--max 0]
 
-OJO: PIX y MET son de ejemplo. Hay que poner los de la sala (ver investigacion\\herramientas-vision.md).
+OJO: PIX y MET son de ejemplo. Hay que poner los de la sala (ver docs\\investigacion\\herramientas-vision.md).
 """
 import argparse
 from collections import defaultdict
