@@ -47,7 +47,7 @@ Es opcional. Pide instalar `ultralytics` (unos 2 GB con torch) y el código de l
 - `app/tarjetas/`: las tarjetas con las que cada asistente dice quién es, solo si quiere.
 - `app/nova/`: la conexión con Nova Recruiter, para buscar fuera de la sala lo que no había dentro.
 - `kit/`: los datos de la organización.
-- `pitch/`: las diapositivas (`diapositivas.html` y `diapositivas.pdf`), el guion y las preguntas probables.
+- `pitch/`: las diapositivas (`diapositivas.html` y `diapositivas.pdf`), el guion y las preguntas probables. En inglés: `slides-en.html`, `slides-en.pdf`, `script-en.md` y `questions-en.md`.
 - `marca/`: la marca. El manual con los colores y la tipografía (`manual.html`), los estilos (`marca.css`) y los logos. También en [vision-network.space](https://vision-network.space).
 - `arquitectura.md`: cómo encaja todo y los formatos de datos que comparten las piezas.
 - `ideas.md` e `investigacion/`: cómo llegamos a la idea y lo que miramos antes.

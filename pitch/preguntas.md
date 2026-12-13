@@ -89,7 +89,7 @@ Las apps solo saben lo que la gente declara, y más de la mitad de sus peticione
 
 ## 7. «¿Quién paga, cuánto y por qué?»
 
-El organizador, por un número que hoy no tiene: de las conversaciones que valían la pena, cuántas pasaron. Proponemos 3 € por asistente (la app del evento ya cuesta 4,50 €); Claude nos cuesta 0,16 $ por asistente, medido (la lista de antes y la de después), y 0,18 $ con los avisos en directo de toda la noche. El precio es una propuesta, no está validado. Lo convierte en dinero reteniendo expositores y patrocinadores con el informe de su stand, y prometiendo en la siguiente venta de entradas una cifra que hoy se inventa. El asistente no paga: su lista es la que tiene que hacer subir el número.
+El organizador, por un número que hoy no tiene: de las conversaciones que valían la pena, cuántas pasaron. Proponemos 150 € por stand, un 5 % sobre un stand de 3.000 € (el expositor ya paga de 255 a 685 $ por feria solo por escanear contactos); por asistente no encaja en una feria de 7.000 visitantes; Claude nos cuesta 0,16 $ por asistente, medido (la lista de antes y la de después), y 0,18 $ con los avisos en directo de toda la noche. El precio es una propuesta, no está validado. Lo convierte en dinero reteniendo expositores y patrocinadores con el informe de su stand, y prometiendo en la siguiente venta de entradas una cifra que hoy se inventa. El asistente no paga: su lista es la que tiene que hacer subir el número.
 
 ## 8. «¿Por qué Claude y no unas reglas?»
 
