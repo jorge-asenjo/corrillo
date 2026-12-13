@@ -2,3 +2,8 @@
 *.xlsx binary
 *.png binary
 *.jpg binary
+*.gz binary
+# La huella de los encuentros (app/motor/__main__.py) es el sha1 de los bytes de este archivo,
+# y la de la demo se sacó en Windows, con CRLF. Con CRLF en todas las máquinas, en Linux y Mac
+# sale la misma huella (2767177f19db) y no la de LF (221c49511672).
+app/simulador/salida/encuentros.json text eol=crlf
