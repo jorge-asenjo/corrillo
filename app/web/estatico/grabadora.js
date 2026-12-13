@@ -8,9 +8,9 @@
 const GRABADORA = (() => {
   const GIRO = 3.8, ZANCADA = 1.4, ESTELA = 1.1;
   // Altura y forma del asiento según la postura (la de video_digital.TIPOS): silla, suelo (rodillas dobladas),
-  // puf, sofá (algo echado hacia atrás) y estirado en el suelo (piernas largas, de los que solo se ven las piernas).
-  const ASIENTO = { 1: 0.45, 2: 0.05, 3: 0.3, 4: 0.42, 5: 0.05 };
-  const FORMA = { 2: "suelo", 4: "sofa", 5: "estirado" };
+  // puf, sofá (algo echado hacia atrás), estirado en el suelo y butaca baja con las piernas largas.
+  const ASIENTO = { 1: 0.45, 2: 0.05, 3: 0.3, 4: 0.42, 5: 0.05, 6: 0.4 };
+  const FORMA = { 2: "suelo", 4: "sofa", 5: "estirado", 6: "butaca" };
   let datos = null, k = -1, DT = 1 / 25, gente = new Map(), idos = [];
 
   const hash = (s) => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
@@ -44,7 +44,7 @@ const GRABADORA = (() => {
       const desvio = [antes[0] + (meta[0] - antes[0]) * r, antes[1] + (meta[1] - antes[1]) * r];
       x += desvio[0]; y += desvio[1];
       let a = gente.get(pista);
-      if (!a) { a = nuevo(pista, x, y, p); a.ropa = datos.ropa?.[pista]; gente.set(pista, a); }
+      if (!a) { a = nuevo(pista, x, y, p); a.ropa = datos.ropa?.[pista]; a.inclina = datos.inclina?.[pista]; a.talla = datos.talla?.[pista]; gente.set(pista, a); }
       a.desvio = desvio;
       const vx = (x - a.x) / DT, vy = (y - a.y) / DT;
       a.vx += (vx - a.vx) * 0.35; a.vy += (vy - a.vy) * 0.35;           // las pistas ya vienen suavizadas: solo quita el temblor
@@ -88,5 +88,8 @@ const GRABADORA = (() => {
     return true;
   }
 
-  return { cargar, ir, listo: () => !!casa && (!q.has("cuerpos") || !!window.CUERPOS?.listo()) };
+  // Dónde cae en pantalla cada articulación de cada figura en el fotograma pintado (para casarlas con las de la imagen real).
+  const juntas = () => [...gente.values()].map((a) => ({ pista: a.pista, ...ESCENA.juntas(a, 100 + k * DT) }));
+
+  return { cargar, ir, juntas, listo: () => !!casa && (!q.has("cuerpos") || !!window.CUERPOS?.listo()) };
 })();
