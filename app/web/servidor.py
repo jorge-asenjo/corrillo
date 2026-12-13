@@ -395,7 +395,11 @@ class Noche:
         self.seguir = ("R066", "R051")
         self.mensajes: list[dict] = []
         if not camara:
+            # La noche de la demo va en git comprimida (.gz): con ella, la misma sala en Windows, Linux
+            # y Mac. Solo si no están ni el .jsonl ni el .gz se rehace con el simulador.
             ruta = SIM / "posiciones.jsonl"
+            if not ruta.exists() and (SIM / "posiciones.jsonl.gz").exists():
+                ruta = SIM / "posiciones.jsonl.gz"
             if not ruta.exists():
                 print("No está posiciones.jsonl: genero la noche simulada (menos de un minuto)…")
                 subprocess.run([sys.executable, str(RAIZ / "app" / "simulador" / "simulador.py")], cwd=RAIZ, check=True)
