@@ -3,9 +3,11 @@
 // Cada línea, una conversación que valía la pena. Al abrir la pantalla todas salen apagadas, se
 // encienden en blanco las que pasaron; las que faltaron quedan en rojo discontinuo, como en el plano de la
 // marca, y al final se marca con un círculo rojo a los que se fueron sin ninguna.
+// Con { vivo: true } (organizador?vivo=1) no hay secuencia: la página pregunta a /api/vivo y llama a
+// red.encender() con las líneas que ya han pasado a esa hora de la noche, según las ve el detector.
 // No hay etiquetas al pasar el ratón: el organizador solo ve cifras y formas, no personas.
 
-function pintarRed(caja, red) {
+function pintarRed(caja, red, { vivo = false } = {}) {
   const css = getComputedStyle(document.documentElement);
   const BLANCO = css.getPropertyValue("--vn-linea").trim() || "#EEF4FB";
   const ROJO = css.getPropertyValue("--vn-rojo").trim() || "#FF7A6B";
@@ -14,7 +16,8 @@ function pintarRed(caja, red) {
 
   const nodos = Array.from({ length: red.puntos }, (_, id) => ({ id, pasaron: 0, luz: 0, solo: false }));
   const lineas = red.lineas.map(([a, b, paso, motivo]) => ({ source: a, target: b, paso, motivo, luz: 0 }));
-  lineas.forEach((l) => { if (l.paso) { nodos[l.source].pasaron++; nodos[l.target].pasaron++; } });
+  // En directo, el tamaño de cada punto sale de lo que ha pasado hasta ahora, no del final de la noche.
+  if (!vivo) lineas.forEach((l) => { if (l.paso) { nodos[l.source].pasaron++; nodos[l.target].pasaron++; } });
   const total = lineas.length, buenas = lineas.filter((l) => l.paso);
   const solos = nodos.filter((n) => n.pasaron === 0);
 
@@ -87,6 +90,31 @@ function pintarRed(caja, red) {
     }
     await esperar(700);
     for (let i = 0; i < solos.length; i++) { solos[i].solo = true; nSolo.textContent = String(i + 1); await esperar(260); }
+  }
+  if (vivo) {
+    // En directo: enciende las líneas que ya han pasado (pares de números de la red anónima) y apaga
+    // las demás, por si la noche ha vuelto atrás. Las recién llegadas brillan un momento.
+    const clave = (a, b) => (a < b ? a + "-" + b : b + "-" + a);
+    const id = (x) => (typeof x === "object" ? x.id : x);
+    g.encender = (pasadas, fin) => {
+      const ya = new Set(pasadas.map(([a, b]) => clave(a, b)));
+      nodos.forEach((n) => { n.pasaron = 0; n.luz = 0; });
+      let n = 0;
+      for (const l of lineas) {
+        const si = ya.has(clave(id(l.source), id(l.target)));
+        if (si && !l.luz) { l.luz = 2; setTimeout(() => { if (l.luz) l.luz = 1; }, 1200); }
+        if (!si) l.luz = 0;
+        if (si) { n++; nodos[id(l.source)].pasaron++; nodos[id(l.target)].pasaron++; nodos[id(l.source)].luz = nodos[id(l.target)].luz = 1; }
+      }
+      // Los que se fueron sin ninguna, solo cuando la noche ha terminado.
+      if (fin && !nodos.some((x) => x.solo)) t0 = performance.now();
+      nodos.forEach((x) => { x.solo = !!fin && x.pasaron === 0; });
+      nPaso.textContent = String(n); nNo.textContent = String(total - n);
+      nSolo.textContent = String(fin ? nodos.filter((x) => x.solo).length : 0);
+      g.linkDirectionalParticles(g.linkDirectionalParticles());
+      return n;
+    };
+    return g;
   }
   secuencia();
   // R vuelve a pasar la secuencia (para el ensayo o si alguien llega tarde a la pantalla).
