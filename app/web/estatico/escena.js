@@ -898,6 +898,15 @@ const ESCENA = (() => {
       sp(4, bxs + hx * ancho, bys + hy * ancho, zs); sp(5, bxs - hx * ancho, bys - hy * ancho, zs);
       if (mano) { sp(6, cx + lx * 0.15 + co * 0.48, cy + ly * 0.15 + si * 0.48, k.mesa + 0.05); sp(7, cx - lx * 0.13 + co * 0.48, cy - ly * 0.13 + si * 0.48, k.mesa + 0.05); }
       else { sp(6, cx + lx * 0.16 + co * 0.26 + co * 0.2 * g, cy + ly * 0.16 + si * 0.26 + si * 0.2 * g, z + 0.2 + 0.3 * g); sp(7, cx - lx * 0.15 + co * 0.24, cy - ly * 0.15 + si * 0.24, z + 0.19); }
+      // Solo en los vídeos (grabadora.js): en el suelo con las rodillas arriba y las manos en ellas, o con las piernas estiradas.
+      if (k.tipo === "suelo") {
+        sp(9, cx + lx * 0.12 + co * 0.3, cy + ly * 0.12 + si * 0.3, 0.4); sp(10, cx - lx * 0.11 + co * 0.28, cy - ly * 0.11 + si * 0.28, 0.38);
+        sp(2, cx + lx * 0.14 + co * 0.48, cy + ly * 0.14 + si * 0.48, 0.03); sp(3, cx - lx * 0.12 + co * 0.46, cy - ly * 0.12 + si * 0.46, 0.03);
+        sp(6, cx + lx * 0.13 + co * 0.33, cy + ly * 0.13 + si * 0.33, 0.36); sp(7, cx - lx * 0.12 + co * 0.31, cy - ly * 0.12 + si * 0.31, 0.34);
+      } else if (k.tipo === "estirado") {
+        sp(9, cx + lx * 0.11 + co * 0.45, cy + ly * 0.11 + si * 0.45, 0.13); sp(10, cx - lx * 0.1 + co * 0.43, cy - ly * 0.1 + si * 0.43, 0.13);
+        sp(2, cx + lx * 0.13 + co * 0.88, cy + ly * 0.13 + si * 0.88, 0.06); sp(3, cx - lx * 0.12 + co * 0.85, cy - ly * 0.12 + si * 0.85, 0.06);
+      }
       sp(8, bxs + co * 0.03, bys + si * 0.03, zs + 0.21 * talla);
       for (let i = 0; i < 33; i++) P3[i] += (S3[i] - P3[i]) * s;
       PX = a.x + (cx - a.x) * s; PY = a.y + (cy - a.y) * s;
