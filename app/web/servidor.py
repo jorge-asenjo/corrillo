@@ -395,7 +395,11 @@ class Noche:
         self.seguir = ("R066", "R051")
         self.mensajes: list[dict] = []
         if not camara:
+            # La noche de la demo va en git comprimida (.gz): con ella, la misma sala en Windows, Linux
+            # y Mac. Solo si no están ni el .jsonl ni el .gz se rehace con el simulador.
             ruta = SIM / "posiciones.jsonl"
+            if not ruta.exists() and (SIM / "posiciones.jsonl.gz").exists():
+                ruta = SIM / "posiciones.jsonl.gz"
             if not ruta.exists():
                 print("No está posiciones.jsonl: genero la noche simulada (menos de un minuto)…")
                 subprocess.run([sys.executable, str(RAIZ / "app" / "simulador" / "simulador.py")], cwd=RAIZ, check=True)
@@ -1064,7 +1068,7 @@ a las preguntas del organizador sobre lo que pasó en el evento y qué podría h
 
 Reglas:
 - Usa solo los datos de abajo. Si algo no está en ellos, dilo; no inventes cifras.
-- Al dar una cifra, di de dónde sale (p. ej. «41 de 135 conversaciones que valían la pena»).
+- Al dar una cifra, di de dónde sale (p. ej. «22 de 65 conversaciones que valían la pena»).
 - Privacidad: no hay nombres ni ids y no debes intentar identificar a nadie. Cualquier cifra de menos
   de 5 personas se dice «menos de 5».
 - Se sabe con quién coincidió cada uno en un corrillo, no de qué se habló.
