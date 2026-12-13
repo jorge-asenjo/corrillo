@@ -1,6 +1,6 @@
 # Simulador y detector de corrillos
 
-Piezas 2b y 4 de `docs/arquitectura.md`: la sala simulada de las 48 de Madrid, el detector y las cuentas. Sábado 12-dic.
+Piezas 2b y 4 de `docs/arquitectura.md`: la sala simulada de las 48 de Madrid, el detector y las cuentas.
 
 ## Cómo se ejecuta
 

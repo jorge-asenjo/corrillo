@@ -26,9 +26,9 @@
 
 Quien organiza un evento paga por juntar a la gente en una sala y no sabe si se ha conocido. Cuenta inscritos y encuestas, no lo que pasa dentro.
 
-**Vision Network se lo dice.** Una cámara wifi doméstica, en una esquina, saca un punto por persona y ve quién coincide con quién: sin caras, sin audio y sin vídeo guardado. Antes del evento, Claude lee lo que cada asistente vino a buscar y decide qué conversaciones valían la pena. Al acabar:
+**Vision Network se lo dice.** Una cámara wifi doméstica, en una esquina, saca un punto por persona y ve quién coincide con quién: sin caras, sin audio y sin vídeo guardado. Antes del evento, Claude lee lo que cada asistente escribió al inscribirse y decide qué parejas valen la pena. Al acabar:
 
-- **al organizador** le da el número que le falta: de las conversaciones que valían la pena, cuántas pasaron;
+- **al organizador** le da el número que le falta: de las parejas que valían la pena, cuántas coincidieron en un corrillo 60 s o más;
 - **a cada asistente**, a quién le faltó conocer, por qué y quién puede presentarlos;
 - **durante el evento**, a quien lleva un rato solo le puede llegar un aviso con alguien de la sala que le interesa.
 
@@ -58,9 +58,9 @@ Con las 48 personas de Madrid del kit de Nova, una hora en la Nova House:
 
 | | |
 |---|---|
-| **22 de 65** | conversaciones que valían la pena y pasaron (34 %). Las 65 las eligió Claude antes del evento, de 984 parejas que no se conocían |
-| **21 de 48** | personas se fueron sin ninguna de las conversaciones que valían la pena |
-| **40 de 43** | de las que no pasaron están en el «te faltó conocer» de alguno de los dos |
+| **22 de 65** | parejas que valían la pena y coincidieron en un corrillo 60 s o más (34 %). Las 65 las eligió Claude antes del evento, con lo que cada asistente escribió al inscribirse, de 984 parejas que no se conocían |
+| **21 de 48** | personas no coincidieron con ninguna de sus parejas que valían la pena (6 de ellas no tenían ninguna) |
+| **40 de 43** | parejas que valían la pena y no coincidieron están en el «te faltó conocer» de alguno de los dos |
 | **91 %** | de acierto cuando el detector dice «no coincidisteis», que es en lo que se apoya «te faltó conocer» |
 
 La historia de la demo: **Ignacio**, psicólogo, viene a buscar médicos de familia que le deriven pacientes. **Andrés** es médico de familia. Tienen cuatro conocidos en común, pasan la noche cada uno con sus amigos y, según la cámara, no coinciden en toda la noche. A las 19:36 a Andrés le llega un aviso con Ignacio; al salir, Andrés es el primero de la lista de Ignacio.
@@ -103,14 +103,14 @@ flowchart LR
 | Quién queda fuera: los que ya se conocen, los que ya coincidieron y, si alguien busca cambio en secreto, su empresa actual (`app/motor/reglas.py`) | Antes del evento, qué conversaciones valen la pena, leyendo la inscripción de toda la sala con su texto libre (`app/motor/valor.py`) |
 | Los hechos de cada pareja: empresa objetivo, etapas a la vez en la misma empresa y conocidos en común | Al acabar, a quién le faltó conocer a cada uno, ordenado y explicado, y la frase de su resumen (`app/motor/`) |
 | El tope: nadie sale recomendado a más de 6 personas | Durante el evento, si avisar a quien lleva un rato solo, de quién y quién puede presentarlos (`app/aviso/decidir.py`) |
-| Las cifras del organizador, con un mínimo de 5 personas por cifra | Qué buscar en Nova Recruiter y a quién elegir de lo que devuelve (`app/nova/buscar.py`) |
+| Las cifras de personas del informe del organizador, con un mínimo de 5 | Qué buscar en Nova Recruiter y a quién elegir de lo que devuelve (`app/nova/buscar.py`) |
 | Cuándo salta un aviso y los topes para no dar la lata (`app/aviso/vigia.py`) | El informe del organizador en diez líneas y el chat sobre los datos de la noche |
 
 Cómo se hace fiable:
 
 - **Salida estructurada y validada.** Todo lo que devuelve Claude pasa por un esquema (pydantic) y por comprobaciones propias: ids dentro de los candidatos, sin repetidos, cifras solo las que se le dieron y nada que delate a quien busca cambio. Si falla, se reintenta explicándole el fallo; si sigue fallando, se marca y el hueco queda vacío. **Nunca se rellena a mano.**
-- **Grabado por huella.** Cada respuesta se guarda con la huella (un hash) de lo que vio. La demo se reproduce sin red y sin claves, y la llamada en directo (tecla **L**) demuestra que es real.
-- **Repetible.** Pedida dos veces la lista entera de conversaciones que valen la pena, coinciden 1.959 de 1.968 veredictos (99,5 %).
+- **Grabado por huella.** Cada respuesta se guarda con la huella (un hash) de lo que vio. La demo se reproduce sin red y sin claves. La tecla **L** hace una llamada real a Claude, con clave y red.
+- **Repetible.** Se pidió dos veces la lista entera de parejas que valen la pena: las dos pasadas dan el mismo veredicto en 1.959 de 1.968 (99,5 %). Mide la repetibilidad, no el acierto.
 - **Coste a la vista.** Cada llamada apunta sus tokens y sus dólares en el `llamadas.jsonl` de su pieza.
 
 Modelos: `claude-opus-5-5` en el motor, el aviso y Nova; `claude-fable-5-2` en el chat del organizador.
@@ -122,7 +122,7 @@ Son reglas del código, no promesas del pitch. Salen de `docs/investigacion/lega
 - **Sin caras, sin audio y sin vídeo guardado.** La visión corre en el portátil y solo emite puntos en metros. En la app de la Imou se apagan el audio, la grabación y la nube.
 - **Seguimiento solo por posición y movimiento.** Sin reconocimiento por apariencia (ReID), que el Comité Europeo de Protección de Datos trata como biometría.
 - **Nombre, solo de quien enseña su tarjeta.** Quien no la enseña es un número: no tiene trayectoria guardada ni sale en la lista de nadie.
-- **Al organizador, solo cifras de 5 personas o más.** Por debajo sale «menos de 5». La red de la sala va con números barajados, sin ids.
+- **Al organizador, sin nombres ni ids.** En su informe, una cifra de menos de 5 personas sale como «menos de 5». La red de la sala va con números barajados.
 - **Claude nunca envía nada.** Propone; decide la persona. Las presentaciones piden el sí de los dos, y un «no» nunca se ve.
 - **Quien busca cambio en secreto** no recibe a nadie de su empresa actual ni se le recomienda a nadie de ella, y la validación rechaza un texto que lo insinúe.
 
@@ -131,13 +131,13 @@ Son reglas del código, no promesas del pitch. Salen de `docs/investigacion/lega
 - **Usuario: el asistente.** Al salir recibe con quién coincidió y de 3 a 5 personas que le faltó conocer. No paga.
 - **Cliente: el organizador que vende stands.** Primero, los foros de empleo de universidad; después, ferias y congresos. Propuesta: **150 € por stand**, un 5 % sobre un stand de 3.000 €, con la cámara incluida.
 - **Nova, socio del piloto:** eventos que se repiten en más de 30 ciudades, con gente que puede decir que sí.
-- **Lo que cuesta Claude: 0,16 $ por asistente**, medido con las 48 de Madrid.
+- **Lo que cuesta Claude: 0,16 $ por asistente**: las dos pasadas del motor (qué vale la pena, 3,65 $, y «te faltó conocer», 4,03 $) con los 48 asistentes de Madrid.
 
 Las cuentas, los precios de la competencia y las fuentes están en [`pitch/negocio.md`](pitch/negocio.md) y [`pitch/pizarra.md`](pitch/pizarra.md).
 
 ## Arranque rápido
 
-La demo funciona **sin claves y sin red**: lo que decidió Claude está grabado en el repo.
+La demo funciona **sin claves y sin red**: lo que decidió Claude está grabado en el repo. Solo la tecla **L**, que llama a Claude en ese momento, necesita clave y red.
 
 Hace falta Python 3.14 (el de la máquina de la demo y el de CI). Las versiones de `requirements.txt` están fijadas a propósito: con otro numpy, la noche simulada sale distinta y lo grabado de Claude deja de encontrarse.
 
@@ -147,7 +147,7 @@ python -m venv .venv
 .venv/bin/python app/web/servidor.py          # Windows: .venv\Scripts\python app\web\servidor.py
 ```
 
-La primera vez genera la noche simulada (menos de un minuto). Después prepara la noche (unos 30 s) e imprime las direcciones:
+La primera vez genera la noche simulada. Después prepara la noche e imprime las direcciones:
 
 | Pantalla | Dirección | Tecla |
 |---|---|---|
@@ -156,7 +156,7 @@ La primera vez genera la noche simulada (menos de un minuto). Después prepara l
 | El organizador | `http://localhost:8000/organizador` | 3 |
 | Los logs del servidor | `http://localhost:8000/logs` | 4 |
 
-Teclas de la sala: **D** personas ↔ datos, **N** vista real, **A** cámara de cine, **S** aviso en directo, **L** llamada a Claude en directo (necesita clave y red), **espacio** pausa, **R** vuelve a las 19:00, **← →** salta en la noche. Las demás teclas y el orden de la demo, en [`app/web/NOTAS.md`](app/web/NOTAS.md).
+Teclas de la sala: **D** personas ↔ datos, **N** vista real, **A** cámara de cine, **S** aviso, **L** llamada a Claude en ese momento (necesita clave y red), **espacio** pausa, **R** vuelve a las 19:00, **← →** salta en la noche. Las demás teclas y el orden de la demo, en [`app/web/NOTAS.md`](app/web/NOTAS.md).
 
 Opciones del servidor: `--avisos` (arranca con el aviso encendido), `--vel 50` (la hora en 72 s), `--puerto 8000` y `--camara` (espera a la cámara en vez de la noche simulada).
 
@@ -223,9 +223,8 @@ Las fuentes y lo que no se ha podido medir están en el `NOTAS.md` de cada pieza
 
 | Real | Simulado |
 |---|---|
-| Los perfiles y lo que busca cada uno (el kit de Nova) | La noche: las 48 personas de Madrid moviéndose por la Nova House durante una hora |
-| Lo que decide y escribe Claude | |
-| El detector de corrillos, medido contra la verdad del simulador | |
+| Lo que decide y escribe Claude | La noche: las 48 personas de Madrid moviéndose por la Nova House durante una hora |
+| El detector de corrillos, medido contra la verdad del simulador | Los perfiles: el kit de la organización, 200 perfiles con nombres y empresas inventados y respuestas simuladas |
 | La cámara de la esquina, que manda posiciones en metros por el mismo servidor | |
 | La búsqueda en Nova Recruiter | |
 
@@ -288,9 +287,7 @@ En 48 horas, con varias sesiones de Claude Code en paralelo, una por pieza, cada
   <img alt="El equipo colocando la cámara en la Nova House" src="docs/fotos/selfie-camara.jpg" width="640">
 </p>
 
-Gracias a **[Nova](https://novatalent.com)** ([@Nova-Talent](https://github.com/Nova-Talent)), a **[Claude Community](https://claude.com/community)** ([@anthropics](https://github.com/anthropics)) y a **[Karumi](https://karumi.ai)** ([@karumi-inc](https://github.com/karumi-inc)) por esta oportunidad: un fin de semana en la Nova House para construir algo de verdad, con datos reales, créditos de Claude, buena comida y la paciencia de dejarnos subir una cámara a la pared.
-
-Y gracias al jurado, Javier Vadillo (Karumi), Ramón y Cristian (Nova) y Eduardo (Claude Community Madrid), por su tiempo.
+Gracias a **[Nova](https://novatalent.com)** ([@Nova-Talent](https://github.com/Nova-Talent)), a **[Claude Community](https://claude.com/community)** ([@anthropics](https://github.com/anthropics)) y a **[Karumi](https://karumi.ai)** ([@karumi-inc](https://github.com/karumi-inc)) por esta oportunidad: un fin de semana en la Nova House para construir algo de verdad, con créditos de Claude, buena comida y la paciencia de dejarnos subir una cámara a la pared.
 
 ## Equipo y licencia
 
