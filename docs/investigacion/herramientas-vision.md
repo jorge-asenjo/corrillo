@@ -276,7 +276,7 @@ fuse_score: False       # que una detección floja no empareje peor
 - `sv.Detections.from_ultralytics(r)`: pasa el resultado a un formato común.
 - `sv.PolygonZone`: quién está dentro de un polígono (la zona útil de la sala, la barra).
 - `sv.DetectionsSmoother(length=5)`: suaviza las cajas de cada identidad ([docs](https://supervision.roboflow.com/latest/detection/tools/smoother/)).
-- `sv.TraceAnnotator`, `sv.BoxAnnotator`, `sv.LabelAnnotator`: trazas, cajas y etiquetas para la demo. `sv.HeatMapAnnotator` (mapa de calor) existía en versiones anteriores; en la 0.33, sin comprobar.
+- `sv.TraceAnnotator`, `sv.BoxAnnotator`, `sv.LabelAnnotator`: trazas, cajas y etiquetas para la demo.
 - `sv.InferenceSlicer(callback, slice_wh=640, overlap_wh=100)`: trocea la imagen para objetos pequeños ([docs](https://supervision.roboflow.com/latest/detection/tools/inference_slicer/)). Multiplica el coste.
 - `sv.VideoSink`, `sv.get_video_frames_generator`: leer y escribir vídeo.
 - **No trae** el paso al plano del suelo. El `ViewTransformer` que sale en sus ejemplos es una clase de 10 líneas sobre `cv2.getPerspectiveTransform` ([tutorial](https://blog.roboflow.com/estimate-speed-computer-vision)).
@@ -336,7 +336,7 @@ fuse_score: False       # que una detección floja no empareje peor
 - **ConfLab: no se puede descargar sin pedir acceso.** Hay que rellenar el EULA y mandarlo a un correo de TU Delft; solo para investigación académica ([4TU](https://data.4tu.nl/datasets/e9ef2b64-0a20-49ac-a075-8637fbf090fe)). Lo único público es el propio EULA, la ficha técnica y el [código](https://github.com/TUDelft-SPC-Lab/conflab).
 - **SALSA: sí, enlaces directos** a Google Drive desde la [página oficial](https://tev.fbk.eu/resources/salsa), sin formulario (comprobé que dos enlaces abren sin iniciar sesión). 18 personas, sesión de pósteres y cóctel, 4 cámaras fijas a 15 fotogramas por segundo, **con grupos anotados**. CC BY-NC-SA 3.0. Cada vídeo es un `.avi` de 143 a 185 MB; no lo bajé. Es lo más parecido al producto que hay abierto.
 - CoffeeBreak: por correo a los autores ([página](https://profs.scienze.univr.it/~cristanm/datasets/CoffeeBreak/index.html)). Cocktail Party: escribiendo a los autores. MatchNMingle: EULA firmado ([página](https://matchmakers.ewi.tudelft.nl/matchnmingle/pmwiki/pmwiki.php)).
-- CEPDOF (ojo de pez cenital, BU): formulario, 9 GB ([página](https://vip.bu.edu/projects/vsns/cossy/datasets/cepdof)). LOAF: [repo](https://github.com/BUPT-PRIV/LOAF), sin licencia clara; sin comprobar.
+- CEPDOF (ojo de pez cenital, BU): formulario, 9 GB ([página](https://vip.bu.edu/projects/vsns/cossy/datasets/cepdof)). LOAF: [repo](https://github.com/BUPT-PRIV/LOAF), sin licencia clara.
 
 ## 5. Trampas
 
