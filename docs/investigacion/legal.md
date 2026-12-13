@@ -1,6 +1,6 @@
 # Comprobación legal: mapa de corrillos con cámara cenital en eventos
 
-No es asesoramiento jurídico. Sirve para saber qué se puede decir ante el jurado y qué no hay que cruzar.
+No es asesoramiento jurídico. Sirve para saber qué se puede decir del producto y qué límites no se cruzan.
 
 Cómo leerlo
 - «Comprobado» quiere decir que leí el texto oficial (DOUE, BOE, AEPD, CEPD, Comisión).
