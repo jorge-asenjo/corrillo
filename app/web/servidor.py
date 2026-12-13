@@ -3,6 +3,7 @@
     .venv/bin/python app/web/servidor.py            # noche simulada, la hora en unos 72 s
     .venv/bin/python app/web/servidor.py --vel 1    # en tiempo real
     .venv/bin/python app/web/servidor.py --camara   # sin reproducción: espera posiciones en /ws/fuente
+    .venv/bin/python app/web/servidor.py --avisos   # con el aviso en directo encendido (o la tecla S en la sala)
 
 La fuente: cualquier programa puede mandar por WebSocket a /ws/fuente mensajes con el formato de
 posiciones o de anclajes de arquitectura.md (uno por mensaje). En cuanto llega uno, la reproducción
@@ -236,12 +237,27 @@ class Vigia:
             self.juntos = juntos
 
 
+def crear_avisos(camara: bool):
+    """El aviso en directo (app/aviso). Si no se puede cargar, la sala sigue sin él."""
+    try:
+        from app.aviso.en_sala import Avisos
+        avisos = Avisos(camara)
+    except Exception as e:
+        print(f"Sin aviso en directo: {e}")
+        return None
+    # El SDK de Anthropic tarda unos 10 s en cargar: se carga aparte, para que la tecla L no espere.
+    import threading
+    threading.Thread(target=lambda: __import__("app.motor.llm"), daemon=True).start()
+    return avisos
+
+
 class Noche:
     """Estado de la sala: el detector, quién es quién y lo que se reproduce."""
 
     def __init__(self, vel: float, camara: bool):
         self.vel, self.pausa = vel, False
         self.camara = camara
+        self.avisos = None           # el aviso en directo: apagado (None) salvo con --avisos o la tecla S
         self.seguir = ("R066", "R051")
         self.mensajes: list[dict] = []
         if not camara:
@@ -276,6 +292,8 @@ class Noche:
         self.fin_apuntado = False
         if apuntar:
             log("info", "noche", "La noche vuelve a empezar")
+        if self.avisos:
+            self.avisos.reiniciar()
 
     def preparar(self):
         empezo = time.perf_counter()
@@ -313,9 +331,17 @@ class Noche:
         k = max(0, bisect.bisect_right([p[0] for p in self.puntos_control], objetivo) - 1)
         t_pc, i, estado = self.puntos_control[k]
         self.det, self.i, self.ultimo, self.t_sim = pickle.loads(estado), i, None, t_pc
-        while self.i < len(self.mensajes) and self.mensajes[self.i]["t"] <= objetivo:
-            self.entrar(self.mensajes[self.i])
-            self.i += 1
+        # Lo que se recorre de golpe va solo al detector: el aviso en directo no debe ver minutos de noche en
+        # un instante (dispararía, y podría preguntar a Claude, por cada uno). Después empieza de cero aquí.
+        avisos, self.avisos = self.avisos, None
+        try:
+            while self.i < len(self.mensajes) and self.mensajes[self.i]["t"] <= objetivo:
+                self.entrar(self.mensajes[self.i])
+                self.i += 1
+        finally:
+            self.avisos = avisos
+        if self.avisos:
+            self.avisos.reiniciar()
         self.t_sim = objetivo
         self.vigia, self.fin_apuntado = Vigia(), False
         log("info", "mandos", f"Salto a las {hhmm(objetivo)}", ms=round((time.perf_counter() - empezo) * 1000))
@@ -327,6 +353,8 @@ class Noche:
         else:
             antes = self.ultimo["t"] if self.ultimo else None
             self.det.paso(m)
+            if self.avisos:
+                self.avisos.paso(self.det, m)
             self.ultimo = m
             self.t_sim = m["t"]
             if self.t0 is None:
@@ -397,7 +425,18 @@ class Noche:
             "juntos": self.minutos_juntos(*self.seguir),
             "avisos": self.vigia.avisos[:6],
             "preparada": self.preparada,
+            **({"aviso": self.avisos.para_web(self)} if self.avisos else {}),
         }
+
+    def cambiar_avisos(self):
+        """Enciende o apaga el aviso. Al encenderlo con la noche simulada, la noche vuelve a las 19:00:
+        el vigía tiene que verla entera para que cada disparo dé con lo que se grabó."""
+        if self.avisos:
+            self.avisos = None
+            return
+        self.avisos = crear_avisos(self.camara)
+        if self.avisos and not self.camara:
+            self.reiniciar()
 
 
 noche: Noche
@@ -518,6 +557,10 @@ async def ws_sala(ws: WebSocket):
                 log("info", "mandos", f"Velocidad ×{noche.vel:.0f}")
             elif o == "ir":
                 noche.ir(float(orden["valor"]))
+            elif o == "avisos":
+                noche.cambiar_avisos()
+            elif o == "aviso_directo" and noche.avisos:
+                noche.avisos.en_directo(noche.det, orden.get("persona") or noche.avisos.quien_en_directo(noche.seguir))
     except WebSocketDisconnect:
         clientes.discard(ws)
         log("info", "ws", f"Se cierra una pantalla de sala ({len(clientes)} abiertas)")
@@ -771,6 +814,12 @@ def api_nova(pid: str, nueva: bool = False):
     return leer(ruta, {})
 
 
+@app.get("/api/avisos/{pid}")
+def api_avisos(pid: str):
+    """Los avisos en directo que ha recibido pid esta noche (vacío si el aviso está apagado)."""
+    return noche.avisos.de_persona(pid, noche) if noche.avisos else []
+
+
 @app.get("/api/organizador")
 def api_organizador():
     informe = leer(MOTOR / "informe.json", {})
@@ -926,11 +975,14 @@ if __name__ == "__main__":
     ap.add_argument("--puerto", type=int, default=8000)
     ap.add_argument("--solo-min", type=float, default=3, help="minutos de la noche sin corrillo para avisar al anfitrión (en un evento real, unos 15)")
     ap.add_argument("--publica", default="", help="dirección pública del túnel para el QR del móvil, p. ej. https://demo.vision-network.space")
+    ap.add_argument("--avisos", action="store_true", help="arrancar con el aviso en directo encendido (en la sala, tecla S)")
     a = ap.parse_args()
     PUERTO = a.puerto
     PUBLICA = a.publica
     Vigia.SOLO_MIN = a.solo_min
     noche = Noche(a.vel, a.camara)
+    if a.avisos:
+        noche.cambiar_avisos()
     print(f"\n  Sala:        http://localhost:{PUERTO}/\n  Móvil:       {base_movil()}/movil?p=R066"
           f"\n  Organizador: http://localhost:{PUERTO}/organizador\n  Logs:        http://localhost:{PUERTO}/logs\n")
     uvicorn.run(app, host="0.0.0.0", port=PUERTO, log_level="warning")

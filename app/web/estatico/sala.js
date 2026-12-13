@@ -2,7 +2,8 @@ navegacion("1");
 atajos([
   ["D", "Personas o datos: lo que ve la cámara y lo que se guarda"], ["N", "Vista real"], ["A", "Cámara de cine"],
   ["V", "Plano o perspectiva"], ["C", "La entrada o la casa entera"], ["Espacio", "Pausa"], ["R", "Volver a empezar la noche"],
-  ["+ −", "Más o menos velocidad"], ["← →", "Cinco minutos atrás o adelante"], ["F", "Medidor de fluidez"],
+  ["+ −", "Más o menos velocidad"], ["← →", "Cinco minutos atrás o adelante"], ["S", "Aviso en directo: encender o apagar"],
+  ["L", "Aviso en directo: preguntar ahora mismo"], ["F", "Medidor de fluidez"],
 ]);
 // Los botones de encima del mapa hacen lo mismo que sus teclas.
 document.querySelectorAll("[data-tecla]").forEach((b) => b.addEventListener("click", () => {
@@ -68,6 +69,7 @@ function conectar() {
     }
     for (const [k, p] of pares) if (!vivos.has(k)) { if (!p.fin) p.fin = ahora; else if (ahora - p.fin > 0.4) pares.delete(k); }
     panel(f);
+    pintarAviso(f.aviso);
   };
   ws.onclose = () => {
     document.getElementById("estado").textContent = "Sin conexión con el servidor…";
@@ -94,6 +96,8 @@ addEventListener("keydown", (e) => {
     e.preventDefault();
     irA((actual.t - actual.t0) / NOCHE_S + (e.key === "ArrowRight" ? 5 : -5) / 60);
   }
+  else if (e.key === "s" || e.key === "S") orden({ orden: "avisos" });
+  else if ((e.key === "l" || e.key === "L") && actual?.aviso) orden({ orden: "aviso_directo" });
 });
 
 function panel(f) {
@@ -306,3 +310,47 @@ if (!GRABAR) requestAnimationFrame(dibujar);
   }, { passive: false });
   mapa.addEventListener("dblclick", () => ESCENA.raton.volver());
 })();
+
+// El aviso en directo (tecla S; L pregunta a Claude ahora mismo). Lo que le llega al móvil a quien lleva
+// un rato solo, con lo que hay detrás: por qué, lo que costó y si sale de lo grabado o es en directo.
+const cajaAviso = document.getElementById("aviso");
+let ultimaTarjeta = "", pensandoDesde = 0;
+const coma = (n, d = 1) => (n == null ? "–" : Number(n).toFixed(d).replace(".", ","));
+function pintarAviso(av) {
+  if (!av) { cajaAviso.className = ""; ultimaTarjeta = ""; return; }
+  const t = av.tarjeta, c = av.cuenta;
+  const lista = av.lista.filter((x) => !t || x.t !== t.t || x.para !== t.para_nombre).slice(0, 2)
+    .map((x) => `${hora(x.t)} · ${esc(x.para)} → ${x.persona ? esc(x.persona) : x.estado}`).join("<br>");
+  const pie = `<div class="lista">${c.disparos} veces alguien llevaba 4 min solo o con un conocido · ${c.avisos} avisos · ${c.no} sin aviso · ${coma(c.dolares, 2)} $${lista ? "<br>" + lista : ""}</div>`;
+  if (!t) {
+    cajaAviso.className = "ver";
+    cajaAviso.innerHTML = `<div class="cab"><i></i>Aviso en directo</div><div class="sin">Encendido. Cuando alguien lleve 4 minutos solo o con alguien que ya conocía, Claude mirará la sala.</div>${pie}`;
+    ultimaTarjeta = "";
+    return;
+  }
+  const clave = `${t.tipo}-${t.t}-${t.para}-${t.estado}`;
+  if (t.estado === "pensando" && !ultimaTarjeta.startsWith(`${t.tipo}-${t.t}-${t.para}-pensando`)) pensandoDesde = performance.now();
+  const color = t.persona === A ? "var(--acento)" : t.persona === B ? "var(--otro)" : "#c9c5bd";
+  const cab = `<div class="cab"><i></i>${t.tipo === "directo" ? "Claude en directo" : "Aviso en directo"} · ${hora(t.t)} · para ${esc(t.para_nombre)}</div>`;
+  let cuerpo;
+  if (t.estado === "pensando") {
+    cuerpo = `<div class="sin">Claude está mirando la sala… ${coma((performance.now() - pensandoDesde) / 1000, 0)} s</div>`;
+  } else if (!t.avisar) {
+    cuerpo = `<div class="sin">${t.estado === "listo" ? "Esta vez no avisa." : "Sin respuesta de Claude: no sale ningún aviso."}</div>
+      ${t.por_que ? `<div class="porque"><span>Por qué</span>${esc(t.por_que)}</div>` : ""}`;
+  } else {
+    cuerpo = `<div class="noti">
+        <div class="app">Vision Network · ahora</div>
+        <div class="quien"><div class="cara" style="background:${color}">${esc(t.iniciales)}</div>
+          <div class="nombre">${esc(t.nombre)}</div><div class="rol">${esc(t.rol)}${t.empresa ? " · " + esc(t.empresa) : ""}</div></div>
+        <div class="frase">${esc(t.frase)}</div>
+      </div>
+      <div class="datos">A ${coma(t.entonces_m)} m cuando le llegó · ahora a <b>${coma(t.ahora_m)} m</b> · juntos esta noche: <b>${coma(t.juntos_min, 0)} min</b></div>
+      <div class="porque"><span>Por qué</span>${esc(t.por_que)}</div>`;
+  }
+  const medida = t.estado === "pensando" ? "" :
+    `<div class="datos">${esc(t.modelo)} · ${t.fuente === "grabado" ? "reproducido de lo grabado" : t.fuente === "directo" ? "en directo" : esc(t.fuente || "")} · ${coma(t.segundos)} s · ${coma(t.dolares, 3)} $</div>`;
+  cajaAviso.className = "ver" + (clave !== ultimaTarjeta && t.avisar ? " nueva" : "");
+  cajaAviso.innerHTML = cab + cuerpo + medida + pie;
+  ultimaTarjeta = clave;
+}

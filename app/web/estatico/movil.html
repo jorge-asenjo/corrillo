@@ -92,7 +92,15 @@
 
   .pie { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--linea); color: var(--suave); font-size: 14px; line-height: 1.5; font-stretch: 75%; font-style: italic; }
   .error { margin-top: 80px; color: var(--suave); }
-
+  /* El aviso en directo, arriba del todo (solo si lo hay) */
+  .ahora { margin-top: 22px; background: var(--capa); border: var(--borde); border-left: 3px solid var(--otro); padding: 14px 16px 16px; }
+  .ahora .etiqueta { color: var(--otro); font-size: 11px; }
+  .ahora .quien { display: flex; gap: 12px; align-items: center; margin-top: 10px; }
+  .ahora .cara { width: 44px; height: 44px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--texto); color: var(--vn-azul); font-weight: 700; }
+  .ahora h3 { font-size: 19px; font-weight: 600; }
+  .ahora .rol { color: var(--suave); font-size: 14px; }
+  .ahora p { margin-top: 10px; font-size: 17px; }
+  .ahora .pie-ahora { margin-top: 10px; color: var(--tenue); font-size: 12px; }
   /* En el proyector: la pantalla dentro de un móvil */
   body.marco { height: 100vh; overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
   body.marco .escena { display: flex; justify-content: center; align-items: center; gap: 80px; min-height: 0; padding: 0 40px; }
