@@ -866,7 +866,7 @@ const ESCENA = (() => {
     // Quien está quieto no se congela: cambia el peso de pierna, respira y gira un poco el cuerpo.
     const peso = Math.sin(t * (0.45 + (h % 7) * 0.05) + (h % 10)) * 0.028 * calma * (1 - s);
     const resp = Math.sin(t * 1.5 + (h % 5)) * 0.006;
-    const talla = 0.94 + (h % 13) * 0.008, ancho = 0.19 + ((h >> 6) % 5) * 0.008;
+    const talla = a.talla ?? 0.94 + (h % 13) * 0.008, ancho = 0.19 + ((h >> 6) % 5) * 0.008;     // a.talla: la estatura medida (vídeos)
     const zan = Math.sin(a.fase) * 0.3 * anda, bote = Math.abs(Math.cos(a.fase)) * 0.025 * anda;
     const bx = a.x + lx * peso + co * 0.03 * anda, by = a.y + ly * peso + si * 0.03 * anda;
     const zc = 0.9 * talla + bote, zh = 1.42 * talla + bote + resp, zk = 1.63 * talla + bote + resp;
@@ -903,6 +903,9 @@ const ESCENA = (() => {
         sp(9, cx + lx * 0.12 + co * 0.3, cy + ly * 0.12 + si * 0.3, 0.4); sp(10, cx - lx * 0.11 + co * 0.28, cy - ly * 0.11 + si * 0.28, 0.38);
         sp(2, cx + lx * 0.14 + co * 0.48, cy + ly * 0.14 + si * 0.48, 0.03); sp(3, cx - lx * 0.12 + co * 0.46, cy - ly * 0.12 + si * 0.46, 0.03);
         sp(6, cx + lx * 0.13 + co * 0.33, cy + ly * 0.13 + si * 0.33, 0.36); sp(7, cx - lx * 0.12 + co * 0.31, cy - ly * 0.12 + si * 0.31, 0.34);
+      } else if (k.tipo === "butaca") {                      // butaca baja, con las piernas largas hacia delante
+        sp(9, cx + lx * 0.11 + co * 0.45, cy + ly * 0.11 + si * 0.45, z + 0.08); sp(10, cx - lx * 0.1 + co * 0.43, cy - ly * 0.1 + si * 0.43, z + 0.08);
+        sp(2, cx + lx * 0.13 + co * 0.85, cy + ly * 0.13 + si * 0.85, 0.05); sp(3, cx - lx * 0.12 + co * 0.82, cy - ly * 0.12 + si * 0.82, 0.05);
       } else if (k.tipo === "estirado") {
         sp(9, cx + lx * 0.11 + co * 0.45, cy + ly * 0.11 + si * 0.45, 0.13); sp(10, cx - lx * 0.1 + co * 0.43, cy - ly * 0.1 + si * 0.43, 0.13);
         sp(2, cx + lx * 0.13 + co * 0.88, cy + ly * 0.13 + si * 0.88, 0.06); sp(3, cx - lx * 0.12 + co * 0.85, cy - ly * 0.12 + si * 0.85, 0.06);
@@ -911,6 +914,8 @@ const ESCENA = (() => {
       for (let i = 0; i < 33; i++) P3[i] += (S3[i] - P3[i]) * s;
       PX = a.x + (cx - a.x) * s; PY = a.y + (cy - a.y) * s;
     }
+    // Solo en los vídeos (grabadora.js): el cuerpo echado hacia un lado, para que cabeza y hombros caigan donde los de la persona real.
+    if (a.inclina) for (const [i, w] of [[4, 1], [5, 1], [8, 1], [6, 0.5], [7, 0.5]]) { P3[i * 3] += a.inclina[0] * w; P3[i * 3 + 1] += a.inclina[1] * w; }
     let q = 0;
     for (let i = 0; i < 11; i++) { pr(P3[i * 3], P3[i * 3 + 1], P3[i * 3 + 2]); J[i * 2] = X; J[i * 2 + 1] = Y; if (i === 8) q = Q; }
     Q = q;
@@ -1348,5 +1353,7 @@ const ESCENA = (() => {
   // Al cargar, la gente puede empezar ya como datos (/?modo=datos).
   const empezarEn = (m) => { EF.modo = m === "datos" ? 1 : 0; EF.t0 = -1e9; };
 
-  return { pintar, ir, cambiarModo, empezarEn, cambiarEstilo, cine, raton, vistaCamara };
+  // Para los vídeos (grabadora.js): dónde cae en pantalla cada articulación de una figura (11 puntos x, y).
+  const juntas = (a, t) => { pose(a, t, 0); return { J: Array.from(J), P: Array.from(P3) }; };
+  return { pintar, ir, cambiarModo, empezarEn, cambiarEstilo, cine, raton, vistaCamara, juntas };
 })();
