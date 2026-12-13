@@ -11,7 +11,7 @@
   body { min-height: 100vh; }
   main { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 20px; padding: 24px 32px 32px; max-width: 1640px; margin: 0 auto; }
   .col { display: flex; flex-direction: column; gap: 20px; min-height: 0; }
-  @media (min-width: 1101px) and (min-height: 620px) { main > .col:last-child { position: sticky; top: 20px; align-self: start; height: calc(100vh - 110px); } }
+  @media (min-width: 1101px) and (min-height: 620px) { main > .col:nth-child(2) { position: sticky; top: 20px; align-self: start; height: calc(100vh - 110px); } }
   h1 { font-size: clamp(30px, 2.8vw, 42px); max-width: 20em; }
 
   /* El número */
@@ -26,7 +26,7 @@
   .barra i.si { background: var(--texto); box-shadow: none; }
 
   /* Por motivo */
-  .porque li { list-style: none; display: grid; grid-template-columns: 180px 1fr 110px; align-items: center; gap: 16px; padding: 7px 0; font-size: 16px; }
+  .porque li { list-style: none; display: grid; grid-template-columns: 180px 1fr 150px; align-items: center; gap: 16px; padding: 7px 0; font-size: 16px; }
   .porque .b { height: 12px; position: relative; }
   .porque .b div { position: absolute; inset: 0 auto 0 0; }
   .porque .b .t { box-shadow: inset 0 0 0 1.2px var(--tenue); } .porque .b .p { background: var(--texto); }
@@ -553,7 +553,8 @@ function pintarIdeas(cifras, evento, v) {
   if (v && v.valian) {
     const faltaron = v.valian - v.pasaron;
     if (v.pct < 50) ideas.push([`Faltaron ${faltaron} de ${v.valian}`, "Más de la mitad de las conversaciones que valían la pena no pasaron. Unas presentaciones guiadas en la primera media hora, cuando aún nadie tiene grupo, suelen ser lo que más sube esta cifra.", `¿Cómo organizarías la primera media hora para que pasen más de esas ${faltaron} conversaciones?`]);
-    const peor = (v.motivos || []).filter(([, t]) => t >= 5).map(([m, t, p]) => [m, t, p, p / t]).sort((a, b) => a[3] - b[3])[0];
+    // El servidor manda null en lugar de una cifra de menos de 5 (valor_publico): se escribe «menos de 5».
+    const peor = (v.motivos || []).filter(([, t]) => t >= 5).map(([m, t, p]) => [m, t, p == null ? "menos de 5" : p, (p ?? 0) / t]).sort((a, b) => a[3] - b[3])[0];
     if (peor) ideas.push([`«${peor[0][0].toUpperCase() + peor[0].slice(1)}» es lo que menos funcionó`, `Solo pasaron ${peor[2]} de ${peor[1]}. Quien venía a esto no encontró a quien lo tenía: se puede señalar en la acreditación o juntarlos en una mesa.`, `¿Por qué solo pasaron ${peor[2]} de las ${peor[1]} conversaciones de «${peor[0]}» y qué harías para cambiarlo?`]);
     if (v.sin_ninguna >= 5) ideas.push([`${v.sin_ninguna} personas se fueron sin ninguna`, "Ninguna de sus conversaciones que valían la pena pasó. Un anfitrión que las presente a una o dos personas puede cambiar su noche entera.", "¿Qué tienen en común las personas que se fueron sin ninguna conversación de las suyas?"]);
   }

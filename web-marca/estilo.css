@@ -42,7 +42,7 @@ h1, h2, h3, p { margin: 0; }
 .hero .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 56px; align-items: center; padding-top: 72px; padding-bottom: 88px; min-height: calc(100svh - 64px); }
 @media (max-width: 960px) { .hero .in { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-top: 40px; padding-bottom: 56px; min-height: 0; } }
 .sello { color: var(--vn-tenue); font-size: 15px; margin-bottom: 22px; display: inline-block; border: 1.5px solid var(--vn-tenue); padding: 4px 10px; }
-h1 { font-size: clamp(40px, 5.6vw, 76px); margin-bottom: 24px; text-wrap: balance; }
+h1 { font-size: clamp(38px, 4.4vw, 64px); margin-bottom: 24px; text-wrap: balance; hyphens: manual; overflow-wrap: break-word; }
 .subraya { position: relative; white-space: nowrap; }
 .subraya svg { position: absolute; left: -2%; width: 104%; height: .32em; bottom: -.14em; overflow: visible; }
 .subraya path { fill: none; stroke: var(--vn-rojo); stroke-width: 4; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 400; stroke-dashoffset: 0; }
