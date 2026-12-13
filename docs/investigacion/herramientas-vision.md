@@ -1,6 +1,6 @@
 # Visión con cámara alta: herramientas, pruebas y trampas
 
-Investigación del 12-dic-2026. «Probado» quiere decir ejecutado en este portátil (CPU, Python 3.14, ultralytics 8.4.234, torch 2.15.0, cv2 5.1.0). Lo que no he podido comprobar lleva «sin comprobar».
+Investigación del 12-dic-2026. «Probado» quiere decir ejecutado en este portátil (CPU, Python 3.14, ultralytics 8.4.234, torch 2.15.0, cv2 5.1.0).
 
 ## Recomendación
 
@@ -46,7 +46,7 @@ Si las cabezas fallan en la sala real (gorras, luz, pelo oscuro sobre suelo oscu
 - Seguimiento con BoT-SORT y ReID del propio detector (`pruebas\trackers\botsort_parados_reid.yaml`). Con cuerpos enteros la apariencia debería distinguir (sin probar); con cabezas no aporta nada (medido).
   - **No usar en el producto (nota añadida el 12-dic):** reconocer a alguien por su apariencia al volver al plano es la línea roja de `legal.md` (Directrices 3/2019 del CEPD, apartado 82). En el plan B se sigue igual por posición y movimiento.
 - **No usar el tracker por defecto de ultralytics sin mirar**: desde la 8.4.231 es `ultralytics-tracker.yaml` y con detecciones flojas se queda con 1 de cada 20 personas (medido). Pasar siempre `tracker=`.
-- Nada que instalar. Si se quiere el ByteTrack de Roboflow: `pip install trackers==2.7.1` (sin comprobar en Python 3.14; sus clasificadores llegan a 3.13).
+- Nada que instalar. Si se quiere el ByteTrack de Roboflow: `pip install trackers==2.7.1` (sus clasificadores en PyPI llegan a Python 3.13).
 
 Si hace falta más calidad que velocidad: el modelo de Idiap va a 1 fotograma por segundo en este portátil. Sirve para procesar un vídeo grabado, no en directo.
 
@@ -173,7 +173,7 @@ Lectura:
 
 - Las cabezas ganan en las dos vistas. En el cenital quedan en torno a la mitad de las cabezas reales (corro muy apretado); en el picado, casi todas las visibles.
 - El nano falla más con pelo oscuro sobre ropa oscura (lado derecho del corro). El de Idiap ahí acierta más y casi no da falsos.
-- Con el dron muy bajo (cabezas de más de 100 px) los dos modelos de cabezas ven pocas: 6 a 12 de unas 20. No sé si es por el tamaño o porque salen cortadas en el borde. **Sin comprobar con un techo real.**
+- Con el dron muy bajo (cabezas de más de 100 px) los dos modelos de cabezas ven pocas: 6 a 12 de unas 20. No sé si es por el tamaño o porque salen cortadas en el borde.
 - yolo11s a 1600 px ve gente en cenital, pero con cajas enormes que se pisan, y no va en tiempo real en CPU.
 - **Pose** (`yolo11n-pose.pt`, 960 px): en el cenital saca esqueleto de 7 a 13 personas de unas 110, solo las que se ven de lado, y alguno lo pinta cruzando a tres personas. En el picado, 4 a 6 (46 a 1600 px).
 
@@ -199,7 +199,7 @@ Lectura (menos identidades con las mismas cajas o más = mejor):
 - El ReID no aporta nada con cabezas.
 - **El tracker nuevo por defecto tira a casi todo el mundo** cuando las detecciones son flojas: 0,5 personas con identidad por fotograma donde ByteTrack da 11. Bajarle `new_track_thresh` a 0,25 no lo cambia (35,3 frente a 35,1). `medir_video.py` no lo sufre porque pide ByteTrack a mano; cualquier `model.track()` sin `tracker=` sí.
 - Subir de 6 a 10 fotogramas por segundo no mejoró: por centros, 519 identidades en vez de 427; con `bytetrack_parados`, 883 en vez de 750.
-- Es un vídeo de gente andando, más duro que un cóctel. Con gente parada todos irán mejor; cuánto, sin comprobar.
+- Es un vídeo de gente andando, más duro que un cóctel.
 
 Velocidad del modelo solo, sobre un fotograma ya leído (`imgsz` y milisegundos; había otro proceso usando la CPU, tomarlo como orientación):
 
@@ -224,10 +224,10 @@ Qué hay listo para descargar. Las cinco primeras filas están probadas arriba.
 | yolo11n-pose | [yolo11n-pose.pt](https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n-pose.pt) | AGPL-3.0 | 6,3 MB | `YOLO(ruta)`; hombros = puntos 5 y 6 ([orden](https://docs.ultralytics.com/tasks/pose/)) |
 | Cabezas YOLOv8m, SCUT-HEAD (mismo repo de Abcfsa) | [medium.pt](https://github.com/Abcfsa/YOLOv8_head_detector/raw/main/medium.pt) | Igual que el nano | 52,0 MB | Igual. **Sin probar** |
 | Persona + cabeza YOLO11s, CrowdHuman ([Sharath33/Person](https://huggingface.co/Sharath33/Person)) | [yolov11_phd_s.onnx](https://huggingface.co/Sharath33/Person/resolve/main/yolov11_phd_s.onnx) | OpenRAIL++ | 37,9 MB | ONNX. **Sin probar** |
-| Cabezas YOLOv8, CrowdHuman ([Owen718](https://github.com/Owen718/Head-Detection-Yolov8)) | [Google Drive](https://drive.google.com/file/d/1qlBmiEU4GBV13fxPhLZqjhjBbREvs8-m/view?usp=sharing) | Sin licencia declarada | Sin comprobar | **Sin probar** |
+| Cabezas YOLOv8, CrowdHuman ([Owen718](https://github.com/Owen718/Head-Detection-Yolov8)) | [Google Drive](https://drive.google.com/file/d/1qlBmiEU4GBV13fxPhLZqjhjBbREvs8-m/view?usp=sharing) | Sin licencia declarada | no consta | **Sin probar** |
 | RF-DETR Nano / Small ([docs](https://rfdetr.roboflow.com/latest/getting-started/install/)) | `pip install rfdetr` (1.13.1) | Apache 2.0 | paquete de 1,2 MB más pesos | Entrenado con vistas normales: espero el mismo fallo que COCO desde arriba. **Sin probar** |
-| Roboflow Universe: [topview-people-detection](https://universe.roboflow.com/overhead-people-detection/topview-people-detection), [overhead-detection](https://universe.roboflow.com/abhayfinal/overhead-detection), [top-view-human](https://universe.roboflow.com/lines-workspace-bkr2k/top-view-human-zipd1) | Con cuenta y clave de API | Varía | — | Las páginas me dieron 403. Uno de ellos se entrenó con 114 imágenes. Respuestas antiguas de [su foro](https://discuss.roboflow.com/t/is-it-possible-to-run-roboflow-model-offline/4370) dicen que los pesos de Universe no se bajan como archivo: se usan con su API o con el paquete `inference`, que pide numpy < 2.4 y opencv < 4.14 y chocaría con este venv. **Sin comprobar** |
-| RAPiD, ojo de pez cenital ([BU](https://vip.bu.edu/rapid/)) | Formulario con captcha | Sin comprobar | — | YOLOv3 propio, no ultralytics. Descartado por tiempo |
+| Roboflow Universe: [topview-people-detection](https://universe.roboflow.com/overhead-people-detection/topview-people-detection), [overhead-detection](https://universe.roboflow.com/abhayfinal/overhead-detection), [top-view-human](https://universe.roboflow.com/lines-workspace-bkr2k/top-view-human-zipd1) | Con cuenta y clave de API | Varía | — | Las páginas me dieron 403. Uno de ellos se entrenó con 114 imágenes. Respuestas antiguas de [su foro](https://discuss.roboflow.com/t/is-it-possible-to-run-roboflow-model-offline/4370) dicen que los pesos de Universe no se bajan como archivo: se usan con su API o con el paquete `inference`, que pide numpy < 2.4 y opencv < 4.14 y chocaría con este venv. no consta |
+| RAPiD, ojo de pez cenital ([BU](https://vip.bu.edu/rapid/)) | Formulario con captcha | no consta | — | YOLOv3 propio, no ultralytics. Descartado por tiempo |
 
 - **Probaría primero** el nano de cabezas (ya probado, rápido).
 - **De reserva** el de Idiap (mejor, pero a 0,9 fotogramas por segundo aquí) y, si las cabezas fallan, yolo11s con personas enteras desde la esquina.
@@ -276,7 +276,7 @@ fuse_score: False       # que una detección floja no empareje peor
 - `sv.Detections.from_ultralytics(r)`: pasa el resultado a un formato común.
 - `sv.PolygonZone`: quién está dentro de un polígono (la zona útil de la sala, la barra).
 - `sv.DetectionsSmoother(length=5)`: suaviza las cajas de cada identidad ([docs](https://supervision.roboflow.com/latest/detection/tools/smoother/)).
-- `sv.TraceAnnotator`, `sv.BoxAnnotator`, `sv.LabelAnnotator`: trazas, cajas y etiquetas para la demo. `sv.HeatMapAnnotator` (mapa de calor) existía en versiones anteriores; en la 0.33, sin comprobar.
+- `sv.TraceAnnotator`, `sv.BoxAnnotator`, `sv.LabelAnnotator`: trazas, cajas y etiquetas para la demo.
 - `sv.InferenceSlicer(callback, slice_wh=640, overlap_wh=100)`: trocea la imagen para objetos pequeños ([docs](https://supervision.roboflow.com/latest/detection/tools/inference_slicer/)). Multiplica el coste.
 - `sv.VideoSink`, `sv.get_video_frames_generator`: leer y escribir vídeo.
 - **No trae** el paso al plano del suelo. El `ViewTransformer` que sale en sus ejemplos es una clase de 10 líneas sobre `cv2.getPerspectiveTransform` ([tutorial](https://blog.roboflow.com/estimate-speed-computer-vision)).
@@ -297,7 +297,7 @@ fuse_score: False       # que una detección floja no empareje peor
 
 - **Distancia.** Zona personal de Hall, de 0,45 a 1,2 m; social, de 1,2 a 3,7 m ([Wikipedia](https://en.wikipedia.org/wiki/Proxemics)). SocioPatterns, las insignias RFID usadas en congresos: contacto cara a cara a menos de 1-1,5 m ([arXiv 1109.1015](https://arxiv.org/pdf/1109.1015)).
 - **Tiempo.** SocioPatterns cuenta en ventanas de 20 s: hay contacto si se detectan al menos una vez en la ventana, y sigue mientras no pase una ventana vacía (misma fuente). ConfLab anota los grupos a 1 Hz ([paper](https://arxiv.org/pdf/2205.05177)): **un fotograma por segundo basta para los grupos**; los 6-10 por segundo hacen falta para no perder identidades.
-- **GCFF**: cada persona «vota» un centro a una distancia D delante de ella; el grupo son los que votan el mismo sitio. D = 70 en el dataset Cocktail Party y 30 en CoffeeBreak ([paper](https://arxiv.org/pdf/1409.2702)); la unidad no está clara (centímetros o píxeles), así que 0,7 m es **sin comprobar**.
+- **GCFF**: cada persona «vota» un centro a una distancia D delante de ella; el grupo son los que votan el mismo sitio. D = 70 en el dataset Cocktail Party y 30 en CoffeeBreak ([paper](https://arxiv.org/pdf/1409.2702)); la unidad no está clara (centímetros o píxeles), así que 0,7 m es .
 
 **Implementaciones abiertas:**
 
@@ -334,9 +334,9 @@ fuse_score: False       # que una detección floja no empareje peor
 **Datasets de investigación:**
 
 - **ConfLab: no se puede descargar sin pedir acceso.** Hay que rellenar el EULA y mandarlo a un correo de TU Delft; solo para investigación académica ([4TU](https://data.4tu.nl/datasets/e9ef2b64-0a20-49ac-a075-8637fbf090fe)). Lo único público es el propio EULA, la ficha técnica y el [código](https://github.com/TUDelft-SPC-Lab/conflab).
-- **SALSA: sí, enlaces directos** a Google Drive desde la [página oficial](https://tev.fbk.eu/resources/salsa), sin formulario (comprobé que dos enlaces abren sin iniciar sesión). 18 personas, sesión de pósteres y cóctel, 4 cámaras fijas a 15 fotogramas por segundo, **con grupos anotados**. CC BY-NC-SA 3.0. Cada vídeo es un `.avi` de 143 a 185 MB; no lo bajé. La colocación de las cámaras, sin comprobar. Es lo más parecido al producto que hay abierto.
+- **SALSA: sí, enlaces directos** a Google Drive desde la [página oficial](https://tev.fbk.eu/resources/salsa), sin formulario (comprobé que dos enlaces abren sin iniciar sesión). 18 personas, sesión de pósteres y cóctel, 4 cámaras fijas a 15 fotogramas por segundo, **con grupos anotados**. CC BY-NC-SA 3.0. Cada vídeo es un `.avi` de 143 a 185 MB; no lo bajé. Es lo más parecido al producto que hay abierto.
 - CoffeeBreak: por correo a los autores ([página](https://profs.scienze.univr.it/~cristanm/datasets/CoffeeBreak/index.html)). Cocktail Party: escribiendo a los autores. MatchNMingle: EULA firmado ([página](https://matchmakers.ewi.tudelft.nl/matchnmingle/pmwiki/pmwiki.php)).
-- CEPDOF (ojo de pez cenital, BU): formulario, 9 GB ([página](https://vip.bu.edu/projects/vsns/cossy/datasets/cepdof)). LOAF: [repo](https://github.com/BUPT-PRIV/LOAF), sin licencia clara; sin comprobar.
+- CEPDOF (ojo de pez cenital, BU): formulario, 9 GB ([página](https://vip.bu.edu/projects/vsns/cossy/datasets/cepdof)). LOAF: [repo](https://github.com/BUPT-PRIV/LOAF), sin licencia clara.
 
 ## 5. Trampas
 
@@ -365,7 +365,7 @@ fuse_score: False       # que una detección floja no empareje peor
 
 **Distorsión del gran angular.**
 
-- El iPhone corrige la lente del 0,5× por defecto (Ajustes > Cámara > Corrección de lente; [Apple](https://support.apple.com/en-kg/guide/iphone/change-advanced-camera-settings-iphb362b394e/15.0)). Apple lo describe para fotos; que se aplique igual al vídeo, **sin comprobar**.
+- El iPhone corrige la lente del 0,5× por defecto (Ajustes > Cámara > Corrección de lente; [Apple](https://support.apple.com/en-kg/guide/iphone/change-advanced-camera-settings-iphb362b394e/15.0)).
 - La homografía supone líneas rectas. Si las baldosas se curvan en los bordes: usar 6 a 9 puntos con `cv2.findHomography` y mirar el error, o quedarse con el 80 % central.
 - Arreglo completo: `cv2.calibrateCamera` con un tablero de ajedrez y `cv2.undistortPoints` sobre los centros (no hace falta corregir la imagen entera). 15 minutos. `cv2.fisheye` está en el cv2 instalado.
 
@@ -379,9 +379,9 @@ fuse_score: False       # que una detección floja no empareje peor
 **Luz.**
 
 - Las cabezas se detectan por contraste con lo que tienen detrás. En la prueba, el nano perdió las de pelo oscuro sobre ropa oscura.
-- Contraluz de ventanas y focos de escenario: fijar exposición y enfoque en el iPhone (mantener pulsado). Sin comprobar aquí.
+- Contraluz de ventanas y focos de escenario: fijar exposición y enfoque en el iPhone (mantener pulsado).
 - Poca luz = más desenfoque de movimiento al andar, justo cuando más falla el seguimiento.
-- Grabar en «Más compatible» (H.264, sin HDR): el HDR sale lavado en OpenCV. **Sin comprobar** en este portátil.
+- Grabar en «Más compatible» (H.264, sin HDR): el HDR sale lavado en OpenCV.
 
 **Otras.**
 

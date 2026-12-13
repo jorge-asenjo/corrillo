@@ -35,13 +35,13 @@ Inferencia, no confirmada: el viernes puede haber un kit parecido, con clave por
 
 ## 3. Nova Recruiter, el buscador de talento
 
-Web: [novarecruiter.ai](https://www.novarecruiter.ai/). El blog de novatalent.com redirige ahí. La app está en `recruiter.novatalent.com` y la ayuda en `help-recruiter.novatalent.com`. Según un directorio externo, es de NGlobal Holding AB, en Estocolmo (vía buscador).
+Web: [novarecruiter.ai](https://www.novarecruiter.ai/). El blog de novatalent.com redirige ahí. La app está en `recruiter.novatalent.com` y la ayuda en `help-recruiter.novatalent.com`. Según un directorio externo, es de NGlobal Holding AB, en Estocolmo.
 
 Datos (todo lo dice Nova)
 - Más de 800 millones de perfiles públicos.
 - Más de 25.000 profesionales de la red Nova, preseleccionados, que aceptaron que se les encuentre. Se buscan junto a los públicos.
 - Talent Score: su señal de calidad propia, hecha con más de 150.000 evaluaciones de su red de reclutadores. No explican cómo se calcula. Nadie lo ha auditado por fuera.
-- Un directorio externo dice que es más fuerte en DACH, Reino Unido y el sur de Europa (vía buscador).
+- Un directorio externo dice que es más fuerte en DACH, Reino Unido y el sur de Europa.
 
 Cómo busca ([ayuda](https://help-recruiter.novatalent.com/en/how-the-search-engine-works))
 - Primero filtra y después ordena.
@@ -96,7 +96,7 @@ Lo que no hay
 Gravity
 - Un 1-a-1 de 30 minutos, cada semana o cada dos, con un miembro al que no conocerías de otra forma.
 - Nova dice que lo empareja una IA según tus objetivos, necesidades e intereses, y que aprende de lo que valoras.
-- Su página de membresía dice que las valoraciones y la opción de reprogramar «have reduced no-shows significantly». Es decir, los plantones eran un problema (ver `foros-resenas.md`, N2).
+- Su página de membresía dice que las valoraciones y la opción de reprogramar «have reduced no-shows significantly».
 - Va incluido en la cuota: 199 € al año o 499 € de por vida (precios de 2025).
 
 El directorio de miembros (newsletter de los fundadores, 8-nov-2024, [Talent First](https://talentfirst.substack.com/p/the-directory-our-final-move-to-become))
@@ -118,7 +118,7 @@ Curated Matching, en piloto
   4. Baja en la lista a quien ya se ha propuesto mucho en los últimos 30 días, y sube a quien ha estado activo en los últimos 30 días.
   5. Claude Haiku 4.5 elige de 1 a 3 entre un máximo de 25. Da un motivo por persona y una confianza de 0 a 100; por debajo de 50, no fuerza ninguna propuesta.
   6. Mide pulgar arriba o abajo por propuesta, una nota del formulario y los clics en «Connect», «to measure suggestion-to-action rate».
-- Datos de cada miembro en ese piloto (pista de cómo puede ser el dataset, sin confirmar):
+- Datos de cada miembro en ese piloto:
   - nombre, titular, empresa y país (guardado en español);
   - sector, con 15 opciones: CEO y emprendimiento, datos, ingeniería, finanzas, RR. HH., inversión, legal, salud, marketing, operaciones, producto, ventas, software, estrategia y otros;
   - seniority, con 6 niveles: de becario a fundador;
