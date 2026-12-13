@@ -167,8 +167,8 @@ The same ones CI runs on every push (Windows and Linux), with no keys:
 
 ```bash
 python -m pytest                  # tests for every component (app/**/probar_*.py)
-python -m app.motor comprobar     # the engine rules on the stored data: «todo en orden» (all in order)
-python -m app.aviso comprobar     # every nudge of the night has its decision recorded: «0 sin grabar» (0 unrecorded)
+python -m app.motor comprobar     # the engine rules on the stored data: "all in order" («todo en orden»)
+python -m app.aviso comprobar     # every nudge of the night has its decision recorded: "0 unrecorded" («0 sin grabar»)
 ```
 
 On Windows, CI also regenerates the simulated night with seed 7 and checks that it is identical to the stored one. On Linux, it runs the stored night (`posiciones.jsonl.gz`) through the detector and checks that it gives the same encounters.
@@ -274,7 +274,7 @@ The vision model weights and the videos are not in the repo. How to download the
 
 ## How we built it
 
-In 48 hours, with several Claude Code sessions in parallel, one per component, each on its own branch. The shared rules are in [`CLAUDE.md`](CLAUDE.md), and each component's `NOTAS.md` works as the handover between sessions: how to run it, what was decided and why, what is measured and what is missing. Every change goes in through a pull request with a «Comprobado» (Verified) section, and is reviewed by new sessions, without the context of whoever made it, scoring it against the jury's rubric.
+In 48 hours, with several Claude Code sessions in parallel, one per component, each on its own branch. The shared rules are in [`CLAUDE.md`](CLAUDE.md), and each component's `NOTAS.md` works as the handover between sessions: how to run it, what was decided and why, what is measured and what is missing. Every change goes in through a pull request with a "Verified" («Comprobado») section, and is reviewed by new sessions, without the context of whoever made it, scoring it against the jury's rubric.
 
 <p align="center">
   <img alt="The work table with four laptops" src="docs/fotos/mesa.jpg" height="320">
