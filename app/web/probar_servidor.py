@@ -249,6 +249,37 @@ class Huella(unittest.TestCase):
             otra.write_text("[]\n", encoding="utf-8")
             self.assertFalse(servidor.comprobar_huella(otra))
 
+    def escribir_noche(self, d: Path, separados: float) -> tuple[Path, Path, list, list]:
+        pos, anc = d / "posiciones.jsonl", d / "anclajes.jsonl"
+        fotos = [{"t": 100.0 + i, "puntos": [{"pista": 1, "x": 1.0, "y": 1.0}, {"pista": 2, "x": 1.0 + separados, "y": 1.0}]}
+                 for i in range(200)]
+        anclajes = [{"t": 100.0, "pista": 1, "persona": "R066"}, {"t": 100.0, "pista": 2, "persona": "R051"}]
+        pos.write_text("".join(json.dumps(f) + "\n" for f in fotos), encoding="utf-8")
+        anc.write_text("".join(json.dumps(a) + "\n" for a in anclajes), encoding="utf-8")
+        return pos, anc, fotos, anclajes
+
+    def test_huella_de_la_noche_como_ejecutar(self):
+        """La huella de la noche que se reproduce es la del encuentros.json que escribiría ejecutar.py con ella."""
+        import hashlib
+        from detector import detectar
+        with tempfile.TemporaryDirectory() as d:
+            pos, anc, fotos, anclajes = self.escribir_noche(Path(d), 0.6)
+            enc = detectar(iter(fotos), anclajes, modo="seguido")
+            self.assertTrue(enc)
+            b = json.dumps(enc, ensure_ascii=False, indent=1).encode("utf-8")
+            self.assertIn(hashlib.sha1(b).hexdigest()[:12], servidor.huella_noche(pos, anc))
+            self.assertIn(hashlib.sha1(b.replace(b"\n", b"\r\n")).hexdigest()[:12], servidor.huella_noche(pos, anc))
+
+    def test_aviso_si_la_noche_que_se_reproduce_es_otra(self):
+        """Un posiciones.jsonl generado en esta máquina: encuentros.json es el de la demo, pero la noche no."""
+        with tempfile.TemporaryDirectory() as d:
+            pos, _, _, _ = self.escribir_noche(Path(d), 0.6)
+            noche = types.SimpleNamespace(preparada=True, ruta_posiciones=pos)
+            antes = servidor.log.n
+            servidor.comprobar_noche_reproducida(noche).join(60)
+            nuevas = [e for e in servidor.log.ultimas(50) if e["id"] > antes]
+            self.assertTrue(any(e["nivel"] == "aviso" and "otra noche" in e["msg"] for e in nuevas), nuevas)
+
 
 class Errores(Base):
     def test_nova_no_devuelve_el_error_al_cliente(self):

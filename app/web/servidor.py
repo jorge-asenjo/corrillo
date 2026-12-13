@@ -200,6 +200,51 @@ def comprobar_huella(ruta: Path | None = None) -> bool:
     return False
 
 
+# La huella de arriba es la del encuentros.json del repo. Pero si en esta máquina quedó un posiciones.jsonl
+# generado aquí (con otras versiones, el simulador saca otra noche), el servidor lo lee antes que el .gz y
+# reproduce otra noche aunque encuentros.json siga siendo el de la demo. Así que también se mira la noche que
+# se reproduce: el detector sobre sus posiciones y anclajes, como app/simulador/ejecutar.py al escribir
+# encuentros.json. En otro proceso, para no quitarle el GIL al bucle de la sala, y cuando la noche ya está preparada.
+CODIGO_HUELLA = """
+import json, sys
+sys.path.insert(0, sys.argv[1])
+from detector import detectar, leer_jsonl
+enc = detectar(leer_jsonl(sys.argv[2]), list(leer_jsonl(sys.argv[3])), modo="seguido")
+sys.stdout.buffer.write(json.dumps(enc, ensure_ascii=False, indent=1).encode("utf-8"))
+"""
+
+
+def huella_noche(posiciones: Path, anclajes: Path) -> set[str]:
+    """Las huellas (LF y CRLF) de los encuentros que saca el detector de esa noche."""
+    r = subprocess.run([sys.executable, "-c", CODIGO_HUELLA, str(RAIZ / "app" / "simulador"), str(posiciones), str(anclajes)],
+                       capture_output=True, check=True, timeout=900)
+    b = r.stdout.replace(b"\r\n", b"\n")
+    return {hashlib.sha1(b).hexdigest()[:12], hashlib.sha1(b.replace(b"\n", b"\r\n")).hexdigest()[:12]}
+
+
+def comprobar_noche_reproducida(n) -> threading.Thread:
+    """Avisa (consola y logs) si la noche que se reproduce no es la de la demo. En un hilo; devuelve el hilo."""
+    def mirar():
+        while not n.preparada:
+            time.sleep(1)
+        try:
+            huellas = huella_noche(n.ruta_posiciones, SIM / "anclajes.jsonl")
+        except Exception:
+            avisos_py.exception("No se pudo comprobar la huella de la noche que se reproduce")
+            return
+        if HUELLA_DEMO in huellas:
+            log("info", "sistema", f"La noche que se reproduce es la de la demo (huella {HUELLA_DEMO})")
+            return
+        texto = (f"Esta máquina ha generado otra noche: {n.ruta_posiciones.name} da la huella {min(huellas)} y la de la demo es "
+                 f"{HUELLA_DEMO}. El caso de Ignacio y Andrés puede no cuadrar. Borra {n.ruta_posiciones.name} si está "
+                 "también el .gz (la noche de la demo) y vuelve a arrancar.")
+        print(f"\n  AVISO: {texto}\n", flush=True)
+        log("aviso", "sistema", texto)
+    hilo = threading.Thread(target=mirar, daemon=True, name="huella-noche")
+    hilo.start()
+    return hilo
+
+
 # El plano de la Nova House, en metros (NOTAS.md explica el origen y los ejes). La cámara manda
 # posiciones sobre ese plano. La noche simulada vive en su zona de 10 × 6 m y se coloca dentro.
 RUTA_CASA = Path(__file__).resolve().parent / "casa.json"
@@ -403,6 +448,7 @@ class Noche:
             if not ruta.exists():
                 print("No está posiciones.jsonl: genero la noche simulada (menos de un minuto)…")
                 subprocess.run([sys.executable, str(RAIZ / "app" / "simulador" / "simulador.py")], cwd=RAIZ, check=True)
+            self.ruta_posiciones = ruta
             self.mensajes = list(leer_jsonl(ruta))
             anclajes = list(leer_jsonl(SIM / "anclajes.jsonl"))
             self.mensajes = sorted(self.mensajes + anclajes, key=lambda m: m["t"])
@@ -1280,6 +1326,7 @@ def crear_noche(vel: float, camara: bool, avisos: bool = False) -> Noche:
         n.cambiar_avisos()
     if not camara:
         comprobar_huella()
+        comprobar_noche_reproducida(n)
     return n
 
 
