@@ -266,9 +266,9 @@ Lo que sirve para el proyecto:
   - Cada persona tiene un valor según el tipo de evento: en un foro de universidades, el padre que paga; en el Mobile, el que decide.
   - En la demo, la simulación: un plano, gente moviéndose y el número subiendo, como la bolsa.
   - Lo que se vende al organizador es una cifra que él revende a sus patrocinadores (*double upsell*). Un patrocinador grande quiere saber qué valor se llevó de su stand.
-  - Un dato con nombre y apellidos vale más que uno anónimo, pero solo con el sí de cada persona (`pitch/pizarra.md`, apartado 6).
+  - Un dato con nombre y apellidos vale más que uno anónimo, pero solo con el sí de cada persona.
   - Montaje *plug and play*: entras, te sientas y funciona.
-- **Lo que quedó pendiente:** bajar a tierra qué datos se cogen y cómo se convierten en dinero. Respuesta en `pitch/pizarra.md`.
+- **Lo que quedó pendiente:** bajar a tierra qué datos se cogen y cómo se convierten en dinero. Respuesta en `pitch/negocio.md`.
 - **La vista de la sala de Keneth** es una primera versión: el equipo la quiere en 3D, con figuras de persona en vez de puntos.
 
 ### Dinero y país (12-dic, tarde)
