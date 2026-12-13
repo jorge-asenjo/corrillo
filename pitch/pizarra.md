@@ -9,8 +9,8 @@
 | **Cámara** | Puntos, corrillos, minutos y zonas. Sin caras, sin audio, sin vídeo |
 | **Inscripción** | Qué busca y qué ofrece cada uno |
 | **Claude, antes** | Qué conversaciones valen la pena y por qué |
-| **El número** | Pasaron 41 de las 135 que valían la pena (30 %) |
-| **Asistente** | A quién le faltó conocer: 4 de media. Gratis |
+| **El número** | Pasaron 22 de las 65 que valían la pena (34 %) |
+| **Asistente** | A quién le faltó conocer: casi 2 de media. Gratis |
 | **Organizador** | El número y el mapa de la sala. Paga |
 | **Expositor** | Informe de su stand; nombres solo con el sí de cada uno. Se lo vende el organizador |
 | **Dinero** | Los stands son el 60 % de lo que ingresa una feria y cada año se va un 25-35 % de las empresas. En el foro de la UC3M, que se queden 5 de 158 son 15.000 € |
@@ -33,13 +33,15 @@
 
 Rol, sector, qué busca, qué ofrece, si contrata, a qué empresas quiere entrar y a quién conoce ya. En el kit de Nova vienen las 48 personas de Madrid con todo esto.
 
-Con eso se decide, **antes del evento**, qué conversaciones valdrían la pena. Ahí entra Claude: lee el texto libre de toda la sala y dice qué parejas valen y por qué. Hoy, para la demo, lo hacen unas reglas fijas (`app/simulador/valor.py`). Una pareja vale si no se conocían y uno busca lo que el otro tiene:
+Con eso se decide, **antes del evento**, qué conversaciones valdrían la pena. Lo decide Claude (`app/motor/valor.py`): lee la inscripción de toda la sala, texto libre incluido, y para cada persona dice con cuáles de las que no conoce le vale la pena hablar, por qué motivo y por qué. No sabe qué pasará: decide antes y se guarda. Una pareja vale si a uno de los dos le vale. Los motivos son cinco:
 
-- **Empresa objetivo:** uno está o estuvo en la empresa a la que el otro quiere entrar.
-- **Trabajo:** uno quiere cambiar y el otro contrata, en el mismo sector.
-- **Entrevista:** uno quiere prepararla con alguien de dentro y el otro lo ofrece.
-- **Mentoría:** uno busca mentor en su sector y el otro es de ese sector.
-- **Negocio:** uno busca clientes, socios o inversión y el otro invierte o da encargos.
+- **Empresa objetivo:** uno está o estuvo en la empresa a la que el otro quiere entrar, y eso le sirve.
+- **Trabajo:** uno quiere cambiar y el otro contrata en lo que busca (o al revés).
+- **Entrevista:** uno quiere prepararla y el otro está o estuvo dentro de donde quiere ir.
+- **Mentoría:** el otro ya hizo el camino que uno quiere hacer.
+- **Negocio:** clientes, pacientes, derivaciones, socios, encargos o inversión.
+
+Antes lo hacían cinco reglas fijas sobre las casillas, que siguen ahí para comparar (`app/simulador/valor.py --reglas`): daban 135 y pasaban 41. Claude descarta 97 de esas. Por ejemplo, a Ignacio, que busca pacientes, le juntaban con quien lleva la comunicación de una fundación porque marcó «Dar trabajo o encargos». Y encuentra 27 que las reglas no ven, todas entre sectores distintos, como un headhunter que coloca comerciales de software y un comercial de software que quiere cambiar. El detalle está en `app/simulador/salida/valor_comparacion.md`.
 
 El valor depende del evento, como dijo el mentor. En un foro de empleo vale más la empresa que contrata. En South Summit, el inversor. En una feria de universidades, el padre que paga la matrícula.
 
@@ -51,15 +53,15 @@ En la noche simulada (las 48 de Madrid, una hora), con lo que vería la cámara:
 
 | | |
 |---|---|
-| Conversaciones que valían la pena en la sala | **135** |
-| Las que pasaron | **41 (30 %)** |
-| Por motivo | Empresa objetivo 16, mentoría 16, negocio 13, entrevista 8, trabajo 2 |
-| Personas que se fueron sin ninguna | 6 |
-| Pendientes por persona, de media | **4**: su «te faltó conocer» |
+| Conversaciones que valían la pena en la sala | **65** |
+| Las que pasaron | **22 (34 %)** |
+| Por motivo | Mentoría 11, empresa objetivo 10, entrevista 5, trabajo 5, negocio 2 |
+| Personas que se fueron sin ninguna | 21 (6 de ellas no tenían en la sala a nadie que les valiera) |
+| Pendientes por persona, de media | **1,8**: su «te faltó conocer» |
 
-Honesto: la cámara cuenta de más. En la verdad del simulador pasaron 30, no 41. Lo sólido es lo contrario: si nunca coincidisteis, no hablasteis.
+Honesto: la cámara cuenta de más. En la verdad del simulador pasaron 17, no 22. Lo sólido es lo contrario: si nunca coincidisteis, no hablasteis.
 
-En la demo, el contador sube en directo: **0 → 41 de 135**. Es lo que pidió el mentor.
+En la demo, el contador sube en directo: **0 → 22 de 65**. Es lo que pidió el mentor.
 
 ## 4. Quién recibe qué
 
@@ -99,7 +101,7 @@ Es lo que el mentor llamó *double upsell*: le vendemos al organizador y él se 
 > valor generado = conversaciones que valían la pena y pasaron × lo que cuesta conseguir un contacto así por otra vía
 
 - En una feria, cada contacto cuesta unos 112 $ (Cvent, el proveedor). Fuera de una feria, el primer contacto con un cliente sale por 1.039 $ (CEIR; el dato es antiguo, de hacia 2011).
-- En nuestra noche simulada: 41 conversaciones × 112 $ ≈ **4.600 $ en una hora con 48 personas**. Corrillo cobraría 144 € (3 € por asistente): unas 30 veces lo que cuesta. Es una referencia para el pitch, no una medida.
+- En nuestra noche simulada: 22 conversaciones × 112 $ ≈ **2.500 $ en una hora con 48 personas**. Vision Network cobraría 144 € (3 € por asistente): unas 17 veces lo que cuesta. Es una referencia para el pitch, no una medida.
 - Si la conversación es con alguien de la empresa a la que quieres entrar, vale más: una recomendación de alguien de dentro multiplica por 8 la probabilidad de que te contraten (1 de cada 25 frente a 1 de cada 200, Greenhouse vía Bloomberg).
 
 **Ojo, en contra:** menos del 10 % de los expositores descarga su informe de contactos en los 90 días siguientes (Swapcard). Un informe más no basta. Tiene que llegar hecho, con un número y con a quién escribir.
@@ -118,7 +120,7 @@ Es lo que el mentor llamó *double upsell*: le vendemos al organizador y él se 
    - **Comunidad que repite:** Nova por sí misma. Es el cliente más cercano (está en el jurado), pero en 2024 escribió que los eventos ya no eran su principal fuente de valor.
 2. **El nombre del número.** «Conversaciones que valían la pena», «conexiones que valen» o algo más corto.
 3. **Cómo se cobra.** Por asistente (3 €, ver `negocio.md`), o por evento más un informe por patrocinador.
-4. **Quién decide qué vale.** Para la demo, las reglas de arriba. En el producto, ¿Claude antes del evento? Suma al 50 % de «buen uso de Claude»: Claude decide qué valía la pena, la cámara cuenta qué pasó y Claude explica qué faltó.
+4. **Quién decide qué vale.** Decidido el 13-dic: Claude, antes del evento (apartado 2). Suma al 50 % de «buen uso de Claude»: Claude decide qué valía la pena, la cámara cuenta qué pasó y Claude explica qué faltó.
 
 ## Fuentes de las cifras nuevas
 

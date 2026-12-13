@@ -25,6 +25,7 @@ fetch("/api/persona/" + encodeURIComponent(pid))
 
     hoja.innerHTML = `
       <div class="arriba"><img class="logo chico" src="/estatico/logo/logo-blanco.svg" alt="Vision Network"><span class="etiqueta">Tu noche en Nova House</span></div>
+      <section id="ahora"></section>
       <div class="portada">
         <div class="etiqueta">Hola, ${esc(pila)}</div>
         <h1>Esto es lo que vio la sala.</h1>
@@ -83,6 +84,7 @@ fetch("/api/persona/" + encodeURIComponent(pid))
       <p class="pie">Vision Network solo sabe dónde estaba cada uno, no lo que se dijo. Nada de vídeo ni de fotos: la cámara da puntos y tu nombre aparece porque enseñaste tu tarjeta. Nadie recibe nada tuyo si no lo pides tú, y una presentación solo se hace si las dos personas dicen que sí.</p>`;
 
     pintarNova();
+    pintarAhora();
     hoja.querySelectorAll("ul.visto button").forEach((b) => b.addEventListener("click", () => {
       const li = b.closest("li"), p = li.dataset.p;
       quitados.has(p) ? quitados.delete(p) : quitados.add(p);
@@ -234,4 +236,26 @@ function pintarNova() {
         <p class="nova-pie">${Number(n.total).toLocaleString("es-ES")}${n.total >= 500 ? "+" : ""} perfiles así en Nova Recruiter. Estos son los que mejor encajan con lo que buscabas.</p>`;
     })
     .catch(() => {});
+}
+
+// El aviso en directo: si alguien le dijo durante la noche a quién acercarse, sale arriba. Con el aviso
+// apagado en el servidor, /api/avisos devuelve una lista vacía y aquí no aparece nada.
+function pintarAhora() {
+  const caja = document.getElementById("ahora");
+  if (!caja) return;
+  fetch("/api/avisos/" + encodeURIComponent(pid))
+    .then((r) => (r.ok ? r.json() : []))
+    .then((avisos) => {
+      const a = avisos[0];
+      caja.innerHTML = !a ? "" : `
+        <div class="ahora">
+          <div class="etiqueta">Ahora en la sala · ${hora(a.t)}</div>
+          <div class="quien"><span class="cara">${esc(a.iniciales)}</span>
+            <div><h3>${esc(a.nombre)}</h3><div class="rol">${esc(a.rol)}${a.empresa ? " · " + esc(a.empresa) : ""}</div></div></div>
+          <p>${esc(a.frase)}</p>
+          <div class="pie-ahora">Lo decide Claude con lo que ve la sala. No se le ha dicho nada a ${esc(a.nombre.split(" ")[0])}: decides tú.</div>
+        </div>`;
+    })
+    .catch(() => {})
+    .finally(() => setTimeout(pintarAhora, 3000));
 }

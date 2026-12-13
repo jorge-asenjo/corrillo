@@ -866,7 +866,7 @@ const ESCENA = (() => {
     // Quien está quieto no se congela: cambia el peso de pierna, respira y gira un poco el cuerpo.
     const peso = Math.sin(t * (0.45 + (h % 7) * 0.05) + (h % 10)) * 0.028 * calma * (1 - s);
     const resp = Math.sin(t * 1.5 + (h % 5)) * 0.006;
-    const talla = a.talla ?? 0.94 + (h % 13) * 0.008, ancho = 0.19 + ((h >> 6) % 5) * 0.008;     // a.talla: la estatura medida (vídeos)
+    const talla = a.talla ?? 0.94 + (h % 13) * 0.008, ancho = a.ancho ?? 0.19 + ((h >> 6) % 5) * 0.008;     // a.talla: la estatura medida (vídeos)
     const zan = Math.sin(a.fase) * 0.3 * anda, bote = Math.abs(Math.cos(a.fase)) * 0.025 * anda;
     const bx = a.x + lx * peso + co * 0.03 * anda, by = a.y + ly * peso + si * 0.03 * anda;
     const zc = 0.9 * talla + bote, zh = 1.42 * talla + bote + resp, zk = 1.63 * talla + bote + resp;
@@ -886,6 +886,12 @@ const ESCENA = (() => {
     f2(9, (P3[0] + p2x) / 2 + co * 0.04, (P3[1] + p2y) / 2 + si * 0.04, (zc + z2) / 2 + 0.02);           // rodillas
     f2(10, (P3[3] + p3x) / 2 + co * 0.04, (P3[4] + p3y) / 2 + si * 0.04, (zc + z3) / 2 + 0.02);
     PX = a.x; PY = a.y;
+    // Solo en los vídeos: quien está quieto de pie, con las rodillas y los pies medidos en la imagen real (desde su sitio).
+    if (a.piernasPie && calma > 0) {
+      const q = a.piernasPie, w = calma;
+      const va = (i, x, y, z) => { P3[i * 3] += (x - P3[i * 3]) * w; P3[i * 3 + 1] += (y - P3[i * 3 + 1]) * w; P3[i * 3 + 2] += (z - P3[i * 3 + 2]) * w; };
+      va(9, a.x + q[0], a.y + q[1], q[2]); va(10, a.x + q[3], a.y + q[4], q[5]); va(2, a.x + q[6], a.y + q[7], 0.03); va(3, a.x + q[8], a.y + q[9], 0.03);
+    }
     if (s > 0) {
       // Sentado: caderas en el asiento, rodillas delante, pies en el suelo y la espalda algo hacia atrás.
       // En una mesa, las manos van al teclado; en un sofá, sobre las piernas.
@@ -910,12 +916,20 @@ const ESCENA = (() => {
         sp(9, cx + lx * 0.11 + co * 0.45, cy + ly * 0.11 + si * 0.45, 0.13); sp(10, cx - lx * 0.1 + co * 0.43, cy - ly * 0.1 + si * 0.43, 0.13);
         sp(2, cx + lx * 0.13 + co * 0.88, cy + ly * 0.13 + si * 0.88, 0.06); sp(3, cx - lx * 0.12 + co * 0.85, cy - ly * 0.12 + si * 0.85, 0.06);
       }
+      // Solo en los vídeos: rodillas y pies medidos en la imagen real, desde el asiento ([dx, dy, z] de cada rodilla, [dx, dy] de
+      // cada pie; primero la izquierda). En el suelo, las manos van a las rodillas.
+      if (a.piernas) {
+        const q = a.piernas;
+        sp(9, cx + q[0], cy + q[1], q[2]); sp(10, cx + q[3], cy + q[4], q[5]); sp(2, cx + q[6], cy + q[7], q[10] ?? 0.03); sp(3, cx + q[8], cy + q[9], q[11] ?? 0.03);   // pie en alto: pierna cruzada
+        if (k.tipo === "suelo") { sp(6, cx + q[0] * 0.85, cy + q[1] * 0.85, q[2] - 0.04); sp(7, cx + q[3] * 0.85, cy + q[4] * 0.85, q[5] - 0.04); }
+      }
       sp(8, bxs + co * 0.03, bys + si * 0.03, zs + 0.21 * talla);
       for (let i = 0; i < 33; i++) P3[i] += (S3[i] - P3[i]) * s;
       PX = a.x + (cx - a.x) * s; PY = a.y + (cy - a.y) * s;
     }
     // Solo en los vídeos (grabadora.js): el cuerpo echado hacia un lado, para que cabeza y hombros caigan donde los de la persona real.
     if (a.inclina) for (const [i, w] of [[4, 1], [5, 1], [8, 1], [6, 0.5], [7, 0.5]]) { P3[i * 3] += a.inclina[0] * w; P3[i * 3 + 1] += a.inclina[1] * w; }
+    if (a.inclinaCabeza) { P3[24] += a.inclinaCabeza[0]; P3[25] += a.inclinaCabeza[1]; P3[26] += a.inclinaCabeza[2]; }     // la cabeza, aparte (cuello doblado)
     let q = 0;
     for (let i = 0; i < 11; i++) { pr(P3[i * 3], P3[i * 3 + 1], P3[i * 3 + 2]); J[i * 2] = X; J[i * 2 + 1] = Y; if (i === 8) q = Q; }
     Q = q;
@@ -1231,7 +1245,7 @@ const ESCENA = (() => {
   function casaEntera(c, s) {
     suelos(c); zona(c, s, mono); paredes(c); muebles(c);
     c.font = `600 12px ${mono}`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = mz([196, 212, 222, 0.75], [70, 66, 60, 0.9]);
-    for (const n of G.numeros) { pr(n.x, n.y, n.z); c.fillText(n.t, X + 16 * plano, Y); }
+    if (!s.limpio) for (const n of G.numeros) { pr(n.x, n.y, n.z); c.fillText(n.t, X + 16 * plano, Y); }     // s.limpio: vídeos, sin números de pilar
     rotulos(c, mono);
   }
 
@@ -1278,7 +1292,7 @@ const ESCENA = (() => {
     }
     c.lineWidth = 2;
     for (const a of orden) {
-      if (a.dato < 0.01) continue;
+      if (a.dato < 0.01 || s.limpio) continue;                // en los vídeos, sin la marca de hacia dónde mira
       const co = Math.cos(a.ang), si = Math.sin(a.ang);
       c.strokeStyle = colorDe(a, s); c.globalAlpha = a.alfa * a.dato * 0.9;
       pr(a.x + co * 0.3, a.y + si * 0.3, 0.02); const x = X, y = Y; pr(a.x + co * 0.48, a.y + si * 0.48, 0.02); linea(c, x, y, X, Y);

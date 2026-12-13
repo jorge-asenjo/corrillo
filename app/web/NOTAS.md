@@ -25,6 +25,8 @@ En la sala: **D** convierte a las personas en datos (y otra vez D, al revés), *
 
 Para seguir a otra pareja: `/?a=R066&b=R051`. Para el resumen de otra persona: `/movil?p=R004`.
 
+**Aviso en directo** (`app/aviso/NOTAS.md`): **S** lo enciende o lo apaga (al encenderlo, la noche vuelve a las 19:00) y **L** pregunta a Claude ahora mismo, con la sala de ese instante (necesita red). Encendido, abajo a la izquierda sale lo que le llega al móvil a quien lleva un rato solo, por qué, lo que costó y si sale de lo grabado. A las 19:36 le llega a Andrés el aviso de Ignacio. Apagado, la sala queda como estaba. También `servidor.py --avisos`.
+
 ## La vista de la sala
 
 ### En la demo, en este orden
@@ -255,7 +257,7 @@ En `detector.py` he añadido solo lectura: `self.ultimo` (grupo de cada pista en
 
 Arriba, el número del pitch: de las conversaciones que valían la pena, cuántas pasaron (coincidieron en un corrillo), en total y por motivo. Sale de `app/simulador/salida/valor.json` (`/api/organizador` → `valor`); si se regenera, basta con recargar. Una conversación puede valer por dos motivos, así que la suma por motivo pasa del total. Un motivo con menos de 5 conversaciones sale como «menos de 5». Debajo, las cifras de `informe.json` del motor.
 
-A la derecha, la sala como red (`estatico/red.js`, con [force-graph](https://github.com/vasturiano/force-graph), MIT, copiado en `estatico/vendor/` para que funcione sin internet). Cada punto es una persona sin nombre: `/api/organizador` → `valor.red` manda números barajados, no ids. Cada línea es una conversación que valía la pena. Al abrir la pantalla, todas salen apagadas; en unos 3 s se encienden en blanco las 41 que pasaron, las que faltaron quedan en rojo discontinuo y al final se rodea en rojo a los 6 que se fueron sin ninguna (unos 5 s en total). Teclas: **R** repite la secuencia y **T** cambia la red por las tablas de antes («A qué venían» y las cifras del motor). Los puntos se pueden arrastrar; no hay zoom ni etiquetas.
+A la derecha, la sala como red (`estatico/red.js`, con [force-graph](https://github.com/vasturiano/force-graph), MIT, copiado en `estatico/vendor/` para que funcione sin internet). Cada punto es una persona sin nombre: `/api/organizador` → `valor.red` manda números barajados, no ids. Cada línea es una conversación que valía la pena. Al abrir la pantalla, todas salen apagadas; en unos 3 s se encienden en ámbar las que pasaron (22 de 65 desde el 13-dic, con la lista de Claude), y al final salen en rojo los que se fueron sin ninguna (21) (unos 9 s en total). Teclas: **R** repite la secuencia y **T** cambia la red por las tablas de antes («A qué venían» y las cifras del motor). Los puntos se pueden arrastrar; no hay zoom ni etiquetas.
 
 ## Lo que falta de otras carpetas
 

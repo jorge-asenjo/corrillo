@@ -9,6 +9,8 @@ Desde la raíz del proyecto, con el `.venv`:
 .venv\Scripts\python -m app.motor demo R066       # la llamada en directo de la demo
 .venv\Scripts\python -m app.motor comprobar       # repasa las reglas sobre lo guardado, sin llamar a Claude
 .venv\Scripts\python -m app.motor coste           # lo gastado, por pasada
+.venv\Scripts\python -m app.motor.valor           # qué conversaciones valen la pena, antes del evento
+.venv\Scripts\python -m app.motor.valor --comprobar   # repasa esos veredictos, sin llamar a Claude
 ```
 
 Credenciales: `ant auth login` (ya instalado en `~\.local\bin`) o `ANTHROPIC_API_KEY` en el `.env` de la raíz.
@@ -52,6 +54,22 @@ En `salida/`:
 - El perfil lleva `ofrece_texto` y `contrata`, que están en la tabla de arquitectura.md pero no en su ejemplo.
 - `resumenes.json` e `informe.json` no estaban definidos en arquitectura.md. Su forma está en `esquemas.py` (`Resumen`, `Informe`).
 - El motor cree lo que diga `encuentros.json`: cualquier pareja que aparezca cuenta como «ya coincidieron» y queda fuera. Si el detector saca parejas de más, quedan menos candidatos por persona.
+
+## Qué conversaciones valían la pena (`valor.py`, 13-dic)
+
+El número del organizador («de las que valían la pena, cuántas pasaron») necesita una lista de parejas que valen. La hace Claude antes del evento; antes la hacían cinco reglas fijas sobre las casillas (siguen en `app/simulador/valor.py --reglas`).
+
+- **Qué ve Claude:** las fichas de toda la sala (las mismas de «te faltó conocer», con el texto libre) y, por cada persona lectora, la lista de las que no conoce, con el hecho de la P26 ya calculado. No ve los encuentros.
+- **Qué devuelve:** un veredicto por candidato (`persona`, `porque`, `motivos`, `nivel` alta, media o no). 48 llamadas, unas 41 personas por llamada, 1.968 veredictos. Cada pareja se juzga desde los dos lados; vale si vale para uno.
+- **Lo exacto, en código:** quién queda fuera (ya se conocen, discreción), el hecho de la P26 y la validación: un veredicto por candidato, sin repetidos ni ids de fuera, «no» sin motivos y «vale» con alguno, «empresa objetivo» solo con el hecho comprobado y textos de 240 caracteres como mucho y sin ids. Si falla, se reintenta diciéndole por qué; si vuelve a fallar, la persona queda marcada y `app/simulador/valor.py` se niega a contar (no se rellena a mano).
+- **Caché:** cada persona guarda la huella de lo que vio (sala, prompt, modelo, esfuerzo y esquema). Si nada cambia, no se vuelve a pedir; `--rehacer` lo pide todo.
+- **Modelo:** `claude-opus-5-5`, esfuerzo medio, con la sala en la caché de la API (la primera llamada va sola para escribirla).
+- **Lo guardado:** `salida/valor_claude.json`. `app/simulador/valor.py` lo lee y escribe `valor.json` sin llamar a la API; la demo no llama a Claude.
+- **Comparación con las reglas:** `app/simulador/valor_comparar.py` → `app/simulador/salida/valor_comparacion.md`. Pruebas: `app/simulador/probar_valor.py`.
+
+Lo que salió con las 48 de Madrid: valen 65 de las 984 parejas que no se conocían (las reglas daban 135) y pasaron 22 (34 %). Ignacio y Andrés valen («alta», para Ignacio: busca médicos de familia que le deriven pacientes) y no pasaron. Costó 3,65 $ en 49 llamadas, pruebas incluidas, sin ningún reintento por validación. La primera pasada se cortó a mitad por el límite de gasto de la Consola (10 $ al mes); se subió a 20 $ y se relanzó lo que faltaba: por las huellas, solo se pidieron las 29 personas que quedaban.
+
+**¿Sale lo mismo si se le pide otra vez?** Se pidió otra pasada entera igual (`--repeticion`, guardada en `salida/valor_claude_repeticion.json`, no cuenta para el número). Coinciden 1.959 de 1.968 veredictos (99,5 %): 65 parejas en la primera y 62 en la segunda, 61 en las dos, y las 15 de nivel alto en las dos. Ignacio y Andrés valen en las dos. Ojo: esa repetición se lanzó dos veces a la vez por error y se gastó una de más (3,44 $); el archivo quedó con la segunda, completa.
 
 ## Coste (pasada del 12-dic, 10:46 a 10:52, con las 48 de Madrid)
 

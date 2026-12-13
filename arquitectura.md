@@ -1,4 +1,4 @@
-# Corrillo: arquitectura del MVP
+# Vision Network: arquitectura del MVP
 
 Escrito el sábado 12-dic de madrugada, con lo que decidió el equipo el viernes (`ideas.md`). Lo que depende de la prueba de cámara va marcado como «por decidir».
 

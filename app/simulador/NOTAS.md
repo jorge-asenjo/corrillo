@@ -24,6 +24,10 @@ Cada pieza va también suelta: `simulador.py`, `detector.py POSICIONES --anclaje
 | `cifras.json` | Cifras del organizador (con el detector y con la verdad) y cómo es el evento |
 | `caso_R066_R051.md` | Ignacio y Andrés, paso a paso |
 | `resumen.md` | Todo lo anterior en una página |
+| `valor.json` | El número del organizador: qué conversaciones valían la pena y cuántas pasaron (`valor.py`) |
+| `valor_comparacion.md` y `.json` | Reglas fijas frente a Claude, con ejemplos (`valor_comparar.py`) |
+
+**El número del organizador.** `valor.py` lee la lista que hizo Claude antes del evento (`app/motor/salida/valor_claude.json`, ver `app/motor/NOTAS.md`) y cuenta con `encuentros.json` cuáles pasaron. No llama a la API. `valor.py --reglas` vuelve a las cinco reglas fijas de antes (41 de 135). `probar_valor.py` son las pruebas, también sin API.
 
 ## Los formatos
 

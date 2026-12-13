@@ -1,19 +1,23 @@
 {
  "resumen": {
   "asistentes": 48,
-  "valian_la_pena": 135,
-  "pasaron": 41,
-  "pct": 30,
+  "valian_la_pena": 65,
+  "pasaron": 22,
+  "pct": 34,
   "pasaron_por_motivo": {
-   "empresa objetivo": 16,
-   "mentoría": 16,
-   "negocio": 13,
-   "entrevista": 8,
-   "trabajo": 2
+   "mentoría": 11,
+   "empresa objetivo": 10,
+   "entrevista": 5,
+   "trabajo": 5,
+   "negocio": 2
   },
-  "personas_sin_ninguna": 6,
-  "personas_con_3_o_mas": 10,
-  "pendientes_por_persona_media": 3.9
+  "personas_sin_ninguna": 21,
+  "personas_sin_ninguna_posible": 6,
+  "personas_con_3_o_mas": "menos de 5",
+  "pendientes_por_persona_media": 1.8,
+  "fuente": "claude",
+  "modelo": "claude-opus-5-5",
+  "valian_la_pena_alta": 15
  },
  "pares": [
   {
@@ -21,204 +25,299 @@
    "b": "R021",
    "motivos": [
     "empresa objetivo",
+    "entrevista",
     "mentoría"
    ],
-   "paso": false
+   "paso": false,
+   "nivel": "alta",
+   "mutua": false,
+   "porque": {
+    "R021": "Kevin quiere entrar en Indarta y busca devs que revisen proyectos; Rafael entró en Indarta de prácticas en 2024 viniendo de otra profesión y revisa CV y portfolio."
+   }
   },
   {
    "a": "R004",
    "b": "R023",
    "motivos": [
-    "empresa objetivo"
-   ],
-   "paso": true
-  },
-  {
-   "a": "R004",
-   "b": "R152",
-   "motivos": [
+    "empresa objetivo",
+    "entrevista",
     "mentoría"
    ],
-   "paso": true
+   "paso": true,
+   "nivel": "alta",
+   "mutua": false,
+   "porque": {
+    "R004": "Rafael quiere entrar en Kubbo y preparar diseño de sistemas; Mateo fue engineering manager en Kubbo y lleva 25 años de ingeniería liderando equipos."
+   }
   },
   {
    "a": "R004",
    "b": "R198",
    "motivos": [
-    "empresa objetivo"
+    "empresa objetivo",
+    "entrevista"
    ],
-   "paso": false
+   "paso": false,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R004": "Rafael quiere entrar en Lumio; Beatriz fue responsable de RRHH de su oficina de Madrid e hizo selección IT, y conoce cómo filtran allí."
+   }
   },
   {
    "a": "R005",
-   "b": "R023",
+   "b": "R006",
    "motivos": [
-    "empresa objetivo"
+    "mentoría"
    ],
-   "paso": true
+   "paso": true,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R005": "Yanelis quiere preparar entrevistas para dar el salto; Rubén domina los algoritmos de entrevistas técnicas y trabaja con microservicios en la nube."
+   }
   },
   {
    "a": "R005",
-   "b": "R114",
+   "b": "R021",
    "motivos": [
-    "entrevista",
-    "mentoría",
+    "mentoría"
+   ],
+   "paso": false,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R021": "Kevin busca desarrolladores con años que le digan si está listo; Yanelis lleva cinco años de backend en Madrid y ofrece mentoría en su campo."
+   }
+  },
+  {
+   "a": "R005",
+   "b": "R022",
+   "motivos": [
     "trabajo"
    ],
-   "paso": true
+   "paso": true,
+   "nivel": "media",
+   "mutua": true,
+   "porque": {
+    "R005": "Yanelis busca otro trabajo con tecnología más moderna; Diego es CTO de una startup, contrata ahora y busca backends.",
+    "R022": "Diego busca ingenieros para su startup; Yanelis es backend con 6 años, quiere salir de su gran empresa hacia tecnología más moderna, aunque no es senior."
+   }
   },
   {
    "a": "R005",
-   "b": "R115",
+   "b": "R023",
    "motivos": [
-    "entrevista",
-    "mentoría"
+    "empresa objetivo",
+    "entrevista"
    ],
-   "paso": true
+   "paso": true,
+   "nivel": "alta",
+   "mutua": false,
+   "porque": {
+    "R005": "Yanelis quiere entrar en Kubbo y preparar entrevistas; Mateo fue engineering manager en Kubbo y conoce cómo se contrata allí."
+   }
   },
   {
    "a": "R005",
    "b": "R198",
    "motivos": [
-    "empresa objetivo"
+    "empresa objetivo",
+    "entrevista"
    ],
-   "paso": false
+   "paso": false,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R005": "Yanelis quiere entrar en Lumio; Beatriz fue responsable de RRHH de Lumio Madrid e hizo selección IT, así que conoce sus procesos."
+   }
   },
   {
    "a": "R006",
-   "b": "R019",
+   "b": "R022",
    "motivos": [
-    "mentoría"
+    "entrevista"
    ],
-   "paso": true
+   "paso": false,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R006": "Rubén quiere preparar entrevistas; Diego lideró equipo en una gran teleco, ahora contrata ingenieros como CTO y ofrece preparar entrevistas."
+   }
   },
   {
    "a": "R006",
    "b": "R023",
    "motivos": [
-    "empresa objetivo"
+    "empresa objetivo",
+    "entrevista"
    ],
-   "paso": false
+   "paso": false,
+   "nivel": "alta",
+   "mutua": false,
+   "porque": {
+    "R006": "Rubén busca alguien de Kubbo que haya entrevistado; Mateo fue engineering manager en Kubbo y lleva años montando equipos de ingeniería."
+   }
   },
   {
    "a": "R006",
-   "b": "R031",
+   "b": "R028",
    "motivos": [
-    "empresa objetivo"
+    "entrevista"
    ],
-   "paso": false
+   "paso": false,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R028": "Sergio quiere saber cómo se sale de consultora a fintech; Rubén pasó de prácticas en una Big Four a una fintech de inversión, aunque como desarrollador."
+   }
+  },
+  {
+   "a": "R006",
+   "b": "R198",
+   "motivos": [
+    "entrevista"
+   ],
+   "paso": false,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R006": "A Rubén le tumban en comportamiento; Beatriz fue técnica de selección IT y responsable de RRHH en la oficina de Madrid de Lumio, y ofrece preparar entrevistas."
+   }
+  },
+  {
+   "a": "R019",
+   "b": "R020",
+   "motivos": [
+    "mentoría"
+   ],
+   "paso": false,
+   "nivel": "media",
+   "mutua": true,
+   "porque": {
+    "R019": "Begoña busca gente que cambió de profesión y le fue bien; Gonzalo pasó de investigador en química a front-end y hoy lleva el front de una startup.",
+    "R020": "Gonzalo quiere llegar a senior sin título de informática; Begoña pasó de investigadora universitaria a desarrolladora front-end senior con un bootcamp."
+   }
   },
   {
    "a": "R019",
    "b": "R021",
    "motivos": [
-    "empresa objetivo"
+    "empresa objetivo",
+    "entrevista",
+    "mentoría"
    ],
-   "paso": false
+   "paso": false,
+   "nivel": "alta",
+   "mutua": false,
+   "porque": {
+    "R021": "Kevin apunta a Indarta y viene de bootcamp; Begoña trabajó siete años en Indarta tras reciclarse con bootcamp y revisa portfolios."
+   }
+  },
+  {
+   "a": "R019",
+   "b": "R022",
+   "motivos": [
+    "mentoría"
+   ],
+   "paso": false,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R019": "Begoña quiere no quedarse atrás con la IA; Diego viene de ciencia de datos en grandes empresas y hoy es CTO, así que puede contarle qué se mueve."
+   }
   },
   {
    "a": "R019",
    "b": "R023",
    "motivos": [
-    "empresa objetivo"
+    "mentoría"
    ],
-   "paso": false
+   "paso": false,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R019": "Begoña quiere ponerse al día con la IA; Mateo dirige tecnología en una empresa de IA aplicada a salud y monta equipos de ML."
+   }
   },
   {
    "a": "R019",
-   "b": "R036",
+   "b": "R028",
    "motivos": [
-    "mentoría"
+    "entrevista"
    ],
-   "paso": false
+   "paso": false,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R028": "Sergio busca a quien haya salido de consultora a banco; Begoña pasó de siete años externa en Indarta a la plantilla de Banco Meridia, aunque en front-end."
+   }
   },
   {
    "a": "R019",
-   "b": "R046",
+   "b": "R153",
    "motivos": [
     "mentoría"
    ],
-   "paso": false
-  },
-  {
-   "a": "R019",
-   "b": "R047",
-   "motivos": [
-    "mentoría"
-   ],
-   "paso": false
+   "paso": false,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R019": "Begoña busca gente que cambió tarde y le fue bien; Rubén volvió a empezar de BDR con casi 40 y ya cierra cuentas como AE en software."
+   }
   },
   {
    "a": "R020",
-   "b": "R022",
+   "b": "R021",
    "motivos": [
-    "empresa objetivo"
+    "mentoría"
    ],
-   "paso": true
+   "paso": true,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R021": "Kevin quiere un dev con años que valore sus proyectos; Gonzalo se reconvirtió a desarrollo web sin título de informática y ya encadena varios puestos."
+   }
   },
   {
-   "a": "R021",
+   "a": "R020",
    "b": "R023",
    "motivos": [
-    "empresa objetivo"
+    "mentoría"
    ],
-   "paso": false
+   "paso": true,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R020": "Gonzalo duda si especializarse en el nicho científico; Mateo es CTO de una empresa de IA para salud y puede orientarle sobre carrera técnica en ese sector."
+   }
+  },
+  {
+   "a": "R022",
+   "b": "R023",
+   "motivos": [
+    "mentoría"
+   ],
+   "paso": false,
+   "nivel": "alta",
+   "mutua": false,
+   "porque": {
+    "R022": "Diego busca CTOs que hayan escalado equipos; Mateo fue director de ingeniería en una insurtech en crecimiento, CTO de startup y hoy dirige unas 40 personas."
+   }
   },
   {
    "a": "R022",
    "b": "R026",
    "motivos": [
-    "empresa objetivo"
+    "empresa objetivo",
+    "entrevista"
    ],
-   "paso": false
-  },
-  {
-   "a": "R022",
-   "b": "R029",
-   "motivos": [
-    "empresa objetivo"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R022",
-   "b": "R066",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": true
-  },
-  {
-   "a": "R022",
-   "b": "R067",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R022",
-   "b": "R081",
-   "motivos": [
-    "empresa objetivo"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R022",
-   "b": "R082",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R022",
-   "b": "R095",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": false
+   "paso": false,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R026": "Lucía quiere saber cómo es Enercia por dentro y sus procesos; Diego trabajó allí dos años como científico de datos, aunque no en estrategia."
+   }
   },
   {
    "a": "R022",
@@ -227,39 +326,12 @@
     "empresa objetivo",
     "negocio"
    ],
-   "paso": true
-  },
-  {
-   "a": "R022",
-   "b": "R170",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R022",
-   "b": "R171",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R022",
-   "b": "R179",
-   "motivos": [
-    "empresa objetivo"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R022",
-   "b": "R180",
-   "motivos": [
-    "empresa objetivo"
-   ],
-   "paso": true
+   "paso": true,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R151": "Álvaro quiere entrar en Bransera como cliente; Diego es su CTO y contrata ahora, aunque ingenieros, no comerciales."
+   }
   },
   {
    "a": "R022",
@@ -267,16 +339,26 @@
    "motivos": [
     "empresa objetivo"
    ],
-   "paso": false
+   "paso": false,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R185": "Sergio quiere entrar en Enercia o Vortel; Diego trabajó en ambas (datos, llegó a líder de equipo en Vortel) y puede contarle cómo funcionan por dentro."
+   }
   },
   {
    "a": "R022",
    "b": "R198",
    "motivos": [
     "empresa objetivo",
-    "negocio"
+    "trabajo"
    ],
-   "paso": false
+   "paso": false,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R022": "Diego necesita contratar ingenieros; Beatriz fue técnica de selección IT en Nubeca y RRHH en Lumio, y hoy selecciona perfiles técnicos por su cuenta."
+   }
   },
   {
    "a": "R023",
@@ -284,126 +366,52 @@
    "motivos": [
     "empresa objetivo"
    ],
-   "paso": false
+   "paso": false,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R027": "Daria quiere a alguien en Vulnelia; Mateo fue su CTO y puede contarle cómo es la empresa por dentro y cómo contrata."
+   }
+  },
+  {
+   "a": "R023",
+   "b": "R028",
+   "motivos": [
+    "trabajo"
+   ],
+   "paso": false,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R023": "Mateo busca perfiles cuantitativos de entornos regulados que quieran moverse; Sergio hace modelos de riesgo para bancos y quiere salir a datos."
+   }
   },
   {
    "a": "R023",
    "b": "R047",
    "motivos": [
-    "empresa objetivo"
+    "empresa objetivo",
+    "trabajo"
    ],
-   "paso": true
+   "paso": true,
+   "nivel": "alta",
+   "mutua": false,
+   "porque": {
+    "R047": "Amparo quiere pasar a compliance de IA y entrar en Kubbo o Vulnelia; Mateo dirige IA en salud regulada, contrata y estuvo en Kubbo y Vulnelia."
+   }
   },
   {
    "a": "R023",
    "b": "R051",
    "motivos": [
-    "mentoría",
-    "trabajo"
-   ],
-   "paso": true
-  },
-  {
-   "a": "R023",
-   "b": "R052",
-   "motivos": [
-    "mentoría",
-    "trabajo"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R023",
-   "b": "R066",
-   "motivos": [
-    "mentoría",
-    "negocio"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R023",
-   "b": "R082",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": true
-  },
-  {
-   "a": "R023",
-   "b": "R095",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R023",
-   "b": "R151",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R023",
-   "b": "R170",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": true
-  },
-  {
-   "a": "R023",
-   "b": "R171",
-   "motivos": [
-    "empresa objetivo",
-    "negocio"
-   ],
-   "paso": true
-  },
-  {
-   "a": "R023",
-   "b": "R179",
-   "motivos": [
-    "empresa objetivo"
-   ],
-   "paso": true
-  },
-  {
-   "a": "R026",
-   "b": "R027",
-   "motivos": [
-    "entrevista",
-    "mentoría"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R026",
-   "b": "R028",
-   "motivos": [
     "entrevista"
    ],
-   "paso": false
-  },
-  {
-   "a": "R026",
-   "b": "R030",
-   "motivos": [
-    "entrevista",
-    "mentoría"
-   ],
-   "paso": true
-  },
-  {
-   "a": "R026",
-   "b": "R031",
-   "motivos": [
-    "entrevista",
-    "mentoría"
-   ],
-   "paso": false
+   "paso": true,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R051": "Andrés quiere saber cómo se entra en salud digital; Mateo dirige tecnología en Tuldovia, empresa de IA para salud de 40 personas, y conoce qué perfiles buscan."
+   }
   },
   {
    "a": "R026",
@@ -411,174 +419,133 @@
    "motivos": [
     "empresa objetivo"
    ],
-   "paso": false
+   "paso": false,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R133": "Inés quiere tener a alguien en Lenbedia para abrir red fuera del Ministerio; Lucía trabaja allí y viene de energía y sostenibilidad."
+   }
   },
   {
-   "a": "R027",
-   "b": "R028",
-   "motivos": [
-    "entrevista",
-    "mentoría"
-   ],
-   "paso": true
-  },
-  {
-   "a": "R027",
-   "b": "R029",
-   "motivos": [
-    "entrevista",
-    "mentoría"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R027",
-   "b": "R030",
-   "motivos": [
-    "entrevista",
-    "mentoría"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R027",
-   "b": "R171",
+   "a": "R026",
+   "b": "R185",
    "motivos": [
     "mentoría"
    ],
-   "paso": false
-  },
-  {
-   "a": "R028",
-   "b": "R029",
-   "motivos": [
-    "entrevista"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R028",
-   "b": "R031",
-   "motivos": [
-    "entrevista",
-    "mentoría"
-   ],
-   "paso": true
+   "paso": true,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R026": "Lucía busca a alguien que volviera del extranjero sin red; Sergio volvió de Reino Unido y Suecia y le pasó lo mismo con su red en Madrid."
+   }
   },
   {
    "a": "R028",
    "b": "R037",
    "motivos": [
-    "empresa objetivo"
+    "empresa objetivo",
+    "entrevista"
    ],
-   "paso": false
+   "paso": false,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R028": "Sergio quiere a alguien en Banco Alcor; Carla fue casi cuatro años analista de banca de inversión allí y puede contarle cómo es dentro."
+   }
   },
   {
-   "a": "R029",
-   "b": "R031",
-   "motivos": [
-    "entrevista",
-    "mentoría"
-   ],
-   "paso": true
-  },
-  {
-   "a": "R029",
-   "b": "R081",
-   "motivos": [
-    "empresa objetivo"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R029",
-   "b": "R179",
-   "motivos": [
-    "empresa objetivo"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R029",
+   "a": "R028",
    "b": "R185",
    "motivos": [
-    "empresa objetivo"
+    "entrevista"
    ],
-   "paso": false
+   "paso": false,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R028": "Sergio quiere entrar en banca en algo de datos o estrategia; Sergio A. es project manager de finanzas en Qualcota, un banco, y puede contarle cómo es dentro."
+   }
   },
   {
-   "a": "R030",
-   "b": "R031",
-   "motivos": [
-    "entrevista",
-    "mentoría"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R030",
-   "b": "R171",
+   "a": "R029",
+   "b": "R047",
    "motivos": [
     "mentoría"
    ],
-   "paso": false
+   "paso": false,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R029": "Claudia busca abogados que pasaran de despacho a in-house; Amparo lo hizo tras 20 años de abogada, aunque en sanidad, no en energía."
+   }
+  },
+  {
+   "a": "R030",
+   "b": "R151",
+   "motivos": [
+    "mentoría"
+   ],
+   "paso": true,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R030": "Daniel no sabe qué perfiles busca el legaltech; Álvaro vendió años software para despachos y conoce ese mercado por dentro, aunque no es abogado."
+   }
   },
   {
    "a": "R031",
-   "b": "R171",
+   "b": "R036",
+   "motivos": [
+    "entrevista"
+   ],
+   "paso": false,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R031": "Thomas quiere ir in-house a un fondo; Julien está dentro de una gestora de PE en Madrid e influye en contrataciones, puede contarle qué valoran."
+   }
+  },
+  {
+   "a": "R031",
+   "b": "R047",
    "motivos": [
     "mentoría"
    ],
-   "paso": false
+   "paso": true,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R031": "Thomas quiere pasar de despacho a in-house pasados los 40; Amparo hizo justo ese salto pasados los 45 y lo mentoriza."
+   }
   },
   {
    "a": "R036",
    "b": "R037",
    "motivos": [
     "empresa objetivo",
-    "mentoría"
+    "trabajo"
    ],
-   "paso": false
+   "paso": false,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R036": "Julien quiere alguien en Parferel y Carla es asociada allí: le cuenta cómo es el fondo e influye en quién entra."
+   }
   },
   {
    "a": "R037",
    "b": "R038",
    "motivos": [
-    "empresa objetivo"
+    "empresa objetivo",
+    "entrevista",
+    "trabajo"
    ],
-   "paso": false
-  },
-  {
-   "a": "R037",
-   "b": "R047",
-   "motivos": [
-    "mentoría"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R037",
-   "b": "R153",
-   "motivos": [
-    "empresa objetivo"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R037",
-   "b": "R179",
-   "motivos": [
-    "empresa objetivo"
-   ],
-   "paso": true
-  },
-  {
-   "a": "R038",
-   "b": "R082",
-   "motivos": [
-    "empresa objetivo"
-   ],
-   "paso": false
+   "paso": false,
+   "nivel": "alta",
+   "mutua": false,
+   "porque": {
+    "R038": "Rubén quiere entrar en Parferel y preparar un caso de inversión; Carla es asociada allí, influye en la contratación y ayuda a preparar entrevistas."
+   }
   },
   {
    "a": "R038",
@@ -588,7 +555,12 @@
     "entrevista",
     "mentoría"
    ],
-   "paso": true
+   "paso": true,
+   "nivel": "alta",
+   "mutua": false,
+   "porque": {
+    "R132": "Diego quiere dejar la obra por promotora o fondos; Rubén fue project manager en Grintalena y hoy está en inversión inmobiliaria."
+   }
   },
   {
    "a": "R046",
@@ -596,15 +568,64 @@
    "motivos": [
     "mentoría"
    ],
-   "paso": false
+   "paso": false,
+   "nivel": "alta",
+   "mutua": false,
+   "porque": {
+    "R046": "Celia busca una mentora que le diga si especializarse en compliance; Amparo es responsable de cumplimiento con 24 años de carrera y se está pasando a compliance de IA."
+   }
   },
   {
    "a": "R046",
-   "b": "R185",
+   "b": "R151",
    "motivos": [
     "mentoría"
    ],
-   "paso": true
+   "paso": false,
+   "nivel": "alta",
+   "mutua": false,
+   "porque": {
+    "R046": "Celia busca a alguien que pasara por compliance y se fuera a otra cosa; Álvaro fue analista de cumplimiento (KYC) en banca y saltó a ventas y headhunting."
+   }
+  },
+  {
+   "a": "R046",
+   "b": "R179",
+   "motivos": [
+    "mentoría"
+   ],
+   "paso": true,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R046": "Celia se plantea volver a lo internacional; Tomás lleva más de 20 años en cooperación internacional y fundaciones y puede orientarla sobre ese sector."
+   }
+  },
+  {
+   "a": "R047",
+   "b": "R051",
+   "motivos": [
+    "entrevista"
+   ],
+   "paso": true,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R051": "Andrés duda si le pedirán experiencia en ensayos; Amparo dirige cumplimiento en Trelpalo, empresa de investigación clínica, e influye en contrataciones."
+   }
+  },
+  {
+   "a": "R047",
+   "b": "R052",
+   "motivos": [
+    "mentoría"
+   ],
+   "paso": false,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R052": "Mercedes quiere ir a industria pasados los 50; Amparo se reinventó pasados los 45 y dirige compliance en una empresa de investigación clínica, donde influye en contratar."
+   }
   },
   {
    "a": "R047",
@@ -612,15 +633,12 @@
    "motivos": [
     "empresa objetivo"
    ],
-   "paso": false
-  },
-  {
-   "a": "R047",
-   "b": "R185",
-   "motivos": [
-    "mentoría"
-   ],
-   "paso": false
+   "paso": false,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R067": "Noelia quiere a alguien en Trelpalo y Amparo es responsable de cumplimiento allí, aunque no es clínica que derive casos."
+   }
   },
   {
    "a": "R047",
@@ -628,307 +646,93 @@
    "motivos": [
     "empresa objetivo"
    ],
-   "paso": true
+   "paso": true,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R047": "Amparo quiere entrar en Lumio; Beatriz fue responsable de RRHH de su oficina de Madrid y conoce cómo contrata, aunque de 2017 a 2019."
+   }
   },
   {
    "a": "R051",
    "b": "R066",
    "motivos": [
     "empresa objetivo",
-    "mentoría"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R052",
-   "b": "R066",
-   "motivos": [
-    "mentoría"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R066",
-   "b": "R076",
-   "motivos": [
     "negocio"
    ],
-   "paso": false
-  },
-  {
-   "a": "R066",
-   "b": "R077",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R066",
-   "b": "R078",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R066",
-   "b": "R081",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R066",
-   "b": "R095",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R066",
-   "b": "R171",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": true
-  },
-  {
-   "a": "R066",
-   "b": "R172",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R067",
-   "b": "R078",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R067",
-   "b": "R081",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R067",
-   "b": "R114",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R067",
-   "b": "R171",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": true
-  },
-  {
-   "a": "R067",
-   "b": "R198",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": true
+   "paso": false,
+   "nivel": "alta",
+   "mutua": false,
+   "porque": {
+    "R066": "Ignacio busca médicos de familia que le deriven pacientes; Andrés es médico de familia en un centro de salud de Madrid, ve 40-50 pacientes al día."
+   }
   },
   {
    "a": "R076",
    "b": "R077",
    "motivos": [
-    "mentoría"
+    "trabajo"
    ],
-   "paso": false
-  },
-  {
-   "a": "R076",
-   "b": "R083",
-   "motivos": [
-    "mentoría"
-   ],
-   "paso": true
-  },
-  {
-   "a": "R076",
-   "b": "R151",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R076",
-   "b": "R170",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R076",
-   "b": "R171",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": false
+   "paso": false,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R076": "Sergio busca jefes de producción que monten equipo fuera de eventos; Irene es jefa de producción de cine documental e influye en contratar. No es ficción, pero acerca."
+   }
   },
   {
    "a": "R077",
    "b": "R078",
    "motivos": [
     "empresa objetivo",
-    "mentoría"
+    "trabajo"
    ],
-   "paso": true
-  },
-  {
-   "a": "R077",
-   "b": "R081",
-   "motivos": [
-    "mentoría"
-   ],
-   "paso": true
-  },
-  {
-   "a": "R077",
-   "b": "R097",
-   "motivos": [
-    "mentoría"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R077",
-   "b": "R151",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R077",
-   "b": "R170",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R077",
-   "b": "R171",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": false
+   "paso": true,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R077": "Irene quiere a alguien en Farlemar y Brújula Media para encadenar proyectos: Marcos fue jefe de producción en Farlemar, estuvo en Brújula y además influye en contrataciones."
+   }
   },
   {
    "a": "R077",
    "b": "R179",
    "motivos": [
-    "empresa objetivo"
+    "empresa objetivo",
+    "entrevista"
    ],
-   "paso": false
+   "paso": false,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R179": "Tomás quiere entrar en Fundación Bansuro e Irene trabajó allí como técnica de proyectos (2012-2015); puede contarle cómo es por dentro."
+   }
   },
   {
    "a": "R077",
-   "b": "R198",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R078",
-   "b": "R081",
+   "b": "R180",
    "motivos": [
     "mentoría"
    ],
-   "paso": false
-  },
-  {
-   "a": "R078",
-   "b": "R097",
-   "motivos": [
-    "mentoría"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R078",
-   "b": "R151",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R078",
-   "b": "R170",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R078",
-   "b": "R171",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R078",
-   "b": "R198",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": true
+   "paso": false,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R180": "Júlia quiere gente con años en ONG y fundaciones; Irene pasó casi diez en fundaciones de cooperación antes de ir al cine."
+   }
   },
   {
    "a": "R081",
-   "b": "R151",
+   "b": "R179",
    "motivos": [
-    "negocio"
+    "entrevista"
    ],
-   "paso": false
-  },
-  {
-   "a": "R081",
-   "b": "R170",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R081",
-   "b": "R171",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R082",
-   "b": "R095",
-   "motivos": [
-    "mentoría",
-    "negocio",
-    "trabajo"
-   ],
-   "paso": false
+   "paso": false,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R179": "Tomás busca gente de fundaciones de empresa; Joaquín lleva la comunicación de una fundación del sector energético e influye en contrataciones."
+   }
   },
   {
    "a": "R082",
@@ -936,16 +740,12 @@
    "motivos": [
     "negocio"
    ],
-   "paso": false
-  },
-  {
-   "a": "R083",
-   "b": "R097",
-   "motivos": [
-    "entrevista",
-    "mentoría"
-   ],
-   "paso": true
+   "paso": false,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R082": "Lucía busca pymes cliente; Tomás dirige ventas en un concesionario pyme de una marca que nadie conoce aún, que necesita darse a conocer en prensa local."
+   }
   },
   {
    "a": "R083",
@@ -953,119 +753,57 @@
    "motivos": [
     "empresa objetivo"
    ],
-   "paso": true
-  },
-  {
-   "a": "R095",
-   "b": "R114",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": true
-  },
-  {
-   "a": "R095",
-   "b": "R151",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R095",
-   "b": "R170",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R095",
-   "b": "R171",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R095",
-   "b": "R172",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R095",
-   "b": "R198",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": false
-  },
-  {
-   "a": "R114",
-   "b": "R151",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": true
-  },
-  {
-   "a": "R114",
-   "b": "R170",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": true
-  },
-  {
-   "a": "R114",
-   "b": "R171",
-   "motivos": [
-    "negocio"
-   ],
-   "paso": false
+   "paso": true,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R083": "Mercedes quiere tener a alguien en Dalsivia, y Tomás fue allí director de ventas doce años: puede orientarla sobre la casa y su gente."
+   }
   },
   {
    "a": "R131",
    "b": "R198",
    "motivos": [
-    "empresa objetivo"
+    "empresa objetivo",
+    "negocio"
    ],
-   "paso": true
-  },
-  {
-   "a": "R132",
-   "b": "R133",
-   "motivos": [
-    "mentoría"
-   ],
-   "paso": false
+   "paso": true,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R198": "Beatriz quiere tener a alguien en Trazalia Ingeniería como posible cliente, y Rubén trabajó allí de ingeniero de proyectos y puede orientarla sobre la empresa."
+   }
   },
   {
    "a": "R151",
    "b": "R152",
    "motivos": [
-    "empresa objetivo"
+    "empresa objetivo",
+    "mentoría",
+    "trabajo"
    ],
-   "paso": false
+   "paso": false,
+   "nivel": "alta",
+   "mutua": true,
+   "porque": {
+    "R151": "Álvaro busca AEs de SaaS y gente en Bransera; Óscar es ejecutivo de cuentas allí y quiere crecer a mid-market.",
+    "R152": "Óscar busca un AE que empezó de cero; Álvaro fue SDR en Bransera, pasó a AE en software y ahora coloca AEs en SaaS de Madrid."
+   }
   },
   {
    "a": "R151",
-   "b": "R172",
+   "b": "R153",
    "motivos": [
-    "negocio"
+    "mentoría",
+    "trabajo"
    ],
-   "paso": false
-  },
-  {
-   "a": "R151",
-   "b": "R179",
-   "motivos": [
-    "empresa objetivo"
-   ],
-   "paso": true
+   "paso": false,
+   "nivel": "alta",
+   "mutua": true,
+   "porque": {
+    "R151": "Álvaro coloca AEs de software; Rubén es AE en SaaS de alquileres y quiere saltar a un SaaS más tech con más ticket.",
+    "R153": "Rubén quiere saltar a un SaaS de más ticket y saber si su perfil encaja; Álvaro busca AEs para software ahora y pasó de KYC a SDR y AE, carrera no lineal."
+   }
   },
   {
    "a": "R152",
@@ -1073,7 +811,12 @@
    "motivos": [
     "mentoría"
    ],
-   "paso": false
+   "paso": false,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R152": "Óscar quiere un AE que empezó de cero; Rubén entró de BDR con casi 40 y ya cierra como AE en software, con carrera poco lineal."
+   }
   },
   {
    "a": "R153",
@@ -1081,7 +824,12 @@
    "motivos": [
     "empresa objetivo"
    ],
-   "paso": true
+   "paso": true,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R170": "Julián quiere entrar en Nellinia; Rubén trabajó allí en atención al cliente y ventas (2021-2024) y puede orientarle sobre quién decide."
+   }
   },
   {
    "a": "R153",
@@ -1089,23 +837,41 @@
    "motivos": [
     "empresa objetivo"
    ],
-   "paso": false
+   "paso": false,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R153": "Rubén quiere entrar en Lumio y que un recruiter le diga si su perfil encaja; Beatriz fue responsable de RRHH de la oficina de Lumio en Madrid."
+   }
   },
   {
    "a": "R170",
    "b": "R172",
    "motivos": [
-    "negocio"
+    "mentoría",
+    "trabajo"
    ],
-   "paso": true
+   "paso": true,
+   "nivel": "media",
+   "mutua": true,
+   "porque": {
+    "R170": "Julián coloca directores comerciales; Tomás es director de ventas con 30 años de oficio, perfil a tener en su cartera de candidatos.",
+    "R172": "Tomás no logró clientes como independiente; Julián vive desde hace un año de vender servicios comerciales a pymes por su cuenta."
+   }
   },
   {
    "a": "R171",
    "b": "R172",
    "motivos": [
-    "negocio"
+    "mentoría"
    ],
-   "paso": false
+   "paso": false,
+   "nivel": "media",
+   "mutua": true,
+   "porque": {
+    "R171": "Pilar duda si hay mercado como consultora comercial independiente; Tomás pasó dos años por su cuenta formando equipos comerciales y sabe qué falló al buscar clientes.",
+    "R172": "Tomás debe montar un equipo comercial desde cero; Pilar mentoriza justo en montar equipos comerciales donde nunca los hubo."
+   }
   },
   {
    "a": "R172",
@@ -1113,15 +879,26 @@
    "motivos": [
     "negocio"
    ],
-   "paso": false
+   "paso": false,
+   "nivel": "media",
+   "mutua": false,
+   "porque": {
+    "R198": "Beatriz busca pymes que paguen por selección; Tomás dirige ventas en un concesionario de 50-250 personas y contrata ya para montar un equipo desde cero."
+   }
   },
   {
    "a": "R179",
    "b": "R180",
    "motivos": [
-    "mentoría"
+    "mentoría",
+    "trabajo"
    ],
-   "paso": true
+   "paso": true,
+   "nivel": "alta",
+   "mutua": false,
+   "porque": {
+    "R180": "Júlia busca a alguien con años en ONG de Madrid que sepa cómo se mueven las vacantes; Tomás lleva 27 años en el sector, coordina en una ONGD grande e influye en contrataciones."
+   }
   }
  ]
 }

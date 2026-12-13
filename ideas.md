@@ -145,18 +145,18 @@ Corrección de Jorge (misma noche): con la sala llena, el marcador en pecho y es
 - **El anfitrión** sigue con su panel para presentar en persona a quien no mire el móvil.
 - **Prueba para decidir arriba o en ángulo:** dos vídeos de 1 minuto con 4 o 5 personas moviéndose y parándose a hablar, uno desde el techo y otro desde una esquina alta, pasados por detección. Jorge la deja para más adelante: el viernes es para ideas. El medidor está en `pruebas/medir_video.py` (unos 10 fotogramas por segundo en su portátil, sin tarjeta gráfica).
 
-#### Bajado a tierra con el kit (nombre de trabajo: Corrillo)
+#### Bajado a tierra con el kit
 
 «Corrillo» es la palabra que usa R129 para el problema.
 
-- **Frase:** en un evento acabas hablando con quien ya conocías. Corrillo ve con quién hablas y, al salir, te dice a quién te faltó conocer.
+- **Frase:** en un evento acabas hablando con quien ya conocías. Vision Network ve con quién hablas y, al salir, te dice a quién te faltó conocer.
 - **El evento de prueba:** las 48 personas de Madrid del kit.
   - Cada una conoce de media a 6 de las otras 47, así que hay corrillos hechos antes de entrar.
   - 16 de las 48 se sienten incómodas haciendo networking (P15 de 1 o 2).
   - 30 de las 48 tienen en la sala a alguien que está o estuvo en una empresa donde quieren entrar (P26) y no lo conocen. Son 50 parejas; otras 13 ya se conocen.
 - **El caso para contarlo:** Ignacio (R066), psicólogo sanitario. Busca médicos de familia que le deriven pacientes y hacer networking le parece «un poco feo». En la sala está Andrés (R051), médico de familia del centro de salud que Ignacio tiene en P26. Tienen 4 conocidos en común y no se conocen.
-  - Sin Corrillo: Ignacio pasa la noche con sus 7 conocidos y se va.
-  - Con Corrillo: el anfitrión ve en su panel que lleva una hora en el mismo corrillo y le presenta a Andrés. Si no, al salir le llega: «Te faltó Andrés. ¿Os presento?».
+  - Sin Vision Network: Ignacio pasa la noche con sus 7 conocidos y se va.
+  - Con Vision Network: el anfitrión ve en su panel que lleva una hora en el mismo corrillo y le presenta a Andrés. Si no, al salir le llega: «Te faltó Andrés. ¿Os presento?».
 - **Otros casos listos:** R036 y R037 (capital riesgo, «si no te presentan, no existes»), R133 y R026, R023 y R019.
 - **El domingo:** una parte simulada con el kit (la sala de las 48, con anfitrión y sin él) y una parte real (4 o 5 personas con etiqueta bajo una cámara y el resumen que llega al móvil de una).
 
