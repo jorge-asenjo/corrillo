@@ -247,22 +247,25 @@ class Cortes(ConClienteFalso):
         self.assertEqual(errores, ["la respuesta se cortó (max_tokens)"])
 
     def test_negativa_no_se_rellena(self):
-        n = 1 + llm.REINTENTOS
-        obj, errores = self.pedir([mensaje("No puedo ayudar con eso.", stop="refusal")] * n)
+        obj, errores = self.pedir([mensaje("No puedo ayudar con eso.", stop="refusal")])
         self.assertIsNone(obj)
         self.assertEqual(len(errores), 1)
         self.assertIn("refusal", errores[0])
-        # Cada intento cuenta, también los que se niegan.
-        self.assertEqual(self.cuenta.pasos["prueba"]["llamadas"], n)
+        # La llamada que se niega también cuenta y se apunta.
+        self.assertEqual(self.cuenta.pasos["prueba"]["llamadas"], 1)
+        self.assertEqual(len(self.registro()), 1)
 
     def test_negativa_con_json_valido_tampoco_se_acepta(self):
-        obj, _ = self.pedir([mensaje(bien(), stop="refusal")] * (1 + llm.REINTENTOS))
+        obj, _ = self.pedir([mensaje(bien(), stop="refusal")])
         self.assertIsNone(obj)
 
-    def test_tras_una_negativa_puede_contestar(self):
-        obj, _ = self.pedir([mensaje("No.", stop="refusal"), mensaje(bien("R002"))])
-        self.assertEqual(obj.ids, ["R002"])
-        self.assertIn("refusal", self.contenido(1))
+    def test_una_negativa_no_se_reintenta(self):
+        """Repetir la misma petición tras una negativa son llamadas pagadas para nada: para en la primera."""
+        obj, errores = self.pedir([mensaje("No.", stop="refusal"), mensaje(bien("R002")), mensaje(bien("R003"))])
+        self.assertIsNone(obj)
+        self.assertEqual(len(self.falso.peticiones), 1)
+        self.assertEqual(self.cuenta.pasos["prueba"]["reintentos"], 0)
+        self.assertIn("refusal", errores[0])
 
 
 class Coste(ConClienteFalso):
