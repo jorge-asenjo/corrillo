@@ -56,9 +56,9 @@ All checks passed.
 
 | What | Where | How to check |
 |---|---|---|
-| User: the attendee (free). Customer: the organizer who sells stands | [README.md#L128-L131](README.md#L128-L131), [pitch/negocio.md#L27-L31](pitch/negocio.md#L27-L31) | read the linked lines |
-| Price proposal: 150 € per stand (5 % of a 3,000 € stand) | [pitch/negocio.md#L44-L51](pitch/negocio.md#L44-L51) | read the linked lines |
-| Example: Forempleo (UC3M), 158 stands × 150 € = 23,700 € per edition | [pitch/negocio.md#L31](pitch/negocio.md#L31), [#L54](pitch/negocio.md#L54) | read the linked lines |
+| User: the attendee (free). Customer: the organizer who sells stands | [README.md#L129-L132](README.md#L129-L132), [pitch/negocio.md#L24-L28](pitch/negocio.md#L24-L28) | read the linked lines |
+| Price proposal: 150 € per stand (5 % of a 3,000 € stand) | [pitch/negocio.md#L38-L45](pitch/negocio.md#L38-L45) | read the linked lines |
+| Example: Forempleo (UC3M), 158 stands × 150 € = 23,700 € per edition | [pitch/negocio.md#L28](pitch/negocio.md#L28), [#L48](pitch/negocio.md#L48) | read the linked lines |
 | Claude cost: 0.16 $ per attendee (3.65 $ + 4.03 $ for 48 attendees); live alert 0.03 $ per query | [README.md#L134](README.md#L134), [README.md#L215-L218](README.md#L215-L218), [app/motor/NOTAS.md#L70-L74](app/motor/NOTAS.md#L70-L74) | read the linked lines |
 
 ## Pitch
