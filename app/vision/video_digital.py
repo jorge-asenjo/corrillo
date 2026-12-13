@@ -169,9 +169,9 @@ def levantar(datos, conf, desde: float):
     for k in range(len(cuadros)):
         cuadros[k] = [f for f in cuadros[k] if k < fin.get(f[0], 1 << 30)]
         for f in cuadros[k]:
+            f += [k, f[3]]                                     # f[4]: el fotograma; f[5]: la postura de la pista
             if f[3] > 0 and str(f[0]) in tipos:
                 f[3] = tipos[str(f[0])]
-            f.append(k)                                        # f[4]: el fotograma, mientras se prepara
             filas.setdefault(f[0], []).append(f)
     MIN = round(2.5 * FPS)
     grupo = (a_k(conf["suelo"][0]), round(conf["suelo"][1] * FPS)) if conf.get("suelo") else None
@@ -202,9 +202,13 @@ def levantar(datos, conf, desde: float):
                 for f in fs[i0:i1]:
                     f[3] = 0
                 continue
-            ps = [f[3] for f in fs[i0:i1] if f[3] > 0] or [tipos.get(str(n), 1)]
+            # Los ajustes a mano (tipo de asiento y sitio) son del primer rato sentado; si se vuelve a sentar,
+            # es donde y como dice la pista.
+            a_mano = idx == 0
+            ps = [f[3] if a_mano else f[5] for f in fs[i0:i1]]
+            ps = [v for v in ps if v > 0] or [tipos.get(str(n), 1) if a_mano else 1]
             tipo = max(set(ps), key=ps.count)
-            sx, sy = pos.get(str(n)) or np.median([[f[1], f[2]] for f in fs[i0:i1]], axis=0).tolist()
+            sx, sy = (a_mano and pos.get(str(n))) or np.median([[f[1], f[2]] for f in fs[i0:i1]], axis=0).tolist()
             ang = angs.get(str(n))
             if ang is None:
                 ang = float(np.arctan2(foco[1] - sy, foco[0] - sx)) if foco else 0.0

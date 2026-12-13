@@ -56,8 +56,9 @@ const GRABADORA = (() => {
     for (let [pista, x, y, p] of cuadro) {
       vistos.add(pista);
       // Ajustes a mano para un vídeo: el asiento de verdad (silla, suelo, puf, sofá) y su sitio mientras está sentado.
-      if (p > 0 && datos.tipos?.[pista] != null) p = datos.tipos[pista];
-      const fijo = p > 0 && datos.pos?.[pista];
+      // Con eventos ya vienen puestos (video_digital.levantar), solo en el primer rato sentado.
+      if (!datos.eventos && p > 0 && datos.tipos?.[pista] != null) p = datos.tipos[pista];
+      const fijo = !datos.eventos && p > 0 && datos.pos?.[pista];
       const antes = gente.get(pista)?.desvio || [0, 0];
       const meta = fijo ? [fijo[0] - x, fijo[1] - y] : [0, 0];
       const r = fijo ? 1 : Math.min(1, DT / 0.8);                        // al levantarse vuelve a su pista poco a poco
