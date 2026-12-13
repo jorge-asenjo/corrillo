@@ -8,7 +8,13 @@ import { GLTFLoader } from "https://esm.sh/three@0.170.0/examples/jsm/loaders/GL
 import * as SkeletonUtils from "https://esm.sh/three@0.170.0/examples/jsm/utils/SkeletonUtils.js";
 
 const ANDAR = 1.15;                    // m/s a los que Walk_Loop pisa sin patinar (a ojo)
-const CADERA_SUELO = 0.14;             // altura de la cadera sentado en el suelo
+// Por asiento (la postura de grabadora.js: 1 silla, 2 suelo, 3 puf, 4 sofá, 5 suelo con las piernas estiradas):
+// altura de la cadera (null: la de la animación), cuánto se estiran las piernas, cuánto suben las rodillas
+// (grados: los muslos giran hacia arriba y los pies quedan en el suelo) y si lleva silla (el sofá y el puf ya
+// están en la sala).
+const ASIENTOS = { 1: { cadera: null, estira: 0, rodillas: 0, silla: true }, 2: { cadera: 0.14, estira: 0, rodillas: 37, silla: false },
+  3: { cadera: 0.3, estira: 0, rodillas: 22, silla: false }, 4: { cadera: null, estira: 0, rodillas: 0, silla: false },
+  5: { cadera: 0.14, estira: 1, rodillas: 0, silla: false } };
 const CLIPS = { quieto: "Idle_Loop", anda: "Walk_Loop", sentado: "Sitting_Idle_Loop", sienta: "Sitting_Enter", levanta: "Sitting_Exit" };
 
 const lienzo = document.createElement("canvas");
@@ -97,11 +103,12 @@ function zona(hueso, y, z) {
   if (/^(pelvis|thigh|calf)/.test(hueso)) return "abajo";
   return "arriba";
 }
-function vestir(malla, h) {
+function vestir(malla, h, ropa) {
   const g = malla.geometry.clone(), pos = g.attributes.position, si = g.attributes.skinIndex, sw = g.attributes.skinWeight;
   const huesos = malla.skeleton.bones.map((b) => b.name), col = new Float32Array(pos.count * 3);
   const pal = { arriba: ARRIBA[h % ARRIBA.length], abajo: ABAJO[(h >>> 4) % ABAJO.length], pies: PIES[(h >>> 8) % PIES.length],
     piel: PIEL[(h >>> 12) % PIEL.length], pelo: PELO[(h >>> 16) % PELO.length] };
+  if (ropa) { pal.arriba = ropa[0]; pal.abajo = ropa[1]; }
   const c = {};
   for (const k in pal) c[k] = new THREE.Color(pal[k]);
   for (let i = 0; i < pos.count; i++) {
@@ -130,10 +137,11 @@ function nueva(a) {
   const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75, metalness: 0, transparent: true });
   let pelvis = null;
   cuerpo.traverse((o) => {
-    if (o.isMesh) { if (/^Face/.test(o.name) || /Eye/.test(o.name)) o.visible = false; else { vestir(o, h); o.material = mat; } o.frustumCulled = false; }
+    if (o.isMesh) { if (/^Face/.test(o.name) || /Eye/.test(o.name)) o.visible = false; else { vestir(o, h, a.ropa); o.material = mat; } o.frustumCulled = false; }
     if (o.isBone && o.name === "pelvis") pelvis = o;
   });
   const gemelos = ["calf_l", "calf_r", "foot_l", "foot_r"].map((n) => cuerpo.getObjectByName(n)).filter(Boolean);
+  const muslos = ["thigh_l", "thigh_r"].map((n) => cuerpo.getObjectByName(n)).filter(Boolean);
   const reposo = gemelos.map((b) => b.quaternion.clone());
   const giro = new THREE.Group(), fuera = new THREE.Group();
   cuerpo.rotation.x = Math.PI / 2;                    // el modelo tiene Y arriba; la sala, Z
@@ -151,7 +159,7 @@ function nueva(a) {
   acc.quieto.time = ((h >>> 5) % 100) / 100 * clips[CLIPS.quieto].duration;      // que no respiren todos a la vez
   acc.sentado.time = ((h >>> 9) % 100) / 100 * clips[CLIPS.sentado].duration;
   const sentado = a.p > 0;
-  const c = { cuerpo, giro, fuera, sombra, asiento, mat, mezcla, acc, pelvis, gemelos, reposo, estado: sentado ? "sentado" : "pie", suelo: a.p === 2,
+  const c = { cuerpo, giro, fuera, sombra, asiento, mat, mezcla, acc, pelvis, gemelos, muslos, reposo, estado: sentado ? "sentado" : "pie", asiento_: ASIENTOS[a.p] || ASIENTOS[1],
     peso: { quieto: sentado ? 0 : 1, anda: 0, sentado: sentado ? 1 : 0, sienta: 0, levanta: 0 } };
   return c;
 }
@@ -161,7 +169,7 @@ function quitar(c) { escena.remove(c.fuera, c.sombra, c.asiento); c.mat.dispose(
 // Un paso de dt para una persona: qué animación toca, cuánto pesa cada una y dónde se pone el cuerpo.
 function mover(c, a, dt) {
   const quiere = a.p > 0;
-  if (a.p > 0) c.suelo = a.p === 2;
+  if (a.p > 0) c.asiento_ = ASIENTOS[a.p] || ASIENTOS[1];
   if (c.estado === "pie" && quiere) { c.estado = "sienta"; c.acc.sienta.reset().play(); }
   else if (c.estado === "sentado" && !quiere) { c.estado = "levanta"; c.acc.levanta.reset().play(); }
   else if (c.estado === "sienta" && c.acc.sienta.time >= clips[CLIPS.sienta].duration - 0.05) c.estado = quiere ? "sentado" : "levanta";
@@ -182,18 +190,27 @@ function mover(c, a, dt) {
   // Sentado en el suelo: las piernas estiradas hacia delante (sin silla debajo) y la cadera a ras de suelo.
   const bajo = c.peso.sentado + c.peso.sienta * suave(0.3, 0.9, c.acc.sienta.time / clips[CLIPS.sienta].duration)
     + c.peso.levanta * (1 - suave(0.1, 0.7, c.acc.levanta.time / clips[CLIPS.levanta].duration));
-  const enSuelo = c.suelo ? entre(bajo, 0, 1) : 0;
-  if (enSuelo > 0) c.gemelos.forEach((b, i) => b.quaternion.slerp(c.reposo[i], enSuelo));
+  const A_ = c.asiento_, enSuelo = A_.cadera != null ? entre(bajo, 0, 1) : 0;
+  if (enSuelo > 0 && A_.estira > 0) c.gemelos.forEach((b, i) => b.quaternion.slerp(c.reposo[i], enSuelo * A_.estira));
 
   c.giro.rotation.z = a.ang + Math.PI / 2;
   c.fuera.position.set(0, 0, 0);
   c.fuera.updateMatrixWorld(true);
+  // Rodillas arriba: cada muslo gira hacia arriba sobre el eje de las caderas (en el mundo), y la pierna con él.
+  if (enSuelo > 0 && A_.rodillas) {
+    const eje = new THREE.Vector3(Math.sin(a.ang), -Math.cos(a.ang), 0), giroQ = new THREE.Quaternion().setFromAxisAngle(eje, (A_.rodillas * Math.PI / 180) * enSuelo);
+    for (const m of c.muslos) {
+      const qm = m.getWorldQuaternion(new THREE.Quaternion()), qp = m.parent.getWorldQuaternion(new THREE.Quaternion());
+      m.quaternion.copy(qp.invert().multiply(giroQ.clone().multiply(qm)));
+    }
+    c.fuera.updateMatrixWorld(true);
+  }
   const p = c.pelvis.getWorldPosition(new THREE.Vector3());
-  const caer = enSuelo * Math.max(0, p.z - CADERA_SUELO);
+  const caer = enSuelo * Math.max(0, p.z - (A_.cadera ?? p.z));
   c.fuera.position.set(a.x - p.x, a.y - p.y, -caer);           // la cadera, donde dice la pista
   c.sombra.position.set(a.x, a.y, 0.005);
   // La silla, bajo la cadera mientras está sentado (o sentándose) en una silla, mirando a donde mira él.
-  const enSilla = c.suelo ? 0 : entre(c.peso.sentado + c.peso.sienta + c.peso.levanta, 0, 1);
+  const enSilla = !A_.silla ? 0 : entre(c.peso.sentado + c.peso.sienta + c.peso.levanta, 0, 1);
   c.asiento.visible = enSilla > 0.02;
   if (c.asiento.visible) {
     if (!c.sitioSilla || c.peso.sentado > 0.9) c.sitioSilla = [a.x, a.y, a.ang];
