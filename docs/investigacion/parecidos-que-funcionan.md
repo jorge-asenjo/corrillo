@@ -59,7 +59,7 @@ Productos parecidos al nuestro que ya funcionan. Complementa `competencia.md` y 
 4. **Presentaciones que no se cumplen:** en Lunchclub la gente no se presentaba a las citas, y eso quema al usuario.
 5. **Medir emociones:** críticas a Zenus por una demo con un asistente identificable; la Ley de IA prohíbe el reconocimiento de emociones en el trabajo y la educación.
 
-## EVA (eva.coldbanana.com), el enlace que pasó Jorge
+## EVA (eva.coldbanana.com)
 
 - **Quién es.** Un producto de Cold Banana, una agencia de software de unas 20 personas con sede en Bournemouth y Dubái, fundada en 2015 por Luke Fribbens.
 - **Qué hace.** Cámaras en el stand de una feria que miden visitas, permanencia, mapas de calor y, si el cliente quiere, expresiones en agregado.
