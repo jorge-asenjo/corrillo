@@ -25,6 +25,8 @@ En la sala: **D** convierte a las personas en datos (y otra vez D, al revés), *
 
 Para seguir a otra pareja: `/?a=R066&b=R051`. Para el resumen de otra persona: `/movil?p=R004`.
 
+**Aviso en directo** (`app/aviso/NOTAS.md`): **S** lo enciende o lo apaga (al encenderlo, la noche vuelve a las 19:00) y **L** pregunta a Claude ahora mismo, con la sala de ese instante (necesita red). Encendido, abajo a la izquierda sale lo que le llega al móvil a quien lleva un rato solo, por qué, lo que costó y si sale de lo grabado. A las 19:36 le llega a Andrés el aviso de Ignacio. Apagado, la sala queda como estaba. También `servidor.py --avisos`.
+
 ## La vista de la sala
 
 ### En la demo, en este orden
