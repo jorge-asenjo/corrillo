@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script src="/demo/demo-api.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vision Network · Organizador</title>
+<link rel="icon" href="/demo/estatico/logo/icono-app.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0F2E54">
+<link rel="stylesheet" href="/demo/estatico/base.css">
+<style>
+  body { min-height: 100vh; }
+  main { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 20px; padding: 24px 32px 32px; max-width: 1640px; margin: 0 auto; }
+  .col { display: flex; flex-direction: column; gap: 20px; min-height: 0; }
+  @media (min-width: 1101px) and (min-height: 620px) { main > .col:last-child { position: sticky; top: 20px; align-self: start; height: calc(100vh - 110px); } }
+  h1 { font-size: clamp(30px, 2.8vw, 42px); max-width: 20em; }
+
+  /* El número */
+  .numero { display: flex; align-items: flex-end; gap: 28px; margin-top: 18px; flex-wrap: wrap; }
+  .numero b { font-size: clamp(100px, 10vw, 156px); }
+  .numero b small { font-size: .45em; font-weight: 700; margin-left: .06em; }
+  .numero p { font-size: 21px; color: var(--suave); line-height: 1.35; max-width: 19em; padding-bottom: 10px; }
+  .numero p strong { color: var(--texto); font-weight: 700; font-stretch: 75%; font-size: 1.15em; }
+  .numero p em { font-style: normal; color: var(--rojo); }
+  .barra { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 16px; }
+  .barra i { width: 10px; height: 10px; box-shadow: inset 0 0 0 1.2px rgba(255,122,107,.75); }
+  .barra i.si { background: var(--texto); box-shadow: none; }
+
+  /* Por motivo */
+  .porque li { list-style: none; display: grid; grid-template-columns: 180px 1fr 110px; align-items: center; gap: 16px; padding: 7px 0; font-size: 16px; }
+  .porque .b { height: 12px; position: relative; }
+  .porque .b div { position: absolute; inset: 0 auto 0 0; }
+  .porque .b .t { box-shadow: inset 0 0 0 1.2px var(--tenue); } .porque .b .p { background: var(--texto); }
+  .porque .v { white-space: nowrap; font-stretch: 75%; font-variant-numeric: tabular-nums; color: var(--suave); text-align: right; }
+  .porque .v b { color: var(--texto); font-weight: 700; }
+  .nota { color: var(--suave); font-size: 14px; margin-top: 12px; font-stretch: 75%; font-style: italic; }
+
+  .kpis { --cols: 3; }
+  .kpis b { font-size: 48px; }
+
+  /* Para la próxima edición */
+  #ideas { list-style: none; display: flex; flex-direction: column; }
+  #ideas li { display: grid; grid-template-columns: 34px 1fr; gap: 6px 12px; padding: 14px 0; border-bottom: 1px solid var(--linea); }
+  #ideas li:last-child { border-bottom: 0; padding-bottom: 0; }
+  #ideas .n { color: var(--rojo); font-weight: 800; font-stretch: 75%; font-size: 19px; }
+  #ideas b { font-size: 18px; font-stretch: 75%; font-weight: 700; display: block; }
+  #ideas p { color: var(--suave); font-size: 15px; margin-top: 3px; line-height: 1.4; }
+  #ideas button { grid-column: 2; justify-self: start; background: none; border: 0; color: var(--texto); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; padding: 6px 0 0; }
+
+  /* Fila de abajo: calor, valoraciones y ediciones */
+  .abajo { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .abajo .col { gap: 20px; }
+  #calor-caja { position: relative; aspect-ratio: 16 / 10; border: var(--borde); background: rgba(10, 30, 58, .5); }
+  #calor { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .calor-pie { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 12px; font-size: 15px; color: var(--suave); }
+  .calor-pie b { color: var(--texto); font-stretch: 75%; font-size: 20px; font-weight: 800; }
+  .escala { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; }
+  .escala i { width: 90px; height: 8px; display: inline-block; }
+  .valoracion { display: flex; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+  .valoracion > b { font-size: 84px; }
+  .valoracion > b small { font-size: .4em; color: var(--suave); }
+  .reparto { flex: 1; min-width: 160px; display: flex; flex-direction: column; gap: 4px; }
+  .reparto div { display: grid; grid-template-columns: 16px 1fr 28px; gap: 8px; align-items: center; font-size: 13px; color: var(--suave); font-variant-numeric: tabular-nums; }
+  .reparto i { height: 8px; box-shadow: inset 0 0 0 1px var(--tenue); position: relative; display: block; }
+  .reparto i span { position: absolute; inset: 0 auto 0 0; background: var(--texto); }
+  .comentarios { list-style: none; margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .comentarios li { font-size: 15px; border-left: 3px solid var(--linea); padding-left: 10px; color: var(--suave); }
+  #lineas { list-style: none; }
+  #lineas li { padding: 11px 0; border-bottom: 1px solid var(--linea); font-size: 16px; line-height: 1.45; }
+  #lineas li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .poco { color: var(--suave); font-size: 15px; font-style: italic; font-stretch: 75%; }
+  .mini { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5px; background: var(--linea); border: var(--borde); margin-top: 14px; }
+  .mini > div { background: var(--fondo); padding: 10px 14px; }
+  .mini b { display: block; font-size: 34px; font-stretch: 75%; font-weight: 800; line-height: 1; }
+  .mini span { color: var(--suave); font-size: 13px; }
+  .tabla-ed { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .tabla-ed th, .tabla-ed td { text-align: right; padding: 7px 8px; border-bottom: 1px solid var(--linea); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tabla-ed th:first-child, .tabla-ed td:first-child { text-align: left; white-space: normal; }
+  .tabla-ed th { color: var(--suave); font-weight: 500; font-size: 13px; }
+  .tabla-ed tr.actual td { font-weight: 700; }
+  .tabla-ed .sube { color: var(--texto); } .tabla-ed .baja { color: var(--rojo); }
+  .tabla-ed small { display: block; font-size: 12px; font-weight: 500; }
+  .tabla-ed button { background: none; border: 0; color: var(--tenue); font-size: 13px; text-decoration: underline; padding: 0; }
+  .guardar-ed { display: flex; gap: 8px; margin-top: 14px; }
+  .guardar-ed input { flex: 1; background: var(--fondo); border: var(--borde-fuerte); padding: 8px 12px; font-size: 15px; }
+  .guardar-ed input::placeholder { color: var(--tenue); }
+  .tabla-scroll { overflow-x: auto; }
+  @media (max-width: 1100px) { .abajo { grid-template-columns: minmax(0, 1fr); } }
+
+  /* La red o las cifras */
+  .panel.red-panel { display: flex; flex-direction: column; flex: 1; padding: 0; }
+  .red-panel > .cab { padding: 18px 20px 0; flex-wrap: wrap; }
+  .red-panel > .cab .seg { margin-left: auto; }
+  #red { display: flex; flex-direction: column; flex: 1; min-height: 0; margin-top: 14px; border-top: var(--borde); }
+  #red .lienzo { flex: 1; min-height: 460px; position: relative;
+    background-image: linear-gradient(rgba(141,174,211,.10) 1px, transparent 1px), linear-gradient(90deg, rgba(141,174,211,.10) 1px, transparent 1px);
+    background-size: 32px 32px; background-position: center; }
+  #red .lienzo > div { position: absolute; inset: 0; }
+  .leyenda { display: flex; flex-wrap: wrap; gap: 10px 26px; padding: 12px 20px; border-top: var(--borde); font-size: 15px; color: var(--suave); }
+  .leyenda span { display: inline-flex; align-items: center; gap: 10px; }
+  .leyenda b { font-weight: 800; font-stretch: 75%; font-size: 20px; color: var(--texto); font-variant-numeric: tabular-nums; }
+  .leyenda i { display: inline-block; width: 28px; height: 0; border-top: 2.5px solid var(--texto); }
+  .leyenda i.no { border-top: 2px dashed var(--rojo); }
+  .leyenda i.solo { width: 14px; height: 14px; border: 2px solid var(--rojo); border-radius: 50%; }
+  #tablas { padding: 18px 20px 20px; }
+  #tablas h3 { font-size: 17px; font-stretch: 75%; margin-bottom: 8px; }
+  .motivos li { list-style: none; display: grid; grid-template-columns: 220px 1fr 90px; align-items: center; gap: 16px; padding: 6px 0; font-size: 16px; }
+  .motivos .b { height: 12px; box-shadow: inset 0 0 0 1.2px var(--tenue); }
+  .motivos .b div { height: 100%; background: var(--texto); }
+  .motivos .v { white-space: nowrap; font-stretch: 75%; color: var(--suave); text-align: right; font-variant-numeric: tabular-nums; }
+  .resto { margin-top: 22px; }
+  .resto li { list-style: none; display: flex; justify-content: space-between; gap: 24px; padding: 9px 0; border-bottom: 1px solid var(--linea); font-size: 15px; }
+  .resto li span:last-child { font-stretch: 75%; font-weight: 700; font-size: 18px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .privado { color: var(--suave); font-size: 13px; line-height: 1.5; font-stretch: 75%; font-style: italic; }
+  .solo-informe { display: none; }
+
+  /* Preguntas sobre la noche */
+  #chat { position: fixed; top: 0; right: 0; bottom: 0; width: min(540px, 100vw); background: var(--capa); border-left: var(--borde-fuerte);
+    display: flex; flex-direction: column; transform: translateX(100%); transition: transform .28s var(--ease), visibility 0s .28s; z-index: 10; visibility: hidden; box-shadow: var(--sombra); }
+  #chat.abierto { transform: none; visibility: visible; transition: transform .28s var(--ease); }
+  #velo { position: fixed; inset: 0; background: rgba(6, 20, 40, .5); opacity: 0; pointer-events: none; transition: opacity .28s; z-index: 9; }
+  #velo.abierto { opacity: 1; pointer-events: auto; }
+  #chat > header { display: flex; align-items: center; gap: 14px; padding: 16px 24px; border-bottom: var(--borde); }
+  #chat > header img { height: 26px; }
+  #chat > header h2 { font-size: 22px; font-stretch: 75%; font-weight: 700; }
+  #chat > header button { margin-left: auto; }
+  #hilo { flex: 1; overflow-y: auto; padding: 22px 24px; display: flex; flex-direction: column; gap: 16px; }
+  .msg { font-size: 16px; line-height: 1.55; max-width: 94%; }
+  .msg.user { align-self: flex-end; background: var(--texto); color: var(--vn-azul); padding: 10px 14px; font-weight: 500; }
+  .msg.assistant p + p, .msg.assistant ul, .msg.assistant p + ul, .msg.assistant ul + p { margin-top: 10px; }
+  .msg.assistant ul { padding-left: 20px; }
+  .msg.assistant li + li { margin-top: 4px; }
+  .msg.assistant strong { font-weight: 700; }
+  .msg.pensando { color: var(--suave); font-stretch: 75%; font-style: italic; display: flex; align-items: center; gap: 10px; }
+  .msg.pensando::before { content: ""; width: 14px; height: 14px; border: 2px solid var(--tenue); border-top-color: var(--texto); border-radius: 50%; animation: gira .8s linear infinite; }
+  @keyframes gira { to { transform: rotate(360deg); } }
+  .sugerencias { display: flex; flex-direction: column; gap: 8px; }
+  .ejemplos { color: var(--suave); font-size: 15px; }
+  .sugerencias button { text-align: left; background: none; border: var(--borde); font-size: 15px; padding: 11px 14px; }
+  .sugerencias button:hover { border-color: var(--texto); background: var(--fondo); }
+  #chat form { display: flex; margin: 0 24px; border: var(--borde-fuerte); }
+  #chat form:focus-within { outline: 3px solid var(--rojo); outline-offset: 3px; }
+  #chat textarea { flex: 1; resize: none; height: 60px; background: var(--fondo); border: 0; padding: 12px 14px; font-size: 16px; }
+  #chat textarea::placeholder { color: var(--tenue); }
+  #chat textarea:focus { outline: none; }
+  #chat form .btn { min-height: auto; }
+  .modelo { color: var(--suave); font-size: 14px; padding: 10px 24px 18px; font-stretch: 75%; font-style: italic; }
+
+  @media (max-width: 1100px) {
+    main { grid-template-columns: minmax(0, 1fr); padding: 20px 16px; }
+    #red .lienzo { min-height: 380px; }
+  }
+  @media (max-width: 600px) {
+    .kpis { --cols: 2; }
+    .kpis b { font-size: 38px; }
+    .porque li, .motivos li { grid-template-columns: 110px 1fr 80px; gap: 10px; font-size: 14px; }
+    .numero p { font-size: 18px; }
+  }
+
+  /* El informe (botón «Informe» o tecla I): la misma pantalla en A4 apaisado, con los colores de la marca */
+  @page { size: A4 landscape; margin: 0; }
+  @media print {
+    html, body { background: var(--fondo) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .topbar .acciones, #chat, #velo, #avisos, #ideas button, .seg { display: none !important; }
+    .solo-informe { display: block; }
+    main { grid-template-columns: 1.05fr 1fr; padding: 16px 20px; gap: 14px; }
+    .panel { break-inside: avoid; }
+    #red .lienzo { min-height: 300px; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <img class="logo" src="/demo/estatico/logo/logo-blanco.svg" alt="Vision Network">
+  <div class="contexto"><b>Organizador · Nova House</b><span id="fecha">Solo cifras de toda la sala, sin nombres</span></div>
+  <div class="acciones">
+    <button class="btn linea" id="informe" type="button"><kbd>I</kbd>Informe</button>
+    <button class="btn" id="abrir-chat" type="button" aria-controls="chat" aria-expanded="false"><kbd>P</kbd>Preguntar</button>
+    <nav class="pantallas"></nav>
+  </div>
+</header>
+<main>
+  <div class="col">
+    <section class="panel marcas">
+      <h1 id="titular">De las conversaciones que valían la pena, ¿cuántas pasaron?</h1>
+      <div id="valor"></div>
+    </section>
+    <div class="kpis" id="grandes"></div>
+    <section class="panel" id="porque-panel" hidden>
+      <div class="cab"><h2>Por qué valían la pena</h2><span class="etiqueta">pasaron de las que valían</span></div>
+      <ul class="porque" id="porque"></ul>
+      <p class="nota">Qué conversaciones valían la pena se marcó antes del evento, cruzando las inscripciones: no se conocían y uno tiene lo que el otro busca. Una conversación puede valer por dos motivos.</p>
+    </section>
+    <section class="panel">
+      <div class="cab"><h2>Para la próxima edición</h2><span class="etiqueta">sale de las cifras de esta noche</span></div>
+      <ol id="ideas"></ol>
+    </section>
+    <section class="panel" id="lineas-panel" hidden>
+      <div class="cab"><h2>La noche, en frases</h2><span class="etiqueta">con las mismas cifras de esta pantalla</span></div>
+      <ul id="lineas"></ul>
+    </section>
+  </div>
+  <div class="col">
+    <section class="panel red-panel">
+      <div class="cab">
+        <h2 id="titulo-lado">La sala, como red</h2>
+        <div class="seg vista" role="group" aria-label="Vista">
+          <button type="button" id="ver-red" aria-pressed="true">Red</button>
+          <button type="button" id="ver-tablas" aria-pressed="false"><span class="tecla">T</span> Cifras</button>
+        </div>
+      </div>
+      <div id="red">
+        <div class="lienzo"><div id="grafo" role="img" aria-label="Red anónima de la sala: en línea blanca, las conversaciones que pasaron; en rojo discontinuo, las que faltaron"></div></div>
+        <div class="leyenda">
+          <span><i></i><b id="n-paso">0</b> pasaron</span>
+          <span><i class="no"></i><b id="n-no">0</b> faltaron</span>
+          <span><i class="solo"></i><b id="n-solo">0</b> se fueron sin ninguna</span>
+        </div>
+      </div>
+      <div id="tablas" hidden>
+        <h3>A qué venían</h3>
+        <ul class="motivos" id="motivos"></ul>
+        <ul class="resto" id="resto"></ul>
+      </div>
+    </section>
+    <p class="privado">Cada punto es una persona, sin nombre. Cualquier cifra de menos de 5 personas sale como «menos de 5». Se cuenta con quién coincidió cada uno en un corrillo, no de qué se habló. Sin caras, sin audio y sin guardar vídeo.</p>
+  </div>
+
+  <div class="abajo">
+    <section class="panel">
+      <div class="cab"><h2>Mapa de calor de la sala</h2>
+        <div class="seg" role="group" aria-label="Qué ver en el mapa" id="calor-modo" style="margin-left:auto">
+          <button type="button" data-modo="habla" aria-pressed="true">Dónde se habló</button>
+          <button type="button" data-modo="solo" aria-pressed="false">Dónde se estuvo sin hablar</button>
+        </div>
+      </div>
+      <div id="calor-caja"><canvas id="calor" role="img" aria-label="Mapa de calor de la sala"></canvas></div>
+      <div class="calor-pie" id="calor-pie"><span class="poco">Preparando el mapa…</span></div>
+    </section>
+    <div class="col">
+      <section class="panel">
+        <div class="cab"><h2>Cómo la valoraron</h2><span class="etiqueta">desde el móvil, al salir</span></div>
+        <div id="valoraciones"><p class="poco">Cargando…</p></div>
+        <div class="mini" id="mini-pres"></div>
+      </section>
+      <section class="panel">
+        <div class="cab"><h2>Comparar ediciones</h2><span class="etiqueta">esta noche frente a las guardadas</span></div>
+        <div class="tabla-scroll" id="ediciones"><p class="poco">Cargando…</p></div>
+        <form class="guardar-ed" id="guardar-ed">
+          <input id="nombre-ed" maxlength="60" placeholder="Nombre (p. ej. Nova House, diciembre)" aria-label="Nombre de la edición">
+          <button class="btn chico" type="submit">Guardar esta noche</button>
+        </form>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div id="velo"></div>
+<aside id="chat" aria-label="Preguntas sobre el evento" aria-hidden="true">
+  <header>
+    <img src="/demo/estatico/logo/isotipo-blanco.svg" alt="">
+    <h2>Pregunta sobre el evento</h2>
+    <button class="btn linea" id="cerrar-chat" type="button">Cerrar <kbd>Esc</kbd></button>
+  </header>
+  <div id="hilo" aria-live="polite">
+    <div class="sugerencias">
+      <p class="ejemplos">Por ejemplo</p>
+      <button type="button">¿Qué fue lo peor del evento y por qué?</button>
+      <button type="button">¿Por qué solo pasaron 13 de las 30 conversaciones con la empresa objetivo?</button>
+      <button type="button">¿Qué cambiarías en la próxima edición para subir ese 30 %?</button>
+      <button type="button">¿Se quedaron los grupos de conocidos juntos demasiado tiempo?</button>
+    </div>
+  </div>
+  <form id="preguntar">
+    <textarea id="pregunta" aria-label="Tu pregunta" placeholder="¿Qué quieres saber de la noche?"></textarea>
+    <button class="btn" type="submit">Enviar</button>
+  </form>
+  <div class="modelo">En la demo pública las preguntas no están: solo en la demo en directo.</div>
+</aside>
+
+<script src="/demo/estatico/comun.js"></script>
+<script src="/demo/estatico/vendor/force-graph.min.js"></script>
+<script src="/demo/estatico/red.js"></script>
+<script>
+navegacion("3");
+atajos([["P", "Preguntar sobre el evento"], ["T", "Red o cifras"], ["I", "Informe para imprimir o guardar en PDF"]]);
+
+// El informe: la pantalla en A4 apaisado (se guarda como PDF desde el diálogo de imprimir)
+const informe = () => { vista(false); setTimeout(() => print(), 150); };
+document.getElementById("informe").onclick = informe;
+addEventListener("keydown", (e) => {
+  if ((e.key === "i" || e.key === "I") && !e.target.closest("input, textarea") && !e.metaKey && !e.ctrlKey) informe();
+});
+
+// Red o cifras: los botones, o la tecla T
+const verRed = document.getElementById("ver-red"), verTablas = document.getElementById("ver-tablas");
+function vista(tablas) {
+  document.getElementById("tablas").hidden = !tablas;
+  document.getElementById("red").hidden = tablas;
+  verRed.setAttribute("aria-pressed", String(!tablas)); verTablas.setAttribute("aria-pressed", String(tablas));
+  document.getElementById("titulo-lado").textContent = tablas ? "A qué venían y el resto de cifras" : "La sala, como red";
+}
+verRed.onclick = () => vista(false); verTablas.onclick = () => vista(true);
+addEventListener("keydown", (e) => {
+  if ((e.key !== "t" && e.key !== "T") || e.target.closest("input, textarea")) return;
+  vista(document.getElementById("tablas").hidden);
+});
+
+// Preguntas del organizador sobre la noche
+const chat = document.getElementById("chat"), velo = document.getElementById("velo"), hilo = document.getElementById("hilo"),
+  form = document.getElementById("preguntar"), caja = document.getElementById("pregunta"), botonChat = document.getElementById("abrir-chat");
+const conversacion = [];
+function abrir(si) {
+  chat.classList.toggle("abierto", si); velo.classList.toggle("abierto", si);
+  chat.setAttribute("aria-hidden", String(!si)); botonChat.setAttribute("aria-expanded", String(si));
+  if (si) setTimeout(() => caja.focus(), 280); else botonChat.focus();
+}
+botonChat.onclick = () => abrir(true);
+document.getElementById("cerrar-chat").onclick = () => abrir(false);
+velo.onclick = () => abrir(false);
+addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && chat.classList.contains("abierto")) abrir(false);
+  else if ((e.key === "p" || e.key === "P") && !e.target.closest("input, textarea")) { e.preventDefault(); abrir(true); }
+});
+const enLinea = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/(^|\W)\*(?!\s)(.+?)\*(?=\W|$)/g, "$1<em>$2</em>");
+function markdown(t) {
+  return t.trim().split(/\n{2,}/).map((b) => {
+    const lineas = b.split("\n");
+    if (lineas.every((l) => /^\s*([-*•]|\d+[.)])\s+/.test(l)))
+      return `<ul>${lineas.map((l) => `<li>${enLinea(l.replace(/^\s*([-*•]|\d+[.)])\s+/, ""))}</li>`).join("")}</ul>`;
+    return `<p>${lineas.map((l) => enLinea(l.replace(/^#+\s*/, ""))).join("<br>")}</p>`;
+  }).join("");
+}
+function burbuja(rol, html) {
+  const d = document.createElement("div");
+  d.className = `msg ${rol}`; d.innerHTML = html; hilo.append(d); hilo.scrollTop = hilo.scrollHeight; return d;
+}
+async function preguntar(texto) {
+  texto = texto.trim();
+  if (!texto || form.dataset.ocupado) return;
+  form.dataset.ocupado = "1"; form.querySelector("button").disabled = true;
+  hilo.querySelector(".sugerencias")?.remove();
+  conversacion.push({ role: "user", content: texto });
+  burbuja("user", esc(texto));
+  const r = burbuja("assistant pensando", "Mirando las cifras…");
+  let respuesta = "";
+  try {
+    const res = await fetch("/api/preguntar", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ mensajes: conversacion }) });
+    if (res.status === 404) throw new Error("el servidor no tiene esta función todavía; reinícialo para que coja la versión nueva");
+    if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || res.statusText);
+    const lector = res.body.getReader(), dec = new TextDecoder();
+    for (;;) {
+      const { done, value } = await lector.read();
+      if (done) break;
+      respuesta += dec.decode(value, { stream: true });
+      r.className = "msg assistant"; r.innerHTML = markdown(respuesta); hilo.scrollTop = hilo.scrollHeight;
+    }
+  } catch (err) { respuesta = respuesta || `No se pudo preguntar: ${err.message}.`; r.className = "msg assistant"; r.innerHTML = markdown(respuesta); }
+  conversacion.push({ role: "assistant", content: respuesta || "(sin respuesta)" });
+  delete form.dataset.ocupado; form.querySelector("button").disabled = false; caja.focus();
+}
+form.onsubmit = (e) => { e.preventDefault(); const t = caja.value; caja.value = ""; preguntar(t); };
+caja.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
+hilo.querySelectorAll(".sugerencias button").forEach((b) => (b.onclick = () => preguntar(b.textContent)));
+
+// Las cifras
+const cinco = (n) => (n < 5 ? "menos de 5" : String(n));
+const coma = (x) => String(x).replace(".", ",");
+const lazo = fetch("/api/lazo").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+Promise.all([fetch("/api/organizador").then((r) => r.json()), lazo]).then(([{ cifras, lineas, evento, valor: v, valoraciones, presentaciones }, l]) => {
+  if (v && v.red && v.red.lineas.length) pintarRed(document.getElementById("grafo"), v.red);
+  else { vista(true); document.querySelector(".vista").hidden = true; }
+  // El informe en frases: lo escrito con las cifras de informe.json, que son las de esta pantalla.
+  if (lineas?.length) {
+    document.getElementById("lineas").innerHTML = lineas.map((t) => `<li>${esc(t)}</li>`).join("");
+    document.getElementById("lineas-panel").hidden = false;
+  }
+  // Las que no pasaron pero le llegan a alguno de los dos en su «te faltó conocer» (app/motor/lazo.py).
+  const recuperadas = v && l.no_pasaron === v.valian - v.pasaron ? l.recuperadas : null;
+  if (v && v.valian) {
+    const motMax = Math.max(...v.motivos.map((m) => m[1]));
+    document.getElementById("valor").innerHTML =
+      `<div class="numero"><b class="vn-cifra">${v.pct}<small>%</small></b><p><strong>${v.pasaron} de ${v.valian}</strong> pasaron: esas parejas coincidieron en un corrillo. <em>Las otras ${v.valian - v.pasaron} faltaron.</em></p></div>` +
+      `<div class="barra" role="img" aria-label="${v.pasaron} de ${v.valian} pasaron">${Array.from({ length: v.valian }, (_, i) => `<i class="${i < v.pasaron ? "si" : ""}"></i>`).join("")}</div>`;
+    document.getElementById("porque-panel").hidden = !v.motivos?.length;
+    document.getElementById("porque").innerHTML = v.motivos.map(([m, t, p]) => `<li><span>${esc(m[0].toUpperCase() + m.slice(1))}</span>` +
+        `<div class="b"><div class="t" style="width:${(t / motMax) * 100}%"></div><div class="p" style="width:${(p / motMax) * 100}%"></div></div>` +
+        `<span class="v">${t < 5 ? "menos de 5" : `<b>${cinco(p)}</b> de ${t}`}</span></li>`).join("");
+  }
+  pintarIdeas(cifras, evento, v);
+  pintarValoraciones(valoraciones, presentaciones);
+  const usadas = new Set();
+  const coger = (re) => { const k = Object.keys(cifras).find((k) => re.test(k) && !usadas.has(k)); if (k) usadas.add(k); return k; };
+  // Lo que ya está arriba, en el número (el informe lleva las mismas cifras), no se repite en la tabla.
+  [/^Conversaciones que valían la pena/i, /sin ninguna de las conversaciones/i, /no pasaron, las que están/i].forEach(coger);
+  const grandes = [
+    [coger(/^Asistentes$/i), "asistentes"],
+    ...(v && v.valian ? [[null, "se fueron sin ninguna de las suyas", true, cinco(v.sin_ninguna)],
+      [null, "pendientes por persona, de media: su «te faltó conocer»", true, coma(v.pendientes_media)]] : []),
+    ...(recuperadas != null ? [[null, "de las que faltaron, ya van en su «te faltó conocer»", false, `${recuperadas} de ${l.no_pasaron}`]] : []),
+    [coger(/^Parejas nuevas$/i), "parejas nuevas que coincidieron"],
+    [coger(/ya se conocían antes del evento y coincidieron/i), "parejas que ya se conocían coincidieron en un corrillo"],
+    ...(recuperadas != null ? [] : [[coger(/Recomendaciones.*total/i), "recomendaciones «te faltó conocer» enviadas"]]),
+  ].filter(([k, , , dato]) => k || dato);
+  document.getElementById("grandes").innerHTML = grandes.map(([k, txt, ac, dato]) =>
+    `<div><b class="vn-cifra ${ac ? "rojo" : ""}">${esc(dato ?? cifras[k])}</b><span>${esc(txt)}</span></div>`).join("");
+
+  const motivos = Object.keys(cifras).filter((k) => /^Venían a:/.test(k));
+  motivos.forEach((k) => usadas.add(k));
+  const valor = (s) => { const m = String(s).match(/(\d+)\s*de\s*(\d+)/); return m ? +m[1] / +m[2] : 0; };
+  document.getElementById("motivos").innerHTML = motivos.map((k) => {
+    const etiqueta = k.replace(/^Venían a:\s*/, ""), x = valor(cifras[k]);
+    return `<li><span>${esc(etiqueta[0].toUpperCase() + etiqueta.slice(1))}</span><div class="b"><div style="width:${x * 100}%"></div></div><span class="v">${esc(cifras[k])}</span></li>`;
+  }).join("");
+
+  const resto = Object.keys(cifras).filter((k) => !usadas.has(k)).map((k) => [k, cifras[k]]);
+  if (l.recomendaciones) resto.push(["Recomendaciones que ya estaban en la lista de antes del evento", `${l.recomendaciones_en_lista} de ${l.recomendaciones}`]);
+  if (evento.conversacion_mediana_min != null) resto.push(["Duración mediana de un corrillo", `${coma(evento.conversacion_mediana_min)} min`]);
+  if (evento.tamano_medio_corrillo != null) resto.push(["Personas por corrillo, de media", coma(evento.tamano_medio_corrillo)]);
+  document.getElementById("resto").innerHTML = resto.map(([k, x]) => `<li><span>${esc(k)}</span><span>${esc(x)}</span></li>`).join("");
+});
+
+// Mapa de calor: celdas de medio metro con los segundos de presencia y de corrillo (sin pistas ni nombres).
+let calorDatos = null, calorModo = "habla";
+async function cargarCalor() {
+  try {
+    calorDatos = await (await fetch("/api/calor")).json();
+    if (!calorDatos.listo) { setTimeout(cargarCalor, 2000); return; }
+    pintarCalor();
+  } catch {}
+}
+function pintarCalor() {
+  const d = calorDatos; if (!d?.listo) return;
+  const lienzo = document.getElementById("calor"), ctx = lienzo.getContext("2d");
+  const dpr = devicePixelRatio || 1, w = lienzo.clientWidth, h = lienzo.clientHeight;
+  lienzo.width = w * dpr; lienzo.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const xs = d.zona.map((p) => p[0]), ys = d.zona.map((p) => p[1]), m = 1.2;
+  const x0 = Math.min(...xs) - m, x1 = Math.max(...xs) + m, y0 = Math.min(...ys) - m, y1 = Math.max(...ys) + m;
+  const esc_ = Math.min(w / (x1 - x0), h / (y1 - y0)), ox = (w - (x1 - x0) * esc_) / 2, oy = (h - (y1 - y0) * esc_) / 2;
+  // Visto desde la tele hacia el pavés, como la sala: la x de la casa crece hacia la izquierda.
+  const X = (x) => ox + (x1 - x) * esc_, Y = (y) => oy + (y - y0) * esc_;
+  const valor = (c) => (calorModo === "habla" ? c[3] : Math.max(0, c[2] - c[3]));
+  const max = Math.max(1, ...d.celdas.map(valor));
+  const css = getComputedStyle(document.documentElement);
+  const color = calorModo === "habla" ? "238,244,251" : "255,122,107";
+  for (const c of d.celdas) {
+    const v = valor(c); if (!v) continue;
+    ctx.fillStyle = `rgba(${color},${Math.pow(v / max, 0.6) * 0.9})`;
+    const cx = c[0] * d.paso, cy = c[1] * d.paso;
+    ctx.fillRect(X(cx + d.paso), Y(cy), d.paso * esc_ + 0.5, d.paso * esc_ + 0.5);
+  }
+  ctx.save(); ctx.beginPath(); ctx.rect(ox, oy, (x1 - x0) * esc_, (y1 - y0) * esc_); ctx.clip();
+  ctx.strokeStyle = css.getPropertyValue("--tenue").trim(); ctx.lineWidth = 2;
+  for (const [a, b] of d.muros) { ctx.beginPath(); ctx.moveTo(X(a[0]), Y(a[1])); ctx.lineTo(X(b[0]), Y(b[1])); ctx.stroke(); }
+  ctx.restore();
+  ctx.setLineDash([6, 5]); ctx.strokeStyle = "rgba(238,244,251,.5)"; ctx.lineWidth = 1.2;
+  ctx.beginPath(); d.zona.forEach((p, i) => (i ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1])))); ctx.closePath(); ctx.stroke(); ctx.setLineDash([]);
+  const presencia = d.celdas.reduce((s, c) => s + c[2], 0), charla = d.celdas.reduce((s, c) => s + c[3], 0);
+  const zonaM2 = (Math.max(...xs) - Math.min(...xs)) * (Math.max(...ys) - Math.min(...ys)), celda = d.paso * d.paso;
+  const maxCharla = Math.max(1, ...d.celdas.map((c) => c[3]));
+  const enZona = (c) => { const x = (c[0] + 0.5) * d.paso, y = (c[1] + 0.5) * d.paso; return x >= Math.min(...xs) && x <= Math.max(...xs) && y >= Math.min(...ys) && y <= Math.max(...ys); };
+  const vivas = d.celdas.filter((c) => enZona(c) && c[3] >= maxCharla / 4).length * celda;
+  const muertas = Math.max(0, 1 - vivas / zonaM2);
+  document.getElementById("calor-pie").innerHTML =
+    `<span><b>${Math.round((charla / Math.max(1, presencia)) * 100)} %</b> del tiempo en la sala fue en un corrillo</span>` +
+    `<span><b>${Math.round(muertas * 100)} %</b> de la zona fue «zona muerta»: menos de una cuarta parte de la conversación del sitio más animado</span>` +
+    `<span class="escala"><i style="background:linear-gradient(90deg, rgba(${color},.05), rgba(${color},.9))"></i>${calorModo === "habla" ? "menos → más conversación" : "menos → más gente sin hablar"}</span>` +
+    `<span class="escala"><i style="border-top:1.2px dashed rgba(238,244,251,.6); height:0; width:28px"></i>zona del evento</span>`;
+}
+document.getElementById("calor-modo").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  calorModo = b.dataset.modo;
+  document.querySelectorAll("#calor-modo button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  pintarCalor();
+});
+addEventListener("resize", () => pintarCalor());
+cargarCalor();
+
+// Valoraciones y presentaciones: lo que mandan los asistentes desde el móvil. Con menos de 5, solo cuántas hay.
+function pintarValoraciones(val, pres) {
+  const caja = document.getElementById("valoraciones");
+  if (!val || val.n < 5) caja.innerHTML = `<p class="poco">${!val?.n ? "Aún no hay valoraciones" : val.n === 1 ? "1 valoración" : `${val.n} valoraciones`}. La media sale cuando hay 5 o más, para que nadie se reconozca.</p>`;
+  else {
+    const max = Math.max(...val.reparto);
+    caja.innerHTML = `<div class="valoracion"><b class="vn-cifra">${String(val.media).replace(".", ",")}<small> / 5</small></b>
+      <div class="reparto">${val.reparto.map((n, i) => ({ n, k: i + 1 })).reverse().map(({ n, k }) => `<div><span>${k}</span><i><span style="width:${(n / max) * 100}%"></span></i><span>${n}</span></div>`).join("")}</div></div>
+      <p class="poco" style="margin-top:8px">${val.n} valoraciones</p>
+      ${val.comentarios?.length ? `<ul class="comentarios">${val.comentarios.map((c) => `<li>«${esc(c)}»</li>`).join("")}</ul>` : ""}`;
+  }
+  document.getElementById("mini-pres").innerHTML = `<div><b>${pres?.pedidas ?? 0}</b><span>presentaciones pedidas</span></div><div><b>${pres?.aceptadas ?? 0}</b><span>con un sí de los dos</span></div>`;
+}
+async function refrescarValoraciones() {
+  try { const r = await (await fetch("/api/organizador")).json(); pintarValoraciones(r.valoraciones, r.presentaciones); } catch {}
+}
+setInterval(refrescarValoraciones, 8000);
+
+// Comparar ediciones: las cifras de esta noche frente a las guardadas.
+const COLS = [["pct", "Pasaron", (v) => `${v} %`, 1], ["sin_ninguna", "Sin ninguna", (v) => cinco(v), -1], ["pendientes_media", "Pendientes", (v) => coma(v), -1],
+  ["pct_conocidos", "Con conocidos", (v) => `${coma(v)} %`, -1], ["valoracion", "Nota", (v) => coma(v), 1], ["presentaciones", "Presentaciones", (v) => v, 1]];
+function pintarEdiciones({ actual, ediciones }) {
+  const ultima = ediciones[ediciones.length - 1]?.cifras;
+  const celda = (cifras, ref, k, fmt, mejor) => {
+    const v = cifras[k];
+    if (v == null) return `<td>–</td>`;
+    let delta = "";
+    if (ref && ref[k] != null && v !== ref[k]) {
+      const dif = Math.round((v - ref[k]) * 10) / 10, bien = dif * mejor > 0;
+      delta = `<small class="${bien ? "sube" : "baja"}">${dif > 0 ? "+" : ""}${coma(dif)}</small>`;
+    }
+    return `<td>${esc(fmt(v))}${delta}</td>`;
+  };
+  const filas = [...ediciones].reverse().map((e) => `<tr><td>${esc(e.nombre)}<small style="color:var(--tenue)">${esc(e.fecha.slice(0, 10))}</small></td>${COLS.map(([k, , f]) => celda(e.cifras, null, k, f)).join("")}
+    <td><button type="button" data-quitar="${esc(e.id)}" aria-label="Quitar ${esc(e.nombre)}">quitar</button></td></tr>`).join("");
+  document.getElementById("ediciones").innerHTML = `<table class="tabla-ed"><thead><tr><th>Edición</th>${COLS.map(([, t]) => `<th>${t}</th>`).join("")}<th></th></tr></thead><tbody>
+    <tr class="actual"><td>Esta noche${ultima ? `<small style="color:var(--suave)">frente a la última guardada</small>` : ""}</td>${COLS.map(([k, , f, m]) => celda(actual, ultima, k, f, m)).join("")}<td></td></tr>
+    ${filas}</tbody></table>${ediciones.length ? "" : `<p class="poco" style="margin-top:10px">Aún no hay ediciones guardadas. Guarda esta noche y la próxima se comparará con ella.</p>`}`;
+}
+const cargarEdiciones = async (op) => { try { pintarEdiciones(await (await fetch("/api/ediciones", op)).json()); } catch {} };
+document.getElementById("guardar-ed").onsubmit = async (e) => {
+  e.preventDefault();
+  const nombre = document.getElementById("nombre-ed").value;
+  await cargarEdiciones({ method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ nombre }) });
+  document.getElementById("nombre-ed").value = ""; aviso("Edición guardada");
+};
+document.getElementById("ediciones").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-quitar]"); if (!b) return;
+  try { pintarEdiciones(await (await fetch("/api/ediciones/" + encodeURIComponent(b.dataset.quitar), { method: "DELETE" })).json()); aviso("Edición quitada"); } catch {}
+});
+cargarEdiciones();
+
+// Para la próxima edición: reglas sencillas sobre las cifras de la noche. Cada idea se puede llevar al chat.
+function pintarIdeas(cifras, evento, v) {
+  const ideas = [];
+  const pct = (s) => { const m = String(s ?? "").match(/(\d+(?:[.,]\d+)?)\s*%/); return m ? parseFloat(m[1].replace(",", ".")) : null; };
+  if (v && v.valian) {
+    const faltaron = v.valian - v.pasaron;
+    if (v.pct < 50) ideas.push([`Faltaron ${faltaron} de ${v.valian}`, "Más de la mitad de las conversaciones que valían la pena no pasaron. Unas presentaciones guiadas en la primera media hora, cuando aún nadie tiene grupo, suelen ser lo que más sube esta cifra.", `¿Cómo organizarías la primera media hora para que pasen más de esas ${faltaron} conversaciones?`]);
+    const peor = (v.motivos || []).filter(([, t]) => t >= 5).map(([m, t, p]) => [m, t, p, p / t]).sort((a, b) => a[3] - b[3])[0];
+    if (peor) ideas.push([`«${peor[0][0].toUpperCase() + peor[0].slice(1)}» es lo que menos funcionó`, `Solo pasaron ${peor[2]} de ${peor[1]}. Quien venía a esto no encontró a quien lo tenía: se puede señalar en la acreditación o juntarlos en una mesa.`, `¿Por qué solo pasaron ${peor[2]} de las ${peor[1]} conversaciones de «${peor[0]}» y qué harías para cambiarlo?`]);
+    if (v.sin_ninguna >= 5) ideas.push([`${v.sin_ninguna} personas se fueron sin ninguna`, "Ninguna de sus conversaciones que valían la pena pasó. Un anfitrión que las presente a una o dos personas puede cambiar su noche entera.", "¿Qué tienen en común las personas que se fueron sin ninguna conversación de las suyas?"]);
+  }
+  const kConocidos = Object.keys(cifras).find((k) => /tiempo de coincidencia.*conocidos/i.test(k));
+  const conocidos = kConocidos && pct(cifras[kConocidos]);
+  if (conocidos != null && conocidos >= 40) ideas.push([`El ${String(conocidos).replace(".", ",")} % del tiempo, con conocidos`, "Los grupos que llegan juntos se quedan juntos. Una dinámica corta a mitad de noche (cambiar de mesa, una pregunta para el de al lado) abre los corrillos.", "¿Se quedaron los grupos de conocidos juntos demasiado tiempo?"]);
+  if (evento?.tamano_medio_corrillo >= 5) ideas.push(["Corrillos grandes", `De media, ${String(evento.tamano_medio_corrillo).replace(".", ",")} personas por corrillo: en grupos así habla uno y escuchan los demás. Mesas altas pequeñas ayudan a que sean de 3 o 4.`, "¿Cómo afecta el tamaño de los corrillos a las conversaciones que pasaron?"]);
+  if (!ideas.length) ideas.push(["Buena noche", "Las cifras no señalan nada claro que cambiar. Repite el formato y compara la próxima edición con esta.", "¿Qué funcionó mejor esta noche?"]);
+
+  const lista = document.getElementById("ideas");
+  lista.innerHTML = ideas.slice(0, 4).map(([t, p], i) =>
+    `<li><span class="n">${String(i + 1).padStart(2, "0")}</span><div><b>${esc(t)}</b><p>${esc(p)}</p></div><button type="button" data-i="${i}">Preguntar sobre esto</button></li>`).join("");
+  lista.querySelectorAll("button").forEach((b) => (b.onclick = () => { abrir(true); preguntar(ideas[+b.dataset.i][2]); }));
+}
+</script>
+</body>
+</html>
