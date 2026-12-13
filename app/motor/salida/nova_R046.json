@@ -1,0 +1,80 @@
+{
+ "persona": "R046",
+ "falto": "Te faltó una mentora que dejara el compliance; Álvaro lo hizo, pero no es mentora.",
+ "pedido_a_nova": "Compliance officers turned career changers or compliance mentors in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Verónica Z.",
+   "puesto": "Compliance Officer",
+   "empresa": "bp",
+   "ciudad": "Madrid",
+   "por_que": "Verónica lleva 16 años en compliance y en bp vive el salto del sector financiero a energía."
+  },
+  {
+   "nombre": "Zaida S.",
+   "puesto": "Chief Compliance Officer",
+   "empresa": "Generali",
+   "ciudad": "Madrid",
+   "por_que": "Zaida, CCO en Generali con 20 años, puede mentorizarte sobre si especializarte desde seguros."
+  },
+  {
+   "nombre": "Leire B.",
+   "puesto": "Risk and Compliance Manager",
+   "empresa": "Qualitas Energy",
+   "ciudad": "Madrid",
+   "por_que": "Leire combina riesgos y compliance en Qualitas Energy: ejemplo de cambio hacia energía y ESG."
+  }
+ ],
+ "search_id": 4609,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Compliance Officer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Compliance Specialist",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Compliance Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Compliance Consultant",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Compliance Mentor",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 83,
+ "uso": {
+  "entrada": 7133,
+  "salida": 432,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0372
+ },
+ "dolares": 0.0372
+}

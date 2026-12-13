@@ -1,0 +1,96 @@
+{
+ "persona": "R198",
+ "falto": "Solo coincidiste con Diego, jefe de producción; faltaron gerentes y directores de planta industriales y profesores de FP.",
+ "pedido_a_nova": "Plant managers, industrial SME general managers or vocational training teachers in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Juan Z.",
+   "puesto": "Profesor de Formación Profesional",
+   "empresa": "Centro Nelson",
+   "ciudad": "Madrid",
+   "por_que": "Ingeniero eléctrico y profesor de FP en Madrid: acceso directo a técnicos de oficio fuera de portales."
+  },
+  {
+   "nombre": "Emilio O.",
+   "puesto": "Profesor de Formación Profesional",
+   "empresa": "Consejeria de Educacion - Direccion de Area Territorial Madrid",
+   "ciudad": "Madrid",
+   "por_que": "Profesor de FP con 31 años en la red pública madrileña: conoce promociones enteras de alumnos."
+  },
+  {
+   "nombre": "Mercedes H.",
+   "puesto": "Vocational Training Teacher",
+   "empresa": "Consejería de Educación - Dirección de Área Territorial Madrid",
+   "ciudad": "Madrid",
+   "por_que": "Profesora de FP en Madrid con perfil de RR. HH.: puente natural hacia alumnos para tus pymes."
+  }
+ ],
+ "search_id": 4646,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Plant Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Factory Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Director de Planta",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Director de Fábrica",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "General Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Director General",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Vocational Training Teacher",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Profesor de Formación Profesional",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Profesor FP",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 197,
+ "uso": {
+  "entrada": 6844,
+  "salida": 434,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0361
+ },
+ "dolares": 0.0361
+}

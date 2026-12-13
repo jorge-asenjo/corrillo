@@ -1,0 +1,80 @@
+{
+ "persona": "R152",
+ "falto": "Tenías a Pilar, Rubén y Julián; faltó un AE senior que ya venda a mid-market en SaaS.",
+ "pedido_a_nova": "Mid-market account executives in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Marcos D.",
+   "puesto": "Senior Account Executive, Mid Market",
+   "empresa": "HubSpot",
+   "ciudad": "Madrid",
+   "por_que": "Senior AE mid-market en HubSpot Madrid: te cuenta cómo se da el salto a mid-market en SaaS."
+  },
+  {
+   "nombre": "Yolanda F.",
+   "puesto": "Senior Mid Market Account Executive",
+   "empresa": "HubSpot",
+   "ciudad": "Madrid",
+   "por_que": "Senior AE mid-market en HubSpot Madrid, ideal para preparar entrevistas con alguien de dentro."
+  },
+  {
+   "nombre": "Andrea H.",
+   "puesto": "Senior Account Executive (Mid Market)",
+   "empresa": "Alan",
+   "ciudad": "Madrid",
+   "por_que": "Senior AE mid-market en Alan, startup insurtech con oficina en Madrid: contacto cercano a tu mundo."
+  }
+ ],
+ "search_id": 4631,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Mid-market Account Executive",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Account Executive",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Senior Account Executive",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Sales Executive",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Commercial Executive",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 140,
+ "uso": {
+  "entrada": 6281,
+  "salida": 910,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0433
+ },
+ "dolares": 0.0433
+}

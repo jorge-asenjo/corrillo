@@ -1,0 +1,84 @@
+{
+ "persona": "R133",
+ "falto": "Te faltaron profesionales de movilidad sostenible y técnicos de ayuntamientos que hagan carriles bici o infraestructura verde.",
+ "pedido_a_nova": "Sustainable mobility specialists or municipal urban planners in Madrid",
+ "total": 223,
+ "perfiles": [
+  {
+   "nombre": "Sonia S.",
+   "puesto": "Especialista en Normativa Urbanística e Innovación",
+   "empresa": "Ingreen Innovación",
+   "ciudad": "Madrid",
+   "por_que": "Sonia trabaja en planificación de transporte sostenible y regeneración urbana en Ingreen; justo tu ámbito."
+  },
+  {
+   "nombre": "Úrsula C.",
+   "puesto": "Urban Planning Specialist",
+   "empresa": "Local Authority",
+   "ciudad": "Madrid",
+   "por_que": "Úrsula es urbanista en una administración local: tu contacto directo con ayuntamientos."
+  },
+  {
+   "nombre": "Ainhoa P.",
+   "puesto": "Urban Planning Specialist",
+   "empresa": "IDOM Consulting, Engineering, Architecture",
+   "ciudad": "Madrid",
+   "por_que": "Ainhoa gestiona proyectos urbanos en IDOM, que trabaja con ayuntamientos en movilidad e infraestructura verde."
+  }
+ ],
+ "search_id": 4628,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Sustainable Mobility Specialist",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Urban Planner",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Municipal Urban Planner",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Mobility Specialist",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Urban Planning Specialist",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "City Planner",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 127,
+ "uso": {
+  "entrada": 5889,
+  "salida": 450,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0326
+ },
+ "dolares": 0.0326
+}

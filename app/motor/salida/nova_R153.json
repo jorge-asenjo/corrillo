@@ -1,0 +1,88 @@
+{
+ "persona": "R153",
+ "falto": "Hablaste con Julián, headhunter, solo tres minutos; faltaron recruiters internos de scale-ups que valoren tu perfil.",
+ "pedido_a_nova": "In-house recruiters at scale-ups or sales directors at SaaS companies in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Olivia N.",
+   "puesto": "Head of Sales",
+   "empresa": "IP Broker",
+   "ciudad": "Madrid",
+   "por_que": "Head of Sales en IP Broker: puede decirte qué busca al contratar vendedores tecnológicos."
+  },
+  {
+   "nombre": "Saúl M.",
+   "puesto": "Recruitment Manager & Talent Acquisition Specialist",
+   "empresa": "KLB | España",
+   "ciudad": "Madrid",
+   "por_que": "Recruitment Manager en KLB: te dirá con franqueza si tu perfil comercial encaja."
+  },
+  {
+   "nombre": "Luis Z.",
+   "puesto": "Talent Acquisition Manager",
+   "empresa": "Mantu",
+   "ciudad": "Madrid",
+   "por_que": "Senior Talent Acquisition en Mantu, Madrid: contrata perfiles tecnológicos y comerciales con frecuencia."
+  }
+ ],
+ "search_id": 4642,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "In-house Recruiter",
+     "temporal": "CURRENT"
+    },
+    {
+     "value": "Talent Acquisition Specialist",
+     "temporal": "CURRENT"
+    },
+    {
+     "value": "Talent Acquisition Manager",
+     "temporal": "CURRENT"
+    },
+    {
+     "value": "Sales Director",
+     "temporal": "CURRENT"
+    },
+    {
+     "value": "Director of Sales",
+     "temporal": "CURRENT"
+    },
+    {
+     "value": "Head of Sales",
+     "temporal": "CURRENT"
+    },
+    {
+     "value": "VP of Sales",
+     "temporal": "CURRENT"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 311,
+ "uso": {
+  "entrada": 6525,
+  "salida": 432,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0347
+ },
+ "dolares": 0.0347
+}

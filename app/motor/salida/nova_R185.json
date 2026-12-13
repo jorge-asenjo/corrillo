@@ -1,0 +1,88 @@
+{
+ "persona": "R185",
+ "falto": "Viniste por finanzas corporativas, PMO y un mentor senior; solo estaba Julien, de private equity, y faltó todo lo demás.",
+ "pedido_a_nova": "Corporate finance managers, PMO managers or finance directors in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Jimena R.",
+   "puesto": "Finance Director - Iberia",
+   "empresa": "Aristo Pharma Iberia",
+   "ciudad": "Madrid",
+   "por_que": "Directora financiera Iberia con 29 años de experiencia: mentora senior ideal en finanzas corporativas."
+  },
+  {
+   "nombre": "Roberto V.",
+   "puesto": "Head of Finance Wholesale Iberia",
+   "empresa": "EssilorLuxottica",
+   "ciudad": "Madrid",
+   "por_que": "Head of Finance en EssilorLuxottica Madrid; te cuenta cómo funcionan finanzas en una gran corporación."
+  },
+  {
+   "nombre": "Lorenzo I.",
+   "puesto": "Corporate Finance Manager",
+   "empresa": "Millicom (Tigo)",
+   "ciudad": "Madrid",
+   "por_que": "Corporate Finance Manager en Millicom Spain: justo el puesto de empresa al que podrías saltar."
+  }
+ ],
+ "search_id": 4644,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Corporate Finance Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "PMO Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Finance Director",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Project Management Office Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Director of Finance",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Head of Finance",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "PMO Lead",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 329,
+ "uso": {
+  "entrada": 6357,
+  "salida": 414,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0337
+ },
+ "dolares": 0.0337
+}

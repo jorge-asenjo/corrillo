@@ -1,0 +1,84 @@
+{
+ "persona": "R078",
+ "falto": "Faltaron directores de producción de entretenimiento, productoras de grandes eventos y alguien que pasara de tele a eventos.",
+ "pedido_a_nova": "Entertainment production directors or corporate event producers in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Valentín G.",
+   "puesto": "Senior event producer",
+   "empresa": "BCD Meetings & Events Spain",
+   "ciudad": "Madrid",
+   "por_que": "Senior event producer en BCD Meetings & Events, 21 años en eventos corporativos: justo el sector al que quieres saltar."
+  },
+  {
+   "nombre": "Valentín F.",
+   "puesto": "Production Director",
+   "empresa": "Autónomo",
+   "ciudad": "Madrid",
+   "por_que": "Director de producción con 29 años de oficio: entiende tu gestión de equipos y presupuestos."
+  },
+  {
+   "nombre": "Noelia D.",
+   "puesto": "Senior Event Producer",
+   "empresa": "Freelance",
+   "ciudad": "Madrid",
+   "por_que": "Productora senior de eventos de entretenimiento y moda: puede abrirte puertas en grandes producciones en vivo."
+  }
+ ],
+ "search_id": 4613,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Entertainment Production Director",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Corporate Event Producer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Event Producer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Production Director",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Event Director",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Event Manager",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 108,
+ "uso": {
+  "entrada": 6714,
+  "salida": 397,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0348
+ },
+ "dolares": 0.0348
+}

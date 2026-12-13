@@ -1,0 +1,88 @@
+{
+ "persona": "R047",
+ "falto": "Faltó gente de compliance o legal en tecnológicas e implantando regulación de IA; Sergio M. lleva riesgos y regulación.",
+ "pedido_a_nova": "Compliance officers, legal counsel or AI governance leads in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Amparo I.",
+   "puesto": "Associate Director, Legal Counsel | Compliance Officer",
+   "empresa": "Gartner",
+   "ciudad": "Madrid",
+   "por_que": "Es Legal Counsel y Compliance Officer en Gartner Madrid, tecnológica: justo el perfil que buscabas."
+  },
+  {
+   "nombre": "Cristian Z.",
+   "puesto": "Legal Counsel",
+   "empresa": "Dell Technologies",
+   "ciudad": "Madrid",
+   "por_que": "Legal Counsel en Dell Technologies Madrid, certificado en privacidad: te cuenta cómo aplican regulación de datos e IA."
+  },
+  {
+   "nombre": "Nahuel D.",
+   "puesto": "General Counsel I Compliance Officer",
+   "empresa": "Sipay",
+   "ciudad": "Madrid",
+   "por_que": "General Counsel y Compliance Officer en Sipay, fintech madrileña: puente natural desde finanzas hacia tecnología."
+  }
+ ],
+ "search_id": 4608,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Compliance Officer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Legal Counsel",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "AI Governance Lead",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Compliance Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Corporate Counsel",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "AI Governance Specialist",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "General Counsel",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 87,
+ "uso": {
+  "entrada": 6336,
+  "salida": 464,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0346
+ },
+ "dolares": 0.0346
+}

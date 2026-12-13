@@ -1,0 +1,84 @@
+{
+ "persona": "R036",
+ "falto": "Faltaron partners o principals de VC y gente que pasara de PE a VC; fundador solo coincidiste con Adrián.",
+ "pedido_a_nova": "Venture capital partners or principals in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Santiago N.",
+   "puesto": "Venture Capital Partner",
+   "empresa": "Invertidos",
+   "ciudad": "Madrid",
+   "por_que": "Santiago es partner de venture capital en Madrid; justo el perfil VC que no encontraste en la sala."
+  },
+  {
+   "nombre": "Carmelo H.",
+   "puesto": "Managing Partner",
+   "empresa": "Formentor Capital",
+   "ciudad": "Madrid",
+   "por_que": "Carmelo dirige Formentor Capital en Madrid; buen contacto para explorar un salto de fondo."
+  },
+  {
+   "nombre": "Fernando B.",
+   "puesto": "Managing Partner",
+   "empresa": "ACON Investments, L.L.C.",
+   "ciudad": "Madrid",
+   "por_que": "Fernando lleva ACON Southern Europe; puede orientarte sobre moverte entre PE y VC en Madrid."
+  }
+ ],
+ "search_id": 4627,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Venture Capital Partner",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Venture Capital Principal",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Partner",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Principal",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Venture Partner",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Managing Partner",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 132,
+ "uso": {
+  "entrada": 6114,
+  "salida": 445,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0334
+ },
+ "dolares": 0.0334
+}

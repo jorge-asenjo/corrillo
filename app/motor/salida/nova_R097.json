@@ -1,0 +1,84 @@
+{
+ "persona": "R097",
+ "falto": "Faltaron programadoras senior de Unreal y gente de estudios medianos; Adrián es de un estudio indie.",
+ "pedido_a_nova": "Senior Unreal Engine developers or game studio programmers in Madrid",
+ "total": 79,
+ "perfiles": [
+  {
+   "nombre": "Úrsula D.",
+   "puesto": "Game Programmer",
+   "empresa": "Aesir Interactive GmbH",
+   "ciudad": "Madrid",
+   "por_que": "Senior en Unreal y C++ con 11 años en Madrid: la mentora que viniste a buscar."
+  },
+  {
+   "nombre": "Itziar D.",
+   "puesto": "Senior Gameplay Programmer",
+   "empresa": "Black Shamrock - a Virtuos Studio",
+   "ciudad": "Madrid",
+   "por_que": "19 años como gameplay programmer en Black Shamrock, estudio de Madrid: puede explicarte sus pruebas técnicas."
+  },
+  {
+   "nombre": "Florencia F.",
+   "puesto": "Senior Gameplay Programmer",
+   "empresa": "Saber Interactive Spain",
+   "ciudad": "Madrid",
+   "por_que": "Senior gameplay en Saber Interactive Madrid: te cuenta desde dentro cómo es su proceso de selección."
+  }
+ ],
+ "search_id": 4623,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Senior Unreal Engine Developer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Senior Game Programmer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Senior Game Developer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Senior Gameplay Programmer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Unreal Engine Developer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Game Programmer",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 74,
+ "uso": {
+  "entrada": 6387,
+  "salida": 404,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0336
+ },
+ "dolares": 0.0336
+}

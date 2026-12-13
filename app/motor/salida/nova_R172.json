@@ -1,0 +1,84 @@
+{
+ "persona": "R172",
+ "falto": "No había vendedores de coches ni formadores de ventas; Óscar vende, pero software, no coches.",
+ "pedido_a_nova": "Car salespeople or sales trainers in Madrid",
+ "total": 261,
+ "perfiles": [
+  {
+   "nombre": "Adriana E.",
+   "puesto": "Chief Commercial Officer & Sales Trainer",
+   "empresa": "CAHNOS",
+   "ciudad": "Madrid",
+   "por_que": "Adriana es CCO y formadora de ventas con 31 años; sabe captar clientes y formar equipos."
+  },
+  {
+   "nombre": "Isabel Z.",
+   "puesto": "Sales Trainer - France",
+   "empresa": "Domestic & General",
+   "ciudad": "Madrid",
+   "por_que": "Isabel lleva 23 años formando y haciendo coaching comercial; te sirve para entrenar a tus vendedores."
+  },
+  {
+   "nombre": "Ricardo A.",
+   "puesto": "Sales Trainer",
+   "empresa": "Pandora",
+   "ciudad": "Madrid",
+   "por_que": "Ricardo forma vendedores de tienda en Pandora; su experiencia en venta presencial encaja con tu concesionario."
+  }
+ ],
+ "search_id": 4640,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Car Salesperson",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Sales Trainer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Automotive Sales Consultant",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Car Sales Representative",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Sales Coach",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Automotive Sales Representative",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 263,
+ "uso": {
+  "entrada": 6027,
+  "salida": 427,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0326
+ },
+ "dolares": 0.0326
+}
