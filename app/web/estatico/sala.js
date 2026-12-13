@@ -2,7 +2,7 @@ navegacion("1");
 atajos([
   ["D", "Personas o datos: lo que ve la cámara y lo que se guarda"], ["N", "Vista real"], ["A", "Cámara de cine"],
   ["V", "Plano o perspectiva"], ["C", "La entrada o la casa entera"], ["Espacio", "Pausa"], ["R", "Volver a empezar la noche"],
-  ["+ −", "Más o menos velocidad"], ["F", "Medidor de fluidez"],
+  ["+ −", "Más o menos velocidad"], ["← →", "Cinco minutos atrás o adelante"], ["F", "Medidor de fluidez"],
 ]);
 // Los botones de encima del mapa hacen lo mismo que sus teclas.
 document.querySelectorAll("[data-tecla]").forEach((b) => b.addEventListener("click", () => {
@@ -55,7 +55,7 @@ function conectar() {
   ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws/sala`);
   ws.onmessage = (e) => {
     const f = JSON.parse(e.data), ahora = performance.now() / 1000;
-    if (actual && f.t < actual.t) { GENTE.reiniciar(); rastro[A] = []; rastro[B] = []; pares.clear(); feed.reiniciar(); }   // reinicio
+    if (actual && (f.t < actual.t || f.t - actual.t > 120)) { GENTE.reiniciar(); rastro[A] = []; rastro[B] = []; pares.clear(); feed.reiniciar(); }   // reinicio
     const dt = actual ? Math.min(30, Math.max(0, f.t - actual.t)) : 0;
     actual = f;
     if (casa) GENTE.foto(f, ahora);
@@ -90,6 +90,10 @@ addEventListener("keydown", (e) => {
   else if (e.key === "c" || e.key === "C") ESCENA.ir(vista, (encuadre = encuadre === "zona" ? "casa" : "zona"));
   else if ((e.key === "+" || e.key === "=") && actual) orden({ orden: "vel", valor: actual.vel * 1.5 });
   else if (e.key === "-" && actual) orden({ orden: "vel", valor: actual.vel / 1.5 });
+  else if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && actual?.t0 && !e.target.closest("input, textarea")) {
+    e.preventDefault();
+    irA((actual.t - actual.t0) / NOCHE_S + (e.key === "ArrowRight" ? 5 : -5) / 60);
+  }
 });
 
 function panel(f) {
@@ -118,7 +122,55 @@ function panel(f) {
     document.getElementById(el).textContent = !p ? "fuera de la sala" : n ? `en un corrillo de ${n}` : "suelto";
   }
   feed.mirar(f, estados);
+  anfitrion(f);
+  const lt = document.querySelector(".linea-tiempo"), sePuede = f.fuente !== "camara" && f.preparada;
+  lt.classList.toggle("bloqueada", !sePuede);
+  pistaT.title = f.fuente === "camara" ? "Con la cámara no se puede volver atrás" : f.preparada ? "Pulsa o arrastra para ir a otro momento" : "Preparando los saltos…";
+  pistaT.setAttribute("aria-valuenow", String(Math.round(f.t0 ? (f.t - f.t0) / 60 : 0)));
 }
+
+// Avisos para el anfitrión: quien lleva rato fuera de cualquier corrillo (lo calcula el servidor, Vigia).
+function anfitrion(f) {
+  const lista = document.getElementById("avisos-anfitrion"), av = f.avisos || [];
+  document.getElementById("panel-anfitrion").classList.toggle("alerta", av.length > 0);
+  const clave = av.map((a) => a.pista + ":" + a.min).join(",");
+  if (lista.dataset.clave === clave) return;
+  lista.dataset.clave = clave;
+  lista.innerHTML = av.length ? av.map((a) => `<li><b>${esc(a.nombre || "Sin tarjeta · pista " + a.pista)}</b><span class="min">${a.min} min</span>
+      <small>${a.nombre ? "Solo, fuera de cualquier corrillo. Preséntale a alguien." : "Aún no ha enseñado su tarjeta: búscalo por la sala."}</small></li>`).join("")
+    : `<li class="bien">Nadie lleva rato solo.</li>`;
+}
+
+// La línea de tiempo: pulsar o arrastrar salta a ese momento de la noche (el servidor tiene un punto de control por minuto).
+const NOCHE_S = 3600;
+const pistaT = document.getElementById("pista-t"), marca = document.getElementById("marca");
+let ultimoSalto = 0;
+function irA(fr) {
+  fr = Math.max(0, Math.min(1, fr));
+  if (document.querySelector(".linea-tiempo").classList.contains("bloqueada")) return;
+  orden({ orden: "ir", valor: fr });
+}
+const fraccion = (e) => { const r = pistaT.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); };
+function moverMarca(e) {
+  const fr = fraccion(e);
+  marca.style.left = `${fr * 100}%`;
+  document.getElementById("marca-hora").textContent = actual?.t0 ? hora(actual.t0 + fr * NOCHE_S) : "";
+  return fr;
+}
+pistaT.addEventListener("pointermove", (e) => {
+  const fr = moverMarca(e);
+  if (pistaT.classList.contains("arrastrando") && performance.now() - ultimoSalto > 250) { ultimoSalto = performance.now(); irA(fr); }
+});
+pistaT.addEventListener("pointerdown", (e) => { pistaT.setPointerCapture(e.pointerId); pistaT.classList.add("arrastrando"); ultimoSalto = performance.now(); irA(moverMarca(e)); });
+const soltarT = (e) => { if (pistaT.classList.contains("arrastrando")) { pistaT.classList.remove("arrastrando"); irA(fraccion(e)); } };
+pistaT.addEventListener("pointerup", soltarT);
+pistaT.addEventListener("pointercancel", () => pistaT.classList.remove("arrastrando"));
+pistaT.addEventListener("keydown", (e) => {
+  if (!actual?.t0 || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+  e.preventDefault(); e.stopPropagation();
+  const ahora = (actual.t - actual.t0) / NOCHE_S;
+  irA(e.key === "Home" ? 0 : e.key === "End" ? 1 : ahora + (e.key === "ArrowRight" ? 1 : -1) / 60);
+});
 
 // Lo que está pasando: los cambios de las dos personas que se siguen y los récords de la sala, con su hora.
 const vivo = document.getElementById("vivo");

@@ -39,8 +39,25 @@
   #vel { font-size: 22px; font-stretch: 75%; font-weight: 700; color: var(--suave); }
   .estado { color: var(--suave); font-size: 15px; margin-top: 8px; }
   .linea-tiempo { margin-top: 14px; }
+  .linea-tiempo .pista-t { padding: 10px 0; margin: -10px 0; cursor: pointer; touch-action: none; position: relative; z-index: 1; }
   .linea-tiempo .barra { height: 6px; box-shadow: inset 0 0 0 1px var(--tenue); position: relative; }
-  .linea-tiempo .barra div { position: absolute; inset: 0 auto 0 0; background: var(--texto); transition: width .3s linear; }
+  .linea-tiempo .pista-t:hover .barra { height: 10px; margin: -2px 0; }
+  .linea-tiempo .barra div { position: absolute; inset: 0 auto 0 0; background: var(--texto); }
+  .linea-tiempo .marca { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--rojo); pointer-events: none; display: none; }
+  .linea-tiempo .marca span { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 4px; background: var(--rojo); color: #3A0E08; font-size: 12px; font-weight: 700; padding: 1px 6px; white-space: nowrap; }
+  .linea-tiempo .pista-t:hover .marca, .linea-tiempo .pista-t.arrastrando .marca { display: block; }
+  .linea-tiempo.bloqueada .pista-t { cursor: default; }
+  .linea-tiempo.bloqueada .marca { display: none !important; }
+
+  /* Avisos para el anfitrión */
+  #avisos-anfitrion { list-style: none; }
+  #avisos-anfitrion li { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 8px 0; border-bottom: 1px solid var(--linea); font-size: 15px; animation: entra .5s var(--ease); }
+  #avisos-anfitrion li:last-child { border-bottom: 0; }
+  #avisos-anfitrion b { font-stretch: 75%; font-size: 18px; }
+  #avisos-anfitrion .min { color: var(--rojo); font-weight: 700; font-stretch: 75%; font-size: 18px; font-variant-numeric: tabular-nums; }
+  #avisos-anfitrion small { grid-column: 1 / -1; color: var(--suave); font-size: 13px; }
+  #avisos-anfitrion .bien { color: var(--suave); font-style: italic; font-stretch: 75%; grid-template-columns: 1fr; }
+  .panel.alerta { border-color: var(--rojo); }
   .linea-tiempo .horas { display: flex; justify-content: space-between; margin-top: 6px; }
 
   .quien { display: grid; grid-template-columns: 14px 1fr auto; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--linea); }
@@ -105,7 +122,10 @@
       <div class="reloj-fila"><div class="reloj vn-cifra" id="reloj">--:--</div><span id="vel"></span></div>
       <div class="estado" id="estado">Conectando…</div>
       <div class="linea-tiempo">
-        <div class="barra"><div id="progreso" style="width:0"></div></div>
+        <div class="pista-t" id="pista-t" role="slider" tabindex="0" aria-label="Momento de la noche" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0">
+          <div class="barra"><div id="progreso" style="width:0"></div></div>
+          <div class="marca" id="marca"><span id="marca-hora">19:00</span></div>
+        </div>
         <div class="horas etiqueta"><span>19:00</span><span>20:00</span></div>
       </div>
     </section>
@@ -121,6 +141,11 @@
       <div class="quien"><i style="background:var(--acento)"></i><span id="nom-a">Ignacio</span><small id="est-a">–</small></div>
       <div class="quien"><i style="background:var(--otro)"></i><span id="nom-b">Andrés</span><small id="est-b">–</small></div>
       <div class="juntos"><b class="vn-cifra" id="juntos">0</b><span>min en el mismo corrillo<br>esta noche</span></div>
+    </section>
+
+    <section class="panel" id="panel-anfitrion">
+      <div class="cab"><h2>Para el anfitrión</h2><span class="etiqueta" id="umbral-anfitrion">solos un rato</span></div>
+      <ol id="avisos-anfitrion"><li class="bien">Nadie lleva rato solo.</li></ol>
     </section>
 
     <section class="panel">
