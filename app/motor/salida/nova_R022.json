@@ -1,0 +1,80 @@
+{
+ "persona": "R022",
+ "falto": "Estaban Mateo como CTO y Yanelis, Rafael y Rubén en backend; faltaron más líderes que hayan escalado equipos.",
+ "pedido_a_nova": "Heads of Engineering or VPs of Engineering in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Gloria V.",
+   "puesto": "Vice President of Engineering",
+   "empresa": "ESW",
+   "ciudad": "Madrid",
+   "por_que": "Gloria ha escalado organizaciones técnicas de 200 a 500 personas; buena mentora para tu crecimiento."
+  },
+  {
+   "nombre": "Fabián S.",
+   "puesto": "VP of Engineering",
+   "empresa": "Busuu",
+   "ciudad": "Madrid",
+   "por_que": "Fabián dirige ingeniería en Busuu, Madrid, con 23 años de experiencia escalando equipos."
+  },
+  {
+   "nombre": "Lucía M.",
+   "puesto": "Vice President of Engineering",
+   "empresa": "Milu Health",
+   "ciudad": "Madrid",
+   "por_que": "Lucía, ex-Meta, lidera ingeniería en la startup Milu Health; sabe crecer equipos desde cero."
+  }
+ ],
+ "search_id": 4594,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Head of Engineering",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "VP of Engineering",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Vice President of Engineering",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Director of Engineering",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Engineering Director",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 306,
+ "uso": {
+  "entrada": 6462,
+  "salida": 953,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0449
+ },
+ "dolares": 0.0449
+}

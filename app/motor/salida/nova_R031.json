@@ -1,0 +1,80 @@
+{
+ "persona": "R031",
+ "falto": "Faltaron general counsels o abogados in-house de fondos o servicers que valoren tu perfil por dentro.",
+ "pedido_a_nova": "General counsels or senior in-house lawyers in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Eva D.",
+   "puesto": "Head of Legal - Group's General Counsel",
+   "empresa": "RIOGLASS Group, an ATLANTICA Sustainable Infrastructure company",
+   "ciudad": "Madrid",
+   "por_que": "Eva es General Counsel de Rioglass, del grupo Atlantica: te dirá qué piden in-house en infraestructuras."
+  },
+  {
+   "nombre": "Isabel M.",
+   "puesto": "General Counsel, Compliance Officer & Board Secretary",
+   "empresa": "Holcim España",
+   "ciudad": "Madrid",
+   "por_que": "Isabel dirige legal en Holcim España: puede valorar honestamente tu salto de litigación a in-house."
+  },
+  {
+   "nombre": "Lidia C.",
+   "puesto": "Chief Legal Officer/General Counsel and Company Secretary",
+   "empresa": "TENDAM",
+   "ciudad": "Madrid",
+   "por_que": "Lidia, CLO de Tendam, empresa participada por fondos: buena mentora para preparar entrevistas in-house."
+  }
+ ],
+ "search_id": 4604,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "General Counsel",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Senior Legal Counsel",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Head of Legal",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Legal Director",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Chief Legal Officer",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 253,
+ "uso": {
+  "entrada": 6176,
+  "salida": 428,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0333
+ },
+ "dolares": 0.0333
+}

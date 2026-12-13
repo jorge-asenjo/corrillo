@@ -1,0 +1,84 @@
+{
+ "persona": "R023",
+ "falto": "Diego era CTO, pero faltaron CTOs de salud o banca y perfiles senior de ML.",
+ "pedido_a_nova": "Healthcare or banking CTOs, or senior machine learning engineers in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Arturo A.",
+   "puesto": "Lead Machine Learning Engineer",
+   "empresa": "Sword Health",
+   "ciudad": "Madrid",
+   "por_que": "Lead ML Engineer en Sword Health: once años y ya trabaja con producto de salud."
+  },
+  {
+   "nombre": "Verónica D.",
+   "puesto": "Senior Machine Learning Engineer",
+   "empresa": "Stack Overflow",
+   "ciudad": "Madrid",
+   "por_que": "Senior ML en Stack Overflow, diez años con LLMs y evaluación en producción, en Madrid."
+  },
+  {
+   "nombre": "Rosa R.",
+   "puesto": "Senior Machine Learning Engineer",
+   "empresa": "YAZIO",
+   "ciudad": "Madrid",
+   "por_que": "Lead ML en YAZIO, app de nutrición: catorce años de experiencia cercana a tu sector."
+  }
+ ],
+ "search_id": 4596,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Chief Technology Officer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "CTO",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Senior Machine Learning Engineer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Machine Learning Engineer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Lead Machine Learning Engineer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "VP of Engineering",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 426,
+ "uso": {
+  "entrada": 6357,
+  "salida": 389,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0332
+ },
+ "dolares": 0.0332
+}

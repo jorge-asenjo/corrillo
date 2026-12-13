@@ -1,0 +1,80 @@
+{
+ "persona": "R151",
+ "falto": "Hablaste con Julián y Pilar, pero faltaron directores comerciales de SaaS que contraten AEs cada trimestre.",
+ "pedido_a_nova": "Heads of sales or sales directors in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Vega S.",
+   "puesto": "VP of Sales",
+   "empresa": "JOTELULU",
+   "ciudad": "Madrid",
+   "por_que": "VP of Sales en Jotelulu, cloud SaaS madrileño: posible cliente que contrata AEs con regularidad."
+  },
+  {
+   "nombre": "Rafael L.",
+   "puesto": "Senior Partner - LHH Executive Search",
+   "empresa": "LHH",
+   "ciudad": "Madrid",
+   "por_que": "Senior Partner en LHH Executive Search: headhunter veterano para aprender a cerrar exclusivas sin bajar tarifa."
+  },
+  {
+   "nombre": "Vega I.",
+   "puesto": "Direttore commerciale e operativo",
+   "empresa": "Global Force SAC",
+   "ciudad": "Madrid",
+   "por_que": "Director comercial con experiencia en cloud y go-to-market 0-to-1: construye equipos de ventas desde cero."
+  }
+ ],
+ "search_id": 4629,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Head of Sales",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Sales Director",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Director of Sales",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "VP of Sales",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Sales Leader",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 118,
+ "uso": {
+  "entrada": 7029,
+  "salida": 430,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0367
+ },
+ "dolares": 0.0367
+}

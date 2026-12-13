@@ -1,0 +1,95 @@
+{
+ "persona": "R004",
+ "falto": "Faltó alguien de dentro de una gran tecnológica que entreviste; Beatriz conoce Lumio, pero desde RR. HH.",
+ "pedido_a_nova": "Software engineers or engineering managers at big tech companies in Madrid or Barcelona",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Yolanda M.",
+   "puesto": "Senior Software Engineer",
+   "empresa": "parcelLab",
+   "ciudad": "Barcelona",
+   "por_que": "Senior Software Engineer en parcelLab, Barcelona, 14 años: puede hacerte un simulacro técnico exigente."
+  },
+  {
+   "nombre": "Nerea I.",
+   "puesto": "Full Stack Developer",
+   "empresa": "Apex Cloud Solutions",
+   "ciudad": "Madrid",
+   "por_que": "Full stack con 9 años en Madrid; te sirve para ensayar entrevistas técnicas cara a cara."
+  },
+  {
+   "nombre": "Agustina J.",
+   "puesto": "Back-end Developer",
+   "empresa": "Sopra Steria",
+   "ciudad": "Barcelona",
+   "por_que": "Backend Java Spring Boot con 16 años en Sopra Steria: te corrige justo en tu stack."
+  }
+ ],
+ "search_id": 4586,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Spain"
+    },
+    {
+     "value": "Barcelona, Catalonia, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Software Engineer",
+     "temporal": "CURRENT"
+    },
+    {
+     "value": "Software Developer",
+     "temporal": "CURRENT"
+    },
+    {
+     "value": "Senior Software Engineer",
+     "temporal": "CURRENT"
+    },
+    {
+     "value": "Backend Engineer",
+     "temporal": "CURRENT"
+    },
+    {
+     "value": "Full Stack Engineer",
+     "temporal": "CURRENT"
+    },
+    {
+     "value": "Engineering Manager",
+     "temporal": "CURRENT"
+    },
+    {
+     "value": "Software Engineering Manager",
+     "temporal": "CURRENT"
+    },
+    {
+     "value": "Director of Engineering",
+     "temporal": "CURRENT"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 223,
+ "uso": {
+  "entrada": 6388,
+  "salida": 417,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0339
+ },
+ "dolares": 0.0339
+}

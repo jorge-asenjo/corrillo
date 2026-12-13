@@ -1,0 +1,84 @@
+{
+ "persona": "R005",
+ "falto": "Viste a Rubén, Gonzalo y Begoña, pero faltaron desarrolladores latinos que ya trabajen en grandes empresas internacionales.",
+ "pedido_a_nova": "Backend developers or software engineers in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Teresa U.",
+   "puesto": "Senior Backend Engineer",
+   "empresa": "zooplus",
+   "ciudad": "Madrid",
+   "por_que": "Senior backend en zooplus, ecommerce internacional en Madrid; puede contarte sus entrevistas técnicas."
+  },
+  {
+   "nombre": "Lucía H.",
+   "puesto": "Back End Developer",
+   "empresa": "LuxExperience",
+   "ciudad": "Alcalá de Henares",
+   "por_que": "Backend en LuxExperience, moda de lujo internacional: tu sector y una empresa grande."
+  },
+  {
+   "nombre": "Ulises T.",
+   "puesto": "Back End Developer",
+   "empresa": "AppLovin",
+   "ciudad": "Madrid",
+   "por_que": "Backend en AppLovin tras Yandex; dio el salto a multinacional en Madrid y conoce esos procesos."
+  }
+ ],
+ "search_id": 4585,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Backend Developer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Software Engineer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Backend Engineer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Software Developer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Senior Software Engineer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Senior Backend Engineer",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 82,
+ "uso": {
+  "entrada": 7227,
+  "salida": 409,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0371
+ },
+ "dolares": 0.0371
+}

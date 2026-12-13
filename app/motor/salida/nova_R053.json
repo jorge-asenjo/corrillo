@@ -1,0 +1,84 @@
+{
+ "persona": "R053",
+ "falto": "Te faltaron médicos en salud digital, product managers clínicos, gente de wearables y rehabilitadores senior con perfil empresarial.",
+ "pedido_a_nova": "Clinical product managers, digital health physicians or senior rehabilitation physicians in Madrid",
+ "total": 10,
+ "perfiles": [
+  {
+   "nombre": "Borja E.",
+   "puesto": "Senior Medical Affairs Manager Spain",
+   "empresa": "Dexcom",
+   "ciudad": "Madrid",
+   "por_que": "Borja es médico en Dexcom, empresa de sensores wearables: justo el salto a empresa que buscas."
+  },
+  {
+   "nombre": "Carolina T.",
+   "puesto": "Research Collaborator. Neurological diseases IdiSSC.",
+   "empresa": "Fundación Para la Investigación Biomédica de El Hospital Clínico San Carlos",
+   "ciudad": "Madrid",
+   "por_que": "Carolina es rehabilitadora y evaluadora de IA médica: combina tu especialidad con salud digital."
+  },
+  {
+   "nombre": "Quique F.",
+   "puesto": "Digital Health Physician – Remote Clinical Case Review & Telehealth Coordination",
+   "empresa": "United States – Remote Healthcare Setting",
+   "ciudad": "Madrid",
+   "por_que": "Quique lleva telemedicina remota para EE. UU.: te cuenta cómo ejerce un médico en salud digital."
+  }
+ ],
+ "search_id": 4610,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Clinical Product Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Digital Health Physician",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Rehabilitation Physician",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Senior Rehabilitation Physician",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Physiatrist",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Medical Director, Digital Health",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 38,
+ "uso": {
+  "entrada": 4734,
+  "salida": 425,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0274
+ },
+ "dolares": 0.0274
+}

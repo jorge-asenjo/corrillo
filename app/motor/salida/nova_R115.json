@@ -1,0 +1,88 @@
+{
+ "persona": "R115",
+ "falto": "Hablaste con Silvia y Begoña, pero faltó alguien de la central de una marca de moda o deporte.",
+ "pedido_a_nova": "Retail operations managers, retail training managers or merchandising managers in Madrid",
+ "total": 427,
+ "perfiles": [
+  {
+   "nombre": "Iker J.",
+   "puesto": "Visual Merchandising Manager",
+   "empresa": "Christian Dior Couture",
+   "ciudad": "Madrid",
+   "por_que": "Iker fue store manager en Nike, Dior y Gucci antes de pasar a VM: conoce tu salto."
+  },
+  {
+   "nombre": "Dolores V.",
+   "puesto": "Retail Visual Merchandising Manager",
+   "empresa": "Xiaomi Iberia",
+   "ciudad": "Madrid",
+   "por_que": "Dolores pasó de area manager y aperturas a central en Xiaomi; también lleva formación de equipos."
+  },
+  {
+   "nombre": "Verónica S.",
+   "puesto": "Visual Merchandising Manager",
+   "empresa": "adidas",
+   "ciudad": "Madrid",
+   "por_que": "Verónica es VM manager en adidas Madrid: puede contarte cómo se entra en central de deporte."
+  }
+ ],
+ "search_id": 4624,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Retail Operations Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Retail Training Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Merchandising Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Retail Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Store Operations Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Visual Merchandising Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Retail Area Manager",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 66,
+ "uso": {
+  "entrada": 6881,
+  "salida": 426,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.036
+ },
+ "dolares": 0.036
+}

@@ -85,7 +85,9 @@ class NovaFalsa:
         if nombre == "search_execute":
             NovaFalsa.ejecuciones_total += 1
             if NovaFalsa.ejecuciones_total <= NovaFalsa.agotados:
-                raise RuntimeError("Nova search_execute: Failed to execute search: Search execution timed out")
+                raise RuntimeError(["Nova search_execute: Failed to execute search: Search execution timed out",
+                                    "Nova search_execute: GET /me/searches/1 failed: timeout of 30000ms exceeded"]
+                                   [NovaFalsa.ejecuciones_total % 2])
             return {"data": HALLADOS, "search": {"totalResults": 500}}
         raise AssertionError(f"herramienta inesperada: {nombre}")
 

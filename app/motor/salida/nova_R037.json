@@ -1,0 +1,84 @@
+{
+ "persona": "R037",
+ "falto": "Viniste a buscar mujeres senior en fondos que te orienten sobre el MBA y gente de fondos de impacto, y no había.",
+ "pedido_a_nova": "Private equity partners or impact investment managers in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Andrea M.",
+   "puesto": "Private Equity Partner",
+   "empresa": "Eneas Alternative Investments",
+   "ciudad": "Madrid",
+   "por_que": "Andrea es socia de private equity con MBA de INSEAD: puede decirte si el MBA compensa."
+  },
+  {
+   "nombre": "Olga B.",
+   "puesto": "Investment Director",
+   "empresa": "bd-capital",
+   "ciudad": "Madrid",
+   "por_que": "Olga es directora de inversiones en bd-capital, unos diez años por delante y pasó por INSEAD."
+  },
+  {
+   "nombre": "Manuel G.",
+   "puesto": "Planned personal leave",
+   "empresa": "iGravity",
+   "ciudad": "Madrid",
+   "por_que": "Manuel gestiona inversiones de impacto en iGravity: tu contacto para entender los fondos de impacto."
+  }
+ ],
+ "search_id": 4607,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Private Equity Partner",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Impact Investment Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Investment Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Partner",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Managing Director",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Investment Director",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 71,
+ "uso": {
+  "entrada": 5846,
+  "salida": 421,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0318
+ },
+ "dolares": 0.0318
+}

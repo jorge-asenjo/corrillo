@@ -1,0 +1,92 @@
+{
+ "persona": "R083",
+ "falto": "Te faltaron directores de comunicación o de personas y headhunters especializados en comunicación; Julián es generalista.",
+ "pedido_a_nova": "Communications directors, HR directors or communications headhunters in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Celia B.",
+   "puesto": "Head of HR",
+   "empresa": "Hoist Finance",
+   "ciudad": "Madrid",
+   "por_que": "Celia dirige RR. HH. y comunicación en Hoist Finance; decide sobre comunicación interna."
+  },
+  {
+   "nombre": "Manuel V.",
+   "puesto": "Senior Director, Internal Communications",
+   "empresa": "Broadridge",
+   "ciudad": "Madrid",
+   "por_que": "Manuel es director senior de comunicación interna en Broadridge, justo tu especialidad."
+  },
+  {
+   "nombre": "Juan L.",
+   "puesto": "Communications Director",
+   "empresa": "ASISA",
+   "ciudad": "Madrid",
+   "por_que": "Juan dirige comunicación en ASISA, empresa donde podrías encajar en comunicación interna."
+  }
+ ],
+ "search_id": 4630,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Communications Director",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Director of Communications",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Head of Communications",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "HR Director",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Director of Human Resources",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Head of HR",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Communications Recruiter",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Communications Headhunter",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 267,
+ "uso": {
+  "entrada": 5914,
+  "salida": 378,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0312
+ },
+ "dolares": 0.0312
+}

@@ -1,0 +1,92 @@
+{
+ "persona": "R052",
+ "falto": "Faltaron médicas que ya hubieran pasado a industria y alguien de RR. HH. de laboratorio; Iker solo un minuto.",
+ "pedido_a_nova": "Medical affairs physicians or pharmaceutical HR managers in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Fernando V.",
+   "puesto": "Head of HR Spain",
+   "empresa": "Cigna Healthcare",
+   "ciudad": "Madrid",
+   "por_que": "Dirige RR. HH. en Cigna Healthcare: puede decirte si tu edad pesa en salud privada."
+  },
+  {
+   "nombre": "Ramón C.",
+   "puesto": "Human Resources Manager",
+   "empresa": "L'Oréal",
+   "ciudad": "Madrid",
+   "por_que": "RR. HH. en L'Oréal, con área científica y dermatológica: sabe cómo contratan médicos senior."
+  },
+  {
+   "nombre": "Estela H.",
+   "puesto": "Human Resources Director",
+   "empresa": "Freelance, self-employed",
+   "ciudad": "Madrid",
+   "por_que": "31 años en RR. HH., independiente: te dará una opinión franca sobre edad y cambio de sector."
+  }
+ ],
+ "search_id": 4612,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Medical Affairs Physician",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Medical Advisor",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Medical Affairs Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Medical Director",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "HR Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Human Resources Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "HR Director",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Human Resources Director",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 134,
+ "uso": {
+  "entrada": 6205,
+  "salida": 412,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0331
+ },
+ "dolares": 0.0331
+}

@@ -1,0 +1,84 @@
+{
+ "persona": "R076",
+ "falto": "Estaban Marcos e Irene, pero faltaron directores y coordinadores de producción de series montando equipo.",
+ "pedido_a_nova": "Series production directors or production coordinators in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Mateo M.",
+   "puesto": "Line Producer",
+   "empresa": "Vértigo Films",
+   "ciudad": "Madrid",
+   "por_que": "Directora de producción en Vértigo Films, productora de ficción; puede necesitar un jefe de producción de confianza."
+  },
+  {
+   "nombre": "Valeria A.",
+   "puesto": "Line Producer",
+   "empresa": "Atlantia",
+   "ciudad": "Madrid",
+   "por_que": "Line producer en Atlantia con 25 años; arma equipos de producción y puede ser tu mentora."
+  },
+  {
+   "nombre": "Santiago V.",
+   "puesto": "Directora Producción Audiovisual /  Jefa Producción / Line producer /  Location Manager - FREELANCE",
+   "empresa": "freelance",
+   "ciudad": "Madrid",
+   "por_que": "Directora de producción freelance en Madrid; monta equipos por proyecto y busca segundos de confianza."
+  }
+ ],
+ "search_id": 4611,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Series Production Director",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Production Director",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Production Coordinator",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Series Producer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Line Producer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Production Manager",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 79,
+ "uso": {
+  "entrada": 5476,
+  "salida": 411,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0301
+ },
+ "dolares": 0.0301
+}

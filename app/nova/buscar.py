@@ -146,12 +146,14 @@ def _criterios_limpios(c: dict) -> dict:
 
 
 def _ejecutar(nova: Nova, search_id, intentos: int = 3) -> dict:
-    """search_execute, con otra oportunidad si a Nova se le acaba el tiempo (pasa con varias a la vez)."""
+    """search_execute, con otra oportunidad si a Nova se le acaba el tiempo («timed out» o «timeout of
+    30000ms exceeded»; pasa con varias búsquedas a la vez o con staging cargado)."""
     for intento in range(intentos):
         try:
             return nova.herramienta("search_execute", searchId=search_id, limit=15)
         except RuntimeError as e:
-            if "timed out" not in str(e).lower() or intento == intentos - 1:
+            agotado = any(x in str(e).lower() for x in ("timed out", "timeout"))
+            if not agotado or intento == intentos - 1:
                 raise
             time.sleep(10 * (intento + 1))
     raise AssertionError("inalcanzable")

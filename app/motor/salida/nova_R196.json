@@ -1,0 +1,84 @@
+{
+ "persona": "R196",
+ "falto": "Faltaron directores de compras o producto en retail y headhunters de moda; Álvaro y Julián buscan comerciales.",
+ "pedido_a_nova": "Purchasing directors, product directors or fashion headhunters in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Pascual S.",
+   "puesto": "Supply Chain & Product Director",
+   "empresa": "APODEMIA",
+   "ciudad": "Madrid",
+   "por_que": "Dirige producto, compras y supply chain en retail y e-commerce; justo el perfil que buscabas."
+  },
+  {
+   "nombre": "Sofía E.",
+   "puesto": "Fashion Recruiter",
+   "empresa": "TENDAM",
+   "ciudad": "Madrid",
+   "por_que": "Recruiter de moda en Tendam: te orienta sobre vacantes de compras y cómo preparar entrevistas."
+  },
+  {
+   "nombre": "Ángela J.",
+   "puesto": "Purchasing Director",
+   "empresa": "EUREDA TEXTIL S.L",
+   "ciudad": "Madrid",
+   "por_que": "Directora de compras en Eureda Textil con experiencia en retail; conoce sourcing textil como tú."
+  }
+ ],
+ "search_id": 4645,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Purchasing Director",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Product Director",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Fashion Headhunter",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Fashion Recruiter",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Director of Purchasing",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Director of Product",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 146,
+ "uso": {
+  "entrada": 6661,
+  "salida": 407,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0348
+ },
+ "dolares": 0.0348
+}
