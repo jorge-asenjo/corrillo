@@ -1,9 +1,9 @@
 """Detector de corrillos: de posiciones a encuentros.
 
 Parte de pruebas/minimo_grupos.py y hace lo mismo sin la parte de vídeo: lee posiciones con el formato
-de arquitectura.md, le da igual que vengan del simulador o de la cámara, y saca encuentros.
+de docs/arquitectura.md, le da igual que vengan del simulador o de la cámara, y saca encuentros.
 
-Las reglas (arquitectura.md, «El detector de corrillos»):
+Las reglas (docs/arquitectura.md, «El detector de corrillos»):
 - Solo cuentan quienes se mueven a menos de 0,3 m/s.
 - Un grupo es un conjunto de esas personas que cabe en un diámetro de 2 m (enlace completo).
 - Se suman segundos por pareja. Un encuentro cuenta si la pareja acumula 60 s o más.

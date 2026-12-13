@@ -1,6 +1,6 @@
 """Los formatos del motor.
 
-Encuentro, Perfil y Recomendacion son los de arquitectura.md («Los formatos») y no se cambian aquí.
+Encuentro, Perfil y Recomendacion son los de docs/arquitectura.md («Los formatos») y no se cambian aquí.
 Lo demás es propio del motor: lo que devuelve Claude en cada paso y lo que se guarda para las pantallas.
 """
 from typing import Literal
@@ -12,7 +12,7 @@ class Estricto(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
-# --- Formatos acordados (arquitectura.md) ---
+# --- Formatos acordados (docs/arquitectura.md) ---
 
 class Encuentro(Estricto):
     a: str
