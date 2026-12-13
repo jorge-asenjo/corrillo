@@ -48,7 +48,7 @@ Cómo se convierte en dinero para el organizador, con precios reales y la cuenta
 | Por una acreditación inteligente | 20-30 € de alquiler por persona |
 | Por una cámara de analítica | Desde 750 $ por cámara y mes (Zenus) |
 | **Corrillo** | **3 € por asistente.** Una cámara por sala en lugar de un aparato por persona |
-| Lo que nos cuesta Claude | **0,08 $ por asistente,** medido: 3,97 $ para las 48 de Madrid |
+| Lo que nos cuesta Claude | **0,16 $ por asistente,** medido con las 48 de Madrid: 3,65 $ la lista de antes del evento y 3,97 $ lo de después |
 
 Cuenta para Nova: si un evento junta 50 personas (sin confirmar), son 150 € por evento. Con 360-720 eventos al año, entre 54.000 y 108.000 € al año.
 

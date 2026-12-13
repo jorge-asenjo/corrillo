@@ -8,7 +8,7 @@ No lo sabemos y no lo decimos. El móvil dice «coincidiste con», no «hablaste
 
 ## 2. «¿Cuánto acierta la cámara?»
 
-En la noche simulada, donde sabemos la verdad, detectar corrillos da un F1 de 0,62. En la mejor base pública de un evento real (ConfLab, 48 personas y 10 cámaras), los métodos clásicos dan 0,51. Cuenta de más: de las conversaciones que valían la pena pasaron 30 de verdad y la cámara dice 41. Con una sola cámara a 2,62 m, los de delante tapan a los de detrás; para una sala grande hacen falta más cámaras o una más alta. La precisión en una sala real todavía no la hemos medido.
+En la noche simulada, donde sabemos la verdad, detectar corrillos da un F1 de 0,62. En la mejor base pública de un evento real (ConfLab, 48 personas y 10 cámaras), los métodos clásicos dan 0,51. Cuenta de más: de las conversaciones que valían la pena pasaron 17 de verdad y la cámara dice 22. Con una sola cámara a 2,62 m, los de delante tapan a los de detrás; para una sala grande hacen falta más cámaras o una más alta. La precisión en una sala real todavía no la hemos medido.
 
 ## 3. «¿Qué es real y qué es simulado?»
 
@@ -31,11 +31,19 @@ Las apps solo saben lo que la gente declara, y más de la mitad de sus peticione
 
 ## 7. «¿Quién paga, cuánto y por qué?»
 
-El organizador, por un número que hoy no tiene: de las conversaciones que valían la pena, cuántas pasaron. Proponemos 3 € por asistente (la app del evento ya cuesta 4,50 €); Claude nos cuesta 0,08 $ por asistente, medido. El precio es una propuesta, no está validado. Lo convierte en dinero reteniendo expositores y patrocinadores con el informe de su stand, y prometiendo en la siguiente venta de entradas una cifra que hoy se inventa. El asistente no paga: su lista es lo que hace subir el número.
+El organizador, por un número que hoy no tiene: de las conversaciones que valían la pena, cuántas pasaron. Proponemos 3 € por asistente (la app del evento ya cuesta 4,50 €); Claude nos cuesta 0,16 $ por asistente, medido. El precio es una propuesta, no está validado. Lo convierte en dinero reteniendo expositores y patrocinadores con el informe de su stand, y prometiendo en la siguiente venta de entradas una cifra que hoy se inventa. El asistente no paga: su lista es lo que hace subir el número.
 
 ## 8. «¿Por qué Claude y no unas reglas?»
 
-Lo exacto va en código: a quién ya conoces, el tope de recomendaciones por persona y las cuentas del informe. Pero lo que cada uno busca está en texto libre: «médicos de familia que me deriven pacientes». Con solo la regla dura, 18 de las 48 personas se quedan sin ninguna recomendación. Claude lee la sala entera y explica el porqué: qué tiene el otro, qué le aportas, si te contestaría y quién os puede presentar. La pasada de las 48 cuesta 3,97 $.
+Lo exacto va en código: a quién ya conoces, el mínimo de 5 personas, el tope de recomendaciones y las cuentas. El juicio va en Claude, porque lo que cada uno busca está en texto libre: «médicos de familia que me deriven pacientes». Lo medimos en la misma sala:
+
+- **Las reglas sobre las casillas daban 135 conversaciones que valían la pena; Claude, 65.**
+- **Descarta 97 de las de las reglas.** A Ignacio, que busca pacientes, le juntaban con quien lleva la comunicación de una fundación porque marcó «Dar trabajo o encargos».
+- **Encuentra 27 que las reglas no ven,** todas entre sectores distintos. Por ejemplo, Álvaro, headhunter que coloca comerciales de software, y Rubén, comercial de software que quiere cambiar.
+- **Es estable.** Pedido dos veces, coinciden 1.959 de 1.968 veredictos, y las 15 parejas de nivel alto salen en las dos.
+- **Cuesta poco.** La lista de las 48 cuesta unos 3,5 $, se hace una vez antes del evento y se congela; la demo no llama a Claude.
+
+Cada pareja lleva su porqué. Detalle en `app/simulador/salida/valor_comparacion.md`.
 
 ## 9. «El evento ya acabó. ¿De qué me sirve saber a quién no conocí?»
 

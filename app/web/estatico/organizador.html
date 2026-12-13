@@ -108,7 +108,7 @@ fetch("/api/organizador").then((r) => r.json()).then(({ cifras, evento, valor: v
       `<ul class="porque">${v.motivos.map(([m, t, p]) => `<li><span>${esc(m[0].toUpperCase() + m.slice(1))}</span>` +
         `<div class="b"><div class="t" style="width:${(t / motMax) * 100}%"></div><div class="p" style="width:${(p / motMax) * 100}%"></div></div>` +
         `<span class="v">${t < 5 ? "menos de 5" : `${cinco(p)} de ${t}`}</span></li>`).join("")}</ul>` +
-      `<p class="nota">Valía la pena si no se conocían y uno busca lo que el otro tiene. Una conversación puede valer por dos motivos.</p>`;
+      `<p class="nota">Qué conversaciones valían la pena lo decidió Claude antes del evento, con las inscripciones: no se conocían y uno tiene lo que el otro busca. Una conversación puede valer por dos motivos.</p>`;
   }
   const usadas = new Set();
   const coger = (re) => { const k = Object.keys(cifras).find((k) => re.test(k) && !usadas.has(k)); if (k) usadas.add(k); return k; };
