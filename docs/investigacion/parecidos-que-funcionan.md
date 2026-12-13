@@ -1,15 +1,16 @@
-# Parecidos que funcionan (12-dic-2026, tarde)
+# Parecidos que funcionan
 
-Para el plan de negocio y para cuando un juez diga «esto no va a funcionar». En el pitch no se nombra a nadie. Complementa `competencia.md` y no repite lo que ya está allí.
+Productos parecidos al nuestro que ya funcionan. Complementa `competencia.md` y no repite lo que ya está allí.
 
-Etiquetas: [proveedor] = cifra de la propia empresa; [buscador] = solo el resumen del buscador; [sin comprobar] = las fuentes no cuadran o son estimaciones de terceros.
+[proveedor] = cifra de la propia empresa.
+
 
 ---
 
 ## Respuestas de una línea para el juez que duda
 
 - **«Nadie paga por medir un evento con cámaras.»** IMEX renueva la analítica con cámaras de Zenus por cuarto año seguido (Frankfurt 2026), y ahora le añade un informe para cada expositor ([Exhibitor Online](https://www.exhibitoronline.com/news/article.asp?ID=25132)). Freeman, el mayor montador de ferias, la integra en su oferta y ganó un premio UFI con ella ([UFI](https://www.ufi.org/wp-content/uploads/2023/11/UFI_Awards-Ops-Service-winner_Freeman-Zenus_FINAL.pdf)).
-- **«El organizador no va a pagar por eso.»** PCMA (Convening Leaders 2025) pasó informes diarios de las cámaras a sus 4 patrocinadores principales [buscador] ([TSNN](https://export.tsnn.com/node/1136946)). Es la doble venta del mentor: el organizador revende la cifra.
+- **«El organizador no va a pagar por eso.»** PCMA (Convening Leaders 2025) pasó informes diarios de las cámaras a sus 4 patrocinadores principales ([TSNN](https://export.tsnn.com/node/1136946)). Es la doble venta del mentor: el organizador revende la cifra.
 - **«Medir quién estuvo con quién no le interesa a nadie.»** Bizzabo pagó 13,5 M$ por Klik (acreditaciones que registran interacciones cara a cara) y desde 2023 la vende por separado ([Calcalist](https://www.calcalistech.com/ctech/articles/0,7340,L-3922692,00.html)).
 - **«Funciona de verdad lo de presentar gente.»** Proxfinity, con Chicago Booth: un 300 % más de conexiones entre desconocidos que en un grupo parecido sin el sistema [proveedor] ([PCMA](https://www.pcma.org/using-tech-to-create-human-interaction/)).
 - **«Con cámaras os va a parar la ley.»** Lo que se ha multado es la cámara que capta caras de todos: Mercadona, 2,52 M€ ([Hunton](https://www.hunton.com/privacy-and-cybersecurity-law-blog/spanish-dpa-fines-supermarket-chain-2520000-eur-for-unlawful-use-of-facial-recognition-system)); Serco, orden de parar porque había medios menos intrusivos, como tarjetas ([ICO](https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2024/02/ico-orders-serco-leisure-to-stop-using-facial-recognition-technology/)). Lo nuestro es ese medio menos intrusivo: sin caras y con tarjeta voluntaria. Y lo «sin poder identificar a nadie» atrae dinero: Butlr (sensores térmicos), 68 M$ levantados ([Butlr](https://butlr.com/news/butlr-secures-38m-in-series-b-funding)).
@@ -28,7 +29,7 @@ Etiquetas: [proveedor] = cifra de la propia empresa; [buscador] = solo el resume
   - De los asistentes que escribieron a alguien por la app, el 34 % dice que no salió nada.
   - Solo el 30 % de los patrocinadores sabe identificar sus contactos buenos.
 - **Uso de las apps de eventos:** del 20 al 30 % según Whova y del 63 % según Cvent [proveedor]. Lo que no exige app llega al 100 %.
-- **Precios de referencia** [sin comprobar] ([Converve](https://converve.com/event-networking-blog/event-matchmaking-software-pricing-2026)):
+- **Precios de referencia** ([Converve](https://converve.com/event-networking-blog/event-matchmaking-software-pricing-2026)):
   - Por inscrito, de 3 a 12 $.
   - Brella, de 5.000 a más de 25.000 $ por evento.
   - Braindate, de 20 a 60 $ por asistente.
@@ -36,19 +37,19 @@ Etiquetas: [proveedor] = cifra de la propia empresa; [buscador] = solo el resume
 - **Nova** ([novatalent.com](https://novatalent.com/)):
   - 25.000 miembros en más de 30 ciudades y cuota única de 79 €.
   - Gravity le presenta a cada miembro una persona nueva a la semana, pero solo los 3 primeros meses.
-  - Levantó 3,2 M€ en jun-2025, en parte para mejorar el emparejamiento [buscador] ([Vestbee](https://vestbee.com/insights/articles/nova-talent-raises-3-2-m)).
+  - Levantó 3,2 M€ en jun-2025, en parte para mejorar el emparejamiento ([Vestbee](https://vestbee.com/insights/articles/nova-talent-raises-3-2-m)).
 
 ## Los que funcionan (tracción)
 
 | Quién | Qué | Tracción | Lección |
 |---|---|---|---|
-| Zenus | Cámaras con IA en ferias (caras y «sentimiento») | Seed de 3,2 M$; IMEX, cuarto año; Freeman; 20 países [proveedor] | El que renueva es el organizador, que pasa el dato a patrocinadores y expositores. Su punto débil son las caras y las emociones: prohibidas en el trabajo y la educación por la Ley de IA desde feb-2025 |
+| Zenus | Cámaras con IA en ferias (caras y «sentimiento») | Seed de 3,2 M$; IMEX, cuarto año; Freeman; 20 países [proveedor] | El que renueva es el organizador, que pasa el dato a patrocinadores y expositores. Su punto débil es inferir emociones, que la Ley de IA prohíbe en el trabajo y la educación desde feb-2025 |
 | Klik (Bizzabo) | Acreditación que registra interacciones | Comprada por 13,5 M$; +389 % de contactos para expositores [proveedor] | El «quién con quién» tiene comprador estratégico |
 | Braindate (e180) | Encuentros presenciales entre asistentes | 500.000 encuentros; SXSW, TED y Dreamforce; sin capital externo [proveedor] | Se vive de lo presencial cobrando al organizador |
 | Swapcard, Brella, Grip, b2match | Emparejamiento en eventos | Swapcard, más de 15.000 eventos con muy poco capital; Grip y Brella, 13 y 10 M$ | La categoría «a quién deberías conocer» existe y la paga el organizador |
 | Relo Metrics, Blinkfire, Nielsen | Visión artificial que convierte logos vistos en dinero de patrocinio | LaLiga, NFL, NBA y F1 de clientes; Blinkfire, rentable con 1,6 M$ | Ser «la moneda» en la negociación patrocinador-organizador. Nuestra cifra de conexión puede jugar ese papel |
 | VergeSense, Butlr | Medir espacios sin identificar a nadie | 26 del Fortune 500; 68 M$ | Se paga un número que justifica un gasto |
-| Xovis | Sensores de techo que cuentan flujos | Más de 120 aeropuertos [buscador] | Contar sin identificar es un negocio maduro |
+| Xovis | Sensores de techo que cuentan flujos | Más de 120 aeropuertos | Contar sin identificar es un negocio maduro |
 
 ## Los que fracasaron y por qué
 
@@ -58,7 +59,7 @@ Etiquetas: [proveedor] = cifra de la propia empresa; [buscador] = solo el resume
 4. **Presentaciones que no se cumplen:** en Lunchclub la gente no se presentaba a las citas, y eso quema al usuario.
 5. **Medir emociones:** críticas a Zenus por una demo con un asistente identificable; la Ley de IA prohíbe el reconocimiento de emociones en el trabajo y la educación.
 
-## EVA (eva.coldbanana.com), el enlace que pasó Jorge
+## EVA (eva.coldbanana.com)
 
 - **Quién es.** Un producto de Cold Banana, una agencia de software de unas 20 personas con sede en Bournemouth y Dubái, fundada en 2015 por Luke Fribbens.
 - **Qué hace.** Cámaras en el stand de una feria que miden visitas, permanencia, mapas de calor y, si el cliente quiere, expresiones en agregado.

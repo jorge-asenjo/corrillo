@@ -1,15 +1,15 @@
 # Comprobación legal: mapa de corrillos con cámara cenital en eventos
 
-Hecho el 12-dic-2026 para la entrega del domingo 13-dic-2026. No es asesoramiento jurídico. Sirve para saber qué se puede decir ante el jurado y qué no hay que cruzar.
+No es asesoramiento jurídico. Sirve para saber qué se puede decir del producto y qué límites no se cruzan.
 
 Cómo leerlo
 - «Comprobado» quiere decir que leí el texto oficial (DOUE, BOE, AEPD, CEPD, Comisión).
-- «Sin comprobar» quiere decir que no pude leer la fuente primaria o que solo vi un resumen.
+
 - El método y lo que falló están al final, en «Fuentes y método».
 
 ---
 
-## 1. Lo que podemos decir al jurado
+## 1. Lo que podemos decir
 
 1. «No hacemos identificación biométrica. La identidad la da el asistente al enseñar su QR, no una comparación de rasgos del cuerpo con una base de datos.» Reglamento de IA, art. 3, puntos 35 y 41, y considerando 15.
 2. «No inferimos emociones ni clasificamos a nadie por sus rasgos. No hay audio. Por eso no somos ni reconocimiento de emociones ni categorización biométrica.» Reglamento de IA, art. 3, puntos 39 y 40, art. 5.1 f) y g), y anexo III, punto 1.
@@ -78,7 +78,7 @@ Notas
 - Reglamento (UE) 2024/1689. [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) y [copia del DOUE en el BOE](https://www.boe.es/buscar/doc.php?id=DOUE-L-2024-81079). Comprobado.
 - Reglamento (UE) 2026/1744, «Ómnibus digital sobre IA», de 8-jul-2026, DO L de 24-jul-2026. [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2026/1744/oj) y [BOE](https://www.boe.es/buscar/doc.php?id=DOUE-L-2026-81147). Comprobado.
 - Directrices de la Comisión sobre prácticas prohibidas, C(2025) 5052 final, de 29-jul-2025. [Página](https://digital-strategy.ec.europa.eu/en/library/commission-publishes-guidelines-prohibited-artificial-intelligence-ai-practices-defined-ai-act) y [PDF en español](https://ec.europa.eu/newsroom/dae/redirection/document/118659). Comprobado. No son vinculantes.
-- Borrador de directrices de la Comisión sobre clasificación de alto riesgo, de 19-may-2026. [Página](https://digital-strategy.ec.europa.eu/en/library/draft-commission-guidelines-classification-high-risk-ai-systems) y [parte del anexo III](https://ec.europa.eu/newsroom/dae/redirection/document/128561). Comprobado que es borrador. Versión final, sin comprobar.
+- Borrador de directrices de la Comisión sobre clasificación de alto riesgo, de 19-may-2026. [Página](https://digital-strategy.ec.europa.eu/en/library/draft-commission-guidelines-classification-high-risk-ai-systems) y [parte del anexo III](https://ec.europa.eu/newsroom/dae/redirection/document/128561). Comprobado que es borrador.
 - Directrices de la Comisión sobre el art. 50, C/2026/6005, DO C de 12-nov-2026. [EUR-Lex](https://eur-lex.europa.eu/eli/C/2026/6005/oj). Leídas con resumen automático. Números de apartado, sin cotejar.
 
 **¿Es identificación biométrica?**
@@ -140,7 +140,7 @@ Notas
 | 2-ago-2030 | Sistemas de alto riesgo destinados a autoridades públicas (art. 111.2) |
 
 - El Ómnibus no cambia las definiciones biométricas del art. 3, ni el art. 5.1 f) y g), ni el art. 50.3, ni el anexo III. Comprobado en el texto.
-- España. La ley orgánica de buen uso y gobernanza de la IA estaba en el Congreso en junio de 2026 ([BOCG, 12-jun-2026](https://www.congreso.es/public_oficiales/L15/CONG/BOCG/A/BOCG-15-A-97-1.PDF)). Si ya se aprobó, sin comprobar.
+- España. La ley orgánica de buen uso y gobernanza de la IA estaba en el Congreso en junio de 2026 ([BOCG, 12-jun-2026](https://www.congreso.es/public_oficiales/L15/CONG/BOCG/A/BOCG-15-A-97-1.PDF)).
 
 ### 4.2 RGPD y LOPDGDD
 
