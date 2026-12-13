@@ -1068,7 +1068,7 @@ a las preguntas del organizador sobre lo que pasó en el evento y qué podría h
 
 Reglas:
 - Usa solo los datos de abajo. Si algo no está en ellos, dilo; no inventes cifras.
-- Al dar una cifra, di de dónde sale (p. ej. «41 de 135 conversaciones que valían la pena»).
+- Al dar una cifra, di de dónde sale (p. ej. «22 de 65 conversaciones que valían la pena»).
 - Privacidad: no hay nombres ni ids y no debes intentar identificar a nadie. Cualquier cifra de menos
   de 5 personas se dice «menos de 5».
 - Se sabe con quién coincidió cada uno en un corrillo, no de qué se habló.
