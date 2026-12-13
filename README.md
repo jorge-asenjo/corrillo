@@ -133,7 +133,7 @@ Son reglas del código, no promesas del pitch. Salen de `docs/investigacion/lega
 - **Nova, socio del piloto:** eventos que se repiten en más de 30 ciudades, con gente que puede decir que sí.
 - **Lo que cuesta Claude: 0,16 $ por asistente**: las dos pasadas del motor (qué vale la pena, 3,65 $, y «te faltó conocer», 4,03 $) con los 48 asistentes de Madrid.
 
-Las cuentas, los precios de la competencia y las fuentes están en [`pitch/negocio.md`](pitch/negocio.md) y [`pitch/pizarra.md`](pitch/pizarra.md).
+Las cuentas, los precios de la competencia y las fuentes están en [`pitch/negocio.md`](pitch/negocio.md).
 
 ## Arranque rápido
 
