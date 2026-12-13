@@ -69,6 +69,6 @@ Es lo único del pitch que pasa en ese momento: la noche es simulada, las listas
 
 Dejar en pantalla la 4 (tecla **4**): el número y quién paga. Si preguntan por otra hoja, su número. Si piden ver a Claude en directo otra vez: **Ctrl+Tab** a la sala y **L** (otra llamada, 0,03 $). Respuestas en `pitch/preguntas.md`; las cinco duras, arriba del todo.
 
-## Si la cámara real está montada en la sala del jurado
+## Si la cámara real está montada en la sala
 
 Arrancar el servidor con `--camara` cambia la noche simulada por lo que ve la cámara. Para el pitch es más seguro enseñar la noche simulada y, en las preguntas, ofrecer la cámara en directo con dos o tres del equipo. La cámara todavía no lee las tarjetas: sin ellas salen puntos sin nombre, y el aviso y la lista de Claude no tienen a quién nombrar.
