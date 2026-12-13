@@ -24,6 +24,8 @@
   .barra { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 16px; }
   .barra i { width: 10px; height: 10px; box-shadow: inset 0 0 0 1.2px rgba(255,122,107,.75); }
   .barra i.si { background: var(--texto); box-shadow: none; }
+  .en-vivo { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 14px; color: var(--suave); font-variant-numeric: tabular-nums; }
+  .en-vivo i { width: 8px; height: 8px; border-radius: 50%; background: var(--rojo); box-shadow: 0 0 10px var(--rojo); animation: latido 1.6s ease-in-out infinite; }
 
   /* Por motivo */
   .porque li { list-style: none; display: grid; grid-template-columns: 180px 1fr 150px; align-items: center; gap: 16px; padding: 7px 0; font-size: 16px; }
@@ -382,9 +384,12 @@ function pintarSugerencias(v) {
 const cinco = (n) => (n < 5 ? "menos de 5" : String(n));
 const coma = (x) => String(x).replace(".", ",");
 const lazo = fetch("/api/lazo").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
-Promise.all([fetch("/api/organizador").then((r) => r.json()), lazo]).then(([{ cifras, lineas, evento, valor: v, valoraciones, presentaciones }, l]) => {
-  if (v && v.red && v.red.lineas.length) pintarRed(document.getElementById("grafo"), v.red);
-  else { vista(true); document.querySelector(".vista").hidden = true; }
+// ?vivo=1: el número y la red en directo, con lo que lleva el detector a esta hora de la noche (/api/vivo).
+const VIVO = new URLSearchParams(location.search).get("vivo") === "1";
+const pedirVivo = () => fetch("/api/vivo").then((r) => (r.ok ? r.json() : null)).catch(() => null);
+Promise.all([fetch("/api/organizador").then((r) => r.json()), lazo, VIVO && pedirVivo()]).then(([{ cifras, lineas, evento, valor: v, valoraciones, presentaciones }, l, vivo]) => {
+  const red = v && v.red && v.red.lineas.length ? pintarRed(document.getElementById("grafo"), v.red, { vivo: VIVO }) : null;
+  if (!red) { vista(true); document.querySelector(".vista").hidden = true; }
   // El informe en frases: lo escrito con las cifras de informe.json, que son las de esta pantalla.
   if (lineas?.length) {
     document.getElementById("lineas").innerHTML = lineas.map((t) => `<li>${esc(t)}</li>`).join("");
@@ -397,6 +402,7 @@ Promise.all([fetch("/api/organizador").then((r) => r.json()), lazo]).then(([{ ci
     document.getElementById("valor").innerHTML =
       `<div class="numero"><b class="vn-cifra">${v.pct}<small>%</small></b><p><strong>${v.pasaron} de ${v.valian}</strong> pasaron: esas parejas coincidieron en un corrillo. <em>Las otras ${v.valian - v.pasaron} faltaron.</em></p></div>` +
       `<div class="barra" role="img" aria-label="${v.pasaron} de ${v.valian} pasaron">${Array.from({ length: v.valian }, (_, i) => `<i class="${i < v.pasaron ? "si" : ""}"></i>`).join("")}</div>`;
+    if (VIVO) seguirEnVivo(red, vivo);
     document.getElementById("porque-panel").hidden = !v.motivos?.length;
     document.getElementById("porque").innerHTML = v.motivos.map(([m, t, p]) => `<li><span>${esc(m[0].toUpperCase() + m.slice(1))}</span>` +
         `<div class="b"><div class="t" style="width:${(t / motMax) * 100}%"></div><div class="p" style="width:${(p / motMax) * 100}%"></div></div>` +
@@ -568,6 +574,29 @@ function pintarIdeas(cifras, evento, v) {
   lista.innerHTML = ideas.slice(0, 4).map(([t, p], i) =>
     `<li><span class="n">${String(i + 1).padStart(2, "0")}</span><div><b>${esc(t)}</b><p>${esc(p)}</p></div><button type="button" data-i="${i}">Preguntar sobre esto</button></li>`).join("");
   lista.querySelectorAll("button").forEach((b) => (b.onclick = () => { abrir(true); preguntar(ideas[+b.dataset.i][2]); }));
+}
+
+// En directo (?vivo=1): cada 2 s, cuántas de las que valían la pena han pasado ya y cuáles; la red las
+// va encendiendo y el número sube. Sin ?vivo=1, la secuencia de siempre (red.js).
+function seguirEnVivo(red, primero) {
+  const caja = document.getElementById("valor");
+  let clave = "";
+  const pintar = (r) => {
+    if (!r || !r.valian) return;
+    const k = `${r.pasaron}|${r.fin}|${r.hora}`;
+    if (k === clave) return;
+    clave = k;
+    const quedan = r.valian - r.pasaron;
+    caja.innerHTML =
+      `<div class="numero"><b class="vn-cifra">${r.pct}<small>%</small></b><p><strong>${r.pasaron} de ${r.valian}</strong> ` +
+      (r.fin ? `pasaron: esas parejas coincidieron en un corrillo. <em>Las otras ${quedan} faltaron.</em>`
+             : `han pasado ya: esas parejas han coincidido en un corrillo. <em>Aún faltan ${quedan}.</em>`) + `</p></div>` +
+      `<div class="barra" role="img" aria-label="${r.pasaron} de ${r.valian} han pasado">${Array.from({ length: r.valian }, (_, i) => `<i class="${i < r.pasaron ? "si" : ""}"></i>`).join("")}</div>` +
+      `<p class="en-vivo"><i></i>En directo · ${esc(r.hora)}${r.fuente === "camara" ? " · cámara" : ""}${r.fin ? " · noche terminada" : ""}</p>`;
+    if (red) red.encender(r.lineas, r.fin);
+  };
+  pintar(primero);
+  setInterval(async () => pintar(await pedirVivo()), 2000);
 }
 </script>
 </body>

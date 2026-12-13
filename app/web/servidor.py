@@ -1216,6 +1216,22 @@ def api_lazo(p: str = ""):
     return out
 
 
+@app.get("/api/vivo")
+def api_vivo():
+    """El número en directo (vivo.py): las conversaciones que valían la pena cruzadas con los encuentros
+    que lleva el detector ahora mismo, no con los de final de la noche. Para el organizador, las líneas
+    que ya pasaron con los números de la red anónima (red_anonima), sin ids ni nombres."""
+    import vivo
+    v = leer(SIM / "valor.json", {})
+    pares = v.get("pares", [])
+    paso = vivo.pasadas(pares, noche.encuentros())
+    red = red_anonima(vivo.con_paso(pares, paso), v.get("resumen", {}).get("asistentes") or 0)
+    return {"hora": hhmm(noche.t_sim), "t": noche.t_sim, "minuto": vivo.minuto(noche.t_sim, noche.t0),
+            "fuente": "camara" if noche.camara else "simulador",
+            "fin": not noche.camara and bool(noche.mensajes) and noche.i >= len(noche.mensajes),
+            **vivo.resumen(paso), "lineas": vivo.lineas_encendidas(red)}
+
+
 for ruta, archivo in {"/": "sala.html", "/movil": "movil.html", "/organizador": "organizador.html", "/logs": "logs.html"}.items():
     app.add_api_route(ruta, (lambda a: lambda: FileResponse(WEB / a))(archivo), include_in_schema=False)
 app.mount("/estatico", StaticFiles(directory=WEB), name="estatico")
