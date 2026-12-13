@@ -4,6 +4,9 @@
 // avanza a pasos fijos de 1/25 s y lo manda quien graba (app/vision/video_digital.py):
 //   GRABADORA.cargar({ fps: 25, foco: [x, y], cuadros: [[[pista, x, y, postura], ...], ...] })
 //   GRABADORA.ir(k)   // pinta el fotograma k (de 0 en adelante)
+// Con alejar: [k0, k1], entre esos fotogramas la cámara pasa de la vista de la Imou a la de la demo (ESCENA.alejar)
+// y, al llegar, se encienden las marcas del suelo, los corrillos (corrillos: por fotograma, listas de pistas, del
+// Detector) y las líneas entre los que están juntos.
 
 const GRABADORA = (() => {
   const GIRO = 3.8, ZANCADA = 1.4, ESTELA = 1.1;
@@ -11,13 +14,25 @@ const GRABADORA = (() => {
   // puf, sofá (algo echado hacia atrás), estirado en el suelo y butaca baja con las piernas largas.
   const ASIENTO = { 1: 0.45, 2: 0.05, 3: 0.3, 4: 0.42, 5: 0.05, 6: 0.4 };
   const FORMA = { 2: "suelo", 4: "sofa", 5: "estirado", 6: "butaca" };
-  let datos = null, k = -1, DT = 1 / 25, gente = new Map(), idos = [];
+  let datos = null, k = -1, DT = 1 / 25, gente = new Map(), idos = [], pares = new Map();
 
   const hash = (s) => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
   const giro = (a, b) => { let d = (a - b) % (2 * Math.PI); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; return d; };
 
   function cargar(d) {
-    datos = d; DT = 1 / (d.fps || 25); k = -1; gente = new Map(); idos = [];
+    datos = d; DT = 1 / (d.fps || 25); k = -1; gente = new Map(); idos = []; pares = new Map();
+  }
+
+  // Los que están en el mismo corrillo y cuánto llevan juntos (segundos), como hace sala.js con el servidor.
+  function juntar(n) {
+    const vivos = new Set();
+    for (const c of datos.corrillos?.[n] || []) for (let i = 0; i < c.length; i++) for (let j = i + 1; j < c.length; j++) {
+      const key = c[i] < c[j] ? c[i] + "-" + c[j] : c[j] + "-" + c[i];
+      vivos.add(key);
+      if (!pares.has(key)) pares.set(key, { a: c[i], b: c[j], seg: 0, al: 0 });
+      const p = pares.get(key); p.seg += DT; p.al = Math.min(1, p.al + DT / 0.6);
+    }
+    for (const [key, p] of pares) if (!vivos.has(key)) { p.al -= DT / 0.4; if (p.al <= 0) pares.delete(key); }
   }
 
   function nuevo(pista, x, y, p) {
@@ -77,13 +92,22 @@ const GRABADORA = (() => {
   // Pinta el fotograma n. Si es el siguiente, un paso; si no, vuelve a empezar desde el principio.
   function ir(n) {
     if (!datos || !casa) return false;
-    if (n < k) { gente = new Map(); idos = []; k = -1; }
+    if (n < k) { gente = new Map(); idos = []; pares = new Map(); k = -1; }
     // Al primer fotograma, ya en su sitio y del todo visibles: es el que se funde con la imagen real.
-    while (k < n) { k++; paso(datos.cuadros[k] || [], 100 + k * DT); if (k === 0) for (const a of gente.values()) a.alfa = 1; }
+    while (k < n) { k++; paso(datos.cuadros[k] || [], 100 + k * DT); juntar(k); if (k === 0) for (const a of gente.values()) a.alfa = 1; }
     const t = 100 + n * DT, { w, h } = medidas(), todos = [...gente.values(), ...idos];
+    // El alejamiento y, ya en la vista de la demo, lo que calcula el sistema, que se enciende en 1,5 s.
+    const al = datos.alejar;
+    ESCENA.alejar(al ? (n - al[0]) / (al[1] - al[0]) : 0);
+    const demo = al ? Math.max(0, Math.min(1, ((n - al[1]) * DT) / 1.5)) : 0;
+    let grupos = [], ps = [];
+    if (demo > 0) {
+      grupos = (datos.corrillos?.[n] || []).map((c) => ({ miembros: c.map((p) => gente.get(p)).filter(Boolean), al: demo }));
+      ps = [...pares.values()].filter((p) => gente.has(p.a) && gente.has(p.b)).map((p) => ({ a: gente.get(p.a), b: gente.get(p.b), seg: p.seg, al: p.al * demo }));
+    }
     // Con &cuerpos=1 la gente va en 3D (cuerpos.js), encima de la sala; las figuras de líneas no se pintan.
     const en3d = window.CUERPOS?.listo();
-    ESCENA.pintar(ctx, w, h, { casa, vista, encuadre, gente: en3d ? [] : todos, grupos: [], pares: [], A, B, rastro: {}, figuras, sim: false, t, hora: 0.5, limpio: true }, gl ? null : bctx, gl);
+    ESCENA.pintar(ctx, w, h, { casa, vista, encuadre, gente: en3d ? [] : todos, grupos, pares: ps, A, B, rastro: {}, figuras, sim: false, t, hora: 0.5, limpio: demo < 0.5 }, gl ? null : bctx, gl);
     if (en3d) CUERPOS.pintar(todos, DT);
     return true;
   }
