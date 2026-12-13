@@ -1,0 +1,80 @@
+{
+ "persona": "R027",
+ "falto": "Te faltó alguien de growth en startup dispuesto a mentorizarte, idealmente extranjero que empezara de cero aquí.",
+ "pedido_a_nova": "Growth managers or heads of growth at startups in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Clara E.",
+   "puesto": "Growth Marketing Manager",
+   "empresa": "TripleTen",
+   "ciudad": "Madrid",
+   "por_que": "Growth Marketing Manager en TripleTen, ex-Ozon y P&G: probablemente empezó de cero en Madrid."
+  },
+  {
+   "nombre": "Lucas L.",
+   "puesto": "Growth Marketing Manager",
+   "empresa": "Factorial",
+   "ciudad": "Madrid",
+   "por_que": "Lleva growth en Factorial, startup madrileña referente; puede mentorizarte y prepararte entrevistas."
+  },
+  {
+   "nombre": "Alejandra I.",
+   "puesto": "Growth Marketing Manager",
+   "empresa": "micro1",
+   "ciudad": "Madrid",
+   "por_que": "Growth en SaaS B2B entre EMEA y APAC desde Madrid; perfil internacional para mentorizarte."
+  }
+ ],
+ "search_id": 4600,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Growth Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Head of Growth",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Growth Lead",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Growth Marketing Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Director of Growth",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 131,
+ "uso": {
+  "entrada": 6273,
+  "salida": 404,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0332
+ },
+ "dolares": 0.0332
+}

@@ -1,0 +1,120 @@
+{
+ "persona": "R067",
+ "falto": "No había ginecólogos, urólogos, matronas, fisios de suelo pélvico ni una psicóloga senior que te oriente.",
+ "pedido_a_nova": "Gynecologists, pelvic floor physiotherapists or senior psychologists in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Martina A.",
+   "puesto": "Co-Fundador y Ginecóloga Especialista",
+   "empresa": "MaiClinic",
+   "ciudad": "Madrid",
+   "por_que": "Ginecóloga en MaiClinic especializada en menopausia y suelo pélvico: fuente directa de derivaciones de sexología."
+  },
+  {
+   "nombre": "Vega B.",
+   "puesto": "Pelvic Floor Physiotherapist",
+   "empresa": "Ginefis",
+   "ciudad": "Las Rozas de Madrid",
+   "por_que": "Fisio de suelo pélvico en Ginefis con doce años y postparto: puede derivarte pacientes con disfunción sexual."
+  },
+  {
+   "nombre": "Inés A.",
+   "puesto": "Ginecologo",
+   "empresa": "HM Hospitales. Namunvida",
+   "ciudad": "Madrid",
+   "por_que": "Coordina patología del tracto genital inferior en HM Puerta del Sur; ve casos que necesitan sexología."
+  }
+ ],
+ "search_id": 4614,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Gynecologist",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Gynaecologist",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Obstetrician-Gynecologist",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "OB-GYN",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Ginecólogo",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Ginecóloga",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Pelvic Floor Physiotherapist",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Pelvic Floor Physical Therapist",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Fisioterapeuta de suelo pélvico",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Pelvic Floor Therapist",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Senior Psychologist",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Psicólogo Senior",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Psicóloga Senior",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Clinical Psychologist",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Psicólogo Clínico",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 105,
+ "uso": {
+  "entrada": 6173,
+  "salida": 487,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0344
+ },
+ "dolares": 0.0344
+}

@@ -1,0 +1,88 @@
+{
+ "persona": "R026",
+ "falto": "Faltó alguien de estrategia en una eléctrica o renovables; Diego F. estuvo en Enercia, pero en datos.",
+ "pedido_a_nova": "Strategy managers, sustainability managers or renewable energy business analysts in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Itziar U.",
+   "puesto": "Corporate Strategy Manager",
+   "empresa": "Siemens Gamesa",
+   "ciudad": "Madrid",
+   "por_que": "Lleva estrategia corporativa en Siemens Gamesa en Madrid; te cuenta su día a día y cómo contratan."
+  },
+  {
+   "nombre": "Antonia G.",
+   "puesto": "Sustainability Manager",
+   "empresa": "Grenergy",
+   "ciudad": "Madrid",
+   "por_que": "Dirige sostenibilidad en Grenergy, renovables en Madrid; te sirve para preparar entrevistas desde dentro."
+  },
+  {
+   "nombre": "Nerea H.",
+   "puesto": "Corporate Strategy Manager",
+   "empresa": "Sonnedix",
+   "ciudad": "Madrid",
+   "por_que": "Hace estrategia corporativa en Sonnedix, energía solar en Madrid; conoce sus procesos de selección."
+  }
+ ],
+ "search_id": 4597,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Strategy Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Sustainability Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Renewable Energy Business Analyst",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "ESG Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Corporate Strategy Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Sustainability Specialist",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Renewable Energy Analyst",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 203,
+ "uso": {
+  "entrada": 6959,
+  "salida": 464,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0371
+ },
+ "dolares": 0.0371
+}

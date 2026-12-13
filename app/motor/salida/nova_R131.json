@@ -1,0 +1,80 @@
+{
+ "persona": "R131",
+ "falto": "Te faltaron ingenieros de consultoras de infraestructuras de aeropuertos y agua en Madrid; Diego es de obra.",
+ "pedido_a_nova": "Airport infrastructure engineers or water infrastructure engineers in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Ximena T.",
+   "puesto": "Técn. Ingeniería, Mantenimiento de infraestructuras Aeroportuarias. Airport infrastructure engineer",
+   "empresa": "Aena",
+   "ciudad": "Madrid",
+   "por_que": "Lleva mantenimiento de infraestructuras aeroportuarias en Aena; te cuenta qué proyectos de aeropuertos se mueven."
+  },
+  {
+   "nombre": "Leo M.",
+   "puesto": "Principal Civil Engineer",
+   "empresa": "Mott MacDonald",
+   "ciudad": "Madrid",
+   "por_que": "Ingeniero civil principal en Mott MacDonald, consultora fuerte en aeropuertos y agua en Madrid."
+  },
+  {
+   "nombre": "Marcos R.",
+   "puesto": "Linear Infrastructure Engineer",
+   "empresa": "AECOM",
+   "ciudad": "Madrid",
+   "por_que": "Ingeniero de infraestructuras lineales en AECOM Madrid, de tu edad; útil si piensas cambiar de consultora."
+  }
+ ],
+ "search_id": 4625,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Airport Infrastructure Engineer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Water Infrastructure Engineer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Infrastructure Engineer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Civil Engineer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Water Engineer",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 94,
+ "uso": {
+  "entrada": 6190,
+  "salida": 470,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0342
+ },
+ "dolares": 0.0342
+}

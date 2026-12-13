@@ -1,0 +1,92 @@
+{
+ "persona": "R006",
+ "falto": "Viniste a buscar ingenieros de grandes tecnológicas que entrevisten; Mateo estaba, pero faltaron más entrevistadores técnicos en activo.",
+ "pedido_a_nova": "Software engineers or engineering managers in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Andrea H.",
+   "puesto": "Back-end Developer",
+   "empresa": "Trading 212",
+   "ciudad": "Madrid",
+   "por_que": "Andrea es backend en Trading 212, fintech grande en Madrid; te cuenta su proceso de selección."
+  },
+  {
+   "nombre": "Juana G.",
+   "puesto": "Full Stack Developer",
+   "empresa": "Swiss Re",
+   "ciudad": "Madrid",
+   "por_que": "Juana lleva 11 años y está en Swiss Re, multinacional de seguros, tu sector."
+  },
+  {
+   "nombre": "Ignacio U.",
+   "puesto": "Back End Developer",
+   "empresa": "ALTEN",
+   "ciudad": "Madrid",
+   "por_que": "Ignacio, backend senior cloud en Madrid, puede orientarte sobre entrevistas técnicas de arquitectura."
+  }
+ ],
+ "search_id": 4587,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Software Engineer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Software Developer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Senior Software Engineer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Backend Engineer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Full Stack Engineer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Engineering Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Software Engineering Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Tech Lead",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 338,
+ "uso": {
+  "entrada": 6373,
+  "salida": 448,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0345
+ },
+ "dolares": 0.0345
+}

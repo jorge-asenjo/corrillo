@@ -1,0 +1,88 @@
+{
+ "persona": "R114",
+ "falto": "Faltó gente de retail operations, expansión o visual merchandising en oficinas centrales de moda en Madrid.",
+ "pedido_a_nova": "Retail operations managers, expansion managers or visual merchandising managers in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Iker J.",
+   "puesto": "Visual Merchandising Manager",
+   "empresa": "Christian Dior Couture",
+   "ciudad": "Madrid",
+   "por_que": "Fue store manager y pasó a VM en Dior: el salto desde tienda que quieres dar."
+  },
+  {
+   "nombre": "Iker S.",
+   "puesto": "Senior VM Manager Global",
+   "empresa": "Loewe",
+   "ciudad": "Madrid",
+   "por_que": "Lleva el VM global de Loewe desde Madrid; puede prepararte entrevistas para una central de lujo."
+  },
+  {
+   "nombre": "Dolores V.",
+   "puesto": "Retail Visual Merchandising Manager",
+   "empresa": "Xiaomi Iberia",
+   "ciudad": "Madrid",
+   "por_que": "Ha sido area manager y responsable de aperturas: conoce retail operations y expansión desde dentro."
+  }
+ ],
+ "search_id": 4621,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Retail Operations Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Expansion Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Visual Merchandising Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Retail Ops Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Store Operations Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Retail Expansion Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Visual Merchandiser",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 338,
+ "uso": {
+  "entrada": 6374,
+  "salida": 395,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0334
+ },
+ "dolares": 0.0334
+}

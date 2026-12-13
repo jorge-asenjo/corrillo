@@ -1,0 +1,84 @@
+{
+ "persona": "R019",
+ "falto": "Gonzalo, Rubén C. y Kevin cambiaron tarde de profesión; faltó gente joven de finanzas y seguros.",
+ "pedido_a_nova": "Junior front-end developers or junior software engineers in fintech in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Martín O.",
+   "puesto": "Junior Front-End Developer",
+   "empresa": "Openbank",
+   "ciudad": "Madrid",
+   "por_que": "Es junior front-end en Openbank tras 12 años de carrera: cambio tardío y dentro de tu sector financiero."
+  },
+  {
+   "nombre": "Alfonso T.",
+   "puesto": "Junior Front End Developer",
+   "empresa": "Yacht Havens Group Ltd",
+   "ciudad": "La Esperanza",
+   "por_que": "Pasó de arqueólogo a desarrollador Angular y React; puede contarte cómo le fue el cambio de profesión."
+  },
+  {
+   "nombre": "Andrés N.",
+   "puesto": "Junior front-end developer",
+   "empresa": "SORINT.lab",
+   "ciudad": "Collado-Villalba",
+   "por_que": "Con 28 años de experiencia previa empezó como front-end junior en SORINT.lab: reconversión tardía en tu especialidad."
+  }
+ ],
+ "search_id": 4616,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Junior Front-end Developer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Junior Software Engineer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Junior Front-end Engineer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Junior Software Developer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Junior Developer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Junior Web Developer",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 196,
+ "uso": {
+  "entrada": 6943,
+  "salida": 441,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0366
+ },
+ "dolares": 0.0366
+}

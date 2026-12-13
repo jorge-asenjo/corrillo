@@ -1,0 +1,84 @@
+{
+ "persona": "R082",
+ "falto": "Hablaste tres minutos con Mercedes, de comunicación interna; faltó gente de comunicación corporativa externa y prensa.",
+ "pedido_a_nova": "Corporative communications managers or press officers in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Paula J.",
+   "puesto": "Corporate Communications Manager",
+   "empresa": "Deoleo",
+   "ciudad": "Madrid",
+   "por_que": "Dirige comunicación en Deoleo y ha sido consultora: sabe qué valoran al contratar perfiles de prensa."
+  },
+  {
+   "nombre": "Rafael F.",
+   "puesto": "Corporate Communications Manager",
+   "empresa": "Talgo",
+   "ciudad": "Madrid",
+   "por_que": "Lleva 23 años en comunicación corporativa de Talgo; puede explicarte cómo seleccionan en una gran empresa."
+  },
+  {
+   "nombre": "Fabián R.",
+   "puesto": "Corporate Communications Manager",
+   "empresa": "Grayling España",
+   "ciudad": "Madrid",
+   "por_que": "En Grayling trabaja relaciones con prensa para clientes: te orienta sobre consultoras y posibles encargos."
+  }
+ ],
+ "search_id": 4615,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Corporate Communications Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Press Officer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Communications Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Public Relations Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "PR Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Media Relations Manager",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 114,
+ "uso": {
+  "entrada": 6304,
+  "salida": 412,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0335
+ },
+ "dolares": 0.0335
+}

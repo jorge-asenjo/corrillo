@@ -1,0 +1,80 @@
+{
+ "persona": "R170",
+ "falto": "Te faltaron dueños y gerentes de pymes; headhunters sí había, como Álvaro y Beatriz.",
+ "pedido_a_nova": "Small business owners or general managers in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Andrea C.",
+   "puesto": "Small Business Owner",
+   "empresa": "Casacella Foods LLC",
+   "ciudad": "Madrid",
+   "por_que": "Andrea dirige una distribuidora gourmet con tienda y e-commerce en Madrid; candidata a director comercial."
+  },
+  {
+   "nombre": "Guillermo J.",
+   "puesto": "Small Business Owner",
+   "empresa": "Iberian Traveler - Maribel's Guides",
+   "ciudad": "Villanueva de la Cañada",
+   "por_que": "Guillermo lleva 47 años al frente de una agencia de viajes; pyme consolidada que podría necesitar director comercial."
+  },
+  {
+   "nombre": "Beatriz D.",
+   "puesto": "CEO & CTO",
+   "empresa": "Tablao Flamenco Cardamomo",
+   "ciudad": "Madrid",
+   "por_que": "Beatriz es CEO del Tablao Cardamomo en Madrid; gerente de pyme con negocio comercial activo."
+  }
+ ],
+ "search_id": 4634,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Small Business Owner",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "General Manager",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Business Owner",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Owner",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Managing Director",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 148,
+ "uso": {
+  "entrada": 6665,
+  "salida": 764,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0419
+ },
+ "dolares": 0.0419
+}

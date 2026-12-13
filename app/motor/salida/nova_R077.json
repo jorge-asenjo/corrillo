@@ -1,0 +1,80 @@
+{
+ "persona": "R077",
+ "falto": "Viste a Marcos, de producción de tele, pero faltaron productoras de documental internacional y alguien que pasara de lo social al cine.",
+ "pedido_a_nova": "Documentary producers or documentary filmmakers in Madrid",
+ "total": 500,
+ "perfiles": [
+  {
+   "nombre": "Octavio I.",
+   "puesto": "Director & Producer",
+   "empresa": "Freelance",
+   "ciudad": "Madrid",
+   "por_que": "Octavio dirige y produce documental en Madrid desde hace 20 años; buen candidato a mentor."
+  },
+  {
+   "nombre": "Aitana F.",
+   "puesto": "Documentary Filmmaker",
+   "empresa": "El Taller.pe",
+   "ciudad": "Madrid",
+   "por_que": "Aitana hace documental de impacto social; pregúntale cómo unió lo social y el cine."
+  },
+  {
+   "nombre": "Rosa I.",
+   "puesto": "Film Director",
+   "empresa": "YACHAYWASI FILMS LIMITED",
+   "ciudad": "Madrid",
+   "por_que": "Rosa fundó productoras con estructura internacional; te puede orientar sobre coproducción."
+  }
+ ],
+ "search_id": 4617,
+ "criterios": {
+  "general": {
+   "locations": [
+    {
+     "value": "Madrid, Madrid, Spain"
+    }
+   ],
+   "locationRadius": {
+    "radiusKm": 50
+   }
+  },
+  "roles": {
+   "roles": [
+    {
+     "value": "Documentary Producer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Documentary Filmmaker",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Filmmaker",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Producer",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Documentary Director",
+     "temporal": "CURRENT_AND_PAST"
+    }
+   ]
+  },
+  "companies": {},
+  "languages": {},
+  "educations": {}
+ },
+ "segundos": 137,
+ "uso": {
+  "entrada": 5496,
+  "salida": 395,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0299
+ },
+ "dolares": 0.0299
+}
