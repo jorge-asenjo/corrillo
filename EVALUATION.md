@@ -22,14 +22,14 @@ All checks passed.
 | 212 pytest tests pass | [pytest.ini](pytest.ini) (tests live next to the code as `app/**/probar_*.py`) | `python -m pytest -q` |
 | CI runs on Windows (regenerates the night with seed 7 and checks it with `git diff --exit-code`) and on Linux (reads the stored night) | [.github/workflows/pruebas.yml#L24-L37](.github/workflows/pruebas.yml#L24-L37), [#L51-L57](.github/workflows/pruebas.yml#L51-L57) | https://github.com/jorge-asenjo/vision-network/actions/workflows/pruebas.yml |
 | The stored night (`posiciones.jsonl.gz`) run through the detector gives the stored `encuentros.json` exactly (397 pairs) | [.github/workflows/pruebas.yml#L69-L76](.github/workflows/pruebas.yml#L69-L76), [app/comprobar.py](app/comprobar.py) | `python -m app.comprobar --rapido` |
-| Key L calls Claude live during the demo; everything else runs from recorded output | [app/aviso/en_sala.py#L84-L97](app/aviso/en_sala.py#L84-L97), [README.md#L138-L140](README.md#L138-L140) | `python -m app.aviso comprobar` (recorded); key L needs `ANTHROPIC_API_KEY` |
+| Key L calls Claude live during the demo; everything else runs from recorded output | [app/aviso/en_sala.py#L84-L97](app/aviso/en_sala.py#L84-L97), [README.md#L141](README.md#L141) | `python -m app.aviso comprobar` (recorded); key L needs `ANTHROPIC_API_KEY` |
 
 ## Technical depth
 
 | What | Where | How to check |
 |---|---|---|
 | Group detector measured against the simulated ground truth: F1 0.62 (210 hits, 187 invented, 68 missed, of 278 true pairs of 60 s or more) | [app/simulador/NOTAS.md#L70-L76](app/simulador/NOTAS.md#L70-L76) | `python -m app.comprobar --rapido` |
-| Worthwhile pairs that met: the camera says 22 of 65, the simulator's ground truth says 17 of 65 | [README.md#L61](README.md#L61), [pitch/preguntas.md#L41-L47](pitch/preguntas.md#L41-L47) | `python -m app.motor comprobar` |
+| Worthwhile pairs that met: the camera says 22 of 65, the simulator's ground truth says 17 of 65 | [README.md#L62](README.md#L62), [pitch/preguntas.md#L41-L47](pitch/preguntas.md#L41-L47) | `python -m app.motor comprobar` |
 | "You did not meet" is right 663 of 731 times (91 %); always saying "no" would be right 850 of 1,128 (75 %) | [pitch/preguntas.md#L43](pitch/preguntas.md#L43), [app/simulador/NOTAS.md#L86](app/simulador/NOTAS.md#L86) | read the linked lines |
 | Engine rules checked offline (`todo en orden`, no `ROTA`) | [.github/workflows/pruebas.yml#L62-L67](.github/workflows/pruebas.yml#L62-L67) | `python -m app.motor comprobar` |
 
@@ -48,7 +48,7 @@ All checks passed.
 
 | What | Where | How to check |
 |---|---|---|
-| The 200-person kit is in the repo; the night uses the 48 whose city is Madrid, because the event is one hour at the Nova House in Madrid | [kit/LEEME.md#L5](kit/LEEME.md#L5), [app/motor/kit.py#L65-L66](app/motor/kit.py#L65-L66), [README.md#L57](README.md#L57) | `python -c "import csv;r=list(csv.DictReader(open('kit/csv/respuestas.csv',encoding='utf-8')));print(len(r),sum(x['ciudad']=='Madrid' for x in r))"` → `200 48` |
+| The 200-person kit is in the repo; the night uses the 48 whose city is Madrid, because the event is one hour at the Nova House in Madrid | [kit/LEEME.md#L5](kit/LEEME.md#L5), [app/motor/kit.py#L65-L66](app/motor/kit.py#L65-L66), [README.md#L58](README.md#L58) | `python -c "import csv;r=list(csv.DictReader(open('kit/csv/respuestas.csv',encoding='utf-8')));print(len(r),sum(x['ciudad']=='Madrid' for x in r))"` → `200 48` |
 | Real calls to the Nova Recruiter MCP: `agent_search_criteria`, then `search_execute` | [app/nova/buscar.py#L148-L169](app/nova/buscar.py#L148-L169), [app/nova/conectar.py#L35](app/nova/conectar.py#L35) | `python -m pytest -q app/nova` |
 | One recorded Nova search per attendee: 48 files | [app/motor/salida/](app/motor/salida/) | `ls app/motor/salida/nova_*.json \| wc -l` → `48` |
 
@@ -56,10 +56,10 @@ All checks passed.
 
 | What | Where | How to check |
 |---|---|---|
-| User: the attendee (free). Customer: the organizer who sells stands | [README.md#L129-L132](README.md#L129-L132), [pitch/negocio.md#L24-L28](pitch/negocio.md#L24-L28) | read the linked lines |
+| User: the attendee (free). Customer: the organizer who sells stands | [README.md#L130-L133](README.md#L130-L133), [pitch/negocio.md#L24-L28](pitch/negocio.md#L24-L28) | read the linked lines |
 | Price proposal: 150 € per stand (5 % of a 3,000 € stand) | [pitch/negocio.md#L38-L45](pitch/negocio.md#L38-L45) | read the linked lines |
 | Example: Forempleo (UC3M), 158 stands × 150 € = 23,700 € per edition | [pitch/negocio.md#L28](pitch/negocio.md#L28), [#L48](pitch/negocio.md#L48) | read the linked lines |
-| Claude cost: 0.16 $ per attendee (3.65 $ + 4.03 $ for 48 attendees); live alert 0.03 $ per query | [README.md#L134](README.md#L134), [README.md#L215-L218](README.md#L215-L218), [app/motor/NOTAS.md#L70-L74](app/motor/NOTAS.md#L70-L74) | read the linked lines |
+| Claude cost: 0.16 $ per attendee (3.65 $ + 4.03 $ for 48 attendees); live alert 0.03 $ per query | [README.md#L135](README.md#L135), [README.md#L216-L219](README.md#L216-L219), [app/motor/NOTAS.md#L70-L74](app/motor/NOTAS.md#L70-L74) | read the linked lines |
 
 ## Pitch
 
