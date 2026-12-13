@@ -3,6 +3,7 @@
     .venv/bin/python app/web/servidor.py            # noche simulada, la hora en unos 72 s
     .venv/bin/python app/web/servidor.py --vel 1    # en tiempo real
     .venv/bin/python app/web/servidor.py --camara   # sin reproducción: espera posiciones en /ws/fuente
+    .venv/bin/python app/web/servidor.py --avisos   # con el aviso en directo encendido (o la tecla S en la sala)
 
 La fuente: cualquier programa puede mandar por WebSocket a /ws/fuente mensajes con el formato de
 posiciones o de anclajes de arquitectura.md (uno por mensaje). En cuanto llega uno, la reproducción
@@ -101,12 +102,27 @@ def a_casa(x: float, y: float) -> tuple[float, float]:
     return round(hx, 3), round(hy, 3)
 
 
+def crear_avisos(camara: bool):
+    """El aviso en directo (app/aviso). Si no se puede cargar, la sala sigue sin él."""
+    try:
+        from app.aviso.en_sala import Avisos
+        avisos = Avisos(camara)
+    except Exception as e:
+        print(f"Sin aviso en directo: {e}")
+        return None
+    # El SDK de Anthropic tarda unos 10 s en cargar: se carga aparte, para que la tecla L no espere.
+    import threading
+    threading.Thread(target=lambda: __import__("app.motor.llm"), daemon=True).start()
+    return avisos
+
+
 class Noche:
     """Estado de la sala: el detector, quién es quién y lo que se reproduce."""
 
     def __init__(self, vel: float, camara: bool):
         self.vel, self.pausa = vel, False
         self.camara = camara
+        self.avisos = None           # el aviso en directo: apagado (None) salvo con --avisos o la tecla S
         self.seguir = ("R066", "R051")
         self.mensajes: list[dict] = []
         if not camara:
@@ -127,12 +143,16 @@ class Noche:
         self.ultimo: dict | None = None
         self.t0 = self.mensajes[0]["t"] if self.mensajes else None
         self.t_sim = self.t0
+        if self.avisos:
+            self.avisos.reiniciar()
 
     def entrar(self, m: dict):
         if "persona" in m:
             self.det.anclar(m)
         else:
             self.det.paso(m)
+            if self.avisos:
+                self.avisos.paso(self.det, m)
             self.ultimo = m
             self.t_sim = m["t"]
             if self.t0 is None:
@@ -198,7 +218,18 @@ class Noche:
             "puntos": puntos,
             "corrillos": [c for c in corrillos if len(c) >= 2],
             "juntos": self.minutos_juntos(*self.seguir),
+            **({"aviso": self.avisos.para_web(self)} if self.avisos else {}),
         }
+
+    def cambiar_avisos(self):
+        """Enciende o apaga el aviso. Al encenderlo con la noche simulada, la noche vuelve a las 19:00:
+        el vigía tiene que verla entera para que cada disparo dé con lo que se grabó."""
+        if self.avisos:
+            self.avisos = None
+            return
+        self.avisos = crear_avisos(self.camara)
+        if self.avisos and not self.camara:
+            self.reiniciar()
 
 
 noche: Noche
@@ -256,6 +287,10 @@ async def ws_sala(ws: WebSocket):
                 noche.reiniciar()
             elif orden.get("orden") == "vel":
                 noche.vel = max(0.5, min(240.0, float(orden["valor"])))
+            elif orden.get("orden") == "avisos":
+                noche.cambiar_avisos()
+            elif orden.get("orden") == "aviso_directo" and noche.avisos:
+                noche.avisos.en_directo(noche.det, orden.get("persona") or noche.avisos.quien_en_directo(noche.seguir))
     except WebSocketDisconnect:
         clientes.discard(ws)
 
@@ -337,6 +372,12 @@ def api_nova(pid: str, nueva: bool = False):
     return leer(ruta, {})
 
 
+@app.get("/api/avisos/{pid}")
+def api_avisos(pid: str):
+    """Los avisos en directo que ha recibido pid esta noche (vacío si el aviso está apagado)."""
+    return noche.avisos.de_persona(pid, noche) if noche.avisos else []
+
+
 @app.get("/api/organizador")
 def api_organizador():
     informe = leer(MOTOR / "informe.json", {})
@@ -410,10 +451,13 @@ if __name__ == "__main__":
     ap.add_argument("--camara", action="store_true", help="no reproducir: esperar a la cámara en /ws/fuente")
     ap.add_argument("--puerto", type=int, default=8000)
     ap.add_argument("--publica", default="", help="dirección pública del túnel para el QR del móvil, p. ej. https://demo.vision-network.space")
+    ap.add_argument("--avisos", action="store_true", help="arrancar con el aviso en directo encendido (en la sala, tecla S)")
     a = ap.parse_args()
     PUERTO = a.puerto
     PUBLICA = a.publica
     noche = Noche(a.vel, a.camara)
+    if a.avisos:
+        noche.cambiar_avisos()
     print(f"\n  Sala:        http://localhost:{PUERTO}/\n  Móvil:       {base_movil()}/movil?p=R066"
           f"\n  Organizador: http://localhost:{PUERTO}/organizador\n")
     uvicorn.run(app, host="0.0.0.0", port=PUERTO, log_level="warning")
