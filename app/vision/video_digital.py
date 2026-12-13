@@ -21,16 +21,18 @@ import numpy as np
 
 from .video_pistas import FPS, a_segundos
 
-TIPOS = {"pie": 0, "silla": 1, "suelo": 2, "puf": 3, "sofa": 4, "estirado": 5}       # la postura que entiende cuerpos.js
+TIPOS = {"pie": 0, "silla": 1, "suelo": 2, "puf": 3, "sofa": 4, "estirado": 5, "butaca": 6}   # la postura que entienden grabadora.js y cuerpos.js
 URL = "http://localhost:8010/?vista=camara&modo=datos&grabar=1"
 OCULTAR = ("header,aside,.hud,#medidor{display:none!important} .mapa{position:fixed!important;inset:0!important;"
            "width:100vw!important;height:100vh!important;margin:0!important} .mapa canvas{width:100vw!important;height:100vh!important}")
 
 
-def cuadros(npz: Path, desde: float, hasta: float, unir=None, quitar=()):
+def cuadros(npz: Path, desde: float, hasta: float, unir=None, quitar=(), fijas=(), mover=None):
     """Por fotograma de 25/s, desde..hasta: [pista, x, y, postura] de cada pista que está en la sala.
     unir {"46": 24}: la pista 46 es la 24, que se perdió un rato (el hueco se rellena en línea recta).
-    quitar [43]: pistas que no son nadie (una persona contada dos veces, alguien fuera de la imagen)."""
+    quitar [43]: pistas que no son nadie (una persona contada dos veces, alguien fuera de la imagen).
+    fijas: pistas colocadas a mano, que nunca se quitan por ir pegadas a otra.
+    mover {"8": [x, y]}: dónde está la pista en el primer fotograma; se desplaza entera lo mismo."""
     z = np.load(npz)
     n_pistas = sorted({int(k.split("_")[0]) for k in z.files})
     tq = np.round(np.arange(np.ceil(desde * FPS), np.floor(hasta * FPS) + 1) / FPS, 4)
@@ -59,12 +61,19 @@ def cuadros(npz: Path, desde: float, hasta: float, unir=None, quitar=()):
     for n in quitar:
         if int(n) in fila:
             P[fila[int(n)]] = np.nan
+    for n, xy in (mover or {}).items():
+        if int(n) in fila:
+            a = fila[int(n)]
+            hay = np.flatnonzero(~np.isnan(P[a, :, 0]))
+            if len(hay):
+                P[a] += np.asarray(xy, float) - P[a, hay[0]]
+    fijas = {fila[int(n)] for n in fijas if int(n) in fila}
     # Dos pistas que van juntas (a menos de 0,45 m la mayor parte del rato) son la misma persona contada dos
     # veces: mientras coinciden, queda la más larga.
     largo = (~np.isnan(P[:, :, 0])).sum(1)
     for a in range(len(n_pistas)):
         for b in range(len(n_pistas)):
-            if a == b or largo[a] > largo[b] or (largo[a] == largo[b] and a > b):
+            if a == b or a in fijas or largo[a] > largo[b] or (largo[a] == largo[b] and a > b):
                 continue
             ambos = ~np.isnan(P[a, :, 0]) & ~np.isnan(P[b, :, 0])
             if ambos.sum() < 10:
@@ -121,6 +130,31 @@ async def grabar(datos, salida: Path, url: str, fotos=None, crf=16, modelos=None
         await b.close()
 
 
+def preparar(pistas, desde: str, hasta: str, ajustes=None, foco=None):
+    """Lo que se le pasa a GRABADORA.cargar: los fotogramas y los ajustes a mano del vídeo."""
+    aj = json.loads(Path(ajustes).read_text(encoding="utf-8")) if ajustes else {}
+    fijas = set(aj.get("pos", {})) | set(aj.get("mover", {}))
+    datos = {"fps": FPS, "cuadros": cuadros(Path(pistas), a_segundos(desde), a_segundos(hasta),
+                                            aj.get("unir"), aj.get("quitar", ()), fijas, aj.get("mover"))}
+    if aj:
+        datos["tipos"] = {k: TIPOS[v] for k, v in aj.get("tipos", {}).items()}
+        datos["pos"] = aj.get("pos", {})
+        datos["ropa"] = aj.get("ropa", {})                               # [arriba, abajo] de lo que llevan de verdad
+        datos["angulos"] = dict(aj.get("angulos", {}))                  # hacia dónde mira cada pista (rad), si se sabe
+        datos["inclina"] = dict(aj.get("inclina", {}))                  # cabeza y hombros echados [dx, dy] m, como la persona real
+        datos["talla"] = dict(aj.get("talla", {}))                      # estatura (1 = 1,63 m a la cabeza), medida en la imagen
+        for i, (x, y, tipo, *resto) in enumerate(aj.get("extra", [])):   # quien no tiene pista (tapado o cortado por el borde)
+            for c in datos["cuadros"]:
+                c.append([900 + i, x, y, TIPOS[tipo]])
+            if resto:
+                datos["angulos"][str(900 + i)] = resto[0]
+            if len(resto) > 1:
+                datos["inclina"][str(900 + i)] = resto[1]
+    if foco:
+        datos["foco"] = [float(v) for v in foco.split(",")]
+    return datos
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -136,21 +170,7 @@ def main():
                                       "pistas que unir y pistas que quitar")
     ap.add_argument("--modelos", help="carpeta con los modelos de Quaternius (anim.glb y los cuerpos): personas en 3D")
     a = ap.parse_args()
-    aj = json.loads(Path(a.ajustes).read_text(encoding="utf-8")) if a.ajustes else {}
-    datos = {"fps": FPS, "cuadros": cuadros(Path(a.pistas), a_segundos(a.desde), a_segundos(a.hasta),
-                                            aj.get("unir"), aj.get("quitar", ()))}
-    if a.ajustes:
-        datos["tipos"] = {k: TIPOS[v] for k, v in aj.get("tipos", {}).items()}
-        datos["pos"] = aj.get("pos", {})
-        datos["ropa"] = aj.get("ropa", {})                               # [arriba, abajo] de lo que llevan de verdad
-        datos["angulos"] = {}
-        for i, (x, y, tipo, *ang) in enumerate(aj.get("extra", [])):     # quien no tiene pista (cortado por el borde)
-            for c in datos["cuadros"]:
-                c.append([900 + i, x, y, TIPOS[tipo]])
-            if ang:
-                datos["angulos"][str(900 + i)] = ang[0]
-    if a.foco:
-        datos["foco"] = [float(v) for v in a.foco.split(",")]
+    datos = preparar(a.pistas, a.desde, a.hasta, a.ajustes, a.foco)
     print(f"{len(datos['cuadros'])} fotogramas, hasta {max(map(len, datos['cuadros']))} personas a la vez", flush=True)
     fotos = [int(v) for v in a.fotos.split(",")] if a.fotos else None
     asyncio.run(grabar(datos, Path(a.salida), a.url, fotos, a.crf, a.modelos))
