@@ -113,17 +113,32 @@ const ESCENA = (() => {
       der: der.map((v, i) => cg * v + sg * aba[i]), aba: der.map((v, i) => -sg * v + cg * aba[i]) };
   }
 
-  function pr(x, y, z) {
-    if (IMOU) {
-      const { C, der, aba, fw } = IMOU, px = x - C[0], py = y - C[1], pz = z - C[2];
-      const zc = Math.max(0.05, px * fw[0] + py * fw[1] + pz * fw[2]);
-      Q = IMOU.k / zc;
-      X = IMOU.cx + (px * der[0] + py * der[1] + pz * der[2]) * Q; Y = IMOU.cy + (px * aba[0] + py * aba[1] + pz * aba[2]) * Q;
-      return;
-    }
+  // Para los vídeos (grabadora.js, &alejar): de la vista de la Imou a la de la demo sin corte. MEZ va de 0 (la Imou)
+  // a 1 (la vista iso): cada punto se proyecta con las dos cámaras y se mezcla, así que la sala y la gente van a
+  // su sitio a la vez.
+  let MEZ = 0;
+  const alejar = (t) => { t = Math.max(0, Math.min(1, t)); MEZ = t * t * t * (t * (t * 6 - 15) + 10); };
+
+  function prImou(x, y, z) {
+    const { C, der, aba, fw } = IMOU, px = x - C[0], py = y - C[1], pz = z - C[2];
+    const zc = Math.max(0.05, px * fw[0] + py * fw[1] + pz * fw[2]);
+    Q = IMOU.k / zc;
+    X = IMOU.cx + (px * der[0] + py * der[1] + pz * der[2]) * Q; Y = IMOU.cy + (px * aba[0] + py * aba[1] + pz * aba[2]) * Q;
+  }
+
+  function prIso(x, y, z) {
     const dx = x - tx, dy = y - ty, w = 1 + kap * (dx * fx + dy * fy + z * fz);
     Q = S / (w > 0.05 ? w : 0.05);
     X = ox + (dx * rx + dy * ry) * Q; Y = oy - (dx * ux + dy * uy + z * uz) * Q;
+  }
+
+  function pr(x, y, z) {
+    if (!IMOU || MEZ >= 1) return prIso(x, y, z);
+    prImou(x, y, z);
+    if (MEZ <= 0) return;
+    const a = X, b = Y, q = Q;
+    prIso(x, y, z);
+    X = a + (X - a) * MEZ; Y = b + (Y - b) * MEZ; Q = q + (Q - q) * MEZ;
   }
 
   function ir(vista, encuadre, ya) {
@@ -145,10 +160,21 @@ const ESCENA = (() => {
       IMOU.k = s * IMOU.f; IMOU.cx = w / 2; IMOU.cy = h / 2;
       [fx, fy, fz] = IMOU.fw;
       for (const m of G.muros) m.hA = m.tope;
-      const clave = [w, h].join();
+      const clave = [w, h, MEZ].join();
       const mueve = IMOU.clave !== clave; IMOU.clave = clave;
+      if (MEZ <= 0) return mueve;
+      const imouF = IMOU.fw, alto = G.muros.map((m) => m.tope);
+      moverIso(w, h);
+      if (MEZ < 1) {
+        const e = MEZ; fx = imouF[0] + (fx - imouF[0]) * e; fy = imouF[1] + (fy - imouF[1]) * e; fz = imouF[2] + (fz - imouF[2]) * e;
+        G.muros.forEach((m, i) => { m.hA = alto[i] + (m.hA - alto[i]) * e; });
+      }
       return mueve;
     }
+    return moverIso(w, h);
+  }
+
+  function moverIso(w, h) {
     const seMueve = avanzarUsuario() | avanzarCine() || !!hacia;
     if (hacia) {
       // Arranca y frena sin aceleraciones bruscas (curva de quinto grado: velocidad y aceleración nulas en los extremos).
@@ -181,7 +207,7 @@ const ESCENA = (() => {
     for (let i = 0; i < 4; i++) {
       kap = (2 * S * Math.tan(cam.fov / 2)) / h;
       let a = Infinity, b = -Infinity, c = Infinity, d = -Infinity;
-      for (let k = 0; k < pts.length; k += 3) { pr(pts[k], pts[k + 1], pts[k + 2]); a = Math.min(a, X); b = Math.max(b, X); c = Math.min(c, Y); d = Math.max(d, Y); }
+      for (let k = 0; k < pts.length; k += 3) { prIso(pts[k], pts[k + 1], pts[k + 2]); a = Math.min(a, X); b = Math.max(b, X); c = Math.min(c, Y); d = Math.max(d, Y); }
       const f = Math.min((w - 2 * mg) / (b - a), (h - 2 * mg) / (d - c));
       ox += w / 2 - (ox + ((a + b) / 2 - ox) * f); oy += h / 2 - (oy + ((c + d) / 2 - oy) * f); S *= f;
     }
@@ -1258,7 +1284,7 @@ const ESCENA = (() => {
       const ms = g.miembros.filter((a) => a.llegada > 0.5);
       if (ms.length < 2) continue;
       const cx = ms.reduce((t, a) => t + a.x, 0) / ms.length, cy = ms.reduce((t, a) => t + a.y, 0) / ms.length;
-      const al = Math.min(...ms.map((a) => a.llegada * a.alfa * a.dato)), r = Math.max(...ms.map((a) => Math.hypot(a.x - cx, a.y - cy))) + 0.36;
+      const al = (g.al ?? 1) * Math.min(...ms.map((a) => a.llegada * a.alfa * a.dato)), r = Math.max(...ms.map((a) => Math.hypot(a.x - cx, a.y - cy))) + 0.36;
       if (al < 0.01) continue;
       elipse(c, cx, cy, r); c.fillStyle = `rgba(${AMBAR},${((g.conAB ? 0.1 : 0.06) * al).toFixed(3)})`; c.fill();
       c.strokeStyle = `rgba(${AMBAR},${((g.conAB ? 0.6 : 0.22) * al).toFixed(3)})`; c.lineWidth = g.conAB ? 1.6 : 1; c.stroke();
@@ -1369,5 +1395,5 @@ const ESCENA = (() => {
 
   // Para los vídeos (grabadora.js): dónde cae en pantalla cada articulación de una figura (11 puntos x, y).
   const juntas = (a, t) => { pose(a, t, 0); return { J: Array.from(J), P: Array.from(P3) }; };
-  return { pintar, ir, cambiarModo, empezarEn, cambiarEstilo, cine, raton, vistaCamara, juntas };
+  return { pintar, ir, cambiarModo, empezarEn, cambiarEstilo, cine, raton, vistaCamara, juntas, alejar };
 })();
