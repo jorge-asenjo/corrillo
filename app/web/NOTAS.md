@@ -32,7 +32,7 @@ Para seguir a otra pareja: `/?a=R066&b=R051`. Para el resumen de otra persona: `
 0. **Antes de empezar,** con la sala en el proyector: **N** (vista real) y **A** (cámara de cine). Mientras se presenta el problema, la sala gira sola, despacio.
 1. **Abrir la sala** (`/`). La gente sale como personas: piel, pelo y ropa (de color según su área en el kit, con chaqueta si es mánager o más). Arriba a la izquierda: «Lo que ve la cámara». Dejar que se vea un momento cómo se mueven y se juntan.
 2. **D.** (Si la cámara de cine está en marcha, se puede dejar: el escaneo se ve igual. Para C y V conviene pararla con **A**.) La cámara de la esquina se enciende, abre sus cuatro rayos y una onda sale de ella y recorre la sala. A cada persona que toca, una franja de luz la recorre de la cabeza a los pies y la deja en lo que se guarda: una figura de luz, un punto en el suelo y, un momento, sus coordenadas («x 4,21 · y 3,80»). El rótulo cambia a «Lo que se guarda: un punto por persona… Ni caras ni imágenes». Después aparecen los corrillos y las líneas entre quienes coinciden. Unos 6 s en total.
-3. **Contar a Ignacio y Andrés** (siempre marcados, en ámbar y verde) mientras la noche avanza.
+3. **Contar a Ignacio y Andrés** (siempre marcados, Ignacio en blanco y Andrés en rojo, el rojo de «lo que faltó») mientras la noche avanza.
 4. **C.** La cámara se aleja hasta la casa entera en un plano de 2,4 s. **C** otra vez para volver.
 5. **V.** Vista desde arriba (1,7 s). Otra **V** para volver.
 6. **2** (pantalla de Ignacio al salir) y **3** (organizador).
@@ -41,14 +41,14 @@ Si hace falta repetirlo, otra **D** devuelve la piel a todos con la misma onda, 
 
 ### Lo que se ve
 
-Es el panel de un sistema de visión: la Nova House en líneas de luz sobre fondo oscuro, dibujada a partir de `casa.json` (`escena.js`, la casa en WebGL con `casa3d.js` y lo demás en canvas 2D, sin librerías ni imágenes). Se mira desde la esquina de la tele hacia la puerta, así que al fondo quedan la pared de pavés, la entrada (con la marca de Nova) y la pared verde. Las paredes que quedarían delante se bajan para ver dentro.
+Es el panel de un sistema de visión: la Nova House en líneas de luz sobre el azul de Prusia de la marca Vision Network, dibujada a partir de `casa.json` (`escena.js`, la casa en WebGL con `casa3d.js` y lo demás en canvas 2D, sin librerías ni imágenes). Se mira desde la esquina de la tele hacia la puerta, así que al fondo quedan la pared de pavés, la entrada (con la marca de Nova) y la pared verde. Las paredes que quedarían delante se bajan para ver dentro.
 
 Cada efecto dice algo:
 
-- **Figura blanca:** persona con nombre. **Gris tenue:** pista sin nombre, sin etiqueta. **Ámbar y verde:** los dos que se siguen, con nombre, puesto y empresa (la empresa no sale si la persona es «discreta»), un aro en el suelo y su recorrido de los últimos 7 minutos de la noche.
+- **Figura blanca:** persona con nombre. **Gris tenue:** pista sin nombre, sin etiqueta. **Blanco intenso (Ignacio) y rojo (Andrés):** los dos que se siguen, con nombre, puesto y empresa (la empresa no sale si la persona es «discreta»), un aro en el suelo y su recorrido de los últimos 7 minutos de la noche.
 - **Disco en el suelo y marca corta:** dónde está cada uno y hacia dónde mira.
 - **Estela corta:** está andando (dura 1,1 s).
-- **Mancha ámbar:** un corrillo. **Línea entre dos:** están en el mismo corrillo. Va de puntos hasta que llevan 60 s, que es cuando el detector lo cuenta como encuentro; después es continua, y más viva y gruesa hasta los 8 minutos.
+- **Mancha blanca:** un corrillo. **Línea entre dos:** están en el mismo corrillo. Va de puntos hasta que llevan 60 s, que es cuando el detector lo cuenta como encuentro; después es continua, y más viva y gruesa hasta los 8 minutos.
 
 Los nombres salen de `/api/figuras` y el plano, de `/api/sala`.
 
@@ -255,7 +255,7 @@ En `detector.py` he añadido solo lectura: `self.ultimo` (grupo de cada pista en
 
 Arriba, el número del pitch: de las conversaciones que valían la pena, cuántas pasaron (coincidieron en un corrillo), en total y por motivo. Sale de `app/simulador/salida/valor.json` (`/api/organizador` → `valor`); si se regenera, basta con recargar. Una conversación puede valer por dos motivos, así que la suma por motivo pasa del total. Un motivo con menos de 5 conversaciones sale como «menos de 5». Debajo, las cifras de `informe.json` del motor.
 
-A la derecha, la sala como red (`estatico/red.js`, con [force-graph](https://github.com/vasturiano/force-graph), MIT, copiado en `estatico/vendor/` para que funcione sin internet). Cada punto es una persona sin nombre: `/api/organizador` → `valor.red` manda números barajados, no ids. Cada línea es una conversación que valía la pena. Al abrir la pantalla, todas salen apagadas; en unos 3 s se encienden en ámbar las 41 que pasaron, y al final salen en rojo los 6 que se fueron sin ninguna (unos 5 s en total). Teclas: **R** repite la secuencia y **T** cambia la red por las tablas de antes («A qué venían» y las cifras del motor). Los puntos se pueden arrastrar; no hay zoom ni etiquetas.
+A la derecha, la sala como red (`estatico/red.js`, con [force-graph](https://github.com/vasturiano/force-graph), MIT, copiado en `estatico/vendor/` para que funcione sin internet). Cada punto es una persona sin nombre: `/api/organizador` → `valor.red` manda números barajados, no ids. Cada línea es una conversación que valía la pena. Al abrir la pantalla, todas salen apagadas; en unos 3 s se encienden en blanco las 41 que pasaron, las que faltaron quedan en rojo discontinuo y al final se rodea en rojo a los 6 que se fueron sin ninguna (unos 5 s en total). Teclas: **R** repite la secuencia y **T** cambia la red por las tablas de antes («A qué venían» y las cifras del motor). Los puntos se pueden arrastrar; no hay zoom ni etiquetas.
 
 ## Lo que falta de otras carpetas
 
@@ -290,3 +290,7 @@ En el móvil, debajo de «Te faltó conocer»: lo que la persona vino a buscar y
 Tarda ~1 min, así que se guarda en `app/motor/salida/nova_<id>.json` y el móvil enseña lo guardado. Para buscar otra vez: `.venv\Scripts\python -m app.nova.buscar R066`, o abrir el móvil con `&nova=nueva`. Ya están R066 (Ignacio) y R051 (Andrés).
 
 Solo se usan herramientas de búsqueda: nada de listas, campañas ni mensajes. El acceso a Nova se da una vez con `.venv\Scripts\python -m app.nova.conectar` (cuenta de staging de Jorge) y se guarda en `.env`, que no se sube. Solo funciona en su portátil.
+
+## Marca
+
+Desde el 13-dic la demo lleva la marca Vision Network (`marca/manual.html`): fondo azul de Prusia, línea blanca, rojo solo para lo que faltó, Archivo como única letra (estrecha para títulos, cifras y notas) y esquinas rectas. Los valores están en `estatico/base.css`, que mantiene los nombres de variable de antes (`--fondo`, `--texto`, `--acento`…) con los valores nuevos. Los logos son copia de `marca/logo/` en `estatico/logo/` y están en trazos, así que se ven igual sin la letra. Archivo se carga de Google Fonts: sin internet, la web sale con la letra del sistema y lo demás igual.

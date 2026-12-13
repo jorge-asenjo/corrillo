@@ -1,4 +1,14 @@
 navegacion("1");
+atajos([
+  ["D", "Personas o datos: lo que ve la cámara y lo que se guarda"], ["N", "Vista real"], ["A", "Cámara de cine"],
+  ["V", "Plano o perspectiva"], ["C", "La entrada o la casa entera"], ["Espacio", "Pausa"], ["R", "Volver a empezar la noche"],
+  ["+ −", "Más o menos velocidad"], ["F", "Medidor de fluidez"],
+]);
+// Los botones de encima del mapa hacen lo mismo que sus teclas.
+document.querySelectorAll("[data-tecla]").forEach((b) => b.addEventListener("click", () => {
+  dispatchEvent(new KeyboardEvent("keydown", { key: b.dataset.tecla }));
+  b.blur();
+}));
 const q = new URLSearchParams(location.search);
 const A = q.get("a") || "R066", B = q.get("b") || "R051";
 // ?grabar=1: para los vídeos. La gente la mueve grabadora.js con las pistas del vídeo, no el servidor.
@@ -45,7 +55,7 @@ function conectar() {
   ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws/sala`);
   ws.onmessage = (e) => {
     const f = JSON.parse(e.data), ahora = performance.now() / 1000;
-    if (actual && f.t < actual.t) { GENTE.reiniciar(); rastro[A] = []; rastro[B] = []; pares.clear(); }   // reinicio
+    if (actual && f.t < actual.t) { GENTE.reiniciar(); rastro[A] = []; rastro[B] = []; pares.clear(); feed.reiniciar(); }   // reinicio
     const dt = actual ? Math.min(30, Math.max(0, f.t - actual.t)) : 0;
     actual = f;
     if (casa) GENTE.foto(f, ahora);
@@ -59,7 +69,11 @@ function conectar() {
     for (const [k, p] of pares) if (!vivos.has(k)) { if (!p.fin) p.fin = ahora; else if (ahora - p.fin > 0.4) pares.delete(k); }
     panel(f);
   };
-  ws.onclose = () => { document.getElementById("estado").textContent = "Sin conexión con el servidor…"; setTimeout(conectar, 1000); };
+  ws.onclose = () => {
+    document.getElementById("estado").textContent = "Sin conexión con el servidor…";
+    vivo.className = "vivo quieto"; vivo.textContent = "Sin conexión";
+    setTimeout(conectar, 1000);
+  };
 }
 if (GRABAR) document.head.append(Object.assign(document.createElement("script"), { src: "/estatico/grabadora.js" }));
 if (GRABAR && q.has("cuerpos")) document.head.append(Object.assign(document.createElement("script"), { type: "module", src: "/estatico/cuerpos.js" }));
@@ -91,14 +105,61 @@ function panel(f) {
   document.getElementById("vel").textContent = f.fuente === "camara" ? "" : `×${Math.round(f.vel)}`;
   document.getElementById("progreso").style.width = f.t0 ? Math.min(100, ((f.t - f.t0) / 3600) * 100) + "%" : 0;
   document.getElementById("juntos").textContent = String(f.juntos).replace(".", ",");
-  const grupoDe = new Map();
-  f.corrillos.forEach((c) => c.forEach((k) => grupoDe.set(k, c.length)));
+  const enDirecto = f.fuente === "camara" || (!f.pausa && !f.fin);
+  vivo.className = enDirecto ? "vivo" : "vivo quieto";
+  vivo.textContent = f.fuente === "camara" ? "Cámara en directo" : f.fin ? "Terminada" : f.pausa ? "En pausa" : "Simulación";
+  const grupoDe = new Map(), corrilloDe = new Map();
+  f.corrillos.forEach((c) => c.forEach((k) => { grupoDe.set(k, c.length); corrilloDe.set(k, c); }));
+  const estados = {};
   for (const [id, el] of [[A, "est-a"], [B, "est-b"]]) {
     const p = f.puntos.find((p) => p.persona === id);
     const n = p && grupoDe.get(p.pista);
+    estados[id] = { fuera: !p, n: n || 0, corrillo: p && corrilloDe.get(p.pista) };
     document.getElementById(el).textContent = !p ? "fuera de la sala" : n ? `en un corrillo de ${n}` : "suelto";
   }
+  feed.mirar(f, estados);
 }
+
+// Lo que está pasando: los cambios de las dos personas que se siguen y los récords de la sala, con su hora.
+const vivo = document.getElementById("vivo");
+const feed = (() => {
+  const lista = document.getElementById("feed");
+  let antes = {}, juntosAntes = false, record = 0, ultimoRecord = 0;
+  const nombre = (id) => document.getElementById(id === A ? "nom-a" : "nom-b").textContent;
+  function poner(t, texto, clave) {
+    lista.querySelector(".vacio")?.remove();
+    const li = document.createElement("li");
+    if (clave) li.className = "clave";
+    li.innerHTML = `<time>${hora(t)}</time><span>${esc(texto)}</span>`;
+    lista.prepend(li);
+    while (lista.children.length > 7) lista.lastElementChild.remove();
+  }
+  return {
+    reiniciar() { antes = {}; juntosAntes = false; record = 0; lista.innerHTML = `<li class="vacio">Empieza la noche…</li>`; },
+    mirar(f, estados) {
+      if (!f.t) return;
+      for (const id of [A, B]) {
+        const e = estados[id], a = antes[id];
+        if (a) {
+          if (a.fuera && !e.fuera) poner(f.t, `${nombre(id)} entra en la sala`);
+          else if (!a.fuera && e.fuera) poner(f.t, `${nombre(id)} sale de la sala`);
+          // Solo los cambios de corrillo que duran: quedarse suelto un momento entre dos corrillos no cuenta.
+          else if (e.n && e.n !== a.ultimoN && f.t - (a.desde || 0) > 90) { poner(f.t, `${nombre(id)} se une a un corrillo de ${e.n}`); e.ultimoN = e.n; e.desde = f.t; }
+        }
+        if (a && e.ultimoN === undefined) { e.ultimoN = a.ultimoN; e.desde = a.desde; }
+        antes[id] = e;
+      }
+      const juntos = !!(estados[A].corrillo && estados[A].corrillo === estados[B].corrillo);
+      if (juntos && !juntosAntes) poner(f.t, `${nombre(A)} y ${nombre(B)} coinciden por fin`, true);
+      else if (!juntos && juntosAntes) poner(f.t, `${nombre(A)} y ${nombre(B)} se separan`);
+      juntosAntes = juntos;
+      if (f.corrillos.length > record) {
+        record = f.corrillos.length;
+        if (record >= 4 && f.t - ultimoRecord > 120) { poner(f.t, `Récord de la noche: ${record} corrillos a la vez`); ultimoRecord = f.t; }
+      }
+    },
+  };
+})();
 
 // Dibujo. La gente no se pinta donde dicen los datos en cada instante, sino andando hacia allí
 // (gente.js); la casa, los corrillos y la cámara los pone escena.js.

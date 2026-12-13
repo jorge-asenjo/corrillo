@@ -5,95 +5,87 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vision Network · Organizador</title>
 <link rel="icon" href="/estatico/logo/icono-app.svg" type="image/svg+xml">
-<meta name="theme-color" content="#1D4E89">
+<meta name="theme-color" content="#0F2E54">
 <link rel="stylesheet" href="/estatico/base.css">
 <style>
-  body { min-height: 100vh; display: grid; grid-template-rows: auto 1fr; }
-  header.barra-sup { display: flex; align-items: center; gap: 28px; padding: 18px 40px; border-bottom: 1px solid var(--linea); }
-  header .lugar { color: var(--suave); font-size: 17px; }
-  header .derecha { margin-left: auto; display: flex; gap: 16px; align-items: center; }
-
-  main { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; padding: 36px 56px 28px; }
-  h1 { font-size: clamp(34px, 3.2vw, 46px); max-width: 18em; }
+  body { min-height: 100vh; }
+  main { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 20px; padding: 24px 32px 32px; max-width: 1640px; margin: 0 auto; }
+  .col { display: flex; flex-direction: column; gap: 20px; min-height: 0; }
+  @media (min-width: 1101px) and (min-height: 620px) { main > .col:last-child { position: sticky; top: 20px; align-self: start; height: calc(100vh - 110px); } }
+  h1 { font-size: clamp(30px, 2.8vw, 42px); max-width: 20em; }
 
   /* El número */
-  .numero { display: flex; align-items: flex-end; gap: 32px; margin-top: 24px; flex-wrap: wrap; }
-  .numero b { font-size: clamp(110px, 11vw, 168px); color: var(--texto); }
+  .numero { display: flex; align-items: flex-end; gap: 28px; margin-top: 18px; flex-wrap: wrap; }
+  .numero b { font-size: clamp(100px, 10vw, 156px); }
   .numero b small { font-size: .45em; font-weight: 700; margin-left: .06em; }
-  .numero p { font-size: 22px; color: var(--suave); line-height: 1.35; max-width: 19em; padding-bottom: 10px; }
+  .numero p { font-size: 21px; color: var(--suave); line-height: 1.35; max-width: 19em; padding-bottom: 10px; }
   .numero p strong { color: var(--texto); font-weight: 700; font-stretch: 75%; font-size: 1.15em; }
   .numero p em { font-style: normal; color: var(--rojo); }
-  .barra { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 18px; max-width: 640px; }
+  .barra { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 16px; }
   .barra i { width: 10px; height: 10px; box-shadow: inset 0 0 0 1.2px rgba(255,122,107,.75); }
   .barra i.si { background: var(--texto); box-shadow: none; }
 
   /* Por motivo */
-  .porque { margin-top: 28px; }
-  .porque li { list-style: none; display: grid; grid-template-columns: 190px 1fr 110px; align-items: center; gap: 18px; padding: 6px 0; font-size: 17px; }
+  .porque li { list-style: none; display: grid; grid-template-columns: 180px 1fr 110px; align-items: center; gap: 16px; padding: 7px 0; font-size: 16px; }
   .porque .b { height: 12px; position: relative; }
   .porque .b div { position: absolute; inset: 0 auto 0 0; }
   .porque .b .t { box-shadow: inset 0 0 0 1.2px var(--tenue); } .porque .b .p { background: var(--texto); }
-  .porque .v { white-space: nowrap; font-stretch: 75%; font-variant-numeric: tabular-nums; color: var(--suave); text-align: right; font-size: 17px; }
+  .porque .v { white-space: nowrap; font-stretch: 75%; font-variant-numeric: tabular-nums; color: var(--suave); text-align: right; }
   .porque .v b { color: var(--texto); font-weight: 700; }
-  .nota { color: var(--suave); font-size: 15px; margin-top: 10px; font-stretch: 75%; font-style: italic; }
+  .nota { color: var(--suave); font-size: 14px; margin-top: 12px; font-stretch: 75%; font-style: italic; }
 
-  /* Cifras grandes */
-  .grandes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 30px; border: 1.5px solid var(--texto); }
-  .grandes div { padding: 18px 20px; }
-  .grandes div:not(:nth-child(3n + 1)) { border-left: 1.5px solid var(--texto); }
-  .grandes div:nth-child(n + 4) { border-top: 1.5px solid var(--texto); }
-  .grandes b { display: block; font-size: 52px; }
-  .grandes b.ac { color: var(--rojo); }
-  .grandes span { display: block; color: var(--suave); font-size: 15px; margin-top: 8px; line-height: 1.35; }
+  .kpis { --cols: 3; }
+  .kpis b { font-size: 48px; }
 
-  /* La red o las tablas */
-  aside.lado { display: flex; flex-direction: column; min-height: 0; gap: 14px; }
-  .cabeza-red { display: flex; align-items: center; gap: 16px; }
-  .vista { display: flex; border: 1.5px solid var(--texto); margin-left: auto; flex: none; }
-  .vista button { background: none; border: 0; color: var(--texto); padding: 6px 12px; font-size: 14px; font-weight: 500; cursor: pointer; }
-  .vista button + button { border-left: 1.5px solid var(--texto); }
-  .vista button[aria-pressed="true"] { background: var(--texto); color: var(--fondo); }
-  #tablas[hidden], #red[hidden], .vista[hidden] { display: none; }
-  #red { display: flex; flex-direction: column; flex: 1; min-height: 0; border: 1.5px solid var(--texto); position: relative; }
-  /* Las esquinas del recuadro de detección, como en el isotipo */
-  #red::before { content: ""; position: absolute; inset: 10px 10px 62px; pointer-events: none; opacity: .55;
-    --e: linear-gradient(var(--texto), var(--texto));
-    background: var(--e) left top / 18px 2px, var(--e) left top / 2px 18px, var(--e) right top / 18px 2px, var(--e) right top / 2px 18px,
-      var(--e) left bottom / 18px 2px, var(--e) left bottom / 2px 18px, var(--e) right bottom / 18px 2px, var(--e) right bottom / 2px 18px;
-    background-repeat: no-repeat; }
-  #red .lienzo { flex: 1; min-height: 480px; position: relative;
-    background-image: linear-gradient(rgba(141,174,211,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(141,174,211,.12) 1px, transparent 1px);
+  /* Para la próxima edición */
+  #ideas { list-style: none; display: flex; flex-direction: column; }
+  #ideas li { display: grid; grid-template-columns: 34px 1fr; gap: 6px 12px; padding: 14px 0; border-bottom: 1px solid var(--linea); }
+  #ideas li:last-child { border-bottom: 0; padding-bottom: 0; }
+  #ideas .n { color: var(--rojo); font-weight: 800; font-stretch: 75%; font-size: 19px; }
+  #ideas b { font-size: 18px; font-stretch: 75%; font-weight: 700; display: block; }
+  #ideas p { color: var(--suave); font-size: 15px; margin-top: 3px; line-height: 1.4; }
+  #ideas button { grid-column: 2; justify-self: start; background: none; border: 0; color: var(--texto); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; padding: 6px 0 0; }
+
+  /* La red o las cifras */
+  .panel.red-panel { display: flex; flex-direction: column; flex: 1; padding: 0; }
+  .red-panel > .cab { padding: 18px 20px 0; flex-wrap: wrap; }
+  .red-panel > .cab .seg { margin-left: auto; }
+  #red { display: flex; flex-direction: column; flex: 1; min-height: 0; margin-top: 14px; border-top: var(--borde); }
+  #red .lienzo { flex: 1; min-height: 460px; position: relative;
+    background-image: linear-gradient(rgba(141,174,211,.10) 1px, transparent 1px), linear-gradient(90deg, rgba(141,174,211,.10) 1px, transparent 1px);
     background-size: 32px 32px; background-position: center; }
   #red .lienzo > div { position: absolute; inset: 0; }
-  .leyenda { display: flex; flex-wrap: wrap; gap: 10px 26px; padding: 12px 16px; border-top: 1.5px solid var(--texto); font-size: 16px; color: var(--suave); }
+  .leyenda { display: flex; flex-wrap: wrap; gap: 10px 26px; padding: 12px 20px; border-top: var(--borde); font-size: 15px; color: var(--suave); }
   .leyenda span { display: inline-flex; align-items: center; gap: 10px; }
   .leyenda b { font-weight: 800; font-stretch: 75%; font-size: 20px; color: var(--texto); font-variant-numeric: tabular-nums; }
   .leyenda i { display: inline-block; width: 28px; height: 0; border-top: 2.5px solid var(--texto); }
   .leyenda i.no { border-top: 2px dashed var(--rojo); }
   .leyenda i.solo { width: 14px; height: 14px; border: 2px solid var(--rojo); border-radius: 50%; }
-  #tablas h2 { margin-bottom: 10px; }
-  .motivos li { list-style: none; display: grid; grid-template-columns: 230px 1fr 90px; align-items: center; gap: 16px; padding: 6px 0; font-size: 17px; }
+  #tablas { padding: 18px 20px 20px; }
+  #tablas h3 { font-size: 17px; font-stretch: 75%; margin-bottom: 8px; }
+  .motivos li { list-style: none; display: grid; grid-template-columns: 220px 1fr 90px; align-items: center; gap: 16px; padding: 6px 0; font-size: 16px; }
   .motivos .b { height: 12px; box-shadow: inset 0 0 0 1.2px var(--tenue); }
   .motivos .b div { height: 100%; background: var(--texto); }
-  .motivos .v { white-space: nowrap; font-stretch: 75%; color: var(--suave); text-align: right; font-size: 17px; font-variant-numeric: tabular-nums; }
+  .motivos .v { white-space: nowrap; font-stretch: 75%; color: var(--suave); text-align: right; font-variant-numeric: tabular-nums; }
   .resto { margin-top: 22px; }
-  .resto li { list-style: none; display: flex; justify-content: space-between; gap: 24px; padding: 9px 0; border-bottom: 1px solid var(--linea); font-size: 16px; }
+  .resto li { list-style: none; display: flex; justify-content: space-between; gap: 24px; padding: 9px 0; border-bottom: 1px solid var(--linea); font-size: 15px; }
   .resto li span:last-child { font-stretch: 75%; font-weight: 700; font-size: 18px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .privado { color: var(--suave); font-size: 14px; line-height: 1.5; font-stretch: 75%; font-style: italic; }
+  .privado { color: var(--suave); font-size: 13px; line-height: 1.5; font-stretch: 75%; font-style: italic; }
+  .solo-informe { display: none; }
 
   /* Preguntas sobre la noche */
-  #chat { position: fixed; top: 0; right: 0; bottom: 0; width: min(540px, 100vw); background: var(--capa); border-left: 1.5px solid var(--texto);
-    display: flex; flex-direction: column; transform: translateX(100%); transition: transform .28s cubic-bezier(.2,.7,.2,1), visibility 0s .28s; z-index: 10; visibility: hidden; }
-  #chat.abierto { transform: none; visibility: visible; transition: transform .28s cubic-bezier(.2,.7,.2,1); }
-  #velo { position: fixed; inset: 0; background: rgba(10, 30, 55, .45); opacity: 0; pointer-events: none; transition: opacity .28s; z-index: 9; }
+  #chat { position: fixed; top: 0; right: 0; bottom: 0; width: min(540px, 100vw); background: var(--capa); border-left: var(--borde-fuerte);
+    display: flex; flex-direction: column; transform: translateX(100%); transition: transform .28s var(--ease), visibility 0s .28s; z-index: 10; visibility: hidden; box-shadow: var(--sombra); }
+  #chat.abierto { transform: none; visibility: visible; transition: transform .28s var(--ease); }
+  #velo { position: fixed; inset: 0; background: rgba(6, 20, 40, .5); opacity: 0; pointer-events: none; transition: opacity .28s; z-index: 9; }
   #velo.abierto { opacity: 1; pointer-events: auto; }
-  #chat > header { display: flex; align-items: center; gap: 14px; padding: 18px 24px; border-bottom: 1px solid var(--linea); }
+  #chat > header { display: flex; align-items: center; gap: 14px; padding: 16px 24px; border-bottom: var(--borde); }
   #chat > header img { height: 26px; }
   #chat > header h2 { font-size: 22px; font-stretch: 75%; font-weight: 700; }
   #chat > header button { margin-left: auto; }
   #hilo { flex: 1; overflow-y: auto; padding: 22px 24px; display: flex; flex-direction: column; gap: 16px; }
   .msg { font-size: 16px; line-height: 1.55; max-width: 94%; }
-  .msg.user { align-self: flex-end; background: var(--texto); color: var(--fondo); padding: 10px 14px; font-weight: 500; }
+  .msg.user { align-self: flex-end; background: var(--texto); color: var(--vn-azul); padding: 10px 14px; font-weight: 500; }
   .msg.assistant p + p, .msg.assistant ul, .msg.assistant p + ul, .msg.assistant ul + p { margin-top: 10px; }
   .msg.assistant ul { padding-left: 20px; }
   .msg.assistant li + li { margin-top: 4px; }
@@ -103,74 +95,91 @@
   @keyframes gira { to { transform: rotate(360deg); } }
   .sugerencias { display: flex; flex-direction: column; gap: 8px; }
   .ejemplos { color: var(--suave); font-size: 15px; }
-  .sugerencias button { text-align: left; background: none; border: 1.5px solid var(--linea); color: var(--texto); font-size: 15px; padding: 11px 14px; cursor: pointer; }
+  .sugerencias button { text-align: left; background: none; border: var(--borde); font-size: 15px; padding: 11px 14px; }
   .sugerencias button:hover { border-color: var(--texto); background: var(--fondo); }
-  #chat form { display: flex; margin: 0 24px; border: 1.5px solid var(--texto); }
+  #chat form { display: flex; margin: 0 24px; border: var(--borde-fuerte); }
   #chat form:focus-within { outline: 3px solid var(--rojo); outline-offset: 3px; }
-  #chat textarea { flex: 1; resize: none; height: 60px; background: var(--fondo); color: var(--texto); border: 0; padding: 12px 14px; font-size: 16px; }
+  #chat textarea { flex: 1; resize: none; height: 60px; background: var(--fondo); border: 0; padding: 12px 14px; font-size: 16px; }
   #chat textarea::placeholder { color: var(--tenue); }
   #chat textarea:focus { outline: none; }
   #chat form .btn { min-height: auto; }
-  #chat form .btn:disabled { opacity: .45; cursor: default; }
   .modelo { color: var(--suave); font-size: 14px; padding: 10px 24px 18px; font-stretch: 75%; font-style: italic; }
 
   @media (max-width: 1100px) {
-    main { grid-template-columns: minmax(0, 1fr); padding: 28px 24px; gap: 40px; }
-    header.barra-sup { padding: 14px 20px; flex-wrap: wrap; gap: 14px; }
-    header .lugar { display: none; }
+    main { grid-template-columns: minmax(0, 1fr); padding: 20px 16px; }
     #red .lienzo { min-height: 380px; }
   }
   @media (max-width: 600px) {
-    header .derecha { margin-left: 0; width: 100%; justify-content: space-between; }
-    .grandes { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-    .grandes div { border-left: 0 !important; border-top: 0 !important; }
-    .grandes div:nth-child(2n) { border-left: 1.5px solid var(--texto) !important; }
-    .grandes div:nth-child(n + 3) { border-top: 1.5px solid var(--texto) !important; }
-    .grandes b { font-size: 40px; }
-    .porque li, .motivos li { grid-template-columns: 110px 1fr 80px; gap: 10px; font-size: 15px; }
+    .kpis { --cols: 2; }
+    .kpis b { font-size: 38px; }
+    .porque li, .motivos li { grid-template-columns: 110px 1fr 80px; gap: 10px; font-size: 14px; }
     .numero p { font-size: 18px; }
-    .cabeza-red { flex-wrap: wrap; }
+  }
+
+  /* El informe (botón «Informe» o tecla I): la misma pantalla en A4 apaisado, con los colores de la marca */
+  @page { size: A4 landscape; margin: 0; }
+  @media print {
+    html, body { background: var(--fondo) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .topbar .acciones, #chat, #velo, #avisos, #ideas button, .seg { display: none !important; }
+    .solo-informe { display: block; }
+    main { grid-template-columns: 1.05fr 1fr; padding: 16px 20px; gap: 14px; }
+    .panel { break-inside: avoid; }
+    #red .lienzo { min-height: 300px; }
   }
 </style>
 </head>
 <body>
-<header class="barra-sup">
+<header class="topbar">
   <img class="logo" src="/estatico/logo/logo-blanco.svg" alt="Vision Network">
-  <div class="lugar">Para el organizador · solo cifras de toda la sala</div>
-  <div class="derecha">
+  <div class="contexto"><b>Organizador · Nova House</b><span id="fecha">Solo cifras de toda la sala, sin nombres</span></div>
+  <div class="acciones">
+    <button class="btn linea" id="informe" type="button"><kbd>I</kbd>Informe</button>
     <button class="btn" id="abrir-chat" type="button" aria-controls="chat" aria-expanded="false"><kbd>P</kbd>Preguntar</button>
-    <nav class="pantallas" aria-label="Pantallas de la demo"></nav>
+    <nav class="pantallas"></nav>
   </div>
 </header>
 <main>
-  <section>
-    <h1 id="titular">De las conversaciones que valían la pena, ¿cuántas pasaron?</h1>
-    <div id="valor"></div>
-    <div class="grandes" id="grandes"></div>
-  </section>
-  <aside class="lado">
-    <div class="cabeza-red">
-      <h2 class="etiqueta" id="titulo-lado">La sala, como red. Cada punto es una persona, sin nombre.</h2>
-      <div class="vista" role="group" aria-label="Vista">
-        <button type="button" id="ver-red" aria-pressed="true">Red</button>
-        <button type="button" id="ver-tablas" aria-pressed="false">Cifras</button>
+  <div class="col">
+    <section class="panel marcas">
+      <h1 id="titular">De las conversaciones que valían la pena, ¿cuántas pasaron?</h1>
+      <div id="valor"></div>
+    </section>
+    <div class="kpis" id="grandes"></div>
+    <section class="panel" id="porque-panel" hidden>
+      <div class="cab"><h2>Por qué valían la pena</h2><span class="etiqueta">pasaron de las que valían</span></div>
+      <ul class="porque" id="porque"></ul>
+      <p class="nota">Valía la pena si no se conocían y uno busca lo que el otro tiene. Una conversación puede valer por dos motivos.</p>
+    </section>
+    <section class="panel">
+      <div class="cab"><h2>Para la próxima edición</h2><span class="etiqueta">sale de las cifras de esta noche</span></div>
+      <ol id="ideas"></ol>
+    </section>
+  </div>
+  <div class="col">
+    <section class="panel red-panel">
+      <div class="cab">
+        <h2 id="titulo-lado">La sala, como red</h2>
+        <div class="seg vista" role="group" aria-label="Vista">
+          <button type="button" id="ver-red" aria-pressed="true">Red</button>
+          <button type="button" id="ver-tablas" aria-pressed="false"><span class="tecla">T</span> Cifras</button>
+        </div>
       </div>
-    </div>
-    <div id="red">
-      <div class="lienzo"><div id="grafo" role="img" aria-label="Red anónima de la sala: en línea blanca, las conversaciones que pasaron; en rojo discontinuo, las que faltaron"></div></div>
-      <div class="leyenda">
-        <span><i></i><b id="n-paso">0</b> pasaron</span>
-        <span><i class="no"></i><b id="n-no">0</b> faltaron</span>
-        <span><i class="solo"></i><b id="n-solo">0</b> se fueron sin ninguna</span>
+      <div id="red">
+        <div class="lienzo"><div id="grafo" role="img" aria-label="Red anónima de la sala: en línea blanca, las conversaciones que pasaron; en rojo discontinuo, las que faltaron"></div></div>
+        <div class="leyenda">
+          <span><i></i><b id="n-paso">0</b> pasaron</span>
+          <span><i class="no"></i><b id="n-no">0</b> faltaron</span>
+          <span><i class="solo"></i><b id="n-solo">0</b> se fueron sin ninguna</span>
+        </div>
       </div>
-    </div>
-    <div id="tablas" hidden>
-      <h2 class="etiqueta">A qué venían</h2>
-      <ul class="motivos" id="motivos"></ul>
-      <ul class="resto" id="resto"></ul>
-    </div>
-    <p class="privado">Sin nombres. Cualquier cifra de menos de 5 personas sale como «menos de 5». Se cuenta con quién coincidió cada uno en un corrillo, no de qué se habló. Sin caras, sin audio y sin guardar vídeo.</p>
-  </aside>
+      <div id="tablas" hidden>
+        <h3>A qué venían</h3>
+        <ul class="motivos" id="motivos"></ul>
+        <ul class="resto" id="resto"></ul>
+      </div>
+    </section>
+    <p class="privado">Cada punto es una persona, sin nombre. Cualquier cifra de menos de 5 personas sale como «menos de 5». Se cuenta con quién coincidió cada uno en un corrillo, no de qué se habló. Sin caras, sin audio y sin guardar vídeo.</p>
+  </div>
 </main>
 
 <div id="velo"></div>
@@ -201,6 +210,14 @@
 <script src="/estatico/red.js"></script>
 <script>
 navegacion("3");
+atajos([["P", "Preguntar sobre el evento"], ["T", "Red o cifras"], ["I", "Informe para imprimir o guardar en PDF"]]);
+
+// El informe: la pantalla en A4 apaisado (se guarda como PDF desde el diálogo de imprimir)
+const informe = () => { vista(false); setTimeout(() => print(), 150); };
+document.getElementById("informe").onclick = informe;
+addEventListener("keydown", (e) => {
+  if ((e.key === "i" || e.key === "I") && !e.target.closest("input, textarea") && !e.metaKey && !e.ctrlKey) informe();
+});
 
 // Red o cifras: los botones, o la tecla T
 const verRed = document.getElementById("ver-red"), verTablas = document.getElementById("ver-tablas");
@@ -208,7 +225,7 @@ function vista(tablas) {
   document.getElementById("tablas").hidden = !tablas;
   document.getElementById("red").hidden = tablas;
   verRed.setAttribute("aria-pressed", String(!tablas)); verTablas.setAttribute("aria-pressed", String(tablas));
-  document.getElementById("titulo-lado").textContent = tablas ? "A qué venían y el resto de cifras" : "La sala, como red. Cada punto es una persona, sin nombre.";
+  document.getElementById("titulo-lado").textContent = tablas ? "A qué venían y el resto de cifras" : "La sala, como red";
 }
 verRed.onclick = () => vista(false); verTablas.onclick = () => vista(true);
 addEventListener("keydown", (e) => {
@@ -283,12 +300,13 @@ fetch("/api/organizador").then((r) => r.json()).then(({ cifras, evento, valor: v
     const motMax = Math.max(...v.motivos.map((m) => m[1]));
     document.getElementById("valor").innerHTML =
       `<div class="numero"><b class="vn-cifra">${v.pct}<small>%</small></b><p><strong>${v.pasaron} de ${v.valian}</strong> pasaron: esas parejas coincidieron en un corrillo. <em>Las otras ${v.valian - v.pasaron} faltaron.</em></p></div>` +
-      `<div class="barra" role="img" aria-label="${v.pasaron} de ${v.valian} pasaron">${Array.from({ length: v.valian }, (_, i) => `<i class="${i < v.pasaron ? "si" : ""}"></i>`).join("")}</div>` +
-      `<ul class="porque">${v.motivos.map(([m, t, p]) => `<li><span>${esc(m[0].toUpperCase() + m.slice(1))}</span>` +
+      `<div class="barra" role="img" aria-label="${v.pasaron} de ${v.valian} pasaron">${Array.from({ length: v.valian }, (_, i) => `<i class="${i < v.pasaron ? "si" : ""}"></i>`).join("")}</div>`;
+    document.getElementById("porque-panel").hidden = !v.motivos?.length;
+    document.getElementById("porque").innerHTML = v.motivos.map(([m, t, p]) => `<li><span>${esc(m[0].toUpperCase() + m.slice(1))}</span>` +
         `<div class="b"><div class="t" style="width:${(t / motMax) * 100}%"></div><div class="p" style="width:${(p / motMax) * 100}%"></div></div>` +
-        `<span class="v">${t < 5 ? "menos de 5" : `<b>${cinco(p)}</b> de ${t}`}</span></li>`).join("")}</ul>` +
-      `<p class="nota">Valía la pena si no se conocían y uno busca lo que el otro tiene. Una conversación puede valer por dos motivos.</p>`;
+        `<span class="v">${t < 5 ? "menos de 5" : `<b>${cinco(p)}</b> de ${t}`}</span></li>`).join("");
   }
+  pintarIdeas(cifras, evento, v);
   const usadas = new Set();
   const coger = (re) => { const k = Object.keys(cifras).find((k) => re.test(k) && !usadas.has(k)); if (k) usadas.add(k); return k; };
   const grandes = [
@@ -300,7 +318,7 @@ fetch("/api/organizador").then((r) => r.json()).then(({ cifras, evento, valor: v
     [coger(/Recomendaciones.*total/i), "recomendaciones «te faltó conocer» enviadas"],
   ].filter(([k, , , dato]) => k || dato);
   document.getElementById("grandes").innerHTML = grandes.map(([k, txt, ac, dato]) =>
-    `<div><b class="vn-cifra ${ac ? "ac" : ""}">${esc(dato ?? cifras[k])}</b><span>${esc(txt)}</span></div>`).join("");
+    `<div><b class="vn-cifra ${ac ? "rojo" : ""}">${esc(dato ?? cifras[k])}</b><span>${esc(txt)}</span></div>`).join("");
 
   const motivos = Object.keys(cifras).filter((k) => /^Venían a:/.test(k));
   motivos.forEach((k) => usadas.add(k));
@@ -315,6 +333,29 @@ fetch("/api/organizador").then((r) => r.json()).then(({ cifras, evento, valor: v
   if (evento.tamano_medio_corrillo != null) resto.push(["Personas por corrillo, de media", coma(evento.tamano_medio_corrillo)]);
   document.getElementById("resto").innerHTML = resto.map(([k, x]) => `<li><span>${esc(k)}</span><span>${esc(x)}</span></li>`).join("");
 });
+
+// Para la próxima edición: reglas sencillas sobre las cifras de la noche. Cada idea se puede llevar al chat.
+function pintarIdeas(cifras, evento, v) {
+  const ideas = [];
+  const pct = (s) => { const m = String(s ?? "").match(/(\d+(?:[.,]\d+)?)\s*%/); return m ? parseFloat(m[1].replace(",", ".")) : null; };
+  if (v && v.valian) {
+    const faltaron = v.valian - v.pasaron;
+    if (v.pct < 50) ideas.push([`Faltaron ${faltaron} de ${v.valian}`, "Más de la mitad de las conversaciones que valían la pena no pasaron. Unas presentaciones guiadas en la primera media hora, cuando aún nadie tiene grupo, suelen ser lo que más sube esta cifra.", `¿Cómo organizarías la primera media hora para que pasen más de esas ${faltaron} conversaciones?`]);
+    const peor = (v.motivos || []).filter(([, t]) => t >= 5).map(([m, t, p]) => [m, t, p, p / t]).sort((a, b) => a[3] - b[3])[0];
+    if (peor) ideas.push([`«${peor[0][0].toUpperCase() + peor[0].slice(1)}» es lo que menos funcionó`, `Solo pasaron ${peor[2]} de ${peor[1]}. Quien venía a esto no encontró a quien lo tenía: se puede señalar en la acreditación o juntarlos en una mesa.`, `¿Por qué solo pasaron ${peor[2]} de las ${peor[1]} conversaciones de «${peor[0]}» y qué harías para cambiarlo?`]);
+    if (v.sin_ninguna >= 5) ideas.push([`${v.sin_ninguna} personas se fueron sin ninguna`, "Ninguna de sus conversaciones que valían la pena pasó. Un anfitrión que las presente a una o dos personas puede cambiar su noche entera.", "¿Qué tienen en común las personas que se fueron sin ninguna conversación de las suyas?"]);
+  }
+  const kConocidos = Object.keys(cifras).find((k) => /tiempo de coincidencia.*conocidos/i.test(k));
+  const conocidos = kConocidos && pct(cifras[kConocidos]);
+  if (conocidos != null && conocidos >= 40) ideas.push([`El ${String(conocidos).replace(".", ",")} % del tiempo, con conocidos`, "Los grupos que llegan juntos se quedan juntos. Una dinámica corta a mitad de noche (cambiar de mesa, una pregunta para el de al lado) abre los corrillos.", "¿Se quedaron los grupos de conocidos juntos demasiado tiempo?"]);
+  if (evento?.tamano_medio_corrillo >= 5) ideas.push(["Corrillos grandes", `De media, ${String(evento.tamano_medio_corrillo).replace(".", ",")} personas por corrillo: en grupos así habla uno y escuchan los demás. Mesas altas pequeñas ayudan a que sean de 3 o 4.`, "¿Cómo afecta el tamaño de los corrillos a las conversaciones que pasaron?"]);
+  if (!ideas.length) ideas.push(["Buena noche", "Las cifras no señalan nada claro que cambiar. Repite el formato y compara la próxima edición con esta.", "¿Qué funcionó mejor esta noche?"]);
+
+  const lista = document.getElementById("ideas");
+  lista.innerHTML = ideas.slice(0, 4).map(([t, p], i) =>
+    `<li><span class="n">${String(i + 1).padStart(2, "0")}</span><div><b>${esc(t)}</b><p>${esc(p)}</p></div><button type="button" data-i="${i}">Preguntar sobre esto</button></li>`).join("");
+  lista.querySelectorAll("button").forEach((b) => (b.onclick = () => { abrir(true); preguntar(ideas[+b.dataset.i][2]); }));
+}
 </script>
 </body>
 </html>
