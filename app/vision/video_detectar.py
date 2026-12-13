@@ -10,6 +10,10 @@ caderas, rodillas y tobillos) sobre todos los fotogramas, en la gráfica del Mac
 - la imagen entera a 1280 px, para la gente de cerca (que llega a cortarse por abajo);
 - la franja de arriba a resolución completa, en dos trozos solapados, para la gente del fondo.
 
+En un PC sin Mac (gráfica Intel) va con OpenVINO: `--modelo` y `--modelo-trozos` son carpetas exportadas a
+tamaño fijo (la imagen entera a 736×1280 y los trozos a 1024×1536), `--dispositivo intel:gpu` y `--paso 2` para
+pasar uno de cada dos fotogramas.
+
 Las detecciones de los trozos y de la imagen entera se juntan quitando las repetidas. Por cada trozo de
 vídeo sale un .npz con la hora de cada fotograma (segundos desde la hora del nombre del archivo, que es la
 de la cámara) y las detecciones. No se guarda ninguna imagen. Si ya existe la salida de un tramo, se salta.
@@ -42,15 +46,28 @@ def iou(a, b):
     return inter / (aa[:, None] + bb[None, :] - inter + 1e-9), inter / (np.minimum(aa[:, None], bb[None, :]) + 1e-9)
 
 
-class Detector:
-    def __init__(self, modelo=MODELO, imgsz=1280, conf=0.12, trozos=True, dispositivo="mps"):
-        from ultralytics import YOLO
-        self.m = YOLO(str(modelo))
-        self.imgsz, self.conf, self.trozos, self.dev = imgsz, conf, trozos, dispositivo
+def tamano_fijo(modelo):
+    """El tamaño (alto, ancho) de un modelo exportado a OpenVINO, que no admite otro; None si es un .pt."""
+    meta = Path(modelo) / "metadata.yaml"
+    if not meta.exists():
+        return None
+    import yaml
+    return tuple(yaml.safe_load(meta.read_text(encoding="utf-8"))["imgsz"])
 
-    def _pred(self, imgs, imgsz):
-        rs = self.m.predict(imgs, imgsz=imgsz, conf=self.conf, classes=[0], device=self.dev, half=True,
-                            verbose=False, iou=0.6, max_det=120)
+
+class Detector:
+    def __init__(self, modelo=MODELO, imgsz=1280, conf=0.12, trozos=True, dispositivo="mps", modelo_trozos=None):
+        from ultralytics import YOLO
+        self.m = YOLO(str(modelo), task="pose")
+        self.mt = YOLO(str(modelo_trozos), task="pose") if modelo_trozos else self.m
+        self.imgsz = tamano_fijo(modelo) or imgsz
+        self.imgsz_t = tamano_fijo(modelo_trozos) if modelo_trozos else None
+        self.conf, self.trozos, self.dev = conf, trozos, dispositivo
+
+    def _pred(self, imgs, imgsz, m=None):
+        extra = {"half": True} if self.dev == "mps" else {}
+        rs = (m or self.m).predict(imgs, imgsz=imgsz, conf=self.conf, classes=[0], device=self.dev,
+                                   verbose=False, iou=0.6, max_det=120, **extra)
         out = []
         for r in rs:
             b = r.boxes.xyxy.cpu().numpy().astype(np.float32)
@@ -65,7 +82,7 @@ class Detector:
         origen = np.zeros(len(b), np.int8)                     # 0: imagen entera; 1, 2: trozos
         if self.trozos:
             crops = [img[y0:y1, x0:x1] for x0, y0, x1, y1 in TROZOS]
-            res = self._pred(crops, max(x1 - x0 for x0, _, x1, _ in TROZOS))
+            res = self._pred(crops, self.imgsz_t or max(x1 - x0 for x0, _, x1, _ in TROZOS), self.mt)
             bs, cs, ks, os_ = [b], [c], [k], [origen]
             for i, ((x0, y0, x1, y1), (bt, ct, kt)) in enumerate(zip(TROZOS, res)):
                 if not len(bt):
@@ -110,6 +127,9 @@ def main():
     ap.add_argument("videos", help="carpeta con los imou_*.mkv")
     ap.add_argument("salida", help="carpeta para los .npz (fuera del repo)")
     ap.add_argument("--modelo", default=str(MODELO))
+    ap.add_argument("--modelo-trozos", help="otro modelo para los trozos (OpenVINO: exportado a 1024×1536)")
+    ap.add_argument("--dispositivo", default="mps", help="mps, cpu, intel:gpu, intel:cpu…")
+    ap.add_argument("--paso", type=int, default=1, help="pasar uno de cada N fotogramas")
     ap.add_argument("--imgsz", type=int, default=1280)
     ap.add_argument("--sin-trozos", action="store_true")
     ap.add_argument("--desde", help="hora de la cámara, HH:MM:SS")
@@ -135,19 +155,24 @@ def main():
         if not pendientes:
             continue
         if det is None:
-            det = Detector(a.modelo, a.imgsz, trozos=not a.sin_trozos)
+            det = Detector(a.modelo, a.imgsz, trozos=not a.sin_trozos, dispositivo=a.dispositivo,
+                           modelo_trozos=a.modelo_trozos)
         st = cont.streams.video[0]
         st.thread_type = "AUTO"
         for s0, s1 in pendientes:
             cont.seek(int(max(0.0, s0 - 0.1) / st.time_base), stream=st, backward=True)
             ts, cajas, confs, kps, origs, cuadro = [], [], [], [], [], []
             t_ini = time.time()
+            n_fr = 0
             for fr in cont.decode(st):                  # el tramo entero, aunque --desde/--hasta corten dentro
                 t = float(fr.pts * st.time_base)
                 if t < s0:
                     continue
                 if t >= s1:
                     break
+                n_fr += 1
+                if (n_fr - 1) % a.paso:
+                    continue
                 img = fr.to_ndarray(format="bgr24")
                 b, c, k, o = det(img)
                 i = len(ts)
