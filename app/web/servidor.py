@@ -815,14 +815,37 @@ def presentaciones() -> list[dict]:
     return leer(SALIDA / "presentaciones.json", [])
 
 
+def presentacion_de_pareja(yo: str, otro: str) -> dict:
+    """Lo que ve yo tras el doble sí, sacado de lo ya calculado y sin Claude: por qué os presentamos
+    (su recomendación sobre otro o, si no la tiene, la de otro sobre él: voz «mia» o «suya»), la gente
+    en común y un primer mensaje. Solo los campos de esa pareja; nada del resto de su resumen."""
+    recs = leer(MOTOR / "recomendaciones.json", [])
+    mia = next((r for r in recs if r["para"] == yo and r["persona"] == otro), None)
+    suya = next((r for r in recs if r["para"] == otro and r["persona"] == yo), None)
+    rec = mia or suya or {}
+    nombres = {p["id"]: p["nombre"] for p in leer(MOTOR / "perfiles.json", [])}
+    comun = [nombres.get(x, x) for x in rec.get("en_comun", [])]
+    pila = lambda x: noche.nombres.get(x, x).split(" ")[0]
+    rol = noche.roles.get(yo, "")
+    if len(rol) > 1 and rol[0].isupper() and rol[1].islower():
+        rol = rol[0].lower() + rol[1:]
+    lista = comun[0] if len(comun) == 1 else ", ".join(comun[:-1]) + " y " + comun[-1] if comun else ""
+    mensaje = (f"Hola {pila(otro)}, soy {pila(yo)}{', ' + rol if rol else ''}. Estuvimos en Nova House sin llegar "
+               f"a hablar, y los dos hemos dicho que sí a conocernos."
+               + (f" Conocemos los dos a {lista.rstrip('.')}." if comun else "") + " ¿Te viene bien que hablemos esta semana?")
+    return {"voz": "mia" if mia else "suya" if suya else "", "tiene_lo_que_buscas": rec.get("tiene_lo_que_buscas", ""),
+            "le_aportas": rec.get("le_aportas", ""), "en_comun": comun, "mensaje": mensaje}
+
+
 @app.get("/api/presentaciones/{pid}")
 def api_presentaciones(pid: str):
     ps = presentaciones()
     persona = lambda x: {"nombre": noche.nombres.get(x, x), "rol": noche.roles.get(x, "")}
+    hecha = lambda p, otro: {"presentacion": presentacion_de_pareja(pid, otro)} if p["estado"] == "aceptada" else {}
     return {
-        "enviadas": [{"para": p["para"], **persona(p["para"]), "estado": "aceptada" if p["estado"] == "aceptada" else "pendiente"}
-                     for p in ps if p["de"] == pid],
-        "recibidas": [{"de": p["de"], **persona(p["de"]), "estado": p["estado"]}
+        "enviadas": [{"para": p["para"], **persona(p["para"]), "estado": "aceptada" if p["estado"] == "aceptada" else "pendiente",
+                      **hecha(p, p["para"])} for p in ps if p["de"] == pid],
+        "recibidas": [{"de": p["de"], **persona(p["de"]), "estado": p["estado"], **hecha(p, p["de"])}
                       for p in ps if p["para"] == pid and p["estado"] != "rechazada"],
     }
 

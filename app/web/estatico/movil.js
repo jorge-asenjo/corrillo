@@ -5,9 +5,6 @@ atajos([]);
 const hoja = document.getElementById("hoja");
 const quitados = new Set(guardado.leer("quitados-" + pid, []));
 let pres = { enviadas: [], recibidas: [] };     // presentaciones, del servidor
-const mias = new Map();     // persona -> mi recomendación sobre ella (de /api/persona/pid)
-const suyas = new Map();    // persona -> su recomendación sobre mí, solo tras el doble sí (null si no la hay)
-let yo = { nombre: pid, rol: null };
 const api = (ruta, cuerpo) => fetch(ruta, cuerpo ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(cuerpo) } : undefined)
   .then((r) => (r.ok ? r.json() : Promise.reject(r)));
 
@@ -26,8 +23,6 @@ Promise.all([fetch("/api/persona/" + encodeURIComponent(pid)).then((r) => (r.ok 
     antes = marcadas;
     const recs = [...todas].sort((a, b) => (antes.has(b.persona) - antes.has(a.persona)) || a.puesto - b.puesto);
     const nombre = r.nombre || pid, pila = nombre.split(" ")[0];
-    yo.nombre = nombre;
-    todas.forEach((x) => mias.set(x.persona, x));
     document.title = `Vision Network · ${nombre}`;
     const lado = document.getElementById("lado-1");
     if (lado) lado.textContent = `Al salir, ${pila} abre su resumen en el móvil.`;
@@ -198,7 +193,6 @@ const pintado = new WeakMap();      // se repinta cada 4 s: solo si cambia, para
 const pintar = (el, html) => { if (pintado.get(el) !== html) { pintado.set(el, html); el.innerHTML = html; } };
 function pintarPresentaciones() {
   const h = hechas();
-  completar([...h.keys()]);
   hoja.querySelectorAll("[data-pedir]").forEach((b) => {
     const para = b.dataset.pedir, e = h.has(para) ? "aceptada" : pres.enviadas.find((x) => x.para === para)?.estado;
     const li = b.closest("li"), nota = li.querySelector(".pedida-nota"), caja = li.querySelector(".presentada");
@@ -228,42 +222,22 @@ function pintarPresentaciones() {
     </ol>`);
 }
 
-// La presentación, tras el doble sí: lo que ya estaba calculado para la pareja y un primer mensaje
-// para copiar. Si no tengo recomendación sobre la otra persona (me pidió ella), uso la suya sobre mí,
-// entre comillas porque está escrita para ella. Sin llamadas a Claude: todo sale de lo guardado.
-function completar(ids) {
-  if (!ids.length) return;
-  if (yo.rol === null) {
-    yo.rol = "";
-    fetch("/api/figuras").then((r) => (r.ok ? r.json() : {}))
-      .then((f) => { yo.rol = f[pid]?.rol || ""; pintarPresentaciones(); }).catch(() => {});
-  }
-  ids.filter((p) => !mias.has(p) && !suyas.has(p)).forEach((p) => {
-    suyas.set(p, null);
-    fetch("/api/persona/" + encodeURIComponent(p)).then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((d) => { suyas.set(p, (d.recomendaciones || []).find((x) => x.persona === pid) || null); pintarPresentaciones(); })
-      .catch(() => {});
-  });
-}
-const enLista = (xs) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} y ${xs.at(-1)}`);
-const enMinuscula = (s) => (/^\p{Lu}\p{Ll}/u.test(s) ? s[0].toLowerCase() + s.slice(1) : s);
-function presentacion(otro, { nombre, rol }, enTarjeta) {
-  const pila = (nombre || otro).split(" ")[0], mia = mias.get(otro), suya = suyas.get(otro);
-  const comun = (mia || suya)?.en_comun_nombres || [];
+// La presentación, tras el doble sí. La da /api/presentaciones solo para las aceptadas por los dos:
+// el porqué de esa pareja (mi recomendación sobre la otra persona o, si no la tengo, la suya sobre mí,
+// entre comillas porque está escrita para ella), la gente en común y un primer mensaje para copiar.
+function presentacion(otro, { nombre, presentacion: p = {} }, enTarjeta) {
+  const pila = esc((nombre || otro).split(" ")[0]), comun = p.en_comun || [];
   const fila = (dt, dd, cita) => (dd ? `<dt>${dt}</dt><dd${cita ? ` class="cita"` : ""}>${cita ? `«${esc(dd)}»` : esc(dd)}</dd>` : "");
-  const filas = enTarjeta ? "" : mia
-    ? fila("Tiene lo que buscas", mia.tiene_lo_que_buscas) + fila("Tú le aportas", mia.le_aportas)
-    : suya ? fila(`Lo que le contamos a ${esc(pila)} de ti`, suya.tiene_lo_que_buscas, true) + fila(`Lo que le dijimos que te aporta`, suya.le_aportas, true) : "";
+  const filas = enTarjeta ? "" : p.voz === "mia"     // en la tarjeta, el porqué ya está arriba
+    ? fila("Tiene lo que buscas", p.tiene_lo_que_buscas) + fila("Tú le aportas", p.le_aportas)
+    : p.voz === "suya" ? fila(`Lo que le contamos a ${pila} de ti`, p.tiene_lo_que_buscas, true) + fila("Lo que le dijimos que te aporta", p.le_aportas, true) : "";
   const comunes = !enTarjeta && comun.length ? `<dt>Conocéis los dos a</dt><dd class="comun">${comun.map((n) => `<span class="chip">${esc(n)}</span>`).join("")}</dd>` : "";
-  const mensaje = `Hola ${pila}, soy ${yo.nombre.split(" ")[0]}${yo.rol ? `, ${enMinuscula(yo.rol)}` : ""}. `
-    + `Estuvimos en Nova House sin llegar a hablar, y los dos hemos dicho que sí a conocernos.`
-    + (comun.length ? ` Conocemos los dos a ${enLista(comun).replace(/\.?$/, ".")}` : "") + ` ¿Te viene bien que hablemos esta semana?`;
   return `
     <div class="etiqueta">Os presentamos</div>
-    <p class="lead">${enTarjeta ? `${esc(pila)} también ha dicho que sí.` : `Los dos habéis dicho que sí.`} Ya podéis hablar.</p>
+    <p class="lead">${enTarjeta ? `${pila} también ha dicho que sí.` : `Los dos habéis dicho que sí.`} Ya podéis hablar.</p>
     ${filas || comunes ? `<dl>${filas}${comunes}</dl>` : ""}
-    <div class="mensaje"><span>Tu primer mensaje a ${esc(pila)}</span><p>${esc(mensaje)}</p></div>
-    <button class="btn chico" type="button" data-copiar-mensaje>Copiar mensaje</button>`;
+    ${p.mensaje ? `<div class="mensaje"><span>Tu primer mensaje a ${pila}</span><p>${esc(p.mensaje)}</p></div>
+    <button class="btn chico" type="button" data-copiar-mensaje>Copiar mensaje</button>` : ""}`;
 }
 
 // Valorar la noche: una nota del 1 al 5, que se puede cambiar.
