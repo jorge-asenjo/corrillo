@@ -23,7 +23,7 @@ from .video_pistas import FPS, a_segundos
 
 TIPOS = {"pie": 0, "silla": 1, "suelo": 2, "puf": 3, "sofa": 4, "estirado": 5, "butaca": 6}   # la postura que entienden grabadora.js y cuerpos.js
 URL = "http://localhost:8010/?vista=camara&modo=datos&grabar=1"
-OCULTAR = ("header,aside,.hud,#medidor{display:none!important} .mapa{position:fixed!important;inset:0!important;"
+OCULTAR = ("header,aside,footer,.hud,#medidor{display:none!important} .mapa{position:fixed!important;inset:0!important;"
            "width:100vw!important;height:100vh!important;margin:0!important} .mapa canvas{width:100vw!important;height:100vh!important}")
 
 
@@ -130,8 +130,27 @@ async def grabar(datos, salida: Path, url: str, fotos=None, crf=16, modelos=None
         await b.close()
 
 
-def preparar(pistas, desde: str, hasta: str, ajustes=None, foco=None):
-    """Lo que se le pasa a GRABADORA.cargar: los fotogramas y los ajustes a mano del vídeo."""
+def corrillos(datos):
+    """Los corrillos de cada fotograma, con el Detector del servidor (app/simulador), sobre las posiciones que
+    pinta la grabadora: quien está sentado, en su sitio fijo (pos)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "simulador"))
+    from detector import Detector
+    det, pos, out = Detector(), datos.get("pos", {}), []
+    for k, cuadro in enumerate(datos["cuadros"]):
+        puntos = []
+        for n, x, y, p in cuadro:
+            if p > 0 and str(n) in pos:
+                x, y = pos[str(n)]
+            puntos.append({"pista": n, "x": x, "y": y})
+        det.paso({"t": k / FPS, "puntos": puntos})
+        out.append(det.corrillos_ahora())
+    return out
+
+
+def preparar(pistas, desde: str, hasta: str, ajustes=None, foco=None, alejar=None):
+    """Lo que se le pasa a GRABADORA.cargar: los fotogramas y los ajustes a mano del vídeo.
+    alejar "HH:MM:SS,segundos": desde cuándo y en cuánto pasa la cámara de la Imou a la vista de la demo,
+    donde se encienden los corrillos y las líneas."""
     aj = json.loads(Path(ajustes).read_text(encoding="utf-8")) if ajustes else {}
     fijas = set(aj.get("pos", {})) | set(aj.get("mover", {}))
     datos = {"fps": FPS, "cuadros": cuadros(Path(pistas), a_segundos(desde), a_segundos(hasta),
@@ -156,6 +175,11 @@ def preparar(pistas, desde: str, hasta: str, ajustes=None, foco=None):
                 datos["inclina"][str(900 + i)] = resto[1]
     if foco:
         datos["foco"] = [float(v) for v in foco.split(",")]
+    if alejar:
+        t, dur = alejar.split(",")
+        k0 = round((a_segundos(t) - a_segundos(desde)) * FPS)
+        datos["alejar"] = [k0, k0 + round(float(dur) * FPS)]
+        datos["corrillos"] = corrillos(datos)
     return datos
 
 
@@ -172,9 +196,10 @@ def main():
     ap.add_argument("--crf", type=int, default=16)
     ap.add_argument("--ajustes", help="JSON hecho a mano para un vídeo: tipos de asiento, sitios corregidos, gente que falta, "
                                       "pistas que unir y pistas que quitar")
+    ap.add_argument("--alejar", help="HH:MM:SS,segundos: la cámara se aleja a la vista de la demo y se encienden los corrillos")
     ap.add_argument("--modelos", help="carpeta con los modelos de Quaternius (anim.glb y los cuerpos): personas en 3D")
     a = ap.parse_args()
-    datos = preparar(a.pistas, a.desde, a.hasta, a.ajustes, a.foco)
+    datos = preparar(a.pistas, a.desde, a.hasta, a.ajustes, a.foco, a.alejar)
     print(f"{len(datos['cuadros'])} fotogramas, hasta {max(map(len, datos['cuadros']))} personas a la vez", flush=True)
     fotos = [int(v) for v in a.fotos.split(",")] if a.fotos else None
     asyncio.run(grabar(datos, Path(a.salida), a.url, fotos, a.crf, a.modelos))
