@@ -285,7 +285,7 @@ En 48 horas, con varias sesiones de Claude Code en paralelo, una por pieza, cada
 ## Gracias
 
 <p align="center">
-  <img alt="El equipo colocando la cámara en la Nova House" src="docs/fotos/selfie-camara.jpg" width="640">
+  <img alt="La pared de Nova en la Nova House, Madrid" src="docs/fotos/nova-house.jpg" height="420">
 </p>
 
 Gracias a **[Nova](https://novatalent.com)** ([@Nova-Talent](https://github.com/Nova-Talent)), a **[Claude Community](https://claude.com/community)** ([@anthropics](https://github.com/anthropics)) y a **[Karumi](https://karumi.ai)** ([@karumi-inc](https://github.com/karumi-inc)) por esta oportunidad: un fin de semana en la Nova House para construir algo de verdad, con créditos de Claude, buena comida y la paciencia de dejarnos subir una cámara a la pared.
