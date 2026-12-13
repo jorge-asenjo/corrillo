@@ -1,0 +1,76 @@
+// Grabadora para los vídeos (sala?vista=camara&grabar=1). La gente no sale del servidor ni anda sola
+// hasta su punto (gente.js): cada figura va donde dicen las pistas del vídeo (video_pistas), fotograma a
+// fotograma, con la postura medida (de pie, en una silla o en el suelo) y sin buscar asiento. El tiempo
+// avanza a pasos fijos de 1/25 s y lo manda quien graba (app/vision/video_digital.py):
+//   GRABADORA.cargar({ fps: 25, foco: [x, y], cuadros: [[[pista, x, y, postura], ...], ...] })
+//   GRABADORA.ir(k)   // pinta el fotograma k (de 0 en adelante)
+
+const GRABADORA = (() => {
+  const GIRO = 3.8, ZANCADA = 1.4, ESTELA = 1.1;
+  const ASIENTO = { 1: 0.4, 2: 0.05 };                   // altura del asiento: silla o sofá, suelo
+  let datos = null, k = -1, DT = 1 / 25, gente = new Map(), idos = [];
+
+  const hash = (s) => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+  const giro = (a, b) => { let d = (a - b) % (2 * Math.PI); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; return d; };
+
+  function cargar(d) {
+    datos = d; DT = 1 / (d.fps || 25); k = -1; gente = new Map(); idos = [];
+  }
+
+  function nuevo(pista, x, y, p) {
+    const h = hash("v" + pista), foco = datos.foco;
+    return {
+      pista, h, luz: true, x, y, vx: 0, vy: 0, vel: 0, fase: 0, alfa: 0, viva: true, quieto: true, llegada: 1,
+      ang: foco ? Math.atan2(foco[1] - y, foco[0] - x) : (h % 628) / 100,
+      cx: null, cy: null, enGrupo: 0, estela: [], tEstela: 0,
+      sienta: p ? 1 : 0, sitio: { x, y, z: ASIENTO[p] ?? 0.4, ang: null, tipo: "silla" },
+    };
+  }
+
+  // Un paso de 1/25 s: cada pista a su sitio del fotograma, con la velocidad que sale de moverse.
+  function paso(cuadro, t) {
+    const vistos = new Set();
+    for (const [pista, x, y, p] of cuadro) {
+      vistos.add(pista);
+      let a = gente.get(pista);
+      if (!a) { a = nuevo(pista, x, y, p); gente.set(pista, a); }
+      const vx = (x - a.x) / DT, vy = (y - a.y) / DT;
+      a.vx += (vx - a.vx) * 0.35; a.vy += (vy - a.vy) * 0.35;           // las pistas ya vienen suavizadas: solo quita el temblor
+      a.x = x; a.y = y;
+      a.vel = Math.hypot(a.vx, a.vy);
+      a.quieto = a.vel < 0.15;
+      a.alfa = Math.min(1, a.alfa + DT * 2.5);
+      // Mira hacia donde anda; sentado o quieto, poco a poco hacia la charla (foco).
+      let quiere = null;
+      if (a.vel > 0.3) quiere = Math.atan2(a.vy, a.vx);
+      else if (datos.foco && (p || a.quieto)) quiere = Math.atan2(datos.foco[1] - a.y, datos.foco[0] - a.x);
+      if (quiere !== null) { const d = giro(quiere, a.ang), lim = (a.vel > 0.3 ? GIRO : 1.2) * DT; a.ang += Math.max(-lim, Math.min(lim, d * 7 * DT)); }
+      a.fase += a.vel * DT * (2 * Math.PI / ZANCADA);
+      // Sentarse y levantarse en 0,9 s, en el sitio donde está.
+      a.sienta = Math.max(0, Math.min(1, a.sienta + (p ? 1 : -1) * DT / 0.9));
+      a.sitio.x = x; a.sitio.y = y;
+      if (p) a.sitio.z = ASIENTO[p] ?? 0.4;
+      if (a.vel > 0.2 && t - a.tEstela > 0.07) { a.estela.push({ x, y, t }); a.tEstela = t; }
+      while (a.estela.length && t - a.estela[0].t > ESTELA) a.estela.shift();
+    }
+    for (const [pista, a] of gente) if (!vistos.has(pista)) { gente.delete(pista); a.viva = false; idos.push(a); }
+    for (const a of idos) {
+      a.alfa = Math.max(0, a.alfa - DT * 2.5); a.vx *= 0.9; a.vy *= 0.9; a.vel = 0;
+      while (a.estela.length && t - a.estela[0].t > ESTELA) a.estela.shift();
+    }
+    idos = idos.filter((a) => a.alfa > 0);
+  }
+
+  // Pinta el fotograma n. Si es el siguiente, un paso; si no, vuelve a empezar desde el principio.
+  function ir(n) {
+    if (!datos || !casa) return false;
+    if (n < k) { gente = new Map(); idos = []; k = -1; }
+    // Al primer fotograma, ya en su sitio y del todo visibles: es el que se funde con la imagen real.
+    while (k < n) { k++; paso(datos.cuadros[k] || [], 100 + k * DT); if (k === 0) for (const a of gente.values()) a.alfa = 1; }
+    const t = 100 + n * DT, { w, h } = medidas();
+    ESCENA.pintar(ctx, w, h, { casa, vista, encuadre, gente: [...gente.values(), ...idos], grupos: [], pares: [], A, B, rastro: {}, figuras, sim: false, t, hora: 0.5 }, gl ? null : bctx, gl);
+    return true;
+  }
+
+  return { cargar, ir, listo: () => !!casa };
+})();

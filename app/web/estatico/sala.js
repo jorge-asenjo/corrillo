@@ -1,6 +1,8 @@
 navegacion("1");
 const q = new URLSearchParams(location.search);
 const A = q.get("a") || "R066", B = q.get("b") || "R051";
+// ?grabar=1: para los vídeos. La gente la mueve grabadora.js con las pistas del vídeo, no el servidor.
+const GRABAR = q.has("grabar");
 
 const lienzo = document.getElementById("lienzo"), ctx = lienzo.getContext("2d");
 const brillo = document.getElementById("brillo"), bctx = brillo.getContext("2d");
@@ -59,7 +61,8 @@ function conectar() {
   };
   ws.onclose = () => { document.getElementById("estado").textContent = "Sin conexión con el servidor…"; setTimeout(conectar, 1000); };
 }
-conectar();
+if (GRABAR) document.head.append(Object.assign(document.createElement("script"), { src: "/estatico/grabadora.js" }));
+else conectar();
 const orden = (o) => ws?.readyState === 1 && ws.send(JSON.stringify(o));
 addEventListener("keydown", (e) => {
   if (e.key === " ") { e.preventDefault(); orden({ orden: "pausa" }); }
@@ -158,7 +161,7 @@ function dibujar(ms) {
   // El segundo lienzo es el resplandor de la sala: la casa en pequeño, que la página desenfoca y suma encima (sala.html).
   ESCENA.pintar(ctx, w, h, { casa, vista, encuadre, gente, grupos, pares: lineas, A, B, rastro, figuras, sim: actual.fuente !== "camara", t: ahora, hora: actual.t0 ? (actual.t - actual.t0) / 3600 : 0.5 }, gl ? null : bctx, gl);
 }
-requestAnimationFrame(dibujar);
+if (!GRABAR) requestAnimationFrame(dibujar);
 
 // Moverse con el ratón por la sala: arrastrar mueve el mapa, la rueda (o pellizcar en el trackpad) acerca hacia
 // donde está el ratón, arrastrar con el botón derecho (o con mayúsculas) gira la cámara y el doble clic vuelve
