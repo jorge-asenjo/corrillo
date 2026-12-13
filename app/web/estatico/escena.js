@@ -858,7 +858,8 @@ const ESCENA = (() => {
   let PX = 0, PY = 0;                                          // dónde está el cuerpo (sentado, en su asiento)
   const giroA = (a, b) => { let d = (a - b) % 6.2832; if (d > 3.1416) d -= 6.2832; if (d < -3.1416) d += 6.2832; return d; };
   function pose(a, t, gesto) {
-    const k = a.sienta > 0 && a.asiento != null ? G.asientos[a.asiento] : null, s = k ? a.sienta * a.sienta * (3 - 2 * a.sienta) : 0;
+    // a.sitio: el asiento que trae la propia persona (la grabadora, con su postura medida en el vídeo).
+    const k = a.sitio || (a.sienta > 0 && a.asiento != null ? G.asientos[a.asiento] : null), s = k ? a.sienta * a.sienta * (3 - 2 * a.sienta) : 0;
     const ang = k && k.ang != null ? a.ang + giroA(k.ang, a.ang) * s : a.ang;
     const co = Math.cos(ang), si = Math.sin(ang), lx = -si, ly = co, h = a.h;
     const anda = Math.min(1, (a.vel || 0) / 0.9) * (1 - s), calma = 1 - anda;
@@ -914,6 +915,7 @@ const ESCENA = (() => {
     const A = G.asientos, ocup = new Set();
     for (const a of gente) if (a.asiento != null) ocup.add(a.asiento);
     for (const a of gente) {
+      if (a.sitio) continue;                                    // ya sabe si está sentado (grabadora.js)
       a.sienta ??= 0;
       const quiere = a.quieto && (a.vel || 0) < 0.15 && a.alfa > 0.8;
       a.calmo = quiere ? (a.calmo || 0) + dt : 0;
@@ -1271,7 +1273,7 @@ const ESCENA = (() => {
     // La gente: persona, dato o, mientras la escanean, las dos cosas.
     for (const a of orden) {
       const gesto = a.enGrupo && a.quieto ? Math.min(1, Math.max(0, Math.sin(s.t / 0.9 + (a.h % 100)) - 0.55) * 2.2) : 0;
-      const f = a.persona ? s.figuras[a.persona] : null, color = colorDe(a, s), fuerza = a.persona ? 1 : 0.5;
+      const f = a.persona ? s.figuras[a.persona] : null, color = colorDe(a, s), fuerza = a.persona || a.luz ? 1 : 0.5;
       if (a.dato >= 0.999) figura(c, a, s.t, color, fuerza, gesto);
       else if (a.dato <= 0.001) humano(c, a, s.t, f, gesto);
       else escaneo(c, a, s.t, EF.modo ? a.dato : 1 - a.dato, color, f, gesto, fuerza, EF.modo);
@@ -1279,7 +1281,7 @@ const ESCENA = (() => {
     for (const a of orden) coordenadas(c, a, s.t, mono, casaXY);
     efectoAire(c, s.t, mono);
   }
-  const colorDe = (a, s) => (a.persona === s.A ? COLOR.A : a.persona === s.B ? COLOR.B : a.persona ? COLOR.gente : COLOR.sinNombre);
+  const colorDe = (a, s) => (a.persona === s.A ? COLOR.A : a.persona === s.B ? COLOR.B : a.persona || a.luz ? COLOR.gente : COLOR.sinNombre);
 
   // s: { casa, vista, encuadre, gente, grupos, pares, A, B, rastro, figuras, sim, t }
   // c es el lienzo que se ve. cb, si se da, es uno pequeño para el resplandor de la sala: recibe la casa

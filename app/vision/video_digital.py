@@ -1,0 +1,98 @@
+"""La sala dibujada desde la Imou, con la gente de las pistas, grabada a vídeo de 25/s.
+
+    python app/web/servidor.py --camara --puerto 8010          # antes, en otra consola
+    python -m app.vision.video_digital PISTAS.npz SALIDA.mp4 --desde 19:52:55 --hasta 19:53:55 --foco 2.0,5.5
+    python -m app.vision.video_digital PISTAS.npz CARPETA --desde ... --hasta ... --fotos 0,250   # fotogramas sueltos
+
+Abre la sala en un Chromium sin ventana (Playwright) a 1920×1080 con ?vista=camara&grabar=1: la misma
+proyección que la cámara, sin el barril de la lente. Cada figura va donde dicen las pistas de video_pistas,
+con su postura (de pie, silla o suelo), y el reloj avanza a pasos fijos de 1/25 s (grabadora.js). Las
+capturas van directas a ffmpeg: no se guarda ningún fotograma. --foco es hacia dónde miran los que están
+sentados o quietos (la charla), en metros del plano. Todo lo que sale va fuera del repo.
+"""
+import argparse
+import asyncio
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+
+from .video_pistas import FPS, a_segundos
+
+URL = "http://localhost:8010/?vista=camara&modo=datos&grabar=1"
+OCULTAR = ("header,aside,.hud,#medidor{display:none!important} .mapa{position:fixed!important;inset:0!important;"
+           "width:100vw!important;height:100vh!important;margin:0!important} .mapa canvas{width:100vw!important;height:100vh!important}")
+
+
+def cuadros(npz: Path, desde: float, hasta: float):
+    """Por fotograma de 25/s, desde..hasta: [pista, x, y, postura] de cada pista que está en la sala."""
+    z = np.load(npz)
+    n_pistas = sorted({int(k.split("_")[0]) for k in z.files})
+    tq = np.round(np.arange(np.ceil(desde * FPS), np.floor(hasta * FPS) + 1) / FPS, 4)
+    out = [[] for _ in tq]
+    for n in n_pistas:
+        t, xy, post = z[f"{n}_t"], z[f"{n}_xy"], z[f"{n}_postura"]
+        i = np.searchsorted(t, tq - 1e-3)
+        ok = (i < len(t)) & (np.abs(t[np.minimum(i, len(t) - 1)] - tq) < 1e-3)
+        for k in np.flatnonzero(ok):
+            j = i[k]
+            out[k].append([n, round(float(xy[j, 0]), 3), round(float(xy[j, 1]), 3), int(post[j])])
+    return out
+
+
+async def grabar(datos, salida: Path, url: str, fotos=None, crf=16):
+    from playwright.async_api import async_playwright
+    async with async_playwright() as p:
+        b = await p.chromium.launch(args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
+        pg = await b.new_page(viewport={"width": 1920, "height": 1080})
+        await pg.goto(url)
+        await pg.wait_for_function("typeof GRABADORA !== 'undefined' && GRABADORA.listo()", timeout=20000)
+        await pg.add_style_tag(content=OCULTAR)
+        await pg.wait_for_timeout(2500)                     # la calibración, las figuras y las letras
+        await pg.evaluate("d => GRABADORA.cargar(d)", datos)
+        n = len(datos["cuadros"])
+        if fotos is not None:
+            salida.mkdir(parents=True, exist_ok=True)
+            for k in fotos:
+                await pg.evaluate(f"GRABADORA.ir({k})")
+                await pg.screenshot(path=str(salida / f"digital_{k:05d}.png"))
+            await b.close()
+            return
+        ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(int(FPS)),
+                               "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", str(crf), "-pix_fmt", "yuv420p",
+                               "-r", str(int(FPS)), str(salida)], stdin=subprocess.PIPE)
+        import time
+        t0 = time.time()
+        for k in range(n):
+            await pg.evaluate(f"GRABADORA.ir({k})")
+            ff.stdin.write(await pg.screenshot(type="png"))
+            if k % 125 == 0:
+                print(f"{k}/{n} fotogramas, {(time.time() - t0) / (k + 1) * 1000:.0f} ms cada uno", flush=True)
+        ff.stdin.close()
+        ff.wait()
+        await b.close()
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("pistas", help="el .npz de video_pistas")
+    ap.add_argument("salida", help="el .mp4 (o la carpeta, con --fotos)")
+    ap.add_argument("--desde", required=True)
+    ap.add_argument("--hasta", required=True)
+    ap.add_argument("--foco", help="x,y en metros: hacia dónde miran los sentados")
+    ap.add_argument("--fotos", help="solo estos fotogramas (números desde --desde), como PNG")
+    ap.add_argument("--url", default=URL)
+    ap.add_argument("--crf", type=int, default=16)
+    a = ap.parse_args()
+    datos = {"fps": FPS, "cuadros": cuadros(Path(a.pistas), a_segundos(a.desde), a_segundos(a.hasta))}
+    if a.foco:
+        datos["foco"] = [float(v) for v in a.foco.split(",")]
+    print(f"{len(datos['cuadros'])} fotogramas, hasta {max(map(len, datos['cuadros']))} personas a la vez", flush=True)
+    fotos = [int(v) for v in a.fotos.split(",")] if a.fotos else None
+    asyncio.run(grabar(datos, Path(a.salida), a.url, fotos, a.crf))
+
+
+if __name__ == "__main__":
+    main()
