@@ -21,7 +21,7 @@ const GRABADORA = (() => {
     const h = hash("v" + pista), foco = datos.foco;
     return {
       pista, h, luz: true, x, y, vx: 0, vy: 0, vel: 0, fase: 0, alfa: 0, viva: true, quieto: true, llegada: 1,
-      ang: foco ? Math.atan2(foco[1] - y, foco[0] - x) : (h % 628) / 100,
+      ang: datos.angulos?.[pista] ?? (foco ? Math.atan2(foco[1] - y, foco[0] - x) : (h % 628) / 100),
       cx: null, cy: null, enGrupo: 0, estela: [], tEstela: 0,
       sienta: p ? 1 : 0, sitio: { x, y, z: ASIENTO[p] ?? 0.4, ang: null, tipo: "silla" },
     };
@@ -30,10 +30,19 @@ const GRABADORA = (() => {
   // Un paso de 1/25 s: cada pista a su sitio del fotograma, con la velocidad que sale de moverse.
   function paso(cuadro, t) {
     const vistos = new Set();
-    for (const [pista, x, y, p] of cuadro) {
+    for (let [pista, x, y, p] of cuadro) {
       vistos.add(pista);
+      // Ajustes a mano para un vídeo: el asiento de verdad (silla, suelo, puf, sofá) y su sitio mientras está sentado.
+      if (p > 0 && datos.tipos?.[pista] != null) p = datos.tipos[pista];
+      const fijo = p > 0 && datos.pos?.[pista];
+      const antes = gente.get(pista)?.desvio || [0, 0];
+      const meta = fijo ? [fijo[0] - x, fijo[1] - y] : [0, 0];
+      const r = fijo ? 1 : Math.min(1, DT / 0.8);                        // al levantarse vuelve a su pista poco a poco
+      const desvio = [antes[0] + (meta[0] - antes[0]) * r, antes[1] + (meta[1] - antes[1]) * r];
+      x += desvio[0]; y += desvio[1];
       let a = gente.get(pista);
-      if (!a) { a = nuevo(pista, x, y, p); gente.set(pista, a); }
+      if (!a) { a = nuevo(pista, x, y, p); a.ropa = datos.ropa?.[pista]; gente.set(pista, a); }
+      a.desvio = desvio;
       const vx = (x - a.x) / DT, vy = (y - a.y) / DT;
       a.vx += (vx - a.vx) * 0.35; a.vy += (vy - a.vy) * 0.35;           // las pistas ya vienen suavizadas: solo quita el temblor
       a.x = x; a.y = y; a.p = p;
@@ -42,7 +51,8 @@ const GRABADORA = (() => {
       a.alfa = Math.min(1, a.alfa + DT * 2.5);
       // Mira hacia donde anda; sentado o quieto, poco a poco hacia la charla (foco).
       let quiere = null;
-      if (a.vel > 0.3) quiere = Math.atan2(a.vy, a.vx);
+      if (datos.angulos?.[pista] != null) quiere = datos.angulos[pista];
+      else if (a.vel > 0.3) quiere = Math.atan2(a.vy, a.vx);
       else if (datos.foco && (p || a.quieto)) quiere = Math.atan2(datos.foco[1] - a.y, datos.foco[0] - a.x);
       if (quiere !== null) { const d = giro(quiere, a.ang), lim = (a.vel > 0.3 ? GIRO : 1.2) * DT; a.ang += Math.max(-lim, Math.min(lim, d * 7 * DT)); }
       a.fase += a.vel * DT * (2 * Math.PI / ZANCADA);

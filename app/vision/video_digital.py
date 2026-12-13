@@ -12,6 +12,7 @@ sentados o quietos (la charla), en metros del plano. Todo lo que sale va fuera d
 """
 import argparse
 import asyncio
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -20,6 +21,7 @@ import numpy as np
 
 from .video_pistas import FPS, a_segundos
 
+TIPOS = {"pie": 0, "silla": 1, "suelo": 2, "puf": 3, "sofa": 4, "estirado": 5}       # la postura que entiende cuerpos.js
 URL = "http://localhost:8010/?vista=camara&modo=datos&grabar=1"
 OCULTAR = ("header,aside,.hud,#medidor{display:none!important} .mapa{position:fixed!important;inset:0!important;"
            "width:100vw!important;height:100vh!important;margin:0!important} .mapa canvas{width:100vw!important;height:100vh!important}")
@@ -111,9 +113,21 @@ def main():
     ap.add_argument("--fotos", help="solo estos fotogramas (números desde --desde), como PNG")
     ap.add_argument("--url", default=URL)
     ap.add_argument("--crf", type=int, default=16)
+    ap.add_argument("--ajustes", help="JSON hecho a mano para un vídeo: tipos de asiento, sitios corregidos y gente que falta")
     ap.add_argument("--modelos", help="carpeta con los modelos de Quaternius (anim.glb y los cuerpos): personas en 3D")
     a = ap.parse_args()
     datos = {"fps": FPS, "cuadros": cuadros(Path(a.pistas), a_segundos(a.desde), a_segundos(a.hasta))}
+    if a.ajustes:
+        aj = json.loads(Path(a.ajustes).read_text(encoding="utf-8"))
+        datos["tipos"] = {k: TIPOS[v] for k, v in aj.get("tipos", {}).items()}
+        datos["pos"] = aj.get("pos", {})
+        datos["ropa"] = aj.get("ropa", {})                               # [arriba, abajo] de lo que llevan de verdad
+        datos["angulos"] = {}
+        for i, (x, y, tipo, *ang) in enumerate(aj.get("extra", [])):     # quien no tiene pista (cortado por el borde)
+            for c in datos["cuadros"]:
+                c.append([900 + i, x, y, TIPOS[tipo]])
+            if ang:
+                datos["angulos"][str(900 + i)] = ang[0]
     if a.foco:
         datos["foco"] = [float(v) for v in a.foco.split(",")]
     print(f"{len(datos['cuadros'])} fotogramas, hasta {max(map(len, datos['cuadros']))} personas a la vez", flush=True)
