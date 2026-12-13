@@ -1,6 +1,6 @@
 # Vision Network: arquitectura del MVP
 
-Escrito el sábado 12-dic de madrugada, con lo que decidió el equipo el viernes (`ideas.md`). Lo que depende de la prueba de cámara va marcado como «por decidir».
+Cómo encajan las piezas, los formatos que se pasan y qué hace el código y qué hace Claude. Parte de lo que decidió el equipo el viernes 11-dic (`docs/ideas.md`); lo que se decidió después, con la cámara ya en la sala, está al final, en «Decisiones».
 
 ## La idea que lo ordena todo
 
@@ -47,11 +47,11 @@ Escrito el sábado 12-dic de madrugada, con lo que decidió el equipo el viernes
 | 5 | Motor | Para cada persona, a quién le faltó conocer y por qué | No |
 | 6 | Pantallas | Móvil del asistente, vista de la demo e informe del organizador | No |
 
-Las piezas 1, 2b, 4, 5 y 6 se pueden empezar ya, sin esperar a la prueba de cámara.
+Las piezas 1, 2b, 4, 5 y 6 no necesitan la sala: se construyen y se prueban con el simulador.
 
 ## Lo que impone la privacidad
 
-Sale de `investigacion/legal.md` (no es asesoramiento jurídico). Son reglas de diseño, no adornos del pitch.
+Sale de `docs/investigacion/legal.md` (no es asesoramiento jurídico). Son reglas de diseño, no adornos del pitch.
 
 1. **El seguimiento usa solo posición y movimiento.** Reconocer a alguien por su aspecto cuando vuelve a entrar en el plano (ropa, cuerpo, forma de andar) lo trata el Comité Europeo de Protección de Datos como identificación biométrica (Directrices 3/2019, apartado 82). ByteTrack tal cual va bien; no se activa el reconocimiento por apariencia (ReID).
 2. **Si se pierde el rastro, el punto se queda sin nombre** hasta que la persona enseñe otra vez su QR.
@@ -60,23 +60,21 @@ Sale de `investigacion/legal.md` (no es asesoramiento jurídico). Son reglas de 
 5. **Al organizador, solo cifras agregadas**, con un mínimo de 5 personas por cifra. Nada de listas de «los que no hablaron con nadie».
 6. **El panel del anfitrión con nombres queda fuera del MVP.** Pediría un permiso aparte. Ya lo habíais dejado para más adelante.
 7. **Zona con cámara señalizada y zona sin cámara.** Enseñar el QR es lo que activa el seguimiento.
-8. **Pruebas y demo, solo con gente del equipo o que haya dicho que sí.** Esto cambia la prueba del sábado: no vale grabar la zona de comer con todo el mundo dentro.
-
-Falta en el texto de consentimiento del informe (observación mía): que tu nombre también lo puede ver alguien a quien se le recomiendas, no solo quien coincidió contigo.
+8. **Pruebas y demo, solo con gente del equipo o que haya dicho que sí.** No vale grabar una zona con todo el mundo dentro.
 
 ## Lo que impone la precisión
 
-Sale de `investigacion/competencia.md`, con las dos cifras comprobadas en los artículos.
+Sale de `docs/investigacion/competencia.md`, con las dos cifras comprobadas en los artículos.
 
 - En el mejor conjunto de datos público (ConfLab, 48 personas en un evento real), detectar corrillos da un acierto medio (F1) de 0,51. No se puede prometer «hablaste con».
 - El resumen dice «coincidiste con». Lo sólido es lo contrario: con quién no coincidiste.
-- El resumen deja corregir («con esta persona no hablé»). Responde a la pregunta del jurado y mejora los datos.
+- El resumen deja corregir («con esta persona no hablé»). Responde a la duda de si de verdad hablasteis y mejora los datos.
 - Argumento a favor de la cámara: en un estudio con sensores, la gente solo apuntó 202 de las 488 parejas que el sensor sí registró (41 %). Fue en un instituto y un solo día, así que vale como «la memoria olvida más de la mitad», no como cifra de eventos.
 - ConfLab usó 10 cámaras cenitales a 3,5 m para una zona de 10 × 5 m. Con un solo móvil se cubre una zona, no una sala.
 
-## Los formatos (lo que hay que acordar antes de repartir)
+## Los formatos
 
-Si esto se cierra a primera hora, cuatro personas pueden trabajar a la vez sin pisarse.
+Lo que se pasan las piezas entre sí. Con esto fijo, cada pieza se construye y se prueba por separado.
 
 **Posiciones.** Las emiten la visión y el simulador, unas 5 veces por segundo. `x` e `y` en metros sobre el suelo. `pista` es el número que da el seguimiento: no dice quién es.
 
@@ -149,12 +147,12 @@ El código decide lo que tiene que ser exacto. Claude lee el texto libre y expli
 **Por qué hace falta Claude aquí y no basta una regla.** Con la regla dura sola (alguien de una empresa de tu P26 a quien no conoces), 18 de las 48 personas de Madrid se quedan sin ninguna recomendación y 20 tienen solo una. Lo que busca cada uno está en texto libre (P11): «médicos de familia que deriven», «alguien que haya dado el salto a farma». Eso solo se cruza leyendo.
 
 **Detalles prácticos:**
-- Modelo: `claude-opus-5-5`. Una pasada completa de las 48 cuesta menos de 5 $ (estimación mía). Con 100 $ de crédito por persona, el coste no es un problema.
+- Modelo: `claude-opus-5-5`. Una pasada completa de las 48 cuesta unos 4 $ (medido, en `app/motor/NOTAS.md`).
 - Todo se calcula antes de la demo y se guarda. En directo se lanza una sola llamada, para que se vea que es real.
 - Claude nunca envía nada. Propone el primer mensaje y la persona lo manda si quiere.
 - Las claves, en un `.env` fuera del repo. El repo de la entrega es público.
 
-## La pila que propongo
+## La pila
 
 - **Python** para todo lo de detrás (visión, servidor y motor). La visión ya es Python; un solo lenguaje.
 - **FastAPI** con WebSocket para el panel en vivo, y **SQLite** en un archivo.
@@ -162,9 +160,9 @@ El código decide lo que tiene que ser exacto. Claude lee el texto libre y expli
 - **Todo en el portátil.** El vídeo no sale de la sala, y eso forma parte del pitch. Los móviles entran por la misma wifi o por un túnel.
 - **Dos procesos:** visión (cámara → puntos) y servidor (lo demás). Si la visión se cae, el servidor sigue.
 
-## La visión (de `investigacion/herramientas-vision.md`)
+## La visión, antes de probar en la sala (de `docs/investigacion/herramientas-vision.md`)
 
-Probado en el portátil con dos vídeos de Pexels, no con un evento.
+Probado en el portátil con dos vídeos de Pexels, no con un evento. Lo que se hizo después con la cámara en la sala está en «Decisiones».
 
 - **Detectar cabezas, no personas.** Con el modelo normal (yolo11n), en el vídeo cenital salen 0 personas; con un modelo de cabezas, 57. En el picado, 8 a 15 frente a 123 a 130. Modelo: `pruebas/modelos/cabezas_scuthead_yolov8n.pt` (6 MB, unas 12 imágenes por segundo a 960 px).
 - **Seguir por distancia entre centros** (`pruebas/seguidor_centros.py`). Las identidades duran el doble que con el mejor ByteTrack. De reserva, ByteTrack con `pruebas/trackers/bytetrack_parados.yaml`.
@@ -175,93 +173,31 @@ Probado en el portátil con dos vídeos de Pexels, no con un evento.
 - **Ojo:** en el cenital, con las cabezas muy cerca de la cámara (techo bajo), el modelo de cabezas vio solo 6 a 12 de unas 20. Es lo primero que hay que medir en la sala.
 - **Licencias de los modelos de cabezas: sin comprobar.** Los pesos no se suben al repo público; se deja el comando para bajarlos.
 
-## El detector de corrillos, para empezar
+## El detector de corrillos
 
 - Solo cuentan quienes se mueven a menos de 0,3 m/s.
 - Un grupo es un conjunto de esas personas que cabe en un diámetro de 2 m (agrupación por enlace completo).
 - Se suman segundos por pareja. Un encuentro cuenta si la pareja acumula 60 segundos o más.
-- Ya está escrito y corre de punta a punta en `pruebas/minimo_grupos.py`. Los números son provisionales hasta la prueba real.
+- La primera versión está en `pruebas/minimo_grupos.py`. La de la demo está en `app/simulador/detector.py`, con el cambio que se cuenta en «Decisiones».
 - El simulador sabe la verdad (quién puso con quién), así que sirve para medir cuánto acierta el detector. Ese número vale para el pitch.
 
-## Sesiones en paralelo (sábado 12-dic, mañana)
+## Decisiones
 
-Hechas las tres, cada una en su carpeta de `app/` y con su `NOTAS.md`. Lo que más importa:
+Lo que se decidió al construir y probar, y por qué.
 
-- **Detector:** F1 0,62 en la sala simulada. Cuando dice «no coincidisteis», acierta el 91 %, y esa es la cifra del pitch. Agrupa en modo «seguido», no con enlace completo instante a instante (ver `app/simulador/NOTAS.md`).
-- **Motor:** la pasada de las 48 cuesta unos 4 $ y tarda 5 minutos y medio. La llamada de la demo cuesta 0,04 $ con la caché caliente. Relanzado el sábado a las 11:13 con los encuentros del detector actual (397 parejas): 103 recomendaciones para 46 personas, nada marcado, y Andrés (R051) sale el primero para Ignacio (R066). Si cambia `encuentros.json`, hay que volver a pasarlo (`python -m app.motor todo`).
-- **Tarjetas:** a dos caras. Con la Imou a calidad máxima se leen hasta unos 8 m (simulado, falta la prueba real).
+- **Qué es real y qué se simula.** Real: la cámara, que detecta corrillos de personas de verdad en directo; el motor sobre los datos del kit, y lo que escribe Claude. Simulada, y se dice en voz alta: la noche de las 48 de Madrid. Si la cámara no va en la sala de la presentación, se enseña el vídeo de la prueba del sábado pasando por la tubería en directo, grabado solo con gente del equipo.
+- **La cámara va en una esquina alta y en ángulo, no en el techo.** Con techo de 2,6 m, desde arriba vería unos 1,8 × 0,8 m de cabezas (cálculo nuestro). Desde la esquina, a 2,6 m, las personas se ven enteras, así que se detecta el cuerpo (YOLO 11n) y no la cabeza (`app/vision/NOTAS.md`).
+- **Una cámara wifi doméstica, la Imou.** Se enchufa y se queda fija, se apunta girándola desde su app y la imagen entra por wifi (RTSP, flujo principal) sin programas como Camo. Y vale para el pitch: sirve una cámara wifi doméstica cualquiera.
+- **Para que cuadre con lo legal, en la app de Imou se apagan el audio, la grabación en la nube y en tarjeta y los avisos de personas.** Si no, la propia cámara guarda vídeo o lo sube a la nube de Imou, y deja de ser verdad que «el vídeo no sale de la sala».
+- **Si la wifi de la sala no deja que el portátil vea la cámara, el portátil hace de zona con cobertura** (Configuración → Zona con cobertura inalámbrica móvil, banda de 2,4 GHz, que es la de la Imou) y la cámara se conecta ahí.
+- **El detector agrupa en modo «seguido»,** no con enlace completo instante a instante: sigue cada corrillo en el tiempo. En una sala llena, el de espaldas del corrillo vecino está a medio metro y con el enlace se colaba en el grupo. Da F1 0,62 en la sala simulada, y cuando dice «no coincidisteis» acierta el 91 %, que es la cifra del pitch (`app/simulador/NOTAS.md`).
+- **Qué conversaciones valían la pena lo decide Claude antes del evento,** leyendo la inscripción de toda la sala con su texto libre, y no cinco reglas fijas sobre las casillas, que siguen para comparar. Valen 65 y pasaron 22 (34 %) (`pitch/pizarra.md`, apartado 2).
+- **El motor se pasa una vez y se guarda.** La pasada de las 48 cuesta unos 4 $ y tarda 5 minutos y medio; la llamada de la demo cuesta 0,04 $ con la caché caliente. Con los encuentros del detector actual (397 parejas) salen 103 recomendaciones para 46 personas, sin nada marcado, y Andrés (R051) sale el primero para Ignacio (R066). Si cambia `encuentros.json`, hay que volver a pasarlo.
+- **Identidad: tarjeta a dos caras con un marcador ArUco** (`DICT_5X5_50`, 12 cm), porque las de cordón se dan la vuelta solas y un QR del mismo tamaño se lee mucho más cerca. Con la Imou a calidad máxima se lee hasta unos 8 m (simulado, `app/tarjetas/NOTAS.md`). En el punto de registro, a 2 o 3 m de la cámara, la persona enseña su tarjeta y el nombre se une al único punto que hay en esa zona. Plan B: el panel manual (clic en el punto y elegir nombre) o el botón «Estoy aquí» en el enlace de cada uno.
 
-Las sesiones trabajaron así: cada una en su carpeta, sin tocar la de otra ni los formatos. Si hacía falta un cambio, lo apuntaban en su `NOTAS.md`. Sigue valiendo.
+## Siguientes pasos
 
-| Sesión | Carpeta | Para empezar | Para retoques |
-|---|---|---|---|
-| Simulador y corrillos | `app/simulador/` | Opus 5.5, esfuerzo alto | Sonnet 5.5, medio |
-| Motor con Claude | `app/motor/` | Fable 5.2, esfuerzo alto | Opus 5.5, medio |
-| Tarjetas para imprimir | `app/tarjetas/` | Sonnet 5.5, medio | El mismo |
-
-Fable solo en el motor, que es la pieza que juzga el jurado («buen uso de Claude») y la más difícil de acertar. Con tres sesiones a la vez, el límite de uso se gasta rápido.
-
-La visión (carril A) espera a la cámara, que llega después de comer.
-
-Créditos de la API: los 100 $ de Jorge se pidieron el sábado 12-dic por la mañana para «Jorge's Individual Org» (Consola, cuenta de Gmail). Llegaron el mismo sábado: 100 $ de crédito promocional para todos los modelos y productos, que caducan el 10-jun-2027.
-
-## Reparto y orden (desde el sábado 12-dic, mediodía)
-
-B (simulador y detector) y C (motor) tienen ya una primera versión. Propuesta de reparto (Jorge la cambia si no encaja):
-
-| Quién | Qué | Dónde |
-|---|---|---|
-| Kenet (kenethruizbg) | D. Lo que ve el jurado: la sala en vivo, la pantalla del móvil y la del organizador, y el servidor que las alimenta | `app/web/` |
-| Jorge | A. Visión: la Imou en una esquina alta, cabezas, metros y tarjetas, que salgan posiciones con el mismo formato y entren por el servidor de la web. Además, volver a pasar el motor si cambia el detector | `app/vision/`, `pruebas/` |
-| letiletsgo e ignaciojc020-cmd | El otro 50 % de la nota: negocio (25 %) y pitch (25 %). Guion de 5 min, 5 diapositivas, vídeo de 1 min, respuestas a las preguntas del jurado y la prueba con gente real (solo con quien consienta) | `pitch/` |
-
-Orden:
-1. Ya: Kenet empieza la web con la noche simulada.
-2. Después de comer, cuando llegue la cámara: prueba en esquina alta con 4 o 5 del equipo y las tarjetas impresas.
-3. Por la tarde, la cámara entra por el mismo servidor que la web, y se relanza el motor con los encuentros buenos.
-4. Por la noche, congelar, grabar el vídeo de respaldo y hacer un pase entero cronometrado.
-5. Domingo por la mañana: ensayo. Entrega a las 15:30.
-
-Git: commits pequeños, cada uno en su carpeta, y `git pull --rebase` antes de cada push. Antes de entregar, se publica una copia limpia del repo, sin el historial de trabajo.
-
-## Qué es real y qué se simula
-
-- **Real:** la cámara detecta corrillos de personas de verdad en directo; el motor sobre los datos del kit; lo que escribe Claude.
-- **Simulado y dicho en voz alta:** la sala de las 48 de Madrid.
-- **Plan B:** si la cámara no va en la sala del jurado, se enseña el vídeo de la prueba del sábado pasando por la tubería en directo. Ese vídeo se graba solo con gente del equipo.
-
-## Por decidir (lo cierra la investigación y la prueba del sábado)
-
-Ver `investigacion/herramientas-vision.md`, `herramientas-identidad-captura.md`, `competencia.md` y `legal.md`.
-
-- Cámara desde arriba o en ángulo. Lo decide la altura del techo: si no llega a unos 4,5 m, esquina alta (los dos informes coinciden).
-- Si el modelo de cabezas ve bien las cabezas grandes y cercanas.
-- Cuántas veces se intercambian los números entre vecinos de un mismo corrillo.
-
-Orden de la prueba del sábado (de `herramientas-vision.md`, con gente del equipo):
-
-1. Medir el techo. 5 minutos.
-2. Dos clips de 90 s con el iPhone en 0,5×, uno cenital y otro desde la esquina más alta. 5 o 6 personas: dos corrillos, una que cambia de corrillo a mitad y una que cruza sin pararse. Cuatro marcas de cinta en el suelo, medidas.
-3. Contar cabezas en los dos clips con `pruebas/detecta_frames.py`. El que vea a todos decide la cámara.
-4. Seguimiento con `pruebas/seguidor_centros.py`: ¿la que cambia de corrillo conserva su número?
-5. Homografía con las cuatro marcas.
-6. Grupos con `pruebas/minimo_grupos.py`: ¿salen los dos corrillos?
-
-**La cámara Imou que tiene el equipo** (12-dic). Ficha de Amazon sin leer (da error); referencia exacta en la pegatina de debajo. Si es la Ranger 2C de 3 MP:
-
-- 2304 × 1296, lente de 3,6 mm, unos 83-92° en horizontal y 46-48° en vertical según la variante (fichas de Imou y de tiendas). Gira 355° y se inclina hasta 80°.
-- **En el techo no sirve:** con techo de 2,6 m vería unos 1,8 × 0,8 m de cabezas (cálculo mío). **En alto y en ángulo sí:** a 5 m, una cabeza ocupa unos 45 px y el detector de cabezas trabaja con menos.
-- **Ventajas sobre el iPhone:** se enchufa y se queda fija, la apuntas girándola desde la app y la imagen entra por wifi sin programas como Camo. Y vale para el pitch: «sirve una cámara wifi doméstica cualquiera» (decid el precio que pagasteis; yo no lo he comprobado).
-- **Cómo llega al portátil:** por RTSP, `rtsp://admin:<código de la pegatina>@<IP>:554/cam/realmonitor?channel=1&subtype=0`. Lo dice una base de datos hecha por usuarios (iSpyConnect); hay que probarlo con `pruebas/probar_camara_ip.py`.
-- **Red:** su wifi es de 2,4 GHz. Si la wifi de Nova no deja que el portátil vea la cámara, se pone el portátil como zona con cobertura (Configuración → Zona con cobertura inalámbrica móvil, banda de 2,4 GHz) y se conecta la cámara ahí. La IP sale en esa misma pantalla.
-- **Para que cuadre con lo legal:** en la app de Imou, apagar el audio, la grabación en la nube y en tarjeta y los avisos de personas. Si no, la propia cámara guarda vídeo o lo sube a la nube de Imou, y deja de ser verdad que «el vídeo no sale de la sala».
-
-Lo que ya dice `herramientas-identidad-captura.md` (sin probar en la sala):
-
-- **El techo mirando abajo no cubre una sala.** Con el gran angular del iPhone se ven cabezas enteras en unos 2,4 × 1,3 m con techo de 2,6 m, y 3,9 × 2,2 m con techo de 3,2 m. Vale para 3 a 8 personas juntas. Para 30 o 50, cámara en una esquina alta.
-- **La identidad no se lee de lejos.** Punto de registro: una marca en el suelo a 2 o 3 m de la cámara. Quien se pone ahí enseña su tarjeta y el nombre se une al único punto que hay en esa zona.
-- **Tarjeta:** marcador ArUco (`DICT_5X5_50`) de 12 cm para la demo. Un QR del mismo tamaño se lee mucho más cerca, así que para esto es peor.
-- **Plan B de identidad:** panel manual (clic en el punto y elegir nombre) o botón «Estoy aquí» en el enlace de cada uno.
-- **Vídeo del iPhone al portátil:** Camo por USB (gratis da 720p con la lente normal; el gran angular es de pago) o DroidCam. Reserva: una página en Safari que manda imágenes al servidor. Último recurso: vídeo grabado.
-- **Lo primero que hay que probar el sábado:** si el wifi de Nova deja que los móviles vean el portátil.
-- **Aviso técnico:** en el `.venv` hay dos OpenCV instalados y se carga la 5.1, no la 4.13.
+- Probar las tarjetas impresas con la Imou en la sala: la lectura hasta 8 m está simulada.
+- Unir las tarjetas a la visión. El servidor ya acepta anclajes por el mismo WebSocket que las posiciones.
+- Medir con más gente cuántas veces se intercambian los números entre vecinos de un mismo corrillo.
+- Añadir al texto de consentimiento del informe que tu nombre también lo puede ver alguien a quien se le recomiendas, no solo quien coincidió contigo.

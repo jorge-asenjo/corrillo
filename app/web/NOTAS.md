@@ -1,6 +1,6 @@
 # Web de la demo: notas
 
-Carril D de `arquitectura.md`: lo que ve el jurado. La sala en vivo, la pantalla del móvil al salir, la del organizador y el servidor que las alimenta.
+Pieza 6 de `docs/arquitectura.md`: la sala en vivo, la pantalla del móvil al salir, la del organizador y el servidor que las alimenta.
 
 ## Cómo se arranca
 
@@ -118,7 +118,7 @@ En los dos casos, 60 fps y sin saltos durante C y V. No ha subido porque:
 - El damero va en un solo relleno, y de lejos o fuera de la pantalla no se dibuja baldosa a baldosa.
 - Lo que no toca el suelo y lo muy fino (patas, postes, libros, lo de encima de las mesas) no echa sombra.
 
-Falta comprobarlo con **F** en el portátil de Jorge y en el proyector.
+En el portátil de la demo y con el proyector, sin medir todavía (se mide con **F**).
 
 ### De personas a datos (tecla D)
 
@@ -130,11 +130,11 @@ Falta comprobarlo con **F** en el portátil de Jorge y en el proyector.
 
 ### Rendimiento
 
-**La casa va en WebGL** (`casa3d.js`). En canvas 2D, cada línea es una orden de dibujo y la casa tiene miles: con la cámara quieta se copiaba de una imagen, pero en cada fotograma de una transición había que trazarla entera, y en el portátil de Jorge eso la bajaba a unos 60 fps (los tirones de C). Ahora se dibuja con el mismo código sobre un «grabador» con la interfaz de un contexto 2D: cada línea son dos triángulos, cada relleno los suyos, y todo va a la tarjeta gráfica de una vez. Los textos de la casa se repintan en el lienzo 2D. Con la cámara quieta no se repinta. Si el navegador no tiene WebGL, se usa el camino de antes (canvas 2D con `#brillo`), y lo mismo con `/?gl=no`.
+**La casa va en WebGL** (`casa3d.js`). En canvas 2D, cada línea es una orden de dibujo y la casa tiene miles: con la cámara quieta se copiaba de una imagen, pero en cada fotograma de una transición había que trazarla entera, y en el portátil de la demo eso la bajaba a unos 60 fps (los tirones de C). Ahora se dibuja con el mismo código sobre un «grabador» con la interfaz de un contexto 2D: cada línea son dos triángulos, cada relleno los suyos, y todo va a la tarjeta gráfica de una vez. Los textos de la casa se repintan en el lienzo 2D. Con la cámara quieta no se repinta. Si el navegador no tiene WebGL, se usa el camino de antes (canvas 2D con `#brillo`), y lo mismo con `/?gl=no`.
 
 **Además, el encuadre ya no da saltos.** Al alejarse, las paredes entraban o salían de golpe de la cuenta del encuadre y la escala saltaba. Ahora lo que queda fuera cuenta menos cuanto más fuera está. Las transiciones van con una curva de quinto grado (sin acelerones al empezar ni al acabar) y al ritmo del reloj de `requestAnimationFrame`.
 
-**Medido** en un Mac con pantalla de 120 Hz, a 1920×1080 y con las 48 personas. JavaScript tarda por fotograma 0,4-1 ms de mediana y menos de 3,5 ms en el peor caso, también durante C, V y D. La mediana entre fotogramas es de 8,3 ms (120 fps) en todos los casos. Con la casa entera quieta, el medidor marca 120 fps, con un percentil 95 de 9,3 ms y 1 salto de 360 fotogramas. En esta máquina la versión anterior también iba a 120 fps; la diferencia de la de WebGL está en los equipos con menos tarjeta gráfica, como el de Jorge. **Falta medirlo en el portátil de Jorge y con el proyector:** pulsar **F** y lanzar C, V y D. Se ven los fps, el percentil 95 del tiempo entre fotogramas y los saltos (fotogramas que tardan más de 1,5 veces lo normal) de los últimos 3 s.
+**Medido** en un Mac con pantalla de 120 Hz, a 1920×1080 y con las 48 personas. JavaScript tarda por fotograma 0,4-1 ms de mediana y menos de 3,5 ms en el peor caso, también durante C, V y D. La mediana entre fotogramas es de 8,3 ms (120 fps) en todos los casos. Con la casa entera quieta, el medidor marca 120 fps, con un percentil 95 de 9,3 ms y 1 salto de 360 fotogramas. En esta máquina la versión anterior también iba a 120 fps; la diferencia de la de WebGL está en los equipos con menos tarjeta gráfica, como el portátil de la demo. **En el portátil de la demo y con el proyector, sin medir todavía.** Para medirlo, pulsar **F** y lanzar C, V y D. Se ven los fps, el percentil 95 del tiempo entre fotogramas y los saltos (fotogramas que tardan más de 1,5 veces lo normal) de los últimos 3 s.
 
 Lo que sigue valiendo para lo que se pinta en 2D (la gente, los corrillos y el efecto):
 
@@ -213,7 +213,7 @@ Las fotos de la casa no están en el repo, porque sale gente. Todo lo que se ve 
 
 ## La cámara
 
-Todo pasa por `/ws/fuente`. Las posiciones van en metros sobre el plano de la casa (ver arriba). Cualquier programa puede abrir ese WebSocket y mandar un JSON por mensaje, con el formato de posiciones o de anclajes de `arquitectura.md`. En cuanto llega el primero, la reproducción se para y el detector arranca de cero con lo que llega. Con `--camara` el servidor no reproduce nada y espera. La web no cambia.
+Todo pasa por `/ws/fuente`. Las posiciones van en metros sobre el plano de la casa (ver arriba). Cualquier programa puede abrir ese WebSocket y mandar un JSON por mensaje, con el formato de posiciones o de anclajes de `docs/arquitectura.md`. En cuanto llega el primero, la reproducción se para y el detector arranca de cero con lo que llega. Con `--camara` el servidor no reproduce nada y espera. La web no cambia.
 
 ```python
 import json, websockets   # en app/vision
@@ -247,7 +247,7 @@ En `detector.py` he añadido solo lectura: `self.ultimo` (grupo de cada pista en
 
 ## Lo que hay que saber antes de la demo
 
-- **La noche depende de la máquina.** Con numpy 2.5 y scipy 1.18 (este Mac), `ejecutar.py` con la semilla 7 da otra noche que la del repo: 415 encuentros en vez de 397, y el detector sí junta a Ignacio y Andrés (309 s al principio). En la noche del repo, no. **Para la demo, usar el `posiciones.jsonl` del portátil de Jorge**, el que corresponde a `encuentros.json` y a la pasada del motor. Así la sala y el móvil cuentan la misma historia.
+- **La noche depende de la máquina.** Con numpy 2.5 y scipy 1.18 (este Mac), `ejecutar.py` con la semilla 7 da otra noche que la del repo: 415 encuentros en vez de 397, y el detector sí junta a Ignacio y Andrés (309 s al principio). En la noche del repo, no. **Para la demo, usar el `posiciones.jsonl` del portátil de la demo**, el que corresponde a `encuentros.json` y a la pasada del motor. Así la sala y el móvil cuentan la misma historia.
 - El servidor no guarda nada: ni trayectorias ni fotos.
 - `requirements.txt`: añadidos `websockets` (para el WebSocket de uvicorn) y `qrcode` (el QR de la sala, en SVG, sin imágenes).
 - Si el QR de la sala sale roto, falta `qrcode` en el entorno: `pip install -r requirements.txt`.
@@ -275,7 +275,7 @@ Para que el QR del móvil funcione desde cualquier red, no solo desde la wifi de
 "C:\Program Files (x86)\cloudflared\cloudflared.exe" tunnel run vision-network-demo
 ```
 
-El túnel (`vision-network-demo`) está en la cuenta de Cloudflare de Jorge; su configuración y credenciales viven en `C:\Users\jorge\.cloudflared\`, fuera del repo. Solo funciona en el portátil de Jorge.
+El túnel (`vision-network-demo`) está en nuestra cuenta de Cloudflare; su configuración y credenciales están en el portátil de la demo, fuera del repo. Solo funciona ahí.
 
 Si la red bloquea Cloudflare (en España pasa durante los partidos de LaLiga), arrancar sin `--publica`: el QR vuelve a la IP del portátil y hay que estar en la misma wifi.
 
@@ -291,7 +291,7 @@ En el móvil, debajo de «Te faltó conocer»: lo que la persona vino a buscar y
 
 Tarda ~1 min, así que se guarda en `app/motor/salida/nova_<id>.json` y el móvil enseña lo guardado. Para buscar otra vez: `.venv\Scripts\python -m app.nova.buscar R066`, o abrir el móvil con `&nova=nueva`. Ya están R066 (Ignacio) y R051 (Andrés).
 
-Solo se usan herramientas de búsqueda: nada de listas, campañas ni mensajes. El acceso a Nova se da una vez con `.venv\Scripts\python -m app.nova.conectar` (cuenta de staging de Jorge) y se guarda en `.env`, que no se sube. Solo funciona en su portátil.
+Solo se usan herramientas de búsqueda: nada de listas, campañas ni mensajes. El acceso a Nova se da una vez con `.venv\Scripts\python -m app.nova.conectar` (con una cuenta de staging de Nova Recruiter) y se guarda en `.env`, que no se sube. Solo funciona en el portátil de la demo.
 
 ## Marca
 

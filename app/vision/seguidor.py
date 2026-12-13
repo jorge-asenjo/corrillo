@@ -1,4 +1,4 @@
-"""Seguimiento en metros sobre el suelo, solo por posición y movimiento (sin apariencia: ver arquitectura.md).
+"""Seguimiento en metros sobre el suelo, solo por posición y movimiento (sin apariencia: ver docs/arquitectura.md).
 
 - Empareja con el húngaro por distancia a donde debería estar cada pista; la puerta crece con el tiempo sin verla.
 - Dos pasadas: primero las detecciones seguras y después las dudosas, solo para pistas que ya existen.

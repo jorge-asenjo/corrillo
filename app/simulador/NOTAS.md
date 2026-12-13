@@ -1,6 +1,6 @@
 # Simulador y detector de corrillos
 
-Carril B de `arquitectura.md`: la sala simulada de las 48 de Madrid, el detector y las cuentas. Sábado 12-dic.
+Piezas 2b y 4 de `docs/arquitectura.md`: la sala simulada de las 48 de Madrid, el detector y las cuentas. Sábado 12-dic.
 
 ## Cómo se ejecuta
 
@@ -31,12 +31,12 @@ Cada pieza va también suelta: `simulador.py`, `detector.py POSICIONES --anclaje
 
 ## Los formatos
 
-Sin cambios. Detalles que no fijaba `arquitectura.md`:
+Sin cambios. Detalles que no fijaba `docs/arquitectura.md`:
 
 - `posiciones.jsonl` y `anclajes.jsonl`: un JSON por línea. `fuente` es `"simulador"`.
 - El evento empieza el domingo 13-dic a las 19:00 (hora de Madrid) y dura una hora. `t` va en segundos Unix.
 - `pista` es un número al azar entre 1 y 999. No dice quién es; para eso están los anclajes (`origen` `"puerta"`, o `"qr"` cuando alguien recupera el nombre tras un corte).
-- `encuentros.json` es una lista de filas con el formato de arquitectura.md, ordenada por segundos.
+- `encuentros.json` es una lista de filas con el formato de docs/arquitectura.md, ordenada por segundos.
 - El detector acepta los anclajes en un archivo aparte o mezclados en el mismo flujo que las posiciones (una línea con `persona` es un anclaje). Así el servidor puede mandar las dos cosas por el mismo canal.
 
 ## Cómo se mueve la gente
@@ -60,7 +60,7 @@ Lo que no se parece: nadie se va sin coincidir con alguien nuevo. Es una hora en
 
 ## El detector
 
-Parte de `pruebas/minimo_grupos.py` sin la parte de vídeo, con las reglas de arquitectura.md (0,3 m/s, 2 m, 60 s). Añade dos cosas que hacían falta:
+Parte de `pruebas/minimo_grupos.py` sin la parte de vídeo, con las reglas de docs/arquitectura.md (0,3 m/s, 2 m, 60 s). Añade dos cosas que hacían falta:
 
 - **Suavizado.** Con 10 cm de error en cada posición, la velocidad de un fotograma a otro sale de 0,7 m/s y nadie parece quieto. Se mira la posición media del último medio segundo y la velocidad sobre un segundo.
 - **Modo «seguido»** (por defecto). Los corrillos duran en el tiempo. Para entrar o seguir en uno cuenta la distancia a su centro, no a la persona más cercana. El modo de antes, cada instante por separado, sigue como `--modo enlace`.
@@ -78,14 +78,14 @@ Por qué el segundo: en una sala llena, el de espaldas del corrillo vecino está
 
 - Con la sala más holgada (70 cm entre corrillos en vez de 50) sube a F1 0,67, y a 0,68 con un metro: la densidad pesa.
 - Con 2 cortes de pista por persona y hora y el nombre recuperado a los 2 minutos, F1 0,64 (es otra noche, porque los cortes cambian el azar del simulador).
-- Para comparar: en ConfLab (48 personas en un evento real, 10 cámaras) el acierto medio es 0,51 (`investigacion/competencia.md`). Con un solo punto por cabeza y sin saber hacia dónde mira nadie, no hay mucho más.
+- Para comparar: en ConfLab (48 personas en un evento real, 10 cámaras) el acierto medio es 0,51 (`docs/investigacion/competencia.md`). Con un solo punto por cabeza y sin saber hacia dónde mira nadie, no hay mucho más.
 - Probado y descartado, porque no mejora: diámetros de 1,4 a 1,8 m, exigir que cada rato juntos dure 20 o 60 s, umbrales de 120 a 300 s y esperar unos segundos antes de meter a alguien en un corrillo.
 
 ## Lo que esto cambia para el equipo
 
 1. **«Te faltó conocer» se apoya en el «no coincidisteis», y eso acierta el 91 %.** De cada 10 personas que el detector da como no vistas, 9 de verdad no lo fueron. Es la cifra para el pitch, no el F1.
 2. **Las cifras del organizador sacadas del detector exageran lo nuevo.** Con el detector, el tiempo con conocidos sale del 35 % (la verdad es el 54 %) y las personas nuevas por asistente son 12,7 (la verdad es 7,2). La razón: lo que se inventa casi siempre es un desconocido del corrillo de al lado. Propuesta para el informe: decir «coincidisteis», no «hablasteis», y no dar el tiempo con conocidos como cifra fina. La que menos se desvía es «de las parejas que ya se conocían, cuántas coincidieron» (92 frente a 105).
-3. **El detector cambia una regla de arquitectura.md**, no un formato: agrupa con «seguido» y no con enlace completo instante a instante. Si alguien prefiere la regla original, `--modo enlace`.
+3. **El detector cambia una regla de docs/arquitectura.md**, no un formato: agrupa con «seguido» y no con enlace completo instante a instante. Si alguien prefiere la regla original, `--modo enlace`.
 4. **Regla 5 de privacidad aplicada**: una cifra que cuenta personas sale como «menos de 5» si son entre 1 y 4.
 5. La vista de la demo puede leer `posiciones.jsonl` y mandarlo a 5 por segundo para tener puntos en vivo sin cámara. No lo he hecho: es de la carpeta de la web.
 
