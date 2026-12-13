@@ -27,8 +27,10 @@ OCULTAR = ("header,aside,.hud,#medidor{display:none!important} .mapa{position:fi
            "width:100vw!important;height:100vh!important;margin:0!important} .mapa canvas{width:100vw!important;height:100vh!important}")
 
 
-def cuadros(npz: Path, desde: float, hasta: float):
-    """Por fotograma de 25/s, desde..hasta: [pista, x, y, postura] de cada pista que está en la sala."""
+def cuadros(npz: Path, desde: float, hasta: float, unir=None, quitar=()):
+    """Por fotograma de 25/s, desde..hasta: [pista, x, y, postura] de cada pista que está en la sala.
+    unir {"46": 24}: la pista 46 es la 24, que se perdió un rato (el hueco se rellena en línea recta).
+    quitar [43]: pistas que no son nadie (una persona contada dos veces, alguien fuera de la imagen)."""
     z = np.load(npz)
     n_pistas = sorted({int(k.split("_")[0]) for k in z.files})
     tq = np.round(np.arange(np.ceil(desde * FPS), np.floor(hasta * FPS) + 1) / FPS, 4)
@@ -40,6 +42,23 @@ def cuadros(npz: Path, desde: float, hasta: float):
         ok = (i < len(t)) & (np.abs(t[np.minimum(i, len(t) - 1)] - tq) < 1e-3)
         P[a, ok] = xy[i[ok]]
         E[a, ok] = post[i[ok]]
+    fila = {n: a for a, n in enumerate(n_pistas)}
+    for b, a in (unir or {}).items():
+        if int(b) not in fila or int(a) not in fila:
+            continue
+        a, b = fila[int(a)], fila[int(b)]
+        nueva = np.isnan(P[a, :, 0]) & ~np.isnan(P[b, :, 0])
+        P[a, nueva], E[a, nueva] = P[b, nueva], E[b, nueva]
+        P[b], E[b] = np.nan, 0
+        hay = np.flatnonzero(~np.isnan(P[a, :, 0]))
+        for k0, k1 in zip(hay[:-1], hay[1:]):
+            if k1 - k0 > 1:                                  # el rato perdido, en línea recta y con la postura de antes
+                w = (np.arange(k0 + 1, k1) - k0)[:, None] / (k1 - k0)
+                P[a, k0 + 1:k1] = P[a, k0] * (1 - w) + P[a, k1] * w
+                E[a, k0 + 1:k1] = E[a, k0]
+    for n in quitar:
+        if int(n) in fila:
+            P[fila[int(n)]] = np.nan
     # Dos pistas que van juntas (a menos de 0,45 m la mayor parte del rato) son la misma persona contada dos
     # veces: mientras coinciden, queda la más larga.
     largo = (~np.isnan(P[:, :, 0])).sum(1)
@@ -113,12 +132,14 @@ def main():
     ap.add_argument("--fotos", help="solo estos fotogramas (números desde --desde), como PNG")
     ap.add_argument("--url", default=URL)
     ap.add_argument("--crf", type=int, default=16)
-    ap.add_argument("--ajustes", help="JSON hecho a mano para un vídeo: tipos de asiento, sitios corregidos y gente que falta")
+    ap.add_argument("--ajustes", help="JSON hecho a mano para un vídeo: tipos de asiento, sitios corregidos, gente que falta, "
+                                      "pistas que unir y pistas que quitar")
     ap.add_argument("--modelos", help="carpeta con los modelos de Quaternius (anim.glb y los cuerpos): personas en 3D")
     a = ap.parse_args()
-    datos = {"fps": FPS, "cuadros": cuadros(Path(a.pistas), a_segundos(a.desde), a_segundos(a.hasta))}
+    aj = json.loads(Path(a.ajustes).read_text(encoding="utf-8")) if a.ajustes else {}
+    datos = {"fps": FPS, "cuadros": cuadros(Path(a.pistas), a_segundos(a.desde), a_segundos(a.hasta),
+                                            aj.get("unir"), aj.get("quitar", ()))}
     if a.ajustes:
-        aj = json.loads(Path(a.ajustes).read_text(encoding="utf-8"))
         datos["tipos"] = {k: TIPOS[v] for k, v in aj.get("tipos", {}).items()}
         datos["pos"] = aj.get("pos", {})
         datos["ropa"] = aj.get("ropa", {})                               # [arriba, abajo] de lo que llevan de verdad
