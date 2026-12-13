@@ -23,7 +23,7 @@ Diseñado para cumplir, según nuestra lectura (no es asesoramiento jurídico). 
 
 ## 5. «¿Hace falta la cámara? Yo ya sé con quién hablé.»
 
-Sabes con quién hablaste, no con quién no. Eso solo se ve con la sala entera. Y la memoria falla: en un estudio con sensores, la gente solo apuntó el 41 % de los contactos que el sensor registró. La alternativa de hoy es escanear un QR después de cada conversación, y casi nadie lo hace. Con Corrillo el asistente no hace nada: ni app ni escanear.
+Sabes con quién hablaste, no con quién no. Eso solo se ve con la sala entera. Y la memoria falla: en un estudio con sensores, la gente solo apuntó el 41 % de los contactos que el sensor registró. La alternativa de hoy es escanear un QR después de cada conversación, y casi nadie lo hace. Con Vision Network el asistente no hace nada: ni app ni escanear.
 
 ## 6. «Swapcard, Cvent o Bizzabo ya tienen IA. ¿Por qué no lo hacen ellos?»
 

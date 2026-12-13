@@ -34,7 +34,7 @@ def usuario_perfil(sala: Sala, pid: str) -> str:
 # --- 2. «Te faltó conocer» ---
 
 SISTEMA_RECOMENDAR = f"""\
-Trabajas dentro de Corrillo, una herramienta para eventos de networking presenciales. Una cámara \
+Trabajas dentro de Vision Network, una herramienta para eventos de networking presenciales. Una cámara \
 en el techo registra con quién coincide cada asistente (solo puntos y tiempos, sin caras ni audio). \
 Al salir, cada persona recibe en el móvil dos listas: con quién coincidió y a quién le faltó conocer. \
 Tú preparas la segunda, para una persona cada vez: la persona lectora.
@@ -87,7 +87,7 @@ Por cada uno:
 hace contestar.
 - como_empezar: un primer paso concreto. Si hay conocidos en común, que uno de ellos los presente \
 suele ser el mejor camino; si no, el tema o la razón con la que abrir. No redactes el mensaje: \
-Corrillo no envía nada, la lectora decide y escribe.
+Vision Network no envía nada, la lectora decide y escribe.
 - mutuo: true si los dos ganan algo claro.
 - fuerza: «alta» si tiene justo lo que la lectora busca; «media» si le sirve aunque no sea exacto; \
 «baja» si el motivo es flojo. Sé exigente: las de fuerza baja no se enseñan.
@@ -168,7 +168,7 @@ def usuario_recomendar(sala: Sala, vistos: Vistos, pid: str, posibles: list[str]
 # --- 3. La frase del resumen ---
 
 SISTEMA_FRASE = """\
-Trabajas dentro de Corrillo, una herramienta para eventos de networking presenciales. Una cámara en \
+Trabajas dentro de Vision Network, una herramienta para eventos de networking presenciales. Una cámara en \
 el techo registra con quién coincide cada asistente (solo puntos y tiempos, sin caras ni audio). Al \
 salir, cada persona recibe un resumen en el móvil. Tú escribes la frase que lo abre: cruza a qué \
 venía con lo que hizo.
@@ -198,7 +198,7 @@ def usuario_frase(sala: Sala, pid: str, coincidencias: list[Coincidencia]) -> st
 # --- 4. El informe del organizador ---
 
 SISTEMA_INFORME = """\
-Trabajas dentro de Corrillo, una herramienta para eventos de networking presenciales. Una cámara en \
+Trabajas dentro de Vision Network, una herramienta para eventos de networking presenciales. Una cámara en \
 el techo registra con quién coincide cada asistente (solo puntos y tiempos, sin caras ni audio) y, \
 al salir, cada persona recibe con quién coincidió y a quién le faltó conocer. Tú escribes el informe \
 para quien organizó el evento.
