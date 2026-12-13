@@ -7,7 +7,10 @@
 
 const GRABADORA = (() => {
   const GIRO = 3.8, ZANCADA = 1.4, ESTELA = 1.1;
-  const ASIENTO = { 1: 0.4, 2: 0.05 };                   // altura del asiento: silla o sofá, suelo
+  // Altura y forma del asiento según la postura (la de video_digital.TIPOS): silla, suelo (rodillas dobladas),
+  // puf, sofá (algo echado hacia atrás) y estirado en el suelo (piernas largas, de los que solo se ven las piernas).
+  const ASIENTO = { 1: 0.45, 2: 0.05, 3: 0.3, 4: 0.42, 5: 0.05 };
+  const FORMA = { 2: "suelo", 4: "sofa", 5: "estirado" };
   let datos = null, k = -1, DT = 1 / 25, gente = new Map(), idos = [];
 
   const hash = (s) => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
@@ -23,7 +26,7 @@ const GRABADORA = (() => {
       pista, h, luz: true, x, y, vx: 0, vy: 0, vel: 0, fase: 0, alfa: 0, viva: true, quieto: true, llegada: 1,
       ang: datos.angulos?.[pista] ?? (foco ? Math.atan2(foco[1] - y, foco[0] - x) : (h % 628) / 100),
       cx: null, cy: null, enGrupo: 0, estela: [], tEstela: 0,
-      sienta: p ? 1 : 0, sitio: { x, y, z: ASIENTO[p] ?? 0.4, ang: null, tipo: "silla" },
+      sienta: p ? 1 : 0, sitio: { x, y, z: ASIENTO[p] ?? 0.45, ang: null, tipo: FORMA[p] || "silla" },
     };
   }
 
@@ -59,7 +62,7 @@ const GRABADORA = (() => {
       // Sentarse y levantarse en 0,9 s, en el sitio donde está.
       a.sienta = Math.max(0, Math.min(1, a.sienta + (p ? 1 : -1) * DT / 0.9));
       a.sitio.x = x; a.sitio.y = y;
-      if (p) a.sitio.z = ASIENTO[p] ?? 0.4;
+      if (p) { a.sitio.z = ASIENTO[p] ?? 0.45; a.sitio.tipo = FORMA[p] || "silla"; }
       if (a.vel > 0.2 && t - a.tEstela > 0.07) { a.estela.push({ x, y, t }); a.tEstela = t; }
       while (a.estela.length && t - a.estela[0].t > ESTELA) a.estela.shift();
     }
