@@ -1,6 +1,6 @@
 # Negocio
 
-La rúbrica da un 25 % a esto y pide tres cosas: problema y usuario claros, quién paga y por qué, y por qué ahora. Las fuentes de cada cifra están en `docs/investigacion/competencia.md` y en `docs/ideas.md`.
+Las fuentes de cada cifra están en `docs/investigacion/competencia.md` y en `docs/ideas.md`.
 
 ## En una frase
 
@@ -27,7 +27,7 @@ La lista del asistente es lo que hace subir la cifra del organizador. Con ella, 
 ## Usuario y cliente
 
 - **Usuario:** el asistente. Al salir recibe con quién coincidió y de 3 a 5 personas que le faltó conocer, con el motivo y una presentación que tienen que aceptar los dos.
-- **Cliente (paga):** el organizador que vende stands. Decidido el 13-dic: el dinero está en los stands, así que paga quien los vende. Por este orden:
+- **Cliente (paga):** el organizador que vende stands. El dinero está en los stands, así que paga quien los vende. Por este orden:
   1. **Foros de empleo de universidad:** Forempleo (UC3M), 158 stands a 3.000 €. Las conversaciones que valen la pena son un candidato y la empresa que contrata lo que él es, que es justo lo que trae el kit (25 de 48 quieren cambiar de trabajo y 8 contratan).
   2. **Ferias y congresos:** el expositor ya paga entre 255 y 685 $ por feria solo por capturar contactos.
   3. **Eventos de startups e inversión,** como South Summit, más adelante.
@@ -79,15 +79,6 @@ Sobre el país: no hemos dicho que sea solo para España ni para Europa. En EE. 
 - **La visión es barata.** Una caja que procesa 4 cámaras en local cuesta 249 $ (antes, 499 $).
 - **Claude lee lo que nadie leía.** Unos 1.700 caracteres de texto libre por persona, de toda la sala a la vez, y explica por qué esas dos personas tienen que hablar. Sin un equipo de datos.
 - **La ley empuja hacia «sin caras».** Las cámaras que leen caras o emociones van contra la Ley de IA. Esta solo ve posiciones desde arriba.
-
-## Lo que falta: una prueba real, hoy
-
-La rúbrica premia el negocio con prueba. Preguntad hoy a 3-5 organizadores de eventos que haya por la oficina:
-
-1. «¿Cómo sabes hoy si tu último evento conectó a la gente?»
-2. «Si al día siguiente te llegara esta cifra, y a cada asistente su lista de "te faltó conocer", ¿pagarías 150 € por stand?»
-
-Apuntad las respuestas literales y quién las dio, con su permiso. Una frase de un organizador de verdad en la diapositiva de negocio vale más que todas las cifras de arriba. Ya tiene su hueco: la línea `const CITA = '', QUIEN = '';` de `diapositivas.html` y `slides-en.html`.
 
 ## Las preguntas difíciles
 
