@@ -294,7 +294,18 @@ class LoGuardado(unittest.TestCase):
         self.assertIn(f"{valor['pasaron']} de {valor['valian_la_pena']}", cifras.values())
         self.assertIn(reglas.agregado(valor["personas_sin_ninguna"], valor["asistentes"]), cifras.values())
         for etiqueta in cifras:
-            self.assertNotRegex(etiqueta, r"tiempo de coincidencia|3 o más personas nuevas")
+            self.assertNotRegex(etiqueta, r"3 o más personas nuevas")
+
+    def test_tiempo_con_conocidos_dice_de_donde_sale(self):
+        """Lo leen «Comparar ediciones» y las ideas del organizador. Es lo del detector (cifras.json), no la
+        verdad del simulador, y la etiqueta lo dice."""
+        cifras = guardado("informe.json")["cifras"]
+        claves = [k for k in cifras if re.search(r"tiempo de coincidencia.*conocidos", k, re.IGNORECASE)]
+        self.assertEqual(claves, [reglas.TIEMPO_CON_CONOCIDOS])
+        self.assertIn("detectó la cámara", claves[0])
+        sim = json.loads((RAIZ / "app" / "simulador" / "salida" / "cifras.json").read_text(encoding="utf-8"))
+        self.assertEqual(cifras[claves[0]], f"{sim['detector']['pct_tiempo_con_conocidos']} %")
+        self.assertLess(sim["detector"]["pct_tiempo_con_conocidos"], sim["verdad"]["pct_tiempo_con_conocidos"])
 
     def test_lineas_solo_con_cifras_dadas(self):
         """Lo que escribió Claude: solo cifras del informe, sin nombres y sin «hablar»."""
