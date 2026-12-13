@@ -85,7 +85,7 @@ Además:
 - **Sombras.** Cada mueble y cada pilar echa una sombra en diagonal, más larga cuanto más alto es, y donde la pared toca el suelo hay menos luz.
 - **Puestos de trabajo.** En los bancos, cada silla tiene delante su monitor (con pie, base y pantalla encendida de un color distinto), su teclado y su ratón. En las mesas de reuniones, algunos portátiles abiertos.
 - **La gente se sienta.** Quien se queda quieto más de un segundo junto a un asiento libre (sofá, sillón, silla, puf, silla mariposa o silla de escritorio) se sienta en él: caderas en el asiento, rodillas delante y pies en el suelo. En un escritorio, con las manos en el teclado; en un sofá, algo echado hacia atrás y con las manos en las piernas. Si echa a andar, se levanta. Así nadie queda dibujado encima de un sofá. Es solo el dibujo: el punto de cada persona, los corrillos y las cifras siguen saliendo de su posición real.
-- **Cocina, comedor y baños, sacados de 6 fotos y 4 vídeos del sitio** (12-dic):
+- **Cocina, comedor y baños, sacados de 6 fotos y 4 vídeos del sitio**:
   - **Cocina.** Suelo de hormigón pulido y dos lámparas industriales negras. Al fondo, una L de muebles blancos de cajones con encimera de madera y azulejo blanco de metro hasta 1,6 m. Encima, dos microondas, la cafetera negra con pantalla, la vinoteca, el hervidor y el fregadero con su grifo. Después vienen las dos neveras de acero y la puerta del pasillo de los baños, abierta y con el cartel verde de SALIDA. Contra el tabique, el bidón azul, el cubo de pedal y las bolsas. En la pared de enfrente, la barra de madera con cuatro taburetes de metal, la tira de bombillas de filamento encima y el extintor.
   - **Comedor.** La pared de ladrillo visto y el conducto de chapa por el techo, que sigue hasta la cocina. Una mesa larga de fresno (dos juntas) con ocho sillas amarillas, la estantería metálica con libros y botiquín, y la cristalera de perfil negro sobre un murete blanco, que da al pasillo.
   - **Pasillo de los baños.** Baldosa pequeña de cemento en damero gris claro y gris pardo, y paredes blancas hasta el techo. Va de la puerta de la cocina a la corredera blanca entreabierta del almacén (dentro, una estantería con cajas). A un lado, las puertas de los dos aseos; al otro, el arco del cartel de «sin salida», que da a las mesas y a la cabina de fieltro gris.
@@ -105,7 +105,7 @@ La cámara se balancea sola alrededor de la vista, unos 40° a cada lado y algo 
 - Con la cámara quieta: 120 fps, 0 saltos en 360 fotogramas y 0,5 ms de JavaScript por fotograma.
 - Con la cámara de cine, y durante C con ella en marcha: 120 fps, con 0-2 saltos en 360 fotogramas y unos 3 ms de JavaScript por fotograma.
 
-Con la cocina, el comedor y los baños nuevos (12-dic) se midió en Chrome sin ventana, a 1920×1080 y 60 Hz, contra la versión anterior servida aparte. JavaScript por fotograma, en mediana, con la vista real:
+Con la cocina, el comedor y los baños nuevos se midió en Chrome sin ventana, a 1920×1080 y 60 Hz, contra la versión anterior servida aparte. JavaScript por fotograma, en mediana, con la vista real:
 
 | | Antes | Ahora |
 |---|---|---|
@@ -186,7 +186,7 @@ Lo que conviene medir, por orden:
 
 ### La cámara
 
-Puesta el 12-dic, apuntada en `casa.json` → `camara` y dibujada en el plano (tecla V): en la esquina del origen, la del pavés con el ladrillo de las ventanas negras, colgada del tubo de la esquina a unos 2,62 m. Posición (0,15 · 0,15 · 2,62), mirando hacia la pared verde.
+Apuntada en `casa.json` → `camara` y dibujada en el plano (tecla V): en la esquina del origen, la del pavés con el ladrillo de las ventanas negras, colgada del tubo de la esquina a unos 2,62 m. Posición (0,15 · 0,15 · 2,62), mirando hacia la pared verde.
 
 - `rumbo`: 30° y `picado`: 18°, sacados de la imagen real con los pilares 8 y de la puerta (dan 16-20°: las medidas del plano son a ojo). `fov`: 73° en horizontal y unos 45° en vertical, a 2880×1620.
 - Ve el suelo central entero, la entrada y la pared verde. La lámpara negra que cuelga delante tapa la zona del sofá de NOVA, y el pilar 8 lo que queda justo detrás de él. A 2,62 m, con mucha gente, los de delante tapan a los de detrás.
@@ -295,7 +295,7 @@ Solo se usan herramientas de búsqueda: nada de listas, campañas ni mensajes. E
 
 ## Marca
 
-Desde el 13-dic la demo lleva la marca Vision Network (`marca/manual.html`): fondo azul de Prusia, línea blanca, rojo solo para lo que faltó, Archivo como única letra (estrecha para títulos, cifras y notas) y esquinas rectas. Los valores están en `estatico/base.css`, que mantiene los nombres de variable de antes (`--fondo`, `--texto`, `--acento`…) con los valores nuevos. Los logos son copia de `marca/logo/` en `estatico/logo/` y están en trazos, así que se ven igual sin la letra. Archivo se carga de Google Fonts: sin internet, la web sale con la letra del sistema y lo demás igual.
+La demo lleva la marca Vision Network (`marca/manual.html`): fondo azul de Prusia, línea blanca, rojo solo para lo que faltó, Archivo como única letra (estrecha para títulos, cifras y notas) y esquinas rectas. Los valores están en `estatico/base.css`, que mantiene los nombres de variable de antes (`--fondo`, `--texto`, `--acento`…) con los valores nuevos. Los logos son copia de `marca/logo/` en `estatico/logo/` y están en trazos, así que se ven igual sin la letra. Archivo se carga de Google Fonts: sin internet, la web sale con la letra del sistema y lo demás igual.
 
 ## Lo nuevo del rediseño (dic 2026)
 

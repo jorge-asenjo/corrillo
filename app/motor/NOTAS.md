@@ -71,7 +71,7 @@ Lo que salió con las 48 de Madrid: valen 65 de las 984 parejas que no se conoc�
 
 **¿Sale lo mismo si se le pide otra vez?** Se pidió otra pasada entera igual (`--repeticion`, guardada en `salida/valor_claude_repeticion.json`, no cuenta para el número). Las dos pasadas dan el mismo veredicto en 1.959 de 1.968 (99,5 %); esto mide la repetibilidad, no el acierto: 65 parejas en la primera y 62 en la segunda, 61 en las dos, y las 15 de nivel alto en las dos. Ignacio y Andrés valen en las dos.
 
-## Coste (pasada del 12-dic, 10:46 a 10:52, con las 48 de Madrid)
+## Coste (una pasada con las 48 de Madrid)
 
 | Paso | Llamadas | Dólares |
 |---|---|---|
@@ -92,7 +92,7 @@ Unos 5 minutos y medio. Casi todo el coste de las recomendaciones es la salida d
 - **Ojo con el caso de Ignacio.** Andrés le sale porque en ese archivo no coinciden. Si en una simulación nueva coinciden un minuto o más, el código lo quita de su lista. El simulador dice que pasa en 2 de 10 semillas.
 - Algún texto trae una falta («propónle»). No se corrige a mano: si molesta, se relanza esa persona con `--rehacer`.
 
-## El informe del organizador y el lazo (13-dic, rama s3-organizador)
+## El informe del organizador y el lazo
 
 **Qué ha cambiado en el informe (`reglas.cifras_informe`).**
 - Empieza por el número de la pantalla, contado con los encuentros de la noche: 22 de 65 conversaciones que valían la pena coincidieron en un corrillo 60 s o más, 21 de 48 personas se fueron sin ninguna (6 de ellas no tenían ninguna) y 40 de 43 de las que no coincidieron están en el «te faltó conocer» de alguno de los dos (`cifras_valor`, con `lazo.py`).
