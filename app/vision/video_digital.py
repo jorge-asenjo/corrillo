@@ -30,24 +30,50 @@ def cuadros(npz: Path, desde: float, hasta: float):
     z = np.load(npz)
     n_pistas = sorted({int(k.split("_")[0]) for k in z.files})
     tq = np.round(np.arange(np.ceil(desde * FPS), np.floor(hasta * FPS) + 1) / FPS, 4)
-    out = [[] for _ in tq]
-    for n in n_pistas:
+    P = np.full((len(n_pistas), len(tq), 2), np.nan)
+    E = np.zeros((len(n_pistas), len(tq)), int)
+    for a, n in enumerate(n_pistas):
         t, xy, post = z[f"{n}_t"], z[f"{n}_xy"], z[f"{n}_postura"]
         i = np.searchsorted(t, tq - 1e-3)
         ok = (i < len(t)) & (np.abs(t[np.minimum(i, len(t) - 1)] - tq) < 1e-3)
-        for k in np.flatnonzero(ok):
-            j = i[k]
-            out[k].append([n, round(float(xy[j, 0]), 3), round(float(xy[j, 1]), 3), int(post[j])])
+        P[a, ok] = xy[i[ok]]
+        E[a, ok] = post[i[ok]]
+    # Dos pistas que van juntas (a menos de 0,45 m la mayor parte del rato) son la misma persona contada dos
+    # veces: mientras coinciden, queda la más larga.
+    largo = (~np.isnan(P[:, :, 0])).sum(1)
+    for a in range(len(n_pistas)):
+        for b in range(len(n_pistas)):
+            if a == b or largo[a] > largo[b] or (largo[a] == largo[b] and a > b):
+                continue
+            ambos = ~np.isnan(P[a, :, 0]) & ~np.isnan(P[b, :, 0])
+            if ambos.sum() < 10:
+                continue
+            d = np.hypot(*(P[a, ambos] - P[b, ambos]).T)
+            if (d < 0.45).mean() > 0.5:
+                quita = ambos.copy()
+                quita[ambos] = d < 0.7
+                P[a, quita] = np.nan
+    out = [[] for _ in tq]
+    for a, n in enumerate(n_pistas):
+        for k in np.flatnonzero(~np.isnan(P[a, :, 0])):
+            out[k].append([n, round(float(P[a, k, 0]), 3), round(float(P[a, k, 1]), 3), int(E[a, k])])
     return out
 
 
-async def grabar(datos, salida: Path, url: str, fotos=None, crf=16):
+async def grabar(datos, salida: Path, url: str, fotos=None, crf=16, modelos=None):
     from playwright.async_api import async_playwright
     async with async_playwright() as p:
         b = await p.chromium.launch(args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
         pg = await b.new_page(viewport={"width": 1920, "height": 1080})
+        if modelos:                                         # los cuerpos 3D (cuerpos.js), servidos desde fuera del repo
+            async def servir(ruta):
+                f = Path(modelos) / ruta.request.url.split("/modelos/", 1)[1].split("?")[0]
+                await ruta.fulfill(path=str(f)) if f.exists() else await ruta.fulfill(status=404)
+            await pg.route("**/modelos/**", servir)
+            url += "&cuerpos=1"
+        pg.on("console", lambda m: m.type == "error" and print("página:", m.text, flush=True))
         await pg.goto(url)
-        await pg.wait_for_function("typeof GRABADORA !== 'undefined' && GRABADORA.listo()", timeout=20000)
+        await pg.wait_for_function("typeof GRABADORA !== 'undefined' && GRABADORA.listo()", timeout=90000)
         await pg.add_style_tag(content=OCULTAR)
         await pg.wait_for_timeout(2500)                     # la calibración, las figuras y las letras
         await pg.evaluate("d => GRABADORA.cargar(d)", datos)
@@ -85,13 +111,14 @@ def main():
     ap.add_argument("--fotos", help="solo estos fotogramas (números desde --desde), como PNG")
     ap.add_argument("--url", default=URL)
     ap.add_argument("--crf", type=int, default=16)
+    ap.add_argument("--modelos", help="carpeta con los modelos de Quaternius (anim.glb y los cuerpos): personas en 3D")
     a = ap.parse_args()
     datos = {"fps": FPS, "cuadros": cuadros(Path(a.pistas), a_segundos(a.desde), a_segundos(a.hasta))}
     if a.foco:
         datos["foco"] = [float(v) for v in a.foco.split(",")]
     print(f"{len(datos['cuadros'])} fotogramas, hasta {max(map(len, datos['cuadros']))} personas a la vez", flush=True)
     fotos = [int(v) for v in a.fotos.split(",")] if a.fotos else None
-    asyncio.run(grabar(datos, Path(a.salida), a.url, fotos, a.crf))
+    asyncio.run(grabar(datos, Path(a.salida), a.url, fotos, a.crf, a.modelos))
 
 
 if __name__ == "__main__":

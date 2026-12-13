@@ -36,7 +36,7 @@ const GRABADORA = (() => {
       if (!a) { a = nuevo(pista, x, y, p); gente.set(pista, a); }
       const vx = (x - a.x) / DT, vy = (y - a.y) / DT;
       a.vx += (vx - a.vx) * 0.35; a.vy += (vy - a.vy) * 0.35;           // las pistas ya vienen suavizadas: solo quita el temblor
-      a.x = x; a.y = y;
+      a.x = x; a.y = y; a.p = p;
       a.vel = Math.hypot(a.vx, a.vy);
       a.quieto = a.vel < 0.15;
       a.alfa = Math.min(1, a.alfa + DT * 2.5);
@@ -67,10 +67,13 @@ const GRABADORA = (() => {
     if (n < k) { gente = new Map(); idos = []; k = -1; }
     // Al primer fotograma, ya en su sitio y del todo visibles: es el que se funde con la imagen real.
     while (k < n) { k++; paso(datos.cuadros[k] || [], 100 + k * DT); if (k === 0) for (const a of gente.values()) a.alfa = 1; }
-    const t = 100 + n * DT, { w, h } = medidas();
-    ESCENA.pintar(ctx, w, h, { casa, vista, encuadre, gente: [...gente.values(), ...idos], grupos: [], pares: [], A, B, rastro: {}, figuras, sim: false, t, hora: 0.5 }, gl ? null : bctx, gl);
+    const t = 100 + n * DT, { w, h } = medidas(), todos = [...gente.values(), ...idos];
+    // Con &cuerpos=1 la gente va en 3D (cuerpos.js), encima de la sala; las figuras de líneas no se pintan.
+    const en3d = window.CUERPOS?.listo();
+    ESCENA.pintar(ctx, w, h, { casa, vista, encuadre, gente: en3d ? [] : todos, grupos: [], pares: [], A, B, rastro: {}, figuras, sim: false, t, hora: 0.5 }, gl ? null : bctx, gl);
+    if (en3d) CUERPOS.pintar(todos, DT);
     return true;
   }
 
-  return { cargar, ir, listo: () => !!casa };
+  return { cargar, ir, listo: () => !!casa && (!q.has("cuerpos") || !!window.CUERPOS?.listo()) };
 })();

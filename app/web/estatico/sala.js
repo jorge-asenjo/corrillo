@@ -62,6 +62,7 @@ function conectar() {
   ws.onclose = () => { document.getElementById("estado").textContent = "Sin conexión con el servidor…"; setTimeout(conectar, 1000); };
 }
 if (GRABAR) document.head.append(Object.assign(document.createElement("script"), { src: "/estatico/grabadora.js" }));
+if (GRABAR && q.has("cuerpos")) document.head.append(Object.assign(document.createElement("script"), { type: "module", src: "/estatico/cuerpos.js" }));
 else conectar();
 const orden = (o) => ws?.readyState === 1 && ws.send(JSON.stringify(o));
 addEventListener("keydown", (e) => {
