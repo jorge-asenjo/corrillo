@@ -22,8 +22,12 @@ SIM = RAIZ / "app" / "simulador" / "salida"
 
 
 def mensajes_noche() -> list[dict]:
-    """Igual que el servidor de la web: posiciones y anclajes mezclados por tiempo."""
-    return sorted(list(leer_jsonl(SIM / "posiciones.jsonl")) + list(leer_jsonl(SIM / "anclajes.jsonl")),
+    """Igual que el servidor de la web: posiciones y anclajes mezclados por tiempo. Las posiciones,
+    del .jsonl o, si no está, del .gz que va en git (la misma noche en cualquier máquina)."""
+    posiciones = SIM / "posiciones.jsonl"
+    if not posiciones.exists():
+        posiciones = SIM / "posiciones.jsonl.gz"
+    return sorted(list(leer_jsonl(posiciones)) + list(leer_jsonl(SIM / "anclajes.jsonl")),
                   key=lambda m: m["t"])
 
 

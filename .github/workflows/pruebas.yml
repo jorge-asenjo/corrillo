@@ -29,8 +29,9 @@ jobs:
           - os: windows-latest
             nombre: Windows, la noche entera
             noche: true
-          # Linux: las pruebas y las reglas del motor sobre lo guardado. La noche no se rehace aquí:
-          # con la libm de Linux los decimales cambian y sale otra noche (314 parejas en vez de 325).
+          # Linux, como los agentes que revisen el repo: la noche no se rehace aquí (con la libm de
+          # Linux sale otra, 314 parejas en vez de 325); se lee la de la demo, posiciones.jsonl.gz,
+          # y con ella tienen que salir los mismos encuentros y lo grabado de Claude.
           - os: ubuntu-latest
             nombre: Linux
             noche: false
@@ -66,7 +67,21 @@ jobs:
           grep -q "todo en orden" "$RUNNER_TEMP/motor.txt"
           ! grep -q "ROTA" "$RUNNER_TEMP/motor.txt"
 
+      - name: La noche guardada (posiciones.jsonl.gz) da los encuentros guardados
+        # El .gz es la noche de la demo. Pasada por el detector, tiene que dar encuentros.json tal cual
+        # (se comparan los datos, no los saltos de línea).
+        run: |
+          python app/simulador/detector.py app/simulador/salida/posiciones.jsonl.gz \
+            --anclajes app/simulador/salida/anclajes.jsonl -o "$RUNNER_TEMP/encuentros.json"
+          python -c "import json,sys; a,b=(json.load(open(f,encoding='utf-8')) for f in sys.argv[1:]); sys.exit(a!=b)" \
+            "$RUNNER_TEMP/encuentros.json" app/simulador/salida/encuentros.json
+
       - name: Cada aviso de la noche tiene su decisión grabada (python -m app.aviso comprobar)
-        if: matrix.noche
+        # En las dos máquinas: en Windows con la noche rehecha, en Linux con la del .gz.
         timeout-minutes: 5
-        run: python -m app.aviso comprobar
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python -m app.aviso comprobar | tee "$RUNNER_TEMP/aviso.txt"
+          grep -q " 0 sin grabar" "$RUNNER_TEMP/aviso.txt"
+          ! grep -q "OJO" "$RUNNER_TEMP/aviso.txt"

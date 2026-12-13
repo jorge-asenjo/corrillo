@@ -265,8 +265,8 @@
     <div class="sugerencias">
       <p class="ejemplos">Por ejemplo</p>
       <button type="button">¿Qué fue lo peor del evento y por qué?</button>
-      <button type="button">¿Por qué solo pasaron 13 de las 30 conversaciones con la empresa objetivo?</button>
-      <button type="button">¿Qué cambiarías en la próxima edición para subir ese 30 %?</button>
+      <button type="button">¿Por qué no pasaron más conversaciones con la empresa objetivo?</button>
+      <button type="button">¿Qué cambiarías en la próxima edición para que pasen más de las que valían la pena?</button>
       <button type="button">¿Se quedaron los grupos de conocidos juntos demasiado tiempo?</button>
     </div>
   </div>
@@ -361,6 +361,22 @@ async function preguntar(texto) {
 form.onsubmit = (e) => { e.preventDefault(); const t = caja.value; caja.value = ""; preguntar(t); };
 caja.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
 hilo.querySelectorAll(".sugerencias button").forEach((b) => (b.onclick = () => preguntar(b.textContent)));
+// Las sugerencias, con las cifras de esta noche (las mismas de valor.json que se ven en pantalla),
+// como las ideas de abajo. Sin datos se quedan las de arriba, que no llevan cifras.
+function pintarSugerencias(v) {
+  const sug = hilo.querySelector(".sugerencias");
+  if (!sug || !v || !v.valian) return;
+  const obj = (v.motivos || []).find(([m, t]) => m === "empresa objetivo" && t >= 5);
+  const preguntas = ["¿Qué fue lo peor del evento y por qué?",
+    obj ? `¿Por qué solo pasaron ${obj[2] ?? "menos de 5"} de las ${obj[1]} conversaciones con la empresa objetivo?` : null,
+    `¿Qué cambiarías en la próxima edición para subir ese ${v.pct} %?`,
+    "¿Se quedaron los grupos de conocidos juntos demasiado tiempo?"].filter(Boolean);
+  sug.querySelectorAll("button").forEach((b) => b.remove());
+  for (const p of preguntas) {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = p; b.onclick = () => preguntar(p); sug.append(b);
+  }
+}
 
 // Las cifras
 const cinco = (n) => (n < 5 ? "menos de 5" : String(n));
@@ -384,9 +400,12 @@ Promise.all([fetch("/api/organizador").then((r) => r.json()), lazo]).then(([{ ci
     document.getElementById("porque-panel").hidden = !v.motivos?.length;
     document.getElementById("porque").innerHTML = v.motivos.map(([m, t, p]) => `<li><span>${esc(m[0].toUpperCase() + m.slice(1))}</span>` +
         `<div class="b"><div class="t" style="width:${(t / motMax) * 100}%"></div><div class="p" style="width:${(p / motMax) * 100}%"></div></div>` +
-        `<span class="v">${t < 5 ? "menos de 5" : `<b>${cinco(p)}</b> de ${t}`}</span></li>`).join("");
+        // El servidor manda null en lo que sea menos de 5. Si lo que falta es lo que pasó, «menos de 5 de 5»
+        // no dice nada: con pocas en total se escribe «algunas» (0 sí llega como 0).
+        `<span class="v">${t == null || t < 5 ? "menos de 5" : `<b>${p ?? (t >= 10 ? "menos de 5" : "algunas")}</b> de ${t}`}</span></li>`).join("");
   }
   pintarIdeas(cifras, evento, v);
+  pintarSugerencias(v);
   pintarValoraciones(valoraciones, presentaciones);
   const usadas = new Set();
   const coger = (re) => { const k = Object.keys(cifras).find((k) => re.test(k) && !usadas.has(k)); if (k) usadas.add(k); return k; };
