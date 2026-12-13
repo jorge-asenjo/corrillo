@@ -866,7 +866,7 @@ const ESCENA = (() => {
     // Quien está quieto no se congela: cambia el peso de pierna, respira y gira un poco el cuerpo.
     const peso = Math.sin(t * (0.45 + (h % 7) * 0.05) + (h % 10)) * 0.028 * calma * (1 - s);
     const resp = Math.sin(t * 1.5 + (h % 5)) * 0.006;
-    const talla = a.talla ?? 0.94 + (h % 13) * 0.008, ancho = 0.19 + ((h >> 6) % 5) * 0.008;     // a.talla: la estatura medida (vídeos)
+    const talla = a.talla ?? 0.94 + (h % 13) * 0.008, ancho = a.ancho ?? 0.19 + ((h >> 6) % 5) * 0.008;     // a.talla: la estatura medida (vídeos)
     const zan = Math.sin(a.fase) * 0.3 * anda, bote = Math.abs(Math.cos(a.fase)) * 0.025 * anda;
     const bx = a.x + lx * peso + co * 0.03 * anda, by = a.y + ly * peso + si * 0.03 * anda;
     const zc = 0.9 * talla + bote, zh = 1.42 * talla + bote + resp, zk = 1.63 * talla + bote + resp;
