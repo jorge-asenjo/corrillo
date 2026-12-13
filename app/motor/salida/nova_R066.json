@@ -1,32 +1,32 @@
 {
  "persona": "R066",
- "falto": "Viniste a buscar sanitarios que te derivaran y socios de consulta, y no había ninguno.",
- "pedido_a_nova": "Psychiatrists, family doctors or pediatricians in Madrid",
- "total": 500,
+ "falto": "Andrés era médico de familia; faltaron psiquiatras, pediatras, orientadores escolares y psicólogos para compartir consulta.",
+ "pedido_a_nova": "Psychiatrists, pediatricians or school counselors in Madrid",
+ "total": 146,
  "perfiles": [
   {
-   "nombre": "Ismael B.",
-   "puesto": "Psiquiatra",
-   "empresa": "Hospital Universitario Ramón y Cajal",
+   "nombre": "Ismael I.",
+   "puesto": "Consultant psychiatrist",
+   "empresa": "Hospital General Universitario Gregorio Marañon",
    "ciudad": "Madrid",
-   "por_que": "Psiquiatra en el Ramón y Cajal, Madrid: fuente directa de derivaciones para tu consulta."
+   "por_que": "Psiquiatra consultor en el Gregorio Marañón: puede derivarte pacientes para psicoterapia en Madrid."
   },
   {
-   "nombre": "Joaquín O.",
-   "puesto": "Clinical Lead Psychiatrist",
-   "empresa": "Sanitas",
+   "nombre": "Rubén S.",
+   "puesto": "Pediatrician",
+   "empresa": "Sanitas Hospitales",
    "ciudad": "Madrid",
-   "por_que": "Psiquiatra y psicoterapeuta líder clínico en Sanitas Madrid: posible derivador o socio."
+   "por_que": "Pediatra en Sanitas Hospitales Madrid: fuente directa de derivaciones de familias que te faltaron."
   },
   {
-   "nombre": "Fernando M.",
-   "puesto": "Médico de familia",
-   "empresa": "Servicio madrileño de salud (SERMAS)",
+   "nombre": "Samuel J.",
+   "puesto": "Educational Psychologist & Student Support Specialist",
+   "empresa": "LMI College",
    "ciudad": "Madrid",
-   "por_que": "Médico de familia y puericultor en SERMAS: te puede derivar casos infantiles y familiares."
+   "por_que": "Orientador y especialista infanto-juvenil en Madrid: deriva casos y podría compartir consulta contigo."
   }
  ],
- "search_id": 4379,
+ "search_id": 4582,
  "criterios": {
   "general": {
    "locations": [
@@ -45,11 +45,7 @@
      "temporal": "CURRENT_AND_PAST"
     },
     {
-     "value": "Family Doctor",
-     "temporal": "CURRENT_AND_PAST"
-    },
-    {
-     "value": "General Practitioner",
+     "value": "Child Psychiatrist",
      "temporal": "CURRENT_AND_PAST"
     },
     {
@@ -57,15 +53,23 @@
      "temporal": "CURRENT_AND_PAST"
     },
     {
-     "value": "Médico de Familia",
+     "value": "Paediatrician",
      "temporal": "CURRENT_AND_PAST"
     },
     {
-     "value": "Pediatra",
+     "value": "School Counselor",
      "temporal": "CURRENT_AND_PAST"
     },
     {
-     "value": "Psiquiatra",
+     "value": "School Counsellor",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Guidance Counselor",
+     "temporal": "CURRENT_AND_PAST"
+    },
+    {
+     "value": "Educational Psychologist",
      "temporal": "CURRENT_AND_PAST"
     }
    ]
@@ -74,15 +78,15 @@
   "languages": {},
   "educations": {}
  },
- "segundos": 53,
- "uso": [
-  {
-   "entrada": 1059,
-   "salida": 78
-  },
-  {
-   "entrada": 3678,
-   "salida": 343
-  }
- ]
+ "segundos": 37,
+ "uso": {
+  "entrada": 6279,
+  "salida": 463,
+  "cache_escritura": 0,
+  "cache_lectura": 0,
+  "llamadas": 2,
+  "reintentos": 0,
+  "dolares": 0.0344
+ },
+ "dolares": 0.0344
 }
