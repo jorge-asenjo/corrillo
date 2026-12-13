@@ -16,8 +16,10 @@ import hashlib
 import json
 import logging
 import math
+import os
 import pickle
 import random
+import re
 import secrets
 import socket
 import subprocess
@@ -43,7 +45,7 @@ sys.path.insert(0, str(RAIZ / "app" / "simulador"))
 sys.path.insert(0, str(RAIZ))
 from detector import SEG_MIN, VEZ_MIN, Detector, leer_jsonl  # noqa: E402
 from registro import AlRegistro, log  # noqa: E402
-from app.motor.reglas import MINIMO_AGREGADO, agregado  # noqa: E402
+from app.motor.reglas import MINIMO_AGREGADO, TIEMPO_CON_CONOCIDOS, agregado  # noqa: E402
 
 SIM = RAIZ / "app" / "simulador" / "salida"
 MOTOR = RAIZ / "app" / "motor" / "salida"
@@ -54,19 +56,41 @@ FPS = 12                     # fotogramas por segundo hacia la web
 MADRID = ZoneInfo("Europe/Madrid")
 
 
+# Los fallos van a este logger (y a sus hijos, como vision_network.aviso): el servidor lo engancha al
+# registro de la demo, así que salen en la pestaña de logs.
+avisos_py = logging.getLogger("vision_network.servidor")
+
+# Lo que guarda la demo en salida/ se lee, se cambia y se reescribe desde handlers async (el bucle de
+# eventos) y def (los hilos de Starlette) a la vez: cada leer-cambiar-escribir va con este cerrojo, y
+# también cada lectura, para no leer a medias un archivo que se está cambiando de nombre (Windows).
+CERROJO = threading.RLock()
+
+
 def leer(ruta: Path, defecto=None):
+    """Un JSON. Si no está, defecto. Si está roto, defecto y la excepción al registro: no se traga."""
     try:
-        return json.loads(ruta.read_text(encoding="utf-8"))
-    except (FileNotFoundError, ValueError):
+        with CERROJO:
+            texto = ruta.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return defecto
+    try:
+        return json.loads(texto)
+    except ValueError:
+        avisos_py.exception("JSON roto en %s: se sigue como si estuviera vacío", ruta)
         return defecto
 
 
 def guardar(nombre: str, datos):
-    """Escribe en salida/ de una vez (archivo temporal y cambio de nombre), para no dejarlo a medias."""
-    SALIDA.mkdir(exist_ok=True)
-    tmp = SALIDA / (nombre + ".tmp")
-    tmp.write_text(json.dumps(datos, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    tmp.replace(SALIDA / nombre)
+    """Escribe en salida/ de una vez (un temporal y os.replace), con el cerrojo, para no dejarlo a medias."""
+    with CERROJO:
+        SALIDA.mkdir(exist_ok=True)
+        destino = SALIDA / nombre
+        tmp = destino.with_name(f"{nombre}.{os.getpid()}.tmp")
+        try:
+            tmp.write_text(json.dumps(datos, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            os.replace(tmp, destino)
+        finally:
+            tmp.unlink(missing_ok=True)
 
 
 def hhmm(t: float | None) -> str:
@@ -79,7 +103,6 @@ def hhmm(t: float | None) -> str:
 # que pone Cloudflare. Esas peticiones son de solo lectura, salvo lo que hace un asistente desde su
 # móvil (pedir una presentación y valorar la noche), que se valida y tiene un límite por IP. Desde el
 # propio portátil y la wifi todo sigue igual.
-avisos_py = logging.getLogger("vision_network.servidor")
 MAX_CUERPO = 4096            # bytes de una petición del móvil o de los mandos
 MAX_CUERPO_CHAT = 100_000    # el chat lleva la conversación (20 turnos de 4000 caracteres como mucho)
 MAX_MENSAJE_WS = 200_000     # un mensaje de la fuente (posiciones de una foto)
@@ -263,7 +286,7 @@ def cargar_casa():
     except ValueError as e:
         if not CASA:
             raise
-        print(f"casa.json no se puede leer ({e}); sigo con el plano anterior")
+        avisos_py.warning("casa.json no se puede leer (%s); sigo con el plano anterior", e)
         return
     CASA = casa
     PILARES = [(p["x"], p["y"], math.hypot(p.get("w", 0.45), p.get("d", 0.45)) / 2 + HOLGURA)
@@ -446,7 +469,7 @@ class Noche:
             if not ruta.exists() and (SIM / "posiciones.jsonl.gz").exists():
                 ruta = SIM / "posiciones.jsonl.gz"
             if not ruta.exists():
-                print("No está posiciones.jsonl: genero la noche simulada (menos de un minuto)…")
+                avisos_py.warning("No está posiciones.jsonl: genero la noche simulada (menos de un minuto)…")
                 subprocess.run([sys.executable, str(RAIZ / "app" / "simulador" / "simulador.py")], cwd=RAIZ, check=True)
             self.ruta_posiciones = ruta
             self.mensajes = list(leer_jsonl(ruta))
@@ -455,15 +478,18 @@ class Noche:
         perfiles = leer(MOTOR / "perfiles.json", [])
         self.nombres = {p["id"]: p["nombre"] for p in perfiles}
         self.roles = {p["id"]: p.get("rol", "") for p in perfiles}
-        # Para saltar a cualquier minuto: el estado del detector al empezar cada minuto de la noche.
-        # Lo prepara un hilo al arrancar (recorrer la noche entera tarda unos 15 s), junto con el mapa de calor.
+        # Para saltar a cualquier minuto: el estado del detector al empezar cada minuto de la noche, y el
+        # mapa de calor. Se prepara aquí, antes de que arranque el servidor y sin hilo: en un hilo aparte
+        # se repartía el GIL con el bucle de la sala, que iba a menos de 2 fotos por segundo hasta que
+        # terminaba (más de un minuto en Windows). La noche no avanza hasta que está lista.
         self.puntos_control: list[tuple[float, int, bytes]] = []
         self.calor_noche: Calor | None = None
         self.preparada = False
+        self.lista = not self.mensajes       # puede avanzar (con la cámara no hay nada que preparar)
         self.reiniciar(apuntar=False)
-        log("info", "sistema", "Noche en marcha: " + ("esperando a la cámara" if camara else f"{len(self.mensajes)} mensajes del simulador a ×{vel:g}"))
         if self.mensajes:
-            threading.Thread(target=self.preparar, daemon=True, name="preparar-noche").start()
+            self.preparar()
+        log("info", "sistema", "Noche en marcha: " + ("esperando a la cámara" if camara else f"{len(self.mensajes)} mensajes del simulador a ×{vel:g}"))
 
     def reiniciar(self, apuntar: bool = True):
         self.det = Detector()
@@ -496,13 +522,13 @@ class Noche:
                     en = {k for c in det.corrillos_ahora() if len(c) >= 2 for k in c}
                     calor.sumar([(p["pista"], *a_casa_simple(p["x"], p["y"])) for p in m["puntos"]], en, m["t"] - antes)
                 antes = m["t"]
-                if i % 200 == 0:
-                    time.sleep(0.001)          # que el bucle de la sala no tiemble mientras tanto
             self.puntos_control, self.calor_noche, self.preparada = puntos, calor, True
             log("info", "noche", f"Listo en {time.perf_counter() - empezo:.1f} s: {len(puntos)} puntos de control y {len(calor.celdas)} celdas de calor")
-        except Exception as e:
+        except Exception as e:                # sin saltos ni mapa de calor, pero la noche se reproduce igual
             avisos_py.exception("No se pudo preparar la noche")
             log("error", "noche", f"No se pudo preparar la noche: {e!r}")
+        finally:
+            self.lista = True
 
     def ir(self, fraccion: float) -> bool:
         """Salta a un momento de la noche (0 = 19:00, 1 = 20:00): el punto de control de antes y, desde ahí, hasta el momento."""
@@ -549,7 +575,7 @@ class Noche:
                 self.calor_vivo.sumar([(p["pista"], p["x"], p["y"]) for p in m["puntos"]], en, m["t"] - antes)
 
     def avanzar(self, dt_real: float):
-        if self.camara or self.pausa or self.i >= len(self.mensajes):
+        if self.camara or self.pausa or not self.lista or self.i >= len(self.mensajes):
             return
         hasta = self.t_sim + dt_real * self.vel
         while self.i < len(self.mensajes) and self.mensajes[self.i]["t"] <= hasta:
@@ -644,7 +670,7 @@ async def vida(_app):
     log.reloj_noche = lambda: round(noche.t_sim, 1) if noche.t_sim else None
     logging.getLogger("uvicorn.error").addHandler(AlRegistro())
     logging.getLogger("asyncio").addHandler(AlRegistro())
-    avisos_py.addHandler(AlRegistro())
+    logging.getLogger("vision_network").addHandler(AlRegistro())     # servidor y aviso en directo
 
     async def bucle():
         antes = guardado = estado = time.perf_counter()
@@ -674,14 +700,15 @@ async def vida(_app):
                 log("error", "bucle", f"Fallo en el bucle de la sala: {e!r}")
             vueltas += 1
             lento = max(lento, time.perf_counter() - ahora)
-            # A la pantalla de logs: lo nuevo en cada vuelta y, cada segundo, cómo va el servidor.
+            # A la pantalla de logs: lo nuevo en cada vuelta y, cada segundo, cómo va el servidor. El ritmo
+            # se guarda también para /api/logs y para quien abre la pantalla.
             nuevas = log.sacar_pendientes()
-            if clientes_logs:
-                if nuevas:
-                    await repartir(clientes_logs, json.dumps({"tipo": "nuevas", "entradas": nuevas}, ensure_ascii=False, separators=(",", ":")))
-                if ahora - estado >= 1:
-                    await repartir(clientes_logs, json.dumps({"tipo": "estado", **estado_servidor(vueltas / (ahora - estado), lento)}, separators=(",", ":")))
+            if clientes_logs and nuevas:
+                await repartir(clientes_logs, json.dumps({"tipo": "nuevas", "entradas": nuevas}, ensure_ascii=False, separators=(",", ":")))
             if ahora - estado >= 1:
+                RITMO.update(fps=vueltas / (ahora - estado), lento=lento)
+                if clientes_logs:
+                    await repartir(clientes_logs, json.dumps({"tipo": "estado", **estado_servidor()}, separators=(",", ":")))
                 estado, vueltas, lento = ahora, 0, 0.0
     tarea = asyncio.create_task(bucle())
     yield
@@ -705,19 +732,31 @@ async def sin_cache(request, call_next):
         log("error", "http", f"{request.method} {ruta} falló: {e!r}")
         raise
     r.headers["Cache-Control"] = "no-store"
-    if not ruta.startswith("/api/logs"):
+    # Lo que las pantallas piden cada pocos segundos (el organizador con ?vivo=1, el móvil) no se apunta
+    # si va bien: llenaría la pestaña de logs. Si falla, sí.
+    if not ruta.startswith("/api/logs") and not (
+            request.method == "GET" and ruta.startswith(PERIODICAS) and r.status_code < 400):
         ms = round((time.perf_counter() - empezo) * 1000, 1)
         # Lo estático y lo que las pantallas piden cada pocos segundos va como debug, para que no tape lo demás.
-        estatico = ruta.startswith(("/estatico", "/qr.svg", "/favicon")) or (
-            request.method == "GET" and ruta.startswith(("/api/presentaciones/", "/api/organizador")))
+        estatico = ruta.startswith(("/estatico", "/qr.svg", "/favicon"))
         nivel = "error" if r.status_code >= 500 else "aviso" if r.status_code >= 400 else "debug" if estatico else "info"
         log(nivel, "http", f"{request.method} {ruta} → {r.status_code} en {ms} ms", estado=r.status_code, ms=ms,
             consulta=str(request.url.query) or None)
     return r
 
 
-def estado_servidor(fps: float = 0.0, lento: float = 0.0) -> dict:
-    """Cómo va el servidor, para la cabecera de la pantalla de logs."""
+# Las consultas periódicas de las pantallas: /api/vivo cada 2 s (organizador con ?vivo=1), /api/avisos/
+# cada 3 s y /api/presentaciones/ cada 4 s (móvil) y /api/organizador cada 8 s.
+PERIODICAS = ("/api/vivo", "/api/avisos/", "/api/presentaciones/", "/api/organizador")
+
+# Lo último que midió el bucle de la sala (cada segundo): vueltas por segundo y la vuelta más lenta.
+RITMO = {"fps": 0.0, "lento": 0.0}
+
+
+def estado_servidor(fps: float | None = None, lento: float | None = None) -> dict:
+    """Cómo va el servidor, para la cabecera de la pantalla de logs. Sin argumentos, el último ritmo del bucle."""
+    fps = RITMO["fps"] if fps is None else fps
+    lento = RITMO["lento"] if lento is None else lento
     return {"activo_s": round(time.time() - ARRANQUE), "fps": round(fps, 1), "vuelta_max_ms": round(lento * 1000, 1),
             "fuente": "camara" if noche.camara else "simulador", "hora": hhmm(noche.t_sim), "vel": noche.vel,
             "pausa": noche.pausa, "preparada": noche.preparada, "progreso": [noche.i, len(noche.mensajes)],
@@ -907,24 +946,25 @@ async def api_presentacion(request: Request):
     if not isinstance(de, str) or not isinstance(para, str) or de == para or de not in noche.nombres or para not in noche.nombres or accion not in ("pedir", "anular", "aceptar", "rechazar"):
         log("aviso", "presentaciones", "Petición de presentación no válida", de=de, para=para, accion=accion)
         return JSONResponse({"error": "petición no válida"}, 400)
-    ps = presentaciones()
     nd, np_ = noche.nombres[de], noche.nombres[para]
-    ida = next((p for p in ps if p["de"] == de and p["para"] == para), None)
-    vuelta = next((p for p in ps if p["de"] == para and p["para"] == de), None)
-    if accion == "pedir":
-        if vuelta and vuelta["estado"] != "aceptada":          # el otro ya la había pedido: es un sí de los dos
-            vuelta.update(estado="aceptada", respuesta=time.time())
-            log("info", "presentaciones", f"{nd} y {np_} se quieren conocer los dos: presentación hecha", de=para, para=de)
-        elif not ida and not vuelta:
-            ps.append({"de": de, "para": para, "estado": "pedida", "t": time.time()})
-            log("info", "presentaciones", f"{nd} pide que le presenten a {np_}", de=de, para=para)
-    elif accion == "anular" and ida and ida["estado"] == "pedida":
-        ps.remove(ida)
-        log("info", "presentaciones", f"{nd} retira su petición a {np_}", de=de, para=para)
-    elif accion in ("aceptar", "rechazar") and vuelta and vuelta["estado"] == "pedida":
-        vuelta.update(estado="aceptada" if accion == "aceptar" else "rechazada", respuesta=time.time())
-        log("info", "presentaciones", f"{nd} " + ("acepta conocer" if accion == "aceptar" else "prefiere no conocer") + f" a {np_}", de=para, para=de)
-    guardar("presentaciones.json", ps)
+    with CERROJO:                               # leer, cambiar y escribir, sin que se cuele otra petición
+        ps = presentaciones()
+        ida = next((p for p in ps if p["de"] == de and p["para"] == para), None)
+        vuelta = next((p for p in ps if p["de"] == para and p["para"] == de), None)
+        if accion == "pedir":
+            if vuelta and vuelta["estado"] != "aceptada":          # el otro ya la había pedido: es un sí de los dos
+                vuelta.update(estado="aceptada", respuesta=time.time())
+                log("info", "presentaciones", f"{nd} y {np_} se quieren conocer los dos: presentación hecha", de=para, para=de)
+            elif not ida and not vuelta:
+                ps.append({"de": de, "para": para, "estado": "pedida", "t": time.time()})
+                log("info", "presentaciones", f"{nd} pide que le presenten a {np_}", de=de, para=para)
+        elif accion == "anular" and ida and ida["estado"] == "pedida":
+            ps.remove(ida)
+            log("info", "presentaciones", f"{nd} retira su petición a {np_}", de=de, para=para)
+        elif accion in ("aceptar", "rechazar") and vuelta and vuelta["estado"] == "pedida":
+            vuelta.update(estado="aceptada" if accion == "aceptar" else "rechazada", respuesta=time.time())
+            log("info", "presentaciones", f"{nd} " + ("acepta conocer" if accion == "aceptar" else "prefiere no conocer") + f" a {np_}", de=para, para=de)
+        guardar("presentaciones.json", ps)
     return api_presentaciones(de)
 
 
@@ -945,9 +985,10 @@ async def api_valoracion(request: Request):
     if (not isinstance(pid, str) or pid not in noche.nombres or type(nota) is not int or nota not in (1, 2, 3, 4, 5)
             or not isinstance(comentario, str)):
         return JSONResponse({"error": "valoración no válida"}, 400)
-    vs = leer(SALIDA / "valoraciones.json", {})
-    vs[pid] = {"nota": nota, "comentario": comentario.strip()[:400], "t": time.time()}
-    guardar("valoraciones.json", vs)
+    with CERROJO:
+        vs = leer(SALIDA / "valoraciones.json", {})
+        vs[pid] = {"nota": nota, "comentario": comentario.strip()[:400], "t": time.time()}
+        guardar("valoraciones.json", vs)
     log("info", "valoraciones", f"Una valoración de {nota}/5" + (" con comentario" if vs[pid]["comentario"] else ""), nota=nota)
     return vs[pid]
 
@@ -971,21 +1012,38 @@ def resumen_presentaciones() -> dict:
 
 
 # Ediciones: la foto de las cifras de una noche, para compararla con las siguientes.
-def numero(x) -> float | None:
-    try:
-        return float(str(x).split()[0].replace(",", "."))
-    except (ValueError, IndexError):
+def numero(x) -> int | float | None:
+    """Una cifra del informe («305», «35 %», «1,8») como número: entero si no lleva decimales."""
+    if isinstance(x, (int, float)) and not isinstance(x, bool):
+        return x
+    m = re.match(r"\s*(-?\d+(?:[.,]\d+)?)", str(x or ""))
+    if not m:
         return None
+    t = m.group(1).replace(",", ".")
+    return float(t) if "." in t else int(t)
+
+
+# Lo que una edición guardada tiene que llevar siempre (la nota media solo sale con 5 valoraciones o más).
+CIFRAS_EDICION = ("asistentes", "pct", "pasaron", "valian", "sin_ninguna", "pendientes_media", "parejas_nuevas", "pct_conocidos")
 
 
 def resumen_edicion() -> dict:
-    v, inf = valor_sala(), leer(MOTOR / "informe.json", {}).get("cifras", {})
-    val, pres = resumen_valoraciones(), resumen_presentaciones()
-    conocidos = next((x for k, x in inf.items() if "tiempo de coincidencia" in k.lower() and "conocidos" in k.lower()), None)
-    return {"asistentes": numero(inf.get("Asistentes")), "pct": v.get("pct"), "pasaron": v.get("pasaron"), "valian": v.get("valian"),
-            "sin_ninguna": v.get("sin_ninguna"), "pendientes_media": v.get("pendientes_media"),
-            "parejas_nuevas": numero(inf.get("Parejas nuevas")), "pct_conocidos": numero(conocidos),
-            "valoracion": val.get("media"), "valoraciones": val["n"], "presentaciones": pres["aceptadas"]}
+    """Las cifras de esta noche. Los asistentes, de valor.json; las parejas nuevas y el tiempo con conocidos,
+    del informe por su clave exacta (la de reglas.py, la misma que lo escribe) y, si no están, de lo que
+    midió el detector (cifras.json). Si alguna falta, se dice en el registro en vez de guardar un None callado."""
+    v, val, pres = valor_sala(), resumen_valoraciones(), resumen_presentaciones()
+    inf = leer(MOTOR / "informe.json", {}).get("cifras", {})
+    det = leer(SIM / "cifras.json", {}).get("detector", {})
+    resumen = leer(SIM / "valor.json", {}).get("resumen", {})
+    primero = lambda *xs: next((x for x in xs if x is not None), None)
+    cifras = {"asistentes": numero(resumen.get("asistentes")), "pct": v.get("pct"), "pasaron": v.get("pasaron"), "valian": v.get("valian"),
+              "sin_ninguna": v.get("sin_ninguna"), "pendientes_media": v.get("pendientes_media"),
+              "parejas_nuevas": primero(numero(inf.get("Parejas nuevas")), numero(det.get("encuentros_nuevos"))),
+              "pct_conocidos": primero(numero(inf.get(TIEMPO_CON_CONOCIDOS)), numero(det.get("pct_tiempo_con_conocidos"))),
+              "valoracion": val.get("media"), "valoraciones": val["n"], "presentaciones": pres["aceptadas"]}
+    if (faltan := [k for k in CIFRAS_EDICION if cifras[k] is None]):
+        log("aviso", "ediciones", f"Faltan cifras para la edición: {', '.join(faltan)} (valor.json, informe.json o cifras.json)")
+    return cifras
 
 
 @app.get("/api/ediciones")
@@ -1001,9 +1059,11 @@ async def api_guardar_edicion(request: Request):
     if isinstance(c, JSONResponse):
         return c
     nombre = (c.get("nombre") if isinstance(c.get("nombre"), str) else "").strip()[:60] or datetime.now(MADRID).strftime("Edición del %d/%m/%Y %H:%M")
-    eds = leer(SALIDA / "ediciones.json", [])
-    eds.append({"id": uuid.uuid4().hex[:8], "nombre": nombre, "fecha": datetime.now(MADRID).isoformat(timespec="minutes"), "cifras": resumen_edicion()})
-    guardar("ediciones.json", eds)
+    cifras = resumen_edicion()
+    with CERROJO:
+        eds = leer(SALIDA / "ediciones.json", [])
+        eds.append({"id": uuid.uuid4().hex[:8], "nombre": nombre, "fecha": datetime.now(MADRID).isoformat(timespec="minutes"), "cifras": cifras})
+        guardar("ediciones.json", eds)
     log("info", "ediciones", f"Se guarda la edición «{nombre}»")
     return api_ediciones()
 
@@ -1012,9 +1072,10 @@ async def api_guardar_edicion(request: Request):
 def api_quitar_edicion(request: Request, eid: str):
     if (no := solo_local(request)):
         return no
-    eds = leer(SALIDA / "ediciones.json", [])
-    quitada = next((e for e in eds if e["id"] == eid), None)
-    guardar("ediciones.json", [e for e in eds if e["id"] != eid])
+    with CERROJO:
+        eds = leer(SALIDA / "ediciones.json", [])
+        quitada = next((e for e in eds if e["id"] == eid), None)
+        guardar("ediciones.json", [e for e in eds if e["id"] != eid])
     if quitada:
         log("info", "ediciones", f"Se quita la edición «{quitada['nombre']}»")
     return api_ediciones()
@@ -1130,6 +1191,14 @@ def api_organizador():
 
 
 MODELO_CHAT = "claude-fable-5-2"   # si no está disponible, la API pasa a otro modelo
+# Dólares por millón de tokens, por el modelo que responde de verdad (con los fallbacks puede ser otro).
+# La escritura de caché de 5 minutos cuesta 1,25 × la entrada, como en app/motor/llm.py.
+PRECIO_CHAT = {
+    "claude-fable-5-2": {"entrada": 8.00, "salida": 40.00, "cache_escritura": 10.00, "cache_lectura": 0.20},
+    "claude-opus-5-5": {"entrada": 4.00, "salida": 20.00, "cache_escritura": 5.00, "cache_lectura": 0.20},
+    "claude-opus-4-8": {"entrada": 5.00, "salida": 25.00, "cache_escritura": 6.25, "cache_lectura": 0.50},
+}
+PASADA_CHAT = time.strftime("%Y%m%d-%H%M%S")      # como la «pasada» de llm.Cuenta: un arranque del servidor
 SISTEMA_CHAT = """Eres el analista de Vision Network para el organizador de un evento de networking.
 Vision Network detecta con una cámara quién coincide con quién en un corrillo (solo posiciones, ni caras ni audio)
 y lo cruza con lo que cada asistente dijo que venía a buscar. Responde en español, claro y breve,
@@ -1147,6 +1216,40 @@ Reglas:
   corta solo si de verdad hay varias cosas en paralelo.
 - Ve al grano. No empieces alabando la pregunta ni repitiéndola, no cierres con un resumen ni ofreciendo
   más ayuda, y no hables de ti ni de cómo funcionas."""
+
+
+def apuntar_llamada_chat(final) -> dict:
+    """Cada respuesta del chat, a salida/llamadas.jsonl con sus tokens (también los de caché) y sus dólares,
+    con las mismas columnas que app/motor/salida/llamadas.jsonl más el modelo que respondió."""
+    u = final.usage
+    uso = {"entrada": u.input_tokens or 0, "salida": u.output_tokens or 0,
+           "cache_escritura": getattr(u, "cache_creation_input_tokens", 0) or 0,
+           "cache_lectura": getattr(u, "cache_read_input_tokens", 0) or 0}
+    precio = PRECIO_CHAT.get(final.model, PRECIO_CHAT[MODELO_CHAT])     # uno que no esté: al precio del más caro
+    fila = {"pasada": PASADA_CHAT, "paso": "chat", "persona": "organizador", "intento": 0, "modelo": final.model,
+            "fin": final.stop_reason, **uso, "dolares": round(sum(uso[k] * precio[k] for k in uso) / 1_000_000, 6)}
+    with CERROJO:
+        SALIDA.mkdir(exist_ok=True)
+        with open(SALIDA / "llamadas.jsonl", "a", encoding="utf-8") as f:
+            f.write(json.dumps(fila, ensure_ascii=False) + "\n")
+    return fila
+
+
+def sin_credenciales(e: Exception) -> str | None:
+    """Si el error es de credenciales (como los que llm.pedir convierte en SinCredenciales), el porqué."""
+    import anthropic
+    from app.motor.llm import SinCredenciales
+    if isinstance(e, SinCredenciales):
+        return str(e)
+    if isinstance(e, anthropic.AuthenticationError):
+        return "La API rechaza la credencial: revisa ANTHROPIC_API_KEY en .env o vuelve a entrar con «ant auth login»."
+    if isinstance(e, anthropic.PermissionDeniedError):
+        return "La credencial no tiene permiso para este modelo."
+    if isinstance(e, anthropic.BadRequestError) and "credit balance" in str(e.message).lower():
+        return "La organización de la Consola no tiene crédito."
+    if isinstance(e, TypeError) and "authentication" in str(e).lower():
+        return "No hay credenciales: entra con «ant auth login» o pon ANTHROPIC_API_KEY en el .env de la raíz."
+    return None
 
 
 def datos_chat() -> str:
@@ -1185,12 +1288,11 @@ async def api_preguntar(request: Request):
     if not mensajes or mensajes[-1]["role"] != "user":
         return JSONResponse({"error": "falta la pregunta"}, 400)
     log("info", "chat", f"Pregunta del organizador: «{mensajes[-1]['content'][:140]}»", turnos=len(mensajes))
-    import anthropic
-    from app.motor.llm import cliente
+    from app.motor import llm
 
     def generar():
         try:
-            with cliente().beta.messages.stream(
+            with llm.cliente().beta.messages.stream(
                 model=MODELO_CHAT, max_tokens=16000,
                 betas=["server-side-fallback-2026-07-01"], fallbacks="default",
                 output_config={"effort": "high"},
@@ -1201,14 +1303,16 @@ async def api_preguntar(request: Request):
                 empezo = time.perf_counter()
                 yield from s.text_stream
                 final = s.get_final_message()
-                log("info", "chat", f"Respuesta en {time.perf_counter() - empezo:.1f} s", modelo=final.model,
-                    entrada=final.usage.input_tokens, salida=final.usage.output_tokens, fin=final.stop_reason)
+                fila = apuntar_llamada_chat(final)
+                log("info", "chat", f"Respuesta en {time.perf_counter() - empezo:.1f} s por {fila['dolares']:.4f} $", modelo=final.model,
+                    **{k: fila[k] for k in ("entrada", "salida", "cache_escritura", "cache_lectura", "dolares", "fin")})
                 if final.stop_reason == "refusal":
                     yield "\n\n(A esto no se puede responder.)"
-        except anthropic.AuthenticationError:
-            log("error", "chat", "La clave de la API no vale")
-            yield "\n\n(La clave de la API no vale: revisa ANTHROPIC_API_KEY en .env.)"
-        except anthropic.APIError as e:
+        except Exception as e:      # nada de esto puede cortar la respuesta a medias con un 500
+            if (porque := sin_credenciales(e)):
+                log("error", "chat", f"Sin credenciales: {porque}")
+                yield f"\n\n(No se puede preguntar a Claude: {porque[:1].lower() + porque[1:]})"
+                return
             avisos_py.exception("La API no ha podido responder al chat")
             log("error", "chat", f"La API no ha podido responder: {str(e)[:200]}")
             yield "\n\n(No se ha podido responder ahora. Prueba otra vez en un momento.)"
@@ -1345,7 +1449,13 @@ if __name__ == "__main__":
     PUERTO = a.puerto
     PUBLICA = a.publica
     Vigia.SOLO_MIN = a.solo_min
+    logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")   # avisos, también en la consola
+    if not a.camara:
+        print("Preparando la noche (los saltos en el tiempo y el mapa de calor)…", flush=True)
+    empezo = time.perf_counter()
     noche = crear_noche(a.vel, a.camara, a.avisos)
+    if not a.camara:
+        print(f"Noche lista en {time.perf_counter() - empezo:.1f} s", flush=True)
     print(f"\n  Sala:        http://localhost:{PUERTO}/\n  Móvil:       {base_movil()}/movil?p=R066"
           f"\n  Organizador: http://localhost:{PUERTO}/organizador\n  Logs:        http://localhost:{PUERTO}/logs\n")
     uvicorn.run(app, host="0.0.0.0", port=PUERTO, log_level="warning")
