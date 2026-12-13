@@ -1,6 +1,6 @@
 # Negocio
 
-Problema y usuario, quién paga y por qué, y por qué ahora. Las fuentes de cada cifra están en `docs/investigacion/competencia.md` y en `docs/ideas.md`.
+Problema y usuario, quién paga y por qué, y por qué ahora. Las fuentes de cada cifra están al final y en `docs/investigacion/competencia.md`.
 
 ## En una frase
 
