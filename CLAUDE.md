@@ -42,4 +42,4 @@ python app/web/servidor.py --puerto 8010
 
 - Una sesión por pieza, cada una en su clon y en su rama, y solo con sus archivos. Pull request con una sección «Comprobado» y fusión cuando las comprobaciones pasan.
 - Commits pequeños, en español: «Pieza: qué cambia».
-- Para revisar, sesiones nuevas sin el contexto de quien lo hizo y con la rúbrica del jurado, puntuando como jueces estrictos. Con lo que encuentran se reparte la siguiente ronda.
+- Para revisar, sesiones nuevas sin el contexto de quien lo hizo. Lo que encuentran se reparte en la siguiente ronda.

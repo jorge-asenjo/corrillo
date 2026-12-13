@@ -183,14 +183,14 @@
 <main>
   <div class="col">
     <section class="panel marcas">
-      <h1 id="titular">De las conversaciones que valían la pena, ¿cuántas pasaron?</h1>
+      <h1 id="titular">De las parejas que valían la pena, ¿cuántas coincidieron?</h1>
       <div id="valor"></div>
     </section>
     <div class="kpis" id="grandes"></div>
     <section class="panel" id="porque-panel" hidden>
-      <div class="cab"><h2>Por qué valían la pena</h2><span class="etiqueta">pasaron de las que valían</span></div>
+      <div class="cab"><h2>Por qué valían la pena</h2><span class="etiqueta">coincidieron de las que valían</span></div>
       <ul class="porque" id="porque"></ul>
-      <p class="nota">Qué conversaciones valían la pena se marcó antes del evento, cruzando las inscripciones: no se conocían y uno tiene lo que el otro busca. Una conversación puede valer por dos motivos.</p>
+      <p class="nota">Qué parejas valían la pena lo decidió Claude antes del evento, con lo que cada asistente escribió al inscribirse: no se conocían y uno tiene lo que el otro busca. Una pareja puede valer por dos motivos. Coincidir es estar juntos en un corrillo 60 s o más.</p>
     </section>
     <section class="panel">
       <div class="cab"><h2>Para la próxima edición</h2><span class="etiqueta">sale de las cifras de esta noche</span></div>
@@ -211,10 +211,10 @@
         </div>
       </div>
       <div id="red">
-        <div class="lienzo"><div id="grafo" role="img" aria-label="Red anónima de la sala: en línea blanca, las conversaciones que pasaron; en rojo discontinuo, las que faltaron"></div></div>
+        <div class="lienzo"><div id="grafo" role="img" aria-label="Red anónima de la sala: en línea blanca, las parejas que coincidieron; en rojo discontinuo, las que no"></div></div>
         <div class="leyenda">
-          <span><i></i><b id="n-paso">0</b> pasaron</span>
-          <span><i class="no"></i><b id="n-no">0</b> faltaron</span>
+          <span><i></i><b id="n-paso">0</b> coincidieron</span>
+          <span><i class="no"></i><b id="n-no">0</b> no coincidieron</span>
           <span><i class="solo"></i><b id="n-solo">0</b> se fueron sin ninguna</span>
         </div>
       </div>
@@ -224,7 +224,7 @@
         <ul class="resto" id="resto"></ul>
       </div>
     </section>
-    <p class="privado">Cada punto es una persona, sin nombre. Cualquier cifra de menos de 5 personas sale como «menos de 5». Se cuenta con quién coincidió cada uno en un corrillo, no de qué se habló. Sin caras, sin audio y sin guardar vídeo.</p>
+    <p class="privado">Cada punto es una persona, sin nombre. Se cuenta con quién coincidió cada uno en un corrillo, no de qué se habló. Sin caras, sin audio y sin guardar vídeo.</p>
   </div>
 
   <div class="abajo">
@@ -400,8 +400,8 @@ Promise.all([fetch("/api/organizador").then((r) => r.json()), lazo, VIVO && pedi
   if (v && v.valian) {
     const motMax = Math.max(...v.motivos.map((m) => m[1]));
     document.getElementById("valor").innerHTML =
-      `<div class="numero"><b class="vn-cifra">${v.pct}<small>%</small></b><p><strong>${v.pasaron} de ${v.valian}</strong> pasaron: esas parejas coincidieron en un corrillo. <em>Las otras ${v.valian - v.pasaron} faltaron.</em></p></div>` +
-      `<div class="barra" role="img" aria-label="${v.pasaron} de ${v.valian} pasaron">${Array.from({ length: v.valian }, (_, i) => `<i class="${i < v.pasaron ? "si" : ""}"></i>`).join("")}</div>`;
+      `<div class="numero"><b class="vn-cifra">${v.pct}<small>%</small></b><p><strong>${v.pasaron} de ${v.valian}</strong> coincidieron en un corrillo 60 s o más. <em>Las otras ${v.valian - v.pasaron}, no.</em></p></div>` +
+      `<div class="barra" role="img" aria-label="${v.pasaron} de ${v.valian} coincidieron">${Array.from({ length: v.valian }, (_, i) => `<i class="${i < v.pasaron ? "si" : ""}"></i>`).join("")}</div>`;
     if (VIVO) seguirEnVivo(red, vivo);
     document.getElementById("porque-panel").hidden = !v.motivos?.length;
     document.getElementById("porque").innerHTML = v.motivos.map(([m, t, p]) => `<li><span>${esc(m[0].toUpperCase() + m.slice(1))}</span>` +
@@ -558,16 +558,16 @@ function pintarIdeas(cifras, evento, v) {
   const pct = (s) => { const m = String(s ?? "").match(/(\d+(?:[.,]\d+)?)\s*%/); return m ? parseFloat(m[1].replace(",", ".")) : null; };
   if (v && v.valian) {
     const faltaron = v.valian - v.pasaron;
-    if (v.pct < 50) ideas.push([`Faltaron ${faltaron} de ${v.valian}`, "Más de la mitad de las conversaciones que valían la pena no pasaron. Unas presentaciones guiadas en la primera media hora, cuando aún nadie tiene grupo, suelen ser lo que más sube esta cifra.", `¿Cómo organizarías la primera media hora para que pasen más de esas ${faltaron} conversaciones?`]);
+    if (v.pct < 50) ideas.push([`Faltaron ${faltaron} de ${v.valian}`, "Más de la mitad de las parejas que valían la pena no coincidieron en un corrillo. Una opción: presentaciones guiadas en la primera media hora, cuando aún nadie tiene grupo.", `¿Cómo organizarías la primera media hora para que pasen más de esas ${faltaron} conversaciones?`]);
     // El servidor manda null en lugar de una cifra de menos de 5 (valor_publico): se escribe «menos de 5».
     const peor = (v.motivos || []).filter(([, t]) => t >= 5).map(([m, t, p]) => [m, t, p == null ? "menos de 5" : p, (p ?? 0) / t]).sort((a, b) => a[3] - b[3])[0];
-    if (peor) ideas.push([`«${peor[0][0].toUpperCase() + peor[0].slice(1)}» es lo que menos funcionó`, `Solo pasaron ${peor[2]} de ${peor[1]}. Quien venía a esto no encontró a quien lo tenía: se puede señalar en la acreditación o juntarlos en una mesa.`, `¿Por qué solo pasaron ${peor[2]} de las ${peor[1]} conversaciones de «${peor[0]}» y qué harías para cambiarlo?`]);
-    if (v.sin_ninguna >= 5) ideas.push([`${v.sin_ninguna} personas se fueron sin ninguna`, "Ninguna de sus conversaciones que valían la pena pasó. Un anfitrión que las presente a una o dos personas puede cambiar su noche entera.", "¿Qué tienen en común las personas que se fueron sin ninguna conversación de las suyas?"]);
+    if (peor) ideas.push([`«${peor[0][0].toUpperCase() + peor[0].slice(1)}» es el motivo que menos coincidió`, `Solo coincidieron ${peor[2]} de ${peor[1]}. Una opción: señalarlo en la acreditación o juntarlos en una mesa.`, `¿Por qué solo pasaron ${peor[2]} de las ${peor[1]} conversaciones de «${peor[0]}» y qué harías para cambiarlo?`]);
+    if (v.sin_ninguna >= 5) ideas.push([`${v.sin_ninguna} personas se fueron sin ninguna`, "No coincidieron con ninguna de sus parejas que valían la pena, o no tenían ninguna. Una opción: un anfitrión que las presente a una o dos personas.", "¿Qué tienen en común las personas que se fueron sin ninguna conversación de las suyas?"]);
   }
   const kConocidos = Object.keys(cifras).find((k) => /tiempo de coincidencia.*conocidos/i.test(k));
   const conocidos = kConocidos && pct(cifras[kConocidos]);
-  if (conocidos != null && conocidos >= 40) ideas.push([`El ${String(conocidos).replace(".", ",")} % del tiempo, con conocidos`, "Los grupos que llegan juntos se quedan juntos. Una dinámica corta a mitad de noche (cambiar de mesa, una pregunta para el de al lado) abre los corrillos.", "¿Se quedaron los grupos de conocidos juntos demasiado tiempo?"]);
-  if (evento?.tamano_medio_corrillo >= 5) ideas.push(["Corrillos grandes", `De media, ${String(evento.tamano_medio_corrillo).replace(".", ",")} personas por corrillo: en grupos así habla uno y escuchan los demás. Mesas altas pequeñas ayudan a que sean de 3 o 4.`, "¿Cómo afecta el tamaño de los corrillos a las conversaciones que pasaron?"]);
+  if (conocidos != null && conocidos >= 40) ideas.push([`El ${String(conocidos).replace(".", ",")} % del tiempo, con conocidos`, "Una opción: una dinámica corta a mitad de noche (cambiar de mesa, una pregunta para el de al lado).", "¿Se quedaron los grupos de conocidos juntos demasiado tiempo?"]);
+  if (evento?.tamano_medio_corrillo >= 5) ideas.push(["Corrillos grandes", `De media, ${String(evento.tamano_medio_corrillo).replace(".", ",")} personas por corrillo. Una opción: mesas altas pequeñas, para grupos de 3 o 4.`, "¿Cómo afecta el tamaño de los corrillos a las conversaciones que pasaron?"]);
   if (!ideas.length) ideas.push(["Buena noche", "Las cifras no señalan nada claro que cambiar. Repite el formato y compara la próxima edición con esta.", "¿Qué funcionó mejor esta noche?"]);
 
   const lista = document.getElementById("ideas");
@@ -589,10 +589,10 @@ function seguirEnVivo(red, primero) {
     const quedan = r.valian - r.pasaron;
     caja.innerHTML =
       `<div class="numero"><b class="vn-cifra">${r.pct}<small>%</small></b><p><strong>${r.pasaron} de ${r.valian}</strong> ` +
-      (r.fin ? `pasaron: esas parejas coincidieron en un corrillo. <em>Las otras ${quedan} faltaron.</em>`
-             : `han pasado ya: esas parejas han coincidido en un corrillo. <em>Aún faltan ${quedan}.</em>`) + `</p></div>` +
-      `<div class="barra" role="img" aria-label="${r.pasaron} de ${r.valian} han pasado">${Array.from({ length: r.valian }, (_, i) => `<i class="${i < r.pasaron ? "si" : ""}"></i>`).join("")}</div>` +
-      `<p class="en-vivo"><i></i>En directo · ${esc(r.hora)}${r.fuente === "camara" ? " · cámara" : ""}${r.fin ? " · noche terminada" : ""}</p>`;
+      (r.fin ? `coincidieron en un corrillo 60 s o más. <em>Las otras ${quedan}, no.</em>`
+             : `ya han coincidido en un corrillo 60 s o más. <em>Aún faltan ${quedan}.</em>`) + `</p></div>` +
+      `<div class="barra" role="img" aria-label="${r.pasaron} de ${r.valian} han coincidido">${Array.from({ length: r.valian }, (_, i) => `<i class="${i < r.pasaron ? "si" : ""}"></i>`).join("")}</div>` +
+      `<p class="en-vivo"><i></i>${esc(r.hora)}${r.fuente === "camara" ? " · cámara" : ""}${r.fin ? " · noche terminada" : ""}</p>`;
     if (red) red.encender(r.lineas, r.fin);
   };
   pintar(primero);
