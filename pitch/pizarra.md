@@ -1,6 +1,6 @@
 # Pizarra: qué datos cogemos y cómo se convierten en dinero
 
-12-dic, después de la charla con el mentor de Karumi. Lo que nos pidió: **«dame un número»**. Que el organizador vea en qué se traduce en dinero, y que en la demo se vea un plano con gente moviéndose y el número subiendo, como la bolsa.
+12-dic. Lo que hace falta: **un número**. Que el organizador vea en qué se traduce en dinero, y que en la demo se vea un plano con gente moviéndose y el número subiendo, como la bolsa.
 
 ## Para copiar en la pizarra
 
@@ -43,7 +43,7 @@ Con eso se decide, **antes del evento**, qué conversaciones valdrían la pena. 
 
 Antes lo hacían cinco reglas fijas sobre las casillas, que siguen ahí para comparar (`app/simulador/valor.py --reglas`): daban 135 y pasaban 41. Claude descarta 97 de esas. Por ejemplo, a Ignacio, que busca pacientes, le juntaban con quien lleva la comunicación de una fundación porque marcó «Dar trabajo o encargos». Y encuentra 27 que las reglas no ven, todas entre sectores distintos, como un headhunter que coloca comerciales de software y un comercial de software que quiere cambiar. El detalle está en `app/simulador/salida/valor_comparacion.md`.
 
-El valor depende del evento, como dijo el mentor. En un foro de empleo vale más la empresa que contrata. En South Summit, el inversor. En una feria de universidades, el padre que paga la matrícula.
+El valor depende del evento. En un foro de empleo vale más la empresa que contrata. En South Summit, el inversor. En una feria de universidades, el padre que paga la matrícula.
 
 ## 3. El número: conversaciones que valían la pena
 
@@ -61,7 +61,7 @@ En la noche simulada (las 48 de Madrid, una hora), con lo que vería la cámara:
 
 Honesto: la cámara cuenta de más. En la verdad del simulador pasaron 17, no 22. Lo sólido es lo contrario: si nunca coincidisteis, no hablasteis.
 
-En la demo, el contador sube en directo: **0 → 22 de 65**. Es lo que pidió el mentor.
+En la demo, el contador sube en directo: **0 → 22 de 65**.
 
 ## 4. Quién recibe qué
 
@@ -71,7 +71,7 @@ En la demo, el contador sube en directo: **0 → 22 de 65**. Es lo que pidió el
 | **Organizador** | El número, el informe del evento, el mapa de zonas y la comparación con el evento anterior. Sin nombres | **Sí** |
 | **Patrocinador o expositor** (a través del organizador) | Su stand: cuántos pararon, cuánto rato y de qué tipo (agregado). Con el sí de cada persona, sus nombres | Lo paga el organizador dentro del patrocinio, o el expositor como extra |
 
-Es lo que el mentor llamó *double upsell*: le vendemos al organizador y él se lo vende a sus patrocinadores con una cifra.
+Es un *double upsell*: le vendemos al organizador y él se lo vende a sus patrocinadores con una cifra.
 
 ## 5. Cómo se convierte en dinero para el organizador
 
@@ -96,7 +96,7 @@ Es lo que el mentor llamó *double upsell*: le vendemos al organizador y él se 
 - Las empresas ya pagan por esto en otras ferias: de 255 a 685 $ por escanear contactos (Vendelux, 2026).
 - Otros precios de stand en España: Comillas, 1.800 € (2024). South Summit valoró en 84.900 € un stand de 30 m² (BOCM, 2023). La fundación de la Universidad de Barcelona pagó 40.658 € por su espacio en 4YFN 2027 (contrato público).
 
-**La cuenta que pidió el mentor** («te ha costado 100.000 € y has sacado 20 veces eso»):
+**La cuenta del retorno** («te ha costado 100.000 € y has sacado 20 veces eso»):
 
 > valor generado = conversaciones que valían la pena y pasaron × lo que cuesta conseguir un contacto así por otra vía
 
@@ -110,14 +110,14 @@ Es lo que el mentor llamó *double upsell*: le vendemos al organizador y él se 
 
 - **Datos de personas con nombre a terceros: no.** Al organizador le llegan cifras agregadas. Los grupos de menos de 5 personas no se cuentan.
 - **Nombres a un patrocinador: solo con el sí de esa persona**, como el escáner de contactos de las ferias, que ya existe y se paga. Darle la lista a un patrocinador pide un consentimiento aparte (autoridad de datos irlandesa).
-- El mentor quería «nombre y apellido». Se puede, pero con el sí de cada uno. Y eso es justo lo que hace que la gente acepte la cámara.
+- ¿Y con nombre y apellido? Se puede, pero con el sí de cada uno. Y eso es justo lo que hace que la gente acepte la cámara.
 
 ## 7. Lo que tiene que decidir el equipo
 
 1. **El caso del pitch.** Tres opciones:
    - **Evento de talento:** Nova, o un foro de empleo de universidad. El dataset de Nova es de talento: 25 de 48 quieren cambiar de trabajo y 8 contratan. La empresa que contrata es el patrocinador natural. Encaja con el *double upsell* y con lo que Jorge decía de los foros de empleo.
-   - **Startups e inversión:** South Summit. El jurado lo entiende al momento, pero no tenemos datos de inversores (en el kit solo 2 invierten).
-   - **Comunidad que repite:** Nova por sí misma. Es el cliente más cercano (está en el jurado), pero en 2024 escribió que los eventos ya no eran su principal fuente de valor.
+   - **Startups e inversión:** South Summit. Se entiende al momento, pero no tenemos datos de inversores (en el kit solo 2 invierten).
+   - **Comunidad que repite:** Nova por sí misma. Es el cliente más cercano, pero en 2024 escribió que los eventos ya no eran su principal fuente de valor.
 2. **El nombre del número.** «Conversaciones que valían la pena», «conexiones que valen» o algo más corto.
 3. **Cómo se cobra.** Por asistente (3 €, ver `negocio.md`), o por evento más un informe por patrocinador.
 4. **Quién decide qué vale.** Decidido el 13-dic: Claude, antes del evento (apartado 2). Suma al 50 % de «buen uso de Claude»: Claude decide qué valía la pena, la cámara cuenta qué pasó y Claude explica qué faltó.
