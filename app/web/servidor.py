@@ -12,16 +12,20 @@ se para y manda la cámara. La web no cambia.
 import argparse
 import asyncio
 import bisect
+import hashlib
 import json
 import logging
 import math
 import pickle
+import random
+import secrets
 import socket
 import subprocess
 import sys
 import threading
 import time
 import uuid
+from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 from datetime import datetime
 from io import BytesIO
@@ -32,12 +36,14 @@ import uvicorn
 from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, ConfigDict, Field, FiniteFloat, ValidationError
 
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ / "app" / "simulador"))
 sys.path.insert(0, str(RAIZ))
 from detector import SEG_MIN, VEZ_MIN, Detector, leer_jsonl  # noqa: E402
 from registro import AlRegistro, log  # noqa: E402
+from app.motor.reglas import MINIMO_AGREGADO, agregado  # noqa: E402
 
 SIM = RAIZ / "app" / "simulador" / "salida"
 MOTOR = RAIZ / "app" / "motor" / "salida"
@@ -65,6 +71,133 @@ def guardar(nombre: str, datos):
 
 def hhmm(t: float | None) -> str:
     return datetime.fromtimestamp(t, MADRID).strftime("%H:%M") if t else "--:--"
+
+
+# --- Lo que llega por el túnel ---------------------------------------------------------------
+# El servidor escucha en 0.0.0.0 (plan B por wifi) y además sale a internet por un túnel de
+# Cloudflare (demo.vision-network.space). Lo que llega por el túnel trae la cabecera cf-connecting-ip,
+# que pone Cloudflare. Esas peticiones son de solo lectura, salvo lo que hace un asistente desde su
+# móvil (pedir una presentación y valorar la noche), que se valida y tiene un límite por IP. Desde el
+# propio portátil y la wifi todo sigue igual.
+avisos_py = logging.getLogger("vision_network.servidor")
+MAX_CUERPO = 4096            # bytes de una petición del móvil o de los mandos
+MAX_CUERPO_CHAT = 100_000    # el chat lleva la conversación (20 turnos de 4000 caracteres como mucho)
+MAX_MENSAJE_WS = 200_000     # un mensaje de la fuente (posiciones de una foto)
+
+
+def por_tunel(cabeceras) -> bool:
+    return "cf-connecting-ip" in cabeceras
+
+
+def ip_de(cabeceras, cliente) -> str:
+    return cabeceras.get("cf-connecting-ip") or (cliente.host if cliente else "?")
+
+
+class Limite:
+    """Como mucho n peticiones por clave (la IP) en una ventana de unos segundos."""
+
+    def __init__(self, n: int, segundos: float):
+        self.n, self.segundos = n, segundos
+        self.veces: dict[str, deque] = defaultdict(deque)
+        self.cerrojo = threading.Lock()
+
+    def deja(self, clave: str) -> bool:
+        ahora = time.monotonic()
+        with self.cerrojo:
+            q = self.veces[clave]
+            while q and q[0] <= ahora - self.segundos:
+                q.popleft()
+            if len(q) >= self.n:
+                return False
+            q.append(ahora)
+            return True
+
+
+LIMITE_MOVIL = Limite(10, 60)            # presentaciones y valoraciones por el túnel, por IP
+
+
+def solo_local(request: Request) -> JSONResponse | None:
+    """Lo del organizador y del anfitrión: por el túnel, no."""
+    if por_tunel(request.headers):
+        log("aviso", "tunel", f"Rechazado por el túnel: {request.method} {request.url.path}",
+            ip=ip_de(request.headers, request.client))
+        return JSONResponse({"error": "esto solo se puede hacer desde la sala"}, 403)
+    return None
+
+
+def limite_movil(request: Request) -> JSONResponse | None:
+    """Lo del asistente desde el móvil: por el túnel, como mucho 10 por minuto y por IP."""
+    if por_tunel(request.headers) and not LIMITE_MOVIL.deja(ip_de(request.headers, request.client)):
+        log("aviso", "tunel", f"Demasiadas peticiones: {request.url.path}", ip=ip_de(request.headers, request.client))
+        return JSONResponse({"error": "demasiadas peticiones; prueba en un minuto"}, 429)
+    return None
+
+
+async def leer_cuerpo(request: Request, maximo: int = MAX_CUERPO) -> dict | JSONResponse:
+    """El cuerpo JSON de una petición: un objeto y no más grande que maximo. Si no, una respuesta de error."""
+    cuerpo = await request.body()
+    if len(cuerpo) > maximo:
+        return JSONResponse({"error": "petición demasiado grande"}, 413)
+    try:
+        c = json.loads(cuerpo or b"{}")
+    except ValueError:
+        return JSONResponse({"error": "JSON no válido"}, 400)
+    if not isinstance(c, dict):
+        return JSONResponse({"error": "se esperaba un objeto JSON"}, 400)
+    return c
+
+
+# Lo que manda una fuente por /ws/fuente (docs/arquitectura.md): posiciones de una foto o un anclaje.
+class PuntoFuente(BaseModel):
+    model_config = ConfigDict(extra="allow")
+    pista: int
+    x: FiniteFloat
+    y: FiniteFloat
+
+
+class PosicionesFuente(BaseModel):
+    model_config = ConfigDict(extra="allow")
+    t: FiniteFloat
+    puntos: list[PuntoFuente] = Field(max_length=500)
+
+
+class AnclajeFuente(BaseModel):
+    model_config = ConfigDict(extra="allow")
+    t: FiniteFloat
+    persona: str = Field(min_length=1, max_length=40)
+    pista: int
+
+
+def validar_fuente(texto: str) -> dict:
+    """De texto a un mensaje de posiciones o de anclaje ya validado (con los tipos convertidos)."""
+    m = json.loads(texto)
+    if not isinstance(m, dict):
+        raise TypeError("se esperaba un objeto JSON")
+    modelo = AnclajeFuente if "persona" in m else PosicionesFuente
+    return modelo.model_validate(m).model_dump()
+
+
+# La huella de los encuentros con los que el motor grabó a Claude en la máquina de la demo (Windows).
+# Se calcula como app/motor/__main__.py: sha1 del archivo, 12 primeros caracteres. En Windows el archivo
+# tiene saltos de línea CRLF, así que también vale la del mismo archivo con LF.
+HUELLA_DEMO = "2767177f19db"
+
+
+def comprobar_huella(ruta: Path | None = None) -> bool:
+    """Avisa si esta máquina ha generado otra noche: el caso de Ignacio y Andrés puede no cuadrar."""
+    ruta = ruta or SIM / "encuentros.json"
+    try:
+        b = ruta.read_bytes().replace(b"\r\n", b"\n")
+    except FileNotFoundError:
+        b = b""
+    huellas = {hashlib.sha1(b).hexdigest()[:12], hashlib.sha1(b.replace(b"\n", b"\r\n")).hexdigest()[:12]}
+    if HUELLA_DEMO in huellas:
+        return True
+    texto = (f"Esta máquina ha generado otra noche (huella de los encuentros {min(huellas)}, la de la demo es "
+             f"{HUELLA_DEMO}): el caso de Ignacio y Andrés puede no cuadrar.")
+    print(f"\n  AVISO: {texto}\n")
+    log("aviso", "sistema", texto)
+    return False
 
 
 # El plano de la Nova House, en metros (NOTAS.md explica el origen y los ejes). La cámara manda
@@ -243,7 +376,8 @@ def crear_avisos(camara: bool):
         from app.aviso.en_sala import Avisos
         avisos = Avisos(camara)
     except Exception as e:
-        print(f"Sin aviso en directo: {e}")
+        avisos_py.exception("No se pudo cargar el aviso en directo")
+        log("error", "aviso", f"Sin aviso en directo: {e!r}")
         return None
     # El SDK de Anthropic tarda unos 10 s en cargar: se carga aparte, para que la tecla L no espere.
     import threading
@@ -317,7 +451,8 @@ class Noche:
             self.puntos_control, self.calor_noche, self.preparada = puntos, calor, True
             log("info", "noche", f"Listo en {time.perf_counter() - empezo:.1f} s: {len(puntos)} puntos de control y {len(calor.celdas)} celdas de calor")
         except Exception as e:
-            log("error", "noche", f"No se pudo preparar la noche: {e}")
+            avisos_py.exception("No se pudo preparar la noche")
+            log("error", "noche", f"No se pudo preparar la noche: {e!r}")
 
     def ir(self, fraccion: float) -> bool:
         """Salta a un momento de la noche (0 = 19:00, 1 = 20:00): el punto de control de antes y, desde ahí, hasta el momento."""
@@ -449,8 +584,9 @@ async def repartir(destino: set[WebSocket], texto: str):
     for ws in list(destino):
         try:
             await ws.send_text(texto)
-        except Exception:
+        except Exception as e:                # la pantalla se ha ido a medias: se deja de mandarle
             destino.discard(ws)
+            log("debug", "ws", f"Se deja de mandar a una pantalla: {e!r}")
 
 
 @asynccontextmanager
@@ -458,6 +594,7 @@ async def vida(_app):
     log.reloj_noche = lambda: round(noche.t_sim, 1) if noche.t_sim else None
     logging.getLogger("uvicorn.error").addHandler(AlRegistro())
     logging.getLogger("asyncio").addHandler(AlRegistro())
+    avisos_py.addHandler(AlRegistro())
 
     async def bucle():
         antes = guardado = estado = time.perf_counter()
@@ -483,6 +620,7 @@ async def vida(_app):
                 if clientes:
                     await repartir(clientes, json.dumps(f, separators=(",", ":")))
             except Exception as e:
+                avisos_py.exception("Fallo en el bucle de la sala")
                 log("error", "bucle", f"Fallo en el bucle de la sala: {e!r}")
             vueltas += 1
             lento = max(lento, time.perf_counter() - ahora)
@@ -538,30 +676,62 @@ def estado_servidor(fps: float = 0.0, lento: float = 0.0) -> dict:
             "hilos": [t.name for t in threading.enumerate()]}
 
 
+def numero_finito(x) -> float:
+    v = float(x)
+    if not math.isfinite(v):
+        raise ValueError(f"número no válido: {x!r}")
+    return v
+
+
+def orden_sala(texto: str):
+    """Una orden de los mandos de la sala, validada antes de tocar nada."""
+    orden = json.loads(texto)
+    if not isinstance(orden, dict):
+        raise TypeError("se esperaba un objeto JSON")
+    o = orden.get("orden")
+    if o == "pausa":
+        noche.pausa = not noche.pausa
+        log("info", "mandos", "Pausa" if noche.pausa else "Sigue la noche")
+    elif o == "reiniciar":
+        noche.reiniciar()
+    elif o == "vel":
+        noche.vel = max(0.5, min(240.0, numero_finito(orden["valor"])))
+        log("info", "mandos", f"Velocidad ×{noche.vel:.0f}")
+    elif o == "ir":
+        noche.ir(numero_finito(orden["valor"]))
+    elif o == "avisos":
+        noche.cambiar_avisos()
+    elif o == "aviso_directo" and noche.avisos:
+        persona = orden.get("persona")
+        if persona is not None and (not isinstance(persona, str) or persona not in noche.nombres):
+            raise ValueError(f"persona desconocida: {str(persona)[:40]!r}")
+        noche.avisos.en_directo(noche.det, persona or noche.avisos.quien_en_directo(noche.seguir))
+
+
 @app.websocket("/ws/sala")
 async def ws_sala(ws: WebSocket):
+    """La sala recibe las fotos. Sus órdenes (pausa, reiniciar, velocidad, avisos) solo valen desde la
+    sala o la wifi: por el túnel se recibe la sala igual, pero las órdenes se ignoran."""
+    tunel = por_tunel(ws.headers)
     await ws.accept()
     clientes.add(ws)
-    log("info", "ws", f"Se conecta una pantalla de sala ({len(clientes)} abiertas)")
+    log("info", "ws", f"Se conecta una pantalla de sala ({len(clientes)} abiertas)" + (" por el túnel" if tunel else ""))
     try:
         while True:
-            orden = json.loads(await ws.receive_text())
-            o = orden.get("orden")
-            if o == "pausa":
-                noche.pausa = not noche.pausa
-                log("info", "mandos", "Pausa" if noche.pausa else "Sigue la noche")
-            elif o == "reiniciar":
-                noche.reiniciar()
-            elif o == "vel":
-                noche.vel = max(0.5, min(240.0, float(orden["valor"])))
-                log("info", "mandos", f"Velocidad ×{noche.vel:.0f}")
-            elif o == "ir":
-                noche.ir(float(orden["valor"]))
-            elif o == "avisos":
-                noche.cambiar_avisos()
-            elif o == "aviso_directo" and noche.avisos:
-                noche.avisos.en_directo(noche.det, orden.get("persona") or noche.avisos.quien_en_directo(noche.seguir))
+            texto = await ws.receive_text()
+            if tunel:
+                log("aviso", "tunel", "Orden de la sala ignorada: llega por el túnel", ip=ip_de(ws.headers, ws.client))
+                continue
+            if len(texto) > MAX_CUERPO:
+                log("aviso", "mandos", "Orden de la sala demasiado grande: se ignora")
+                continue
+            try:
+                orden_sala(texto)
+            except (ValueError, KeyError, TypeError) as e:
+                log("aviso", "mandos", f"Orden de la sala no válida: {str(e)[:120]}")
     except WebSocketDisconnect:
+        pass
+    finally:
         clientes.discard(ws)
         log("info", "ws", f"Se cierra una pantalla de sala ({len(clientes)} abiertas)")
 
@@ -569,37 +739,58 @@ async def ws_sala(ws: WebSocket):
 @app.websocket("/ws/fuente")
 async def ws_fuente(ws: WebSocket):
     """Entrada de la cámara: posiciones o anclajes, el mismo formato que el simulador."""
+    if por_tunel(ws.headers):            # la cámara está en la sala: por el túnel, nunca
+        log("aviso", "tunel", "Fuente de posiciones rechazada: llega por el túnel", ip=ip_de(ws.headers, ws.client))
+        await ws.close(code=1008)
+        return
     await ws.accept()
     log("info", "camara", "Se conecta una fuente de posiciones")
-    n = 0
+    n = malos = 0
     try:
         while True:
-            m = json.loads(await ws.receive_text())
-            if not noche.camara:
+            texto = await ws.receive_text()
+            try:
+                if len(texto) > MAX_MENSAJE_WS:
+                    raise ValueError("mensaje demasiado grande")
+                m = validar_fuente(texto)
+            except (ValueError, KeyError, TypeError, ValidationError) as e:
+                malos += 1
+                if malos <= 5 or malos % 100 == 0:
+                    log("aviso", "camara", f"Mensaje de la fuente no válido ({malos}): {str(e)[:160]}")
+                continue
+            if not noche.camara:           # solo con un mensaje ya validado se para la noche simulada
                 noche.camara, noche.mensajes = True, []
                 noche.reiniciar(apuntar=False)
                 log("aviso", "camara", "Llega la cámara: se para la reproducción y manda la cámara")
             noche.entrar(m)
             n += 1
     except WebSocketDisconnect:
-        log("aviso", "camara", f"Se desconecta la fuente de posiciones tras {n} mensajes")
+        log("aviso", "camara", f"Se desconecta la fuente de posiciones tras {n} mensajes ({malos} no válidos)")
 
 
 @app.websocket("/ws/logs")
 async def ws_logs(ws: WebSocket):
+    """El registro lleva nombres de quien enseña su tarjeta: solo desde la sala o la wifi."""
+    if por_tunel(ws.headers):
+        await ws.close(code=1008)
+        return
     await ws.accept()
     clientes_logs.add(ws)
-    await ws.send_text(json.dumps({"tipo": "historial", "entradas": log.ultimas(1500)}, ensure_ascii=False, separators=(",", ":")))
-    await ws.send_text(json.dumps({"tipo": "estado", **estado_servidor()}, separators=(",", ":")))
     try:
+        await ws.send_text(json.dumps({"tipo": "historial", "entradas": log.ultimas(1500)}, ensure_ascii=False, separators=(",", ":")))
+        await ws.send_text(json.dumps({"tipo": "estado", **estado_servidor()}, separators=(",", ":")))
         while True:
             await ws.receive_text()
     except WebSocketDisconnect:
+        pass
+    finally:
         clientes_logs.discard(ws)
 
 
 @app.get("/api/logs")
-def api_logs(desde: int = 0, n: int = 1500):
+def api_logs(request: Request, desde: int = 0, n: int = 1500):
+    if (no := solo_local(request)):
+        return no
     return {"entradas": log.ultimas(min(n, 3000), desde), "estado": estado_servidor()}
 
 
@@ -634,9 +825,13 @@ def api_presentaciones(pid: str):
 
 @app.post("/api/presentacion")
 async def api_presentacion(request: Request):
-    c = await request.json()
-    de, para, accion = str(c.get("de", "")), str(c.get("para", "")), c.get("accion")
-    if de == para or de not in noche.nombres or para not in noche.nombres or accion not in ("pedir", "anular", "aceptar", "rechazar"):
+    if (no := limite_movil(request)):
+        return no
+    c = await leer_cuerpo(request)
+    if isinstance(c, JSONResponse):
+        return c
+    de, para, accion = c.get("de"), c.get("para"), c.get("accion")
+    if not isinstance(de, str) or not isinstance(para, str) or de == para or de not in noche.nombres or para not in noche.nombres or accion not in ("pedir", "anular", "aceptar", "rechazar"):
         log("aviso", "presentaciones", "Petición de presentación no válida", de=de, para=para, accion=accion)
         return JSONResponse({"error": "petición no válida"}, 400)
     ps = presentaciones()
@@ -668,12 +863,17 @@ def api_mi_valoracion(pid: str):
 
 @app.post("/api/valoracion")
 async def api_valoracion(request: Request):
-    c = await request.json()
-    pid, nota = str(c.get("persona", "")), c.get("nota")
-    if pid not in noche.nombres or nota not in (1, 2, 3, 4, 5):
+    if (no := limite_movil(request)):
+        return no
+    c = await leer_cuerpo(request)
+    if isinstance(c, JSONResponse):
+        return c
+    pid, nota, comentario = c.get("persona"), c.get("nota"), c.get("comentario") or ""
+    if (not isinstance(pid, str) or pid not in noche.nombres or type(nota) is not int or nota not in (1, 2, 3, 4, 5)
+            or not isinstance(comentario, str)):
         return JSONResponse({"error": "valoración no válida"}, 400)
     vs = leer(SALIDA / "valoraciones.json", {})
-    vs[pid] = {"nota": nota, "comentario": str(c.get("comentario") or "")[:400], "t": time.time()}
+    vs[pid] = {"nota": nota, "comentario": comentario.strip()[:400], "t": time.time()}
     guardar("valoraciones.json", vs)
     log("info", "valoraciones", f"Una valoración de {nota}/5" + (" con comentario" if vs[pid]["comentario"] else ""), nota=nota)
     return vs[pid]
@@ -722,8 +922,12 @@ def api_ediciones():
 
 @app.post("/api/ediciones")
 async def api_guardar_edicion(request: Request):
-    c = await request.json()
-    nombre = str(c.get("nombre") or "").strip()[:60] or datetime.now(MADRID).strftime("Edición del %d/%m/%Y %H:%M")
+    if (no := solo_local(request)):
+        return no
+    c = await leer_cuerpo(request)
+    if isinstance(c, JSONResponse):
+        return c
+    nombre = (c.get("nombre") if isinstance(c.get("nombre"), str) else "").strip()[:60] or datetime.now(MADRID).strftime("Edición del %d/%m/%Y %H:%M")
     eds = leer(SALIDA / "ediciones.json", [])
     eds.append({"id": uuid.uuid4().hex[:8], "nombre": nombre, "fecha": datetime.now(MADRID).isoformat(timespec="minutes"), "cifras": resumen_edicion()})
     guardar("ediciones.json", eds)
@@ -732,7 +936,9 @@ async def api_guardar_edicion(request: Request):
 
 
 @app.delete("/api/ediciones/{eid}")
-def api_quitar_edicion(eid: str):
+def api_quitar_edicion(request: Request, eid: str):
+    if (no := solo_local(request)):
+        return no
     eds = leer(SALIDA / "ediciones.json", [])
     quitada = next((e for e in eds if e["id"] == eid), None)
     guardar("ediciones.json", [e for e in eds if e["id"] != eid])
@@ -744,7 +950,12 @@ def api_quitar_edicion(eid: str):
 @app.post("/api/demo/borrar")
 async def api_borrar_demo(request: Request):
     """Deja la demo como nueva: borra presentaciones y valoraciones (las ediciones se quedan)."""
-    que = [x for x in (await request.json()).get("que", []) if x in ("presentaciones", "valoraciones")]
+    if (no := solo_local(request)):
+        return no
+    c = await leer_cuerpo(request)
+    if isinstance(c, JSONResponse):
+        return c
+    que = [x for x in c.get("que", []) if x in ("presentaciones", "valoraciones")] if isinstance(c.get("que"), list) else []
     for x in que:
         guardar(f"{x}.json", [] if x == "presentaciones" else {})
     log("aviso", "sistema", f"Datos de la demo borrados: {', '.join(que) or 'nada'}")
@@ -752,9 +963,11 @@ async def api_borrar_demo(request: Request):
 
 
 @app.get("/api/sala")
-def api_sala(a: str = "R066", b: str = "R051"):
-    noche.seguir = (a, b)
-    cargar_casa()
+def api_sala(request: Request, a: str = "R066", b: str = "R051"):
+    a, b = a[:40], b[:40]
+    if not por_tunel(request.headers):     # por el túnel, un GET no cambia nada: ni la pareja ni el plano
+        noche.seguir = (a, b)
+        cargar_casa()
     return {"casa": CASA, "url_movil": f"{base_movil()}/movil?p={a}",
             "nombres": {x: noche.nombres.get(x, x) for x in (a, b)}}
 
@@ -765,15 +978,23 @@ def api_calibracion():
     return leer(RAIZ / "app" / "vision" / "calibracion.json", {})
 
 
+def con_tarjeta() -> set[str]:
+    """Quien enseña su tarjeta esta noche: los anclajes de la noche simulada y los de la cámara."""
+    return {m["persona"] for m in noche.mensajes if "persona" in m} | set(noche.det.nombre.values())
+
+
 @app.get("/api/figuras")
 def api_figuras():
-    """Lo que hace falta para dibujar a cada persona en la sala, del kit y del motor. Solo se usa
-    para quien tiene nombre en ese momento; los puntos sin nombre se dibujan como silueta gris."""
+    """Lo que hace falta para dibujar a cada persona en la sala, del kit y del motor. Solo de quien
+    enseña su tarjeta esta noche (escena.js solo lo mira para los puntos con nombre); los demás se
+    dibujan como silueta gris y de ellos no sale nada."""
     kit = RAIZ / "kit" / "json"
     resp = {r["id"]: r for r in leer(kit / "respuestas.json", [])}
     empresa = {h["persona_id"]: h["empresa"] for h in leer(kit / "historial_laboral.json", []) if h.get("actual") == "Sí"}
-    out = {}
+    out, tarjeta = {}, con_tarjeta()
     for p in leer(MOTOR / "perfiles.json", []):
+        if p["id"] not in tarjeta:
+            continue
         r = resp.get(p["id"], {})
         out[p["id"]] = {"nombre": p["nombre"], "rol": p.get("rol", ""), "area": p.get("area", ""),
                         "genero": r.get("genero", ""), "edad": r.get("edad_rango", ""),
@@ -797,18 +1018,24 @@ def api_persona(pid: str):
 
 
 @app.get("/api/nova/{pid}")
-def api_nova(pid: str, nueva: bool = False):
+def api_nova(request: Request, pid: str, nueva: bool = False):
     """Lo que vino a buscar y no estaba en la sala, en Nova Recruiter. Con ?nueva=1 lo busca otra vez
     (Claude + el MCP de Nova, ~1 min); si no, devuelve lo último que se buscó."""
+    if pid not in noche.nombres:
+        return JSONResponse({"error": "no está"}, 404)
     ruta = MOTOR / f"nova_{pid}.json"
+    if nueva and por_tunel(request.headers):  # buscar otra vez cuesta una llamada a Claude y a Nova: por el túnel, lo guardado
+        log("aviso", "tunel", f"Búsqueda nueva en Nova ignorada por el túnel; se sirve lo guardado de {pid}")
+        nueva = False
     if nueva:
         try:
             from app.nova.buscar import buscar
             return buscar(pid)
         except Exception as e:  # sin conexión con Nova o con Claude: se queda lo último
-            log("aviso", "nova", f"No se pudo buscar en Nova para {pid}: {str(e)[:200]}")
+            avisos_py.exception("No se pudo buscar en Nova para %s", pid)
+            log("aviso", "nova", f"No se pudo buscar en Nova para {pid}: {e!r}"[:300])
             if not ruta.exists():
-                return JSONResponse({"error": str(e)[:200]}, 503)
+                return JSONResponse({"error": "no se pudo buscar en Nova; prueba más tarde"}, 503)
     if not ruta.exists():
         return JSONResponse({"error": "sin buscar"}, 404)
     return leer(ruta, {})
@@ -825,7 +1052,7 @@ def api_organizador():
     informe = leer(MOTOR / "informe.json", {})
     cifras = leer(SIM / "cifras.json", {})
     return {"cifras": informe.get("cifras", {}), "lineas": informe.get("lineas", []),
-            "evento": cifras.get("evento", {}), "valor": valor_sala(),
+            "evento": cifras.get("evento", {}), "valor": valor_publico(),
             "valoraciones": resumen_valoraciones(), "presentaciones": resumen_presentaciones()}
 
 
@@ -851,10 +1078,11 @@ Reglas:
 
 def datos_chat() -> str:
     """Lo mismo que ve el organizador (cifras agregadas, sin nombres), para el chat."""
-    informe, cifras, v = leer(MOTOR / "informe.json", {}), leer(SIM / "cifras.json", {}), valor_sala()
+    informe, cifras, v = leer(MOTOR / "informe.json", {}), leer(SIM / "cifras.json", {}), valor_publico()
     v = {k: x for k, x in v.items() if k != "red"}
     if v.get("motivos"):
-        v["motivos"] = [{"motivo": m, "valian_la_pena": t, "pasaron": p} for m, t, p in v["motivos"]]
+        v["motivos"] = [{"motivo": m, "valian_la_pena": "menos de 5" if t is None else t,
+                         "pasaron": "menos de 5" if p is None else p} for m, t, p in v["motivos"]]
     return json.dumps({
         "cifras_del_informe": informe.get("cifras", {}),
         "lectura_del_informe": informe.get("lineas", []),
@@ -872,10 +1100,15 @@ def datos_chat() -> str:
 @app.post("/api/preguntar")
 async def api_preguntar(request: Request):
     """Chat del organizador: le pasa al modelo las cifras del evento y la conversación, y devuelve
-    la respuesta en texto según se escribe."""
-    cuerpo = await request.json()
+    la respuesta en texto según se escribe. Llama a Claude (cuesta dinero): por el túnel, no."""
+    if (no := solo_local(request)):
+        return no
+    cuerpo = await leer_cuerpo(request, MAX_CUERPO_CHAT)
+    if isinstance(cuerpo, JSONResponse):
+        return cuerpo
+    lista = cuerpo.get("mensajes") if isinstance(cuerpo.get("mensajes"), list) else []
     mensajes = [{"role": m["role"], "content": str(m["content"])[:4000]}
-                for m in cuerpo.get("mensajes", [])[-20:] if m.get("role") in ("user", "assistant") and m.get("content")]
+                for m in lista[-20:] if isinstance(m, dict) and m.get("role") in ("user", "assistant") and m.get("content")]
     if not mensajes or mensajes[-1]["role"] != "user":
         return JSONResponse({"error": "falta la pregunta"}, 400)
     log("info", "chat", f"Pregunta del organizador: «{mensajes[-1]['content'][:140]}»", turnos=len(mensajes))
@@ -903,8 +1136,9 @@ async def api_preguntar(request: Request):
             log("error", "chat", "La clave de la API no vale")
             yield "\n\n(La clave de la API no vale: revisa ANTHROPIC_API_KEY en .env.)"
         except anthropic.APIError as e:
+            avisos_py.exception("La API no ha podido responder al chat")
             log("error", "chat", f"La API no ha podido responder: {str(e)[:200]}")
-            yield f"\n\n(No se ha podido responder: {str(e)[:200]})"
+            yield "\n\n(No se ha podido responder ahora. Prueba otra vez en un momento.)"
 
     return StreamingResponse(generar(), media_type="text/plain; charset=utf-8")
 
@@ -927,12 +1161,31 @@ def valor_sala() -> dict:
             "red": red_anonima(pares, r.get("asistentes") or 0)}
 
 
+# Una semilla nueva en cada arranque: con una fija (y el repo público) se podría deshacer el barajado.
+# Dentro del mismo arranque no cambia, así que la red se ve igual al recargar la página.
+SEMILLA_RED = secrets.randbits(64)
+
+
+def valor_publico() -> dict:
+    """valor_sala() con el mínimo de 5 aplicado aquí, en el servidor, antes de que salga hacia la web:
+    las personas que se fueron sin ninguna, con reglas.agregado; por motivo, una cuenta de menos de 5
+    conversaciones sale como null (la pantalla la escribe «menos de 5»)."""
+    v = valor_sala()
+    if not v:
+        return v
+    n = v.get("sin_ninguna")
+    if isinstance(n, int) and 0 < n < MINIMO_AGREGADO:
+        v["sin_ninguna"] = agregado(n, n + MINIMO_AGREGADO)       # «menos de 5»
+    cinco = lambda x: None if isinstance(x, int) and 0 < x < MINIMO_AGREGADO else x
+    v["motivos"] = [[m, None, None] if cinco(t) is None else [m, t, cinco(p)] for m, t, p in v.get("motivos", [])]
+    return v
+
+
 def red_anonima(pares: list, asistentes: int) -> dict:
     """La red de la sala para el organizador: puntos sin nombre ni id (un número barajado) y,
     por cada conversación que valía la pena, si pasó y su primer motivo."""
-    import random
     ids = sorted({x for p in pares for x in (p["a"], p["b"])})
-    random.Random(7).shuffle(ids)
+    random.Random(SEMILLA_RED).shuffle(ids)
     num = {x: i for i, x in enumerate(ids)}
     return {"puntos": max(asistentes, len(ids)),
             "lineas": [[num[p["a"]], num[p["b"]], bool(p.get("paso")), (p.get("motivos") or [""])[0]] for p in pares]}
@@ -977,6 +1230,16 @@ PUERTO = 8000
 PUBLICA = ""  # con --publica, el QR abre esta dirección (p. ej. https://demo.vision-network.space)
 
 
+def crear_noche(vel: float, camara: bool, avisos: bool = False) -> Noche:
+    """La noche de la sala (la simulada o la de la cámara). Fuera de __main__ para poder probarla."""
+    n = Noche(vel, camara)
+    if avisos:
+        n.cambiar_avisos()
+    if not camara:
+        comprobar_huella()
+    return n
+
+
 def base_movil() -> str:
     return PUBLICA.rstrip("/") if PUBLICA else f"http://{ip_local()}:{PUERTO}"
 
@@ -992,9 +1255,7 @@ if __name__ == "__main__":
     PUERTO = a.puerto
     PUBLICA = a.publica
     Vigia.SOLO_MIN = a.solo_min
-    noche = Noche(a.vel, a.camara)
-    if a.avisos:
-        noche.cambiar_avisos()
+    noche = crear_noche(a.vel, a.camara, a.avisos)
     print(f"\n  Sala:        http://localhost:{PUERTO}/\n  Móvil:       {base_movil()}/movil?p=R066"
           f"\n  Organizador: http://localhost:{PUERTO}/organizador\n  Logs:        http://localhost:{PUERTO}/logs\n")
     uvicorn.run(app, host="0.0.0.0", port=PUERTO, log_level="warning")
