@@ -1,4 +1,4 @@
-# Canvas de Corrillo
+# Canvas de Vision Network
 
 Paga el **organizador** por un número que hoy no tiene: de las conversaciones que valían la pena en su evento, cuántas pasaron. El asistente lo usa gratis y el expositor lo recibe a través del organizador.
 

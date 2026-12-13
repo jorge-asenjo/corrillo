@@ -11,7 +11,7 @@ fetch("/api/persona/" + encodeURIComponent(pid))
   .then((r) => (r.ok ? r.json() : Promise.reject()))
   .then(({ resumen: r, recomendaciones: recs }) => {
     const nombre = r.nombre || pid;
-    document.title = `Corrillo · ${nombre}`;
+    document.title = `Vision Network · ${nombre}`;
     const lado = document.getElementById("lado-1");
     if (lado) lado.textContent = `Al salir, ${nombre.split(" ")[0]} abre su resumen en el móvil.`;
     const nuevos = (r.coincidiste || []).filter((c) => !c.ya_os_conociais).length;
@@ -58,7 +58,7 @@ fetch("/api/persona/" + encodeURIComponent(pid))
         </li>`).join("")}
       </ul>
 
-      <p class="pie">Corrillo solo sabe dónde estaba cada uno, no lo que se dijo. Nada de vídeo ni de fotos: la cámara da puntos y tu nombre aparece porque enseñaste tu tarjeta. Nadie recibe un mensaje tuyo si no lo envías tú.</p>`;
+      <p class="pie">Vision Network solo sabe dónde estaba cada uno, no lo que se dijo. Nada de vídeo ni de fotos: la cámara da puntos y tu nombre aparece porque enseñaste tu tarjeta. Nadie recibe un mensaje tuyo si no lo envías tú.</p>`;
     pintarNova();
     pintarAhora();
     hoja.querySelectorAll("ul.visto button").forEach((b) => b.addEventListener("click", () => {

@@ -2,7 +2,7 @@
 
 Quien organiza un evento paga por juntar a la gente en una sala y no sabe si se ha conocido. Vision Network se lo dice: una cámara ve corrillos, no caras, y Claude cruza lo que cada asistente vino a buscar con lo que pasó. Al organizador le da el número (de las conversaciones que valían la pena, cuántas pasaron) y a cada asistente, a quién le faltó conocer.
 
-Hackathon Claude Community × Nova, «Reinventing Networking» (Nova House, Madrid, 11-13 dic 2026). «Corrillo» fue el nombre de trabajo y sigue en el nombre del repo.
+Hackathon Claude Community × Nova, «Reinventing Networking» (Nova House, Madrid, 11-13 dic 2026).
 
 ## Cómo se arranca
 
