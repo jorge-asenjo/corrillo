@@ -10,9 +10,18 @@ const api = (ruta, cuerpo) => fetch(ruta, cuerpo ? { method: "POST", headers: { 
 
 const minutos = (m) => (m < 1 ? "<1 min" : `${Math.round(m)} min`);
 
-fetch("/api/persona/" + encodeURIComponent(pid))
-  .then((r) => (r.ok ? r.json() : Promise.reject()))
-  .then(({ resumen: r, recomendaciones: recs }) => {
+// Las de «te faltó conocer» que ya estaban en la lista de antes del evento (/api/lazo): van primero y
+// marcadas; dentro de cada grupo, el puesto de siempre. Si /api/lazo falla, la lista queda como estaba.
+let antes = new Map();      // persona -> true si le valía la pena a quien lee, false si solo a la otra
+const lazo = fetch("/api/lazo?p=" + encodeURIComponent(pid))
+  .then((r) => (r.ok ? r.json() : {}))
+  .then((l) => new Map((l.persona?.marcadas || []).map((m) => [m.persona, m.suya])))
+  .catch(() => new Map());
+
+Promise.all([fetch("/api/persona/" + encodeURIComponent(pid)).then((r) => (r.ok ? r.json() : Promise.reject())), lazo])
+  .then(([{ resumen: r, recomendaciones: todas }, marcadas]) => {
+    antes = marcadas;
+    const recs = [...todas].sort((a, b) => (antes.has(b.persona) - antes.has(a.persona)) || a.puesto - b.puesto);
     const nombre = r.nombre || pid, pila = nombre.split(" ")[0];
     document.title = `Vision Network · ${nombre}`;
     const lado = document.getElementById("lado-1");
@@ -126,6 +135,7 @@ fetch("/api/persona/" + encodeURIComponent(pid))
 
 function tarjeta(x, i) {
   const senales = [
+    antes.has(x.persona) && `<span class="chip" style="border-color: currentColor">${antes.get(x.persona) ? "En tu lista de antes del evento" : "Estabas en su lista de antes"}</span>`,
     x.tiene_lo_que_buscas && `<span class="chip">Tiene lo que buscas</span>`,
     x.le_aportas && `<span class="chip">Le aportas algo</span>`,
     x.en_comun_nombres?.length && `<span class="chip">${x.en_comun_nombres.length} en común</span>`,

@@ -91,3 +91,25 @@ Unos 5 minutos y medio. Casi todo el coste de las recomendaciones es la salida d
 - **El razonamiento que se ve en la demo viene en inglés.** Es el resumen que da la API y no obedece a pedirlo en español. Los textos para el asistente sí salen en español.
 - **Ojo con el caso de Ignacio.** Andrés le sale porque en ese archivo no coinciden. Si en una simulación nueva coinciden un minuto o más, el código lo quita de su lista. El simulador dice que pasa en 2 de 10 semillas.
 - Algún texto trae una falta («propónle»). No se corrige a mano: si molesta, se relanza esa persona con `--rehacer`.
+
+## El informe del organizador y el lazo (13-dic, rama s3-organizador)
+
+**Qué ha cambiado en el informe (`reglas.cifras_informe`).**
+- Empieza por el número de la pantalla, contado con los encuentros de la noche: 22 de 65 conversaciones que valían la pena pasaron, 21 de 48 personas se fueron sin ninguna y 40 de 43 de las que no pasaron están en el «te faltó conocer» de alguno de los dos (`cifras_valor`, con `lazo.py`).
+- El tiempo con conocidos sigue, porque lo leen «Comparar ediciones» y las ideas del organizador (`/tiempo de coincidencia.*conocidos/i`). Es el de los encuentros que detectó la cámara (35 %, igual que `detector.pct_tiempo_con_conocidos` de `app/simulador/salida/cifras.json`), y la etiqueta lo dice y avisa de que se queda corto. La verdad del simulador es el 54 %: lo que el detector se inventa es casi siempre un desconocido del corrillo de al lado.
+- Fuera «Personas que coincidieron con 3 o más personas nuevas» (48 de 48): decía que la mezcla fue mejor de lo que fue.
+- «Parejas que ya se conocían antes del evento» pasa a «… y coincidieron: 92 de 144». Es la cifra que menos se desvía de la verdad (105).
+- Las líneas del informe se ven en el organizador, en el panel «La noche, en frases».
+
+**El lazo (`lazo.py`, `/api/lazo`).** Cruza la lista de antes del evento (`valor.json`) con `recomendaciones.json`, sin llamar a Claude. De las 43 que no pasaron, 40 están en algún «te faltó conocer». De las 3 que no: 2 las quitó el tope y 1 quedó en fuerza «baja». De las 103 recomendaciones, 52 estaban en la lista (43 por la persona que la recibe). En el móvil van primero y marcadas; Andrés sigue el primero de Ignacio.
+
+**Pruebas.** `probar_reglas.py` (27: discreción, tope, `_DELATA`, «menos de 5» y lo guardado) y `probar_lazo.py` (12).
+
+**Llamadas.** Solo `python -m app.motor informe`, tres veces. Van aquí y no en `llamadas.jsonl` ni en `coste.json`, que no se subieron para no chocar con otras sesiones.
+
+| Pasada | Llamadas | Dólares | Por qué |
+|---|---|---|---|
+| 20261213-124033 | 1 | 0,038 | Cifras nuevas del informe |
+| 20261213-124810 | 2 (1 reintento por validación) | unos 0,06 | La etiqueta del número, sin nombrar a la IA |
+| 20261213-125320 | 1 | 0,028 | Vuelve el tiempo con conocidos, con la etiqueta de la cámara |
+| **Total** | 4 | **unos 0,13** | |
