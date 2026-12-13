@@ -5,62 +5,85 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vision Network · Sala</title>
 <link rel="icon" href="/estatico/logo/icono-app.svg" type="image/svg+xml">
-<meta name="theme-color" content="#1D4E89">
+<meta name="theme-color" content="#0F2E54">
 <link rel="stylesheet" href="/estatico/base.css">
 <style>
-  body { height: 100vh; overflow: hidden; min-height: 0; display: grid; grid-template-rows: auto 1fr auto; }
-  header { display: flex; align-items: center; gap: 28px; padding: 18px 40px; border-bottom: 1px solid var(--linea); }
-  header .lugar { color: var(--suave); font-size: 17px; }
-  header nav { margin-left: auto; }
-  main { display: grid; grid-template-columns: 1fr 440px; min-height: 0; }
+  body { height: 100vh; overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 420px; min-height: 0; }
+
+  /* El mapa */
   .mapa { position: relative; min-height: 0; }
   #lienzo, #casa3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  /* Qué se está viendo: lo que ve la cámara o lo que se guarda. Cambia a la vez que la onda pasa. */
-  .hud { position: absolute; left: 0; top: 0; width: 760px; height: 150px; padding: 30px 36px; pointer-events: none; background: radial-gradient(130% 170% at 0 0, rgba(21,60,107,0.94) 58%, rgba(21,60,107,0) 100%); }
-  .hud > div { left: 36px !important; top: 30px !important; }
-  .hud div { position: absolute; left: 0; top: 0; width: 640px; transition: opacity 0.9s ease, transform 0.9s ease; }
-  .hud div.fuera { opacity: 0; transform: translateY(-8px); }
-  .hud b { display: flex; align-items: center; gap: 12px; font-size: 22px; font-stretch: 75%; font-weight: 700; }
-  .hud b i { width: 9px; height: 9px; border-radius: 50%; flex: none; }
-  .hud .ve b { color: var(--texto); } .hud .ve b i { background: var(--rojo); box-shadow: 0 0 10px var(--rojo); animation: grabando 1.6s ease-in-out infinite; }
-  .hud .guarda b { color: var(--texto); } .hud .guarda b i { background: var(--texto); border-radius: 0; box-shadow: 0 0 10px rgba(238,244,251,.6); }
-  .hud span { display: block; margin-top: 8px; font-size: 18px; line-height: 1.4; color: var(--suave); max-width: 36em; }
-  @keyframes grabando { 50% { opacity: 0.35; } }
-  /* Medidor de fluidez (tecla F), para comprobarlo en el portátil y en el proyector. */
-  #medidor { position: absolute; right: 20px; top: 16px; font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: var(--texto); background: rgba(21,60,107,0.9); padding: 8px 12px; display: none; white-space: pre; }
-  /* El resplandor de lo que tiene luz: un lienzo a un cuarto de tamaño, desenfocado en pequeño (barato) y ampliado. */
   #brillo { position: absolute; left: 0; top: 0; width: 25%; height: 25%; transform: scale(4); transform-origin: 0 0; filter: blur(2.2px); mix-blend-mode: screen; opacity: 0.7; transition: opacity 0.4s ease; pointer-events: none; }
-  aside { border-left: 1px solid var(--linea); padding: 32px 36px; display: flex; flex-direction: column; gap: 28px; }
-  .reloj { font-size: 84px; font-stretch: 75%; font-weight: 800; line-height: .9; font-variant-numeric: tabular-nums; }
-  .estado { color: var(--suave); font-size: 16px; margin-top: 8px; }
-  .cifras { display: grid; grid-template-columns: repeat(3, 1fr); border: 1.5px solid var(--texto); }
-  .cifras div { padding: 14px 16px; }
-  .cifras div + div { border-left: 1.5px solid var(--texto); }
-  .cifras b { display: block; font-size: 48px; font-stretch: 75%; font-weight: 800; line-height: 1; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
-  .cifras span { color: var(--suave); font-size: 14px; }
-  .pareja .quien { display: flex; align-items: baseline; gap: 12px; font-size: 22px; margin-top: 12px; }
-  .pareja .quien { font-stretch: 75%; font-weight: 700; font-size: 24px; }
-  .pareja .quien i { width: 14px; height: 14px; border-radius: 50%; flex: none; transform: translateY(1px); }
-  .pareja .quien small { color: var(--suave); font-size: 16px; font-stretch: 100%; font-weight: 400; margin-left: auto; text-align: right; }
-  .juntos { margin-top: 18px; padding-top: 16px; border-top: 1.5px dashed var(--rojo); }
-  .juntos b { font-size: 56px; font-stretch: 75%; font-weight: 800; font-variant-numeric: tabular-nums; }
-  .juntos span { color: var(--suave); font-size: 16px; display: block; }
-  .qr { margin-top: auto; display: flex; gap: 20px; align-items: center; }
-  .qr img { width: 148px; height: 148px; background: #fff; padding: 6px; }
-  .qr p { font-size: 18px; line-height: 1.35; }
-  .qr p small { display: block; color: var(--suave); font-size: 13px; margin-top: 8px; font-stretch: 75%; font-style: italic; word-break: break-all; }
-  footer { display: flex; align-items: center; gap: 20px; padding: 14px 40px; border-top: 1px solid var(--linea); flex-wrap: wrap; }
-  footer .teclas { flex-basis: 100%; font-size: 14px; }
-  .barra { flex: 1; height: 6px; box-shadow: inset 0 0 0 1px var(--tenue); position: relative; }
-  .barra div { position: absolute; inset: 0 auto 0 0; background: var(--texto); }
-  footer .etiqueta b { color: var(--texto); font-weight: 700; font-style: normal; }
+  #medidor { position: absolute; right: 20px; bottom: 16px; font-family: ui-monospace, Menlo, monospace; font-size: 13px; background: rgba(21,60,107,0.9); padding: 8px 12px; display: none; white-space: pre; }
+
+  /* Qué se está viendo: lo que ve la cámara o lo que se guarda */
+  .hud { position: absolute; left: 24px; top: 24px; width: min(520px, calc(100% - 48px)); height: 112px; pointer-events: none; }
+  .hud > div { position: absolute; inset: 0; padding: 16px 20px; background: rgba(15, 46, 84, .86); backdrop-filter: blur(6px); border: var(--borde); transition: opacity .9s ease, transform .9s ease; }
+  .hud > div.fuera { opacity: 0; transform: translateY(-8px); }
+  .hud b { display: flex; align-items: center; gap: 12px; font-size: 21px; font-stretch: 75%; font-weight: 700; }
+  .hud b i { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+  .hud .ve b i { background: var(--rojo); box-shadow: 0 0 10px var(--rojo); animation: latido 1.6s ease-in-out infinite; }
+  .hud .guarda b i { background: var(--texto); border-radius: 0; }
+  .hud span { display: block; margin-top: 6px; font-size: 16px; line-height: 1.4; color: var(--suave); }
+
+  /* Controles flotantes sobre el mapa */
+  .mandos { position: absolute; left: 24px; bottom: 24px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .mandos .btn { background: rgba(15, 46, 84, .86); backdrop-filter: blur(6px); }
+  .mandos .btn:hover { background: var(--capa); }
+
+  /* La columna */
+  aside { border-left: var(--borde); padding: 20px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; background: rgba(15, 46, 84, .6); scrollbar-width: thin; }
+  .reloj-fila { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+  .reloj { font-size: 76px; }
+  #vel { font-size: 22px; font-stretch: 75%; font-weight: 700; color: var(--suave); }
+  .estado { color: var(--suave); font-size: 15px; margin-top: 8px; }
+  .linea-tiempo { margin-top: 14px; }
+  .linea-tiempo .barra { height: 6px; box-shadow: inset 0 0 0 1px var(--tenue); position: relative; }
+  .linea-tiempo .barra div { position: absolute; inset: 0 auto 0 0; background: var(--texto); transition: width .3s linear; }
+  .linea-tiempo .horas { display: flex; justify-content: space-between; margin-top: 6px; }
+
+  .quien { display: grid; grid-template-columns: 14px 1fr auto; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--linea); }
+  .quien i { width: 14px; height: 14px; border-radius: 50%; }
+  .quien span { font-stretch: 75%; font-weight: 700; font-size: 22px; }
+  .quien small { color: var(--suave); font-size: 14px; text-align: right; }
+  .juntos { display: flex; align-items: baseline; gap: 10px; margin-top: 14px; }
+  .juntos b { font-size: 52px; }
+  .juntos span { color: var(--suave); font-size: 15px; line-height: 1.3; }
+
+  /* Lo que está pasando */
+  #feed { list-style: none; display: flex; flex-direction: column; }
+  #feed li { display: grid; grid-template-columns: 46px 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--linea); font-size: 15px; line-height: 1.35; animation: entra .5s var(--ease); }
+  #feed li:last-child { border-bottom: 0; }
+  #feed time { color: var(--tenue); font-stretch: 75%; font-style: italic; font-variant-numeric: tabular-nums; }
+  #feed li.clave { color: var(--texto); font-weight: 600; }
+  #feed li.clave::before { content: none; }
+  #feed li.clave time { color: var(--rojo); }
+  #feed .vacio { color: var(--suave); font-style: italic; font-stretch: 75%; grid-template-columns: 1fr; }
+  @keyframes entra { from { opacity: 0; transform: translateX(-8px); } }
+
+  .qr { display: flex; gap: 16px; align-items: center; }
+  .qr img { width: 112px; height: 112px; background: #fff; padding: 5px; flex: none; }
+  .qr p { font-size: 17px; line-height: 1.35; font-weight: 600; }
+  .qr p small { display: block; color: var(--suave); font-size: 13px; margin-top: 6px; font-weight: 400; font-stretch: 75%; font-style: italic; word-break: break-all; }
+
+  @media (max-width: 1000px) {
+    body { height: auto; overflow: auto; }
+    main { grid-template-columns: minmax(0, 1fr); }
+    .mapa { height: 62vh; }
+    aside { border-left: 0; border-top: var(--borde); overflow: visible; }
+  }
 </style>
 </head>
 <body>
-<header>
+<header class="topbar">
   <img class="logo" src="/estatico/logo/logo-blanco.svg" alt="Vision Network">
-  <div class="lugar">Nova House</div>
-  <nav class="pantallas"></nav>
+  <div class="contexto"><b>Nova House</b><span>Planta baja · cámara cenital</span></div>
+  <div class="acciones">
+    <span class="vivo quieto" id="vivo">Conectando</span>
+    <button class="btn linea chico" type="button" data-chuleta><span class="tecla">?</span> Atajos</button>
+    <nav class="pantallas"></nav>
+  </div>
 </header>
 <main>
   <div class="mapa">
@@ -68,38 +91,49 @@
     <div id="medidor"></div>
     <div class="hud">
       <div class="ve" id="hud-ve"><b><i></i>Lo que ve la cámara</b><span>La imagen se analiza en el portátil, al momento, y no se guarda.</span></div>
-      <div class="guarda fuera" id="hud-guarda"><b><i></i>Lo que se guarda</b><span>Un punto por persona: dónde está, 12 veces por segundo. Ni caras ni imágenes. El nombre, solo si enseña su tarjeta.</span></div>
+      <div class="guarda fuera" id="hud-guarda"><b><i></i>Lo que se guarda</b><span>Un punto por persona, 12 veces por segundo. Ni caras ni imágenes. El nombre, solo si enseña su tarjeta.</span></div>
+    </div>
+    <div class="mandos" aria-label="Controles de la sala">
+      <button class="btn linea chico" type="button" data-tecla="d"><span class="tecla">D</span> Personas / datos</button>
+      <button class="btn linea chico" type="button" data-tecla="v"><span class="tecla">V</span> Plano</button>
+      <button class="btn linea chico" type="button" data-tecla="c"><span class="tecla">C</span> Casa entera</button>
+      <button class="btn linea chico" type="button" data-tecla=" "><span class="tecla">␣</span> Pausa</button>
     </div>
   </div>
   <aside>
-    <div>
-      <div class="reloj" id="reloj">--:--</div>
+    <section class="panel">
+      <div class="reloj-fila"><div class="reloj vn-cifra" id="reloj">--:--</div><span id="vel"></span></div>
       <div class="estado" id="estado">Conectando…</div>
-    </div>
-    <div class="cifras">
+      <div class="linea-tiempo">
+        <div class="barra"><div id="progreso" style="width:0"></div></div>
+        <div class="horas etiqueta"><span>19:00</span><span>20:00</span></div>
+      </div>
+    </section>
+
+    <div class="kpis">
       <div><b id="n-sala">–</b><span>en la sala</span></div>
       <div><b id="n-corr">–</b><span>corrillos</span></div>
       <div><b id="n-sin">–</b><span>sin nombre</span></div>
     </div>
-    <div class="pareja">
-      <div class="etiqueta">Siguiendo</div>
+
+    <section class="panel marcas">
+      <div class="cab"><h2>Siguiendo a dos personas</h2></div>
       <div class="quien"><i style="background:var(--acento)"></i><span id="nom-a">Ignacio</span><small id="est-a">–</small></div>
       <div class="quien"><i style="background:var(--otro)"></i><span id="nom-b">Andrés</span><small id="est-b">–</small></div>
-      <div class="juntos"><b id="juntos">0</b> min<span>en el mismo corrillo esta noche</span></div>
-    </div>
-    <div class="qr">
-      <img id="qr" alt="">
-      <p>Al salir, Ignacio ve a quién le faltó conocer.<small id="url"></small></p>
-    </div>
+      <div class="juntos"><b class="vn-cifra" id="juntos">0</b><span>min en el mismo corrillo<br>esta noche</span></div>
+    </section>
+
+    <section class="panel">
+      <div class="cab"><h2>Lo que está pasando</h2><span class="etiqueta">en directo</span></div>
+      <ol id="feed" aria-live="polite"><li class="vacio">Esperando a que empiece la noche…</li></ol>
+    </section>
+
+    <section class="panel qr">
+      <img id="qr" alt="Código QR del resumen en el móvil">
+      <p>Escanea y mira lo que ve Ignacio al salir: a quién le faltó conocer.<small id="url"></small></p>
+    </section>
   </aside>
 </main>
-<footer>
-  <span class="etiqueta">19:00</span>
-  <div class="barra"><div id="progreso" style="width:0"></div></div>
-  <span class="etiqueta">20:00</span>
-  <span class="etiqueta" id="vel"></span>
-  <span class="etiqueta teclas"><b>D</b> personas ↔ datos · <b>N</b> vista real · <b>A</b> cámara de cine · <b>espacio</b> pausa · <b>R</b> empezar · <b>V</b> plano · <b>C</b> casa entera · <b>+ −</b> velocidad · ratón: arrastrar mueve, rueda acerca, botón derecho gira</span>
-</footer>
 <script src="/estatico/comun.js"></script>
 <script src="/estatico/gente.js"></script>
 <script src="/estatico/casa3d.js"></script>

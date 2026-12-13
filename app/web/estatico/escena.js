@@ -1,4 +1,4 @@
-// La sala como la enseñaría un sistema de visión: la Nova House en líneas de luz sobre fondo oscuro,
+// La sala como la enseñaría un sistema de visión: la Nova House en líneas de luz sobre el azul de la marca,
 // sacada del plano de casa.json (metros), y la gente como figuras de luz. Es una sola escena en 3D
 // con una cámara que se mueve: el plano es la misma escena vista desde arriba y sin perspectiva, así
 // que pasar de una vista a otra, o de la entrada a la casa entera, es un movimiento de cámara y
@@ -24,7 +24,7 @@ const ESCENA = (() => {
   const LIN = [150, 186, 204];
   const MAT = { blanco: [228, 224, 216, 1], zocalo: [214, 208, 198, 1], azulejo: [228, 224, 216, 1], ladrillo: [170, 96, 70, 1], verde: [70, 132, 66, 1], cristal: [170, 205, 220, 0.4] };
   const OSC = { blanco: [150, 180, 200, 0.045], zocalo: [150, 180, 200, 0.045], azulejo: [170, 195, 205, 0.06], ladrillo: [205, 125, 95, 0.07], verde: [95, 175, 85, 0.15], cristal: [140, 200, 220, 0.05] };
-  const SUELO = { hormigon: [[20, 23, 26, 1], [124, 120, 112, 1]], damero: [[27, 31, 35, 1], [168, 160, 148, 1]], patio: [[16, 18, 20, 1], [96, 104, 92, 1]] };
+  const SUELO = { hormigon: [[21, 60, 107, 1], [124, 120, 112, 1]], damero: [[24, 66, 116, 1], [168, 160, 148, 1]], patio: [[18, 52, 94, 1], [96, 104, 92, 1]] };
   // La hora de la noche, de 0 (19:00, atardecer) a 1 (20:00, noche cerrada), en pasos pequeños para que la
   // casa no se repinte en cada fotograma. AMB oscurece la casa a medida que cae la noche.
   let NOCHE = 0.5, AMB = 1;
@@ -1200,7 +1200,7 @@ const ESCENA = (() => {
     const mide = (txt, fu) => { const k = fu + txt; if (!anchos.has(k)) { c.font = fu; anchos.set(k, c.measureText(txt).width); } return anchos.get(k); };
     const w = Math.max(mide(nombre, f1), lin2 ? mide(lin2, f2) : 0) + 16, hh = grande ? (lin2 ? 46 : 28) : 22;
     c.globalAlpha = a.alfa * al; c.textAlign = "center"; c.textBaseline = "alphabetic";
-    c.fillStyle = grande ? "rgba(10,12,14,0.92)" : "rgba(10,12,14,0.6)";
+    c.fillStyle = grande ? "rgba(14,39,71,0.94)" : "rgba(14,39,71,0.7)";
     c.fillRect(sx - w / 2, top - hh, w, hh); c.fillRect(sx - 0.5, top, 1, 7);
     if (grande) { c.fillStyle = color; c.fillRect(sx - w / 2, top - hh, 3, hh); c.fillRect(sx - 0.5, top, 1, 7); }
     c.font = f1; c.fillStyle = grande ? color : "#dfe8ec"; c.fillText(nombre, sx, top - hh + (grande ? 22 : 16));
