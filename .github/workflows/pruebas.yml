@@ -17,20 +17,30 @@ concurrency:
 
 jobs:
   pruebas:
-    name: pruebas (${{ matrix.os }})
+    name: pruebas (${{ matrix.nombre }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        include:
+          # Windows, como la máquina de la demo: ahí la noche simulada sale idéntica a la guardada
+          # y se comprueba de punta a punta, también el aviso en directo.
+          - os: windows-latest
+            nombre: Windows, la noche entera
+            noche: true
+          # Linux: las pruebas y las reglas del motor sobre lo guardado. La noche no se rehace aquí:
+          # con la libm de Linux los decimales cambian y sale otra noche (314 parejas en vez de 325).
+          - os: ubuntu-latest
+            nombre: Linux
+            noche: false
     defaults:
       run:
         shell: bash
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.14"
           cache: pip
@@ -40,6 +50,7 @@ jobs:
         run: python -m pip install -r requirements.txt pytest==9.0.2
 
       - name: La noche simulada sale igual que la guardada
+        if: matrix.noche
         # posiciones.jsonl no va al repo (24 MB). Se rehace con la semilla 7 y lo que sí está en git
         # (anclajes y verdad) tiene que salir idéntico.
         run: |
@@ -56,5 +67,6 @@ jobs:
           ! grep -q "ROTA" "$RUNNER_TEMP/motor.txt"
 
       - name: Cada aviso de la noche tiene su decisión grabada (python -m app.aviso comprobar)
+        if: matrix.noche
         timeout-minutes: 5
         run: python -m app.aviso comprobar
