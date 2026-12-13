@@ -144,6 +144,8 @@ def preparar(pistas, desde: str, hasta: str, ajustes=None, foco=None):
         datos["inclina"] = dict(aj.get("inclina", {}))                  # cabeza y hombros echados [dx, dy] m, como la persona real
         datos["talla"] = dict(aj.get("talla", {}))                      # estatura (1 = 1,63 m a la cabeza), medida en la imagen
         datos["piernas"] = dict(aj.get("piernas", {}))                  # rodillas y pies de los sentados, medidos en la imagen
+        datos["piernas_pie"] = dict(aj.get("piernas_pie", {}))          # y de los que están quietos de pie
+        datos["inclina_cabeza"] = dict(aj.get("inclina_cabeza", {}))    # la cabeza aparte de los hombros [dx, dy, dz] m
         for i, (x, y, tipo, *resto) in enumerate(aj.get("extra", [])):   # quien no tiene pista (tapado o cortado por el borde)
             for c in datos["cuadros"]:
                 c.append([900 + i, x, y, TIPOS[tipo]])

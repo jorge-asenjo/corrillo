@@ -886,6 +886,12 @@ const ESCENA = (() => {
     f2(9, (P3[0] + p2x) / 2 + co * 0.04, (P3[1] + p2y) / 2 + si * 0.04, (zc + z2) / 2 + 0.02);           // rodillas
     f2(10, (P3[3] + p3x) / 2 + co * 0.04, (P3[4] + p3y) / 2 + si * 0.04, (zc + z3) / 2 + 0.02);
     PX = a.x; PY = a.y;
+    // Solo en los vídeos: quien está quieto de pie, con las rodillas y los pies medidos en la imagen real (desde su sitio).
+    if (a.piernasPie && calma > 0) {
+      const q = a.piernasPie, w = calma;
+      const va = (i, x, y, z) => { P3[i * 3] += (x - P3[i * 3]) * w; P3[i * 3 + 1] += (y - P3[i * 3 + 1]) * w; P3[i * 3 + 2] += (z - P3[i * 3 + 2]) * w; };
+      va(9, a.x + q[0], a.y + q[1], q[2]); va(10, a.x + q[3], a.y + q[4], q[5]); va(2, a.x + q[6], a.y + q[7], 0.03); va(3, a.x + q[8], a.y + q[9], 0.03);
+    }
     if (s > 0) {
       // Sentado: caderas en el asiento, rodillas delante, pies en el suelo y la espalda algo hacia atrás.
       // En una mesa, las manos van al teclado; en un sofá, sobre las piernas.
@@ -914,7 +920,7 @@ const ESCENA = (() => {
       // cada pie; primero la izquierda). En el suelo, las manos van a las rodillas.
       if (a.piernas) {
         const q = a.piernas;
-        sp(9, cx + q[0], cy + q[1], q[2]); sp(10, cx + q[3], cy + q[4], q[5]); sp(2, cx + q[6], cy + q[7], 0.03); sp(3, cx + q[8], cy + q[9], 0.03);
+        sp(9, cx + q[0], cy + q[1], q[2]); sp(10, cx + q[3], cy + q[4], q[5]); sp(2, cx + q[6], cy + q[7], q[10] ?? 0.03); sp(3, cx + q[8], cy + q[9], q[11] ?? 0.03);   // pie en alto: pierna cruzada
         if (k.tipo === "suelo") { sp(6, cx + q[0] * 0.85, cy + q[1] * 0.85, q[2] - 0.04); sp(7, cx + q[3] * 0.85, cy + q[4] * 0.85, q[5] - 0.04); }
       }
       sp(8, bxs + co * 0.03, bys + si * 0.03, zs + 0.21 * talla);
@@ -923,6 +929,7 @@ const ESCENA = (() => {
     }
     // Solo en los vídeos (grabadora.js): el cuerpo echado hacia un lado, para que cabeza y hombros caigan donde los de la persona real.
     if (a.inclina) for (const [i, w] of [[4, 1], [5, 1], [8, 1], [6, 0.5], [7, 0.5]]) { P3[i * 3] += a.inclina[0] * w; P3[i * 3 + 1] += a.inclina[1] * w; }
+    if (a.inclinaCabeza) { P3[24] += a.inclinaCabeza[0]; P3[25] += a.inclinaCabeza[1]; P3[26] += a.inclinaCabeza[2]; }     // la cabeza, aparte (cuello doblado)
     let q = 0;
     for (let i = 0; i < 11; i++) { pr(P3[i * 3], P3[i * 3 + 1], P3[i * 3 + 2]); J[i * 2] = X; J[i * 2 + 1] = Y; if (i === 8) q = Q; }
     Q = q;
