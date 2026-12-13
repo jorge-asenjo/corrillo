@@ -289,10 +289,13 @@ class Errores(Base):
         falso.buscar = falla
         antes = sys.modules.get("app.nova.buscar")
         sys.modules["app.nova.buscar"] = falso
+        motor, vacio = servidor.MOTOR, tempfile.TemporaryDirectory()
+        servidor.MOTOR = Path(vacio.name)  # las 48 tienen su búsqueda guardada: aquí, ninguna
         try:
-            sin_guardar = next(p for p in servidor.noche.nombres if not (servidor.MOTOR / f"nova_{p}.json").exists())
-            r = self.c.get(f"/api/nova/{sin_guardar}?nueva=1")
+            r = self.c.get(f"/api/nova/{next(iter(servidor.noche.nombres))}?nueva=1")
         finally:
+            servidor.MOTOR = motor
+            vacio.cleanup()
             if antes is None:
                 sys.modules.pop("app.nova.buscar", None)
             else:
