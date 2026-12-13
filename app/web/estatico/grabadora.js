@@ -44,7 +44,7 @@ const GRABADORA = (() => {
       const desvio = [antes[0] + (meta[0] - antes[0]) * r, antes[1] + (meta[1] - antes[1]) * r];
       x += desvio[0]; y += desvio[1];
       let a = gente.get(pista);
-      if (!a) { a = nuevo(pista, x, y, p); a.ropa = datos.ropa?.[pista]; a.inclina = datos.inclina?.[pista]; a.talla = datos.talla?.[pista]; a.piernas = datos.piernas?.[pista]; gente.set(pista, a); }
+      if (!a) { a = nuevo(pista, x, y, p); a.ropa = datos.ropa?.[pista]; a.inclina = datos.inclina?.[pista]; a.talla = datos.talla?.[pista]; a.piernas = datos.piernas?.[pista]; a.piernasPie = datos.piernas_pie?.[pista]; a.inclinaCabeza = datos.inclina_cabeza?.[pista]; gente.set(pista, a); }
       a.desvio = desvio;
       const vx = (x - a.x) / DT, vy = (y - a.y) / DT;
       a.vx += (vx - a.vx) * 0.35; a.vy += (vy - a.vy) * 0.35;           // las pistas ya vienen suavizadas: solo quita el temblor
