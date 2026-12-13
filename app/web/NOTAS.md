@@ -294,3 +294,12 @@ Solo se usan herramientas de búsqueda: nada de listas, campañas ni mensajes. E
 ## Marca
 
 Desde el 13-dic la demo lleva la marca Vision Network (`marca/manual.html`): fondo azul de Prusia, línea blanca, rojo solo para lo que faltó, Archivo como única letra (estrecha para títulos, cifras y notas) y esquinas rectas. Los valores están en `estatico/base.css`, que mantiene los nombres de variable de antes (`--fondo`, `--texto`, `--acento`…) con los valores nuevos. Los logos son copia de `marca/logo/` en `estatico/logo/` y están en trazos, así que se ven igual sin la letra. Archivo se carga de Google Fonts: sin internet, la web sale con la letra del sistema y lo demás igual.
+
+## Lo nuevo del rediseño (dic 2026)
+
+- **Logs** (`/logs`, tecla 4): todo lo que registra el servidor (`registro.py`) en directo por `/ws/logs`: peticiones HTTP con su tiempo, conexiones, órdenes, corrillos que duran 30 s o más, quién enseña su tarjeta, la pareja que se sigue, avisos al anfitrión, presentaciones, valoraciones, el chat y los errores de Python. Arriba, cómo va el servidor (vueltas del bucle por segundo, la vuelta más lenta, pistas, pantallas abiertas, hilos). Filtros por nivel y fuente (alt + clic: solo esa fuente), búsqueda (`/`), pausa (espacio), exportar a JSONL (`E`) y «Borrar datos de la demo» (presentaciones y valoraciones; dos pulsaciones).
+- **Saltar en la noche:** pulsar o arrastrar la línea de tiempo de la sala, o ← →. Al arrancar, un hilo recorre la noche (unos 25 s) y guarda el estado del detector cada minuto; hasta entonces la línea está bloqueada. Con la cámara no se puede.
+- **Avisos al anfitrión:** quien lleva `--solo-min` minutos sin corrillo (3 por defecto, porque en la noche simulada nadie pasa de 4; en un evento real, unos 15).
+- **Presentaciones con doble sí** (móvil): se piden, le llegan a la otra persona en «Quieren conocerte» y solo si acepta se hace. Un «no» nunca se ve: queda como pendiente. En `salida/presentaciones.json`.
+- **Valorar la noche** (móvil), de 1 a 5. El organizador solo ve la media, el reparto y los comentarios con 5 o más. En `salida/valoraciones.json`.
+- **Organizador:** mapa de calor (dónde se habló y dónde se estuvo sin hablar, por celdas de medio metro y sin pistas), valoraciones y presentaciones, y comparar ediciones (se guardan en `salida/ediciones.json`).

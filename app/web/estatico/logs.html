@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vision Network · Logs</title>
+<link rel="icon" href="/estatico/logo/icono-app.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0F2E54">
+<link rel="stylesheet" href="/estatico/base.css">
+<style>
+  body { height: 100vh; overflow: hidden; display: grid; grid-template-rows: auto auto auto auto 1fr; }
+
+  /* Cómo va el servidor */
+  .estado { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 1.5px; background: var(--linea); border-bottom: var(--borde); }
+  .estado > div { background: var(--fondo); padding: 10px 16px; }
+  .estado b { display: block; font-size: 26px; font-stretch: 75%; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .estado b.rojo { color: var(--rojo); }
+  .estado span { color: var(--suave); font-size: 12px; }
+  .estado .progreso { height: 3px; background: var(--capa); margin-top: 6px; }
+  .estado .progreso i { display: block; height: 100%; background: var(--texto); width: 0; }
+
+  /* Filtros */
+  .filtros { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 12px 24px; border-bottom: var(--borde); background: rgba(15, 46, 84, .7); }
+  .buscar { display: flex; align-items: center; border: var(--borde-fuerte); background: var(--fondo); flex: 1 1 260px; max-width: 420px; }
+  .buscar kbd { font-family: inherit; color: var(--tenue); padding: 0 10px; font-stretch: 75%; font-style: italic; }
+  .buscar input { flex: 1; background: none; border: 0; padding: 8px 10px 8px 0; font-size: 15px; }
+  .buscar input:focus { outline: none; }
+  .buscar:focus-within { outline: 3px solid var(--rojo); outline-offset: 2px; }
+  .niveles button { display: inline-flex; gap: 6px; align-items: baseline; }
+  .niveles button small { font-stretch: 75%; font-variant-numeric: tabular-nums; opacity: .75; }
+  .fuentes { display: flex; flex-wrap: wrap; gap: 6px; }
+  .fuentes button { background: none; border: 1px solid var(--linea); color: var(--suave); font-size: 13px; padding: 3px 9px; }
+  .fuentes button[aria-pressed="false"] { opacity: .4; text-decoration: line-through; }
+  .fuentes button:hover { border-color: var(--texto); color: var(--texto); }
+  .derecha { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn.pausado { background: var(--rojo); color: #3A0E08; }
+
+  /* Actividad: entradas por segundo del último minuto */
+  .actividad { display: flex; align-items: center; gap: 16px; padding: 8px 24px; border-bottom: var(--borde); }
+  #grafica { flex: 1; height: 38px; display: block; min-width: 0; }
+  .actividad .etiqueta { white-space: nowrap; }
+
+  /* La lista */
+  .lista { overflow-y: auto; min-height: 0; font-size: 14px; scrollbar-width: thin; }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  thead th { position: sticky; top: 0; background: var(--capa); text-align: left; font-weight: 600; font-size: 13px; color: var(--suave); padding: 7px 10px; border-bottom: var(--borde); z-index: 1; }
+  td { padding: 6px 10px; border-bottom: 1px solid rgba(62, 103, 153, .5); vertical-align: top; }
+  tr.fila { cursor: pointer; }
+  tr.fila:hover td { background: rgba(26, 68, 121, .55); }
+  tr.fila.nueva td { animation: destello 1.2s ease-out; }
+  @keyframes destello { from { background: rgba(238, 244, 251, .14); } }
+  .c-hora { width: 108px; font-variant-numeric: tabular-nums; color: var(--suave); white-space: nowrap; }
+  .c-noche { width: 62px; font-variant-numeric: tabular-nums; color: var(--tenue); font-stretch: 75%; font-style: italic; }
+  .c-nivel { width: 70px; }
+  .c-fuente { width: 128px; color: var(--suave); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .c-msg { word-break: break-word; }
+  .nivel { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 7px; border: 1px solid; min-width: 52px; text-align: center; }
+  .nivel.debug { color: var(--tenue); border-color: transparent; font-weight: 500; }
+  .nivel.info { color: var(--texto); border-color: var(--linea); }
+  .nivel.aviso { color: var(--rojo); border-color: var(--rojo); }
+  .nivel.error { color: #3A0E08; background: var(--rojo); border-color: var(--rojo); }
+  tr.fila.debug .c-msg { color: var(--suave); }
+  tr.fila.error .c-msg { color: var(--rojo); font-weight: 600; }
+  tr.datos td { background: rgba(10, 30, 58, .6); padding: 0; }
+  tr.datos pre { margin: 0; padding: 10px 14px 12px 190px; font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; line-height: 1.5; color: var(--suave); white-space: pre-wrap; word-break: break-all; }
+  mark { background: var(--texto); color: var(--vn-azul); padding: 0 1px; }
+  .vacia { padding: 60px 24px; text-align: center; color: var(--suave); font-style: italic; font-stretch: 75%; }
+  .tiene-datos::after { content: " ⋯"; color: var(--tenue); }
+
+  @media (max-width: 1100px) { .estado { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 700px) {
+    body { height: auto; overflow: auto; }
+    .estado { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .filtros, .actividad { padding: 10px 16px; }
+    .c-noche, .c-fuente { display: none; }
+    tr.datos pre { padding-left: 14px; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <img class="logo" src="/estatico/logo/logo-blanco.svg" alt="Vision Network">
+  <div class="contexto"><b>Logs</b><span>Lo que pasa en el servidor, en cada momento</span></div>
+  <div class="acciones">
+    <span class="vivo quieto" id="vivo">Conectando</span>
+    <button class="btn linea chico" type="button" data-chuleta><span class="tecla">?</span> Atajos</button>
+    <nav class="pantallas"></nav>
+  </div>
+</header>
+
+<div class="estado" aria-label="Estado del servidor">
+  <div><b id="e-hora">--:--</b><span id="e-fuente">noche</span><div class="progreso"><i id="e-prog"></i></div></div>
+  <div><b id="e-vel">–</b><span>velocidad</span></div>
+  <div><b id="e-fps">–</b><span>vueltas del bucle por segundo</span></div>
+  <div><b id="e-lento">–</b><span>vuelta más lenta (ms)</span></div>
+  <div><b id="e-pistas">–</b><span id="e-corr">pistas · corrillos</span></div>
+  <div><b id="e-avisos">–</b><span>avisos al anfitrión</span></div>
+  <div><b id="e-clientes">–</b><span>pantallas sala · logs</span></div>
+  <div><b id="e-activo">–</b><span id="e-entradas">activo</span></div>
+</div>
+
+<div class="filtros">
+  <label class="buscar"><kbd>/</kbd><input id="buscar" type="search" placeholder="Buscar en mensajes y datos (R066, corrillo, 404…)" aria-label="Buscar en los logs"></label>
+  <div class="seg niveles" role="group" aria-label="Niveles" id="niveles"></div>
+  <div class="fuentes" id="fuentes" aria-label="Fuentes"></div>
+  <div class="derecha">
+    <button class="btn linea chico" id="pausar" type="button"><span class="tecla">␣</span> <span>Pausar</span></button>
+    <button class="btn linea chico" id="limpiar" type="button">Limpiar vista</button>
+    <button class="btn linea chico" id="exportar" type="button">Exportar</button>
+    <button class="btn linea chico" id="borrar-demo" type="button">Borrar datos de la demo</button>
+  </div>
+</div>
+
+<div class="actividad">
+  <span class="etiqueta">Actividad · último minuto</span>
+  <canvas id="grafica" aria-hidden="true"></canvas>
+  <span class="etiqueta" id="ritmo">0 / s</span>
+</div>
+
+<div class="lista" id="lista">
+  <table>
+    <thead><tr><th class="c-hora">Hora</th><th class="c-noche">Noche</th><th class="c-nivel">Nivel</th><th class="c-fuente">Fuente</th><th class="c-msg">Mensaje</th></tr></thead>
+    <tbody id="filas"></tbody>
+  </table>
+  <p class="vacia" id="vacia" hidden>Nada con estos filtros.</p>
+</div>
+
+<script src="/estatico/comun.js"></script>
+<script src="/estatico/logs.js"></script>
+</body>
+</html>

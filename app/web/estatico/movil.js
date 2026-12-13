@@ -4,7 +4,9 @@ if (q.get("marco")) { document.body.classList.add("marco"); navegacion("2"); }
 atajos([]);
 const hoja = document.getElementById("hoja");
 const quitados = new Set(guardado.leer("quitados-" + pid, []));
-const pedidas = new Set(guardado.leer("pedidas-" + pid, []));
+let pres = { enviadas: [], recibidas: [] };     // presentaciones, del servidor
+const api = (ruta, cuerpo) => fetch(ruta, cuerpo ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(cuerpo) } : undefined)
+  .then((r) => (r.ok ? r.json() : Promise.reject(r)));
 
 const minutos = (m) => (m < 1 ? "<1 min" : `${Math.round(m)} min`);
 
@@ -38,7 +40,10 @@ fetch("/api/persona/" + encodeURIComponent(pid))
         <a href="#faltan">Te faltó conocer · ${recs.length}</a>
         <a href="#nova" id="ir-nova" hidden>Fuera de la sala</a>
         <a href="#visto">Coincidiste · ${vistos.length}</a>
+        <a href="#valorar">Valorar</a>
       </nav>
+
+      <section class="bloque" id="recibidas" hidden></section>
 
       <section class="bloque" id="faltan">
         <h2 class="etiqueta">Te faltó conocer</h2>
@@ -65,7 +70,17 @@ fetch("/api/persona/" + encodeURIComponent(pid))
         </ul>
       </section>
 
-      <p class="pie">Vision Network solo sabe dónde estaba cada uno, no lo que se dijo. Nada de vídeo ni de fotos: la cámara da puntos y tu nombre aparece porque enseñaste tu tarjeta. Nadie recibe nada tuyo si no lo pides tú, y una presentación solo llega si las dos personas aceptan.</p>`;
+      <section class="bloque" id="valorar">
+        <h2 class="etiqueta">¿Qué tal la noche?</h2>
+        <p>Una nota del 1 al 5. La organización solo ve la media cuando hay 5 o más, nunca la tuya.</p>
+        <div class="notas" role="radiogroup" aria-label="Nota de la noche">${[1, 2, 3, 4, 5].map((n) => `<button type="button" role="radio" aria-checked="false" data-nota="${n}">${n}</button>`).join("")}</div>
+        <div class="notas-pie"><span>Floja</span><span>Muy buena</span></div>
+        <textarea id="comentario" maxlength="400" placeholder="Si quieres, cuéntanos qué cambiarías (opcional)" aria-label="Comentario"></textarea>
+        <button class="btn" id="enviar-nota" type="button" disabled>Enviar</button>
+        <p class="nota-guardada" id="nota-guardada" hidden></p>
+      </section>
+
+      <p class="pie">Vision Network solo sabe dónde estaba cada uno, no lo que se dijo. Nada de vídeo ni de fotos: la cámara da puntos y tu nombre aparece porque enseñaste tu tarjeta. Nadie recibe nada tuyo si no lo pides tú, y una presentación solo se hace si las dos personas dicen que sí.</p>`;
 
     pintarNova();
     hoja.querySelectorAll("ul.visto button").forEach((b) => b.addEventListener("click", () => {
@@ -79,20 +94,35 @@ fetch("/api/persona/" + encodeURIComponent(pid))
       const texto = b.closest("li").querySelector(".empezar").dataset.texto;
       try { await navigator.clipboard.writeText(texto); aviso("Copiado"); } catch { aviso("No se pudo copiar"); }
     }));
-    hoja.querySelectorAll("[data-pedir]").forEach((b) => b.addEventListener("click", () => {
-      const p = b.dataset.pedir, li = b.closest("li");
-      pedidas.has(p) ? pedidas.delete(p) : pedidas.add(p);
-      guardado.poner("pedidas-" + pid, [...pedidas]);
-      pintarPedida(li, b, pedidas.has(p));
-      if (pedidas.has(p)) aviso(`Pedida. Si ${b.dataset.nombre} acepta, os presentamos`);
+    hoja.querySelectorAll("[data-pedir]").forEach((b) => b.addEventListener("click", async () => {
+      const para = b.dataset.pedir, ya = pres.enviadas.find((x) => x.para === para);
+      if (ya?.estado === "aceptada") return;
+      b.disabled = true;
+      try {
+        pres = await api("/api/presentacion", { de: pid, para, accion: ya ? "anular" : "pedir" });
+        const ahora = pres.enviadas.find((x) => x.para === para);
+        aviso(!ahora ? "Petición retirada" : ahora.estado === "aceptada" ? `¡${b.dataset.nombre} también quería conocerte!` : `Pedida. Si ${b.dataset.nombre} acepta, os presentamos`);
+      } catch { aviso("No se pudo enviar. Prueba otra vez"); }
+      b.disabled = false;
+      pintarPresentaciones();
     }));
-    hoja.querySelectorAll("[data-pedir]").forEach((b) => pintarPedida(b.closest("li"), b, pedidas.has(b.dataset.pedir)));
+    hoja.querySelector("#recibidas").addEventListener("click", async (ev) => {
+      const b = ev.target.closest("[data-responder]"); if (!b) return;
+      b.disabled = true;
+      try {
+        pres = await api("/api/presentacion", { de: pid, para: b.dataset.de, accion: b.dataset.responder });
+        aviso(b.dataset.responder === "aceptar" ? "Hecho: os presentamos" : "Vale. No le llegará ningún «no»");
+      } catch { aviso("No se pudo enviar. Prueba otra vez"); }
+      pintarPresentaciones();
+    });
+    valoracion();
+    actualizarPresentaciones();
+    setInterval(actualizarPresentaciones, 4000);     // por si la otra persona responde mientras lo miras
     vigilarIndice();
   })
   .catch(() => { hoja.innerHTML = `<p class="error">No hay resumen para ${esc(pid)}.</p>`; });
 
 function tarjeta(x, i) {
-  const clave = x.persona || x.nombre;
   const senales = [
     x.tiene_lo_que_buscas && `<span class="chip">Tiene lo que buscas</span>`,
     x.le_aportas && `<span class="chip">Le aportas algo</span>`,
@@ -113,19 +143,63 @@ function tarjeta(x, i) {
       </details>
       ${x.como_empezar ? `<div class="empezar" data-texto="${esc(x.como_empezar)}"><span>Cómo empezar</span>${esc(x.como_empezar)}</div>` : ""}
       <div class="botones">
-        <button class="btn chico" type="button" data-pedir="${esc(clave)}" data-nombre="${esc(x.nombre.split(" ")[0])}">Pedir presentación</button>
+        <button class="btn chico" type="button" data-pedir="${esc(x.persona)}" data-nombre="${esc(x.nombre.split(" ")[0])}">Pedir presentación</button>
         ${x.como_empezar ? `<button class="btn linea chico" type="button" data-copiar>Copiar</button>` : ""}
       </div>
       <p class="pedida-nota" hidden></p>
     </li>`;
 }
 
-function pintarPedida(li, b, si) {
-  b.classList.toggle("pedida", si);
-  b.textContent = si ? "Pedida · deshacer" : "Pedir presentación";
-  const nota = li.querySelector(".pedida-nota");
-  nota.hidden = !si;
-  nota.textContent = `Solo le llega si ${b.dataset.nombre} también pide conocerte. Si no, no sabrá nada.`;
+// Presentaciones con doble sí. Pedida: le llega a la otra persona; si acepta, os presentamos.
+// Si dice que no, aquí sigue saliendo como pendiente: nadie se entera de un no.
+async function actualizarPresentaciones() {
+  try { pres = await api("/api/presentaciones/" + encodeURIComponent(pid)); pintarPresentaciones(); } catch {}
+}
+function pintarPresentaciones() {
+  hoja.querySelectorAll("[data-pedir]").forEach((b) => {
+    const e = pres.enviadas.find((x) => x.para === b.dataset.pedir)?.estado, li = b.closest("li"), nota = li.querySelector(".pedida-nota");
+    b.classList.toggle("pedida", e === "pendiente");
+    b.classList.toggle("hecha", e === "aceptada");
+    b.textContent = e === "aceptada" ? "Os presentamos ✓" : e === "pendiente" ? "Pedida · retirar" : "Pedir presentación";
+    nota.hidden = !e;
+    nota.textContent = e === "aceptada" ? `Los dos habéis dicho que sí. La organización os pondrá en contacto.`
+      : `Le ha llegado a ${b.dataset.nombre}. Si acepta, os presentamos; si no, no te llegará ningún «no».`;
+  });
+  const caja = hoja.querySelector("#recibidas"), rec = pres.recibidas;
+  caja.hidden = !rec.length;
+  if (!rec.length) return;
+  const pendientes = rec.filter((r) => r.estado === "pedida").length;
+  caja.innerHTML = `
+    <h2 class="etiqueta">Quieren conocerte${pendientes ? ` · ${pendientes}` : ""}</h2>
+    <p>Han pedido que os presenten. Si dices que no, no se lo decimos.</p>
+    <ol class="recibidas">${rec.map((r) => `
+      <li class="panel ${r.estado === "aceptada" ? "" : "marcas"}">
+        <h3>${esc(r.nombre)}</h3><div class="rol">${esc(r.rol)}</div>
+        ${r.estado === "aceptada" ? `<p class="hecho">Aceptada. La organización os pondrá en contacto.</p>`
+          : `<div class="botones"><button class="btn chico" type="button" data-responder="aceptar" data-de="${esc(r.de)}">Aceptar</button>
+             <button class="btn linea chico" type="button" data-responder="rechazar" data-de="${esc(r.de)}">Ahora no</button></div>`}
+      </li>`).join("")}
+    </ol>`;
+}
+
+// Valorar la noche: una nota del 1 al 5, que se puede cambiar.
+async function valoracion() {
+  let nota = 0;
+  const botones = [...hoja.querySelectorAll("[data-nota]")], enviar = hoja.querySelector("#enviar-nota"), guardada = hoja.querySelector("#nota-guardada");
+  const marcar = (n) => { nota = n; botones.forEach((b) => b.setAttribute("aria-checked", String(+b.dataset.nota === n))); enviar.disabled = !n; };
+  botones.forEach((b) => b.addEventListener("click", () => marcar(+b.dataset.nota)));
+  try {
+    const v = await api("/api/valoracion/" + encodeURIComponent(pid));
+    if (v.nota) { marcar(v.nota); hoja.querySelector("#comentario").value = v.comentario || ""; guardada.hidden = false; guardada.textContent = `Tu nota: ${v.nota}/5. Puedes cambiarla.`; }
+  } catch {}
+  enviar.addEventListener("click", async () => {
+    enviar.disabled = true;
+    try {
+      await api("/api/valoracion", { persona: pid, nota, comentario: hoja.querySelector("#comentario").value });
+      guardada.hidden = false; guardada.textContent = `Gracias. Tu nota: ${nota}/5.`; aviso("Gracias por valorar la noche");
+    } catch { aviso("No se pudo enviar. Prueba otra vez"); }
+    enviar.disabled = false;
+  });
 }
 
 // El índice de arriba marca la sección que se está leyendo.

@@ -1,6 +1,6 @@
-// Lo común de las tres pantallas: teclas 1, 2 y 3 para pasar de una a otra en el proyector,
+// Lo común de las pantallas: teclas 1, 2, 3 y 4 para pasar de una a otra en el proyector,
 // la navegación, los avisos y la chuleta de atajos (tecla ?).
-const PANTALLAS = { "1": "/", "2": "/movil?p=R066&marco=1", "3": "/organizador" };
+const PANTALLAS = { "1": "/", "2": "/movil?p=R066&marco=1", "3": "/organizador", "4": "/logs" };
 addEventListener("keydown", (e) => {
   if (e.target.closest("input, textarea") || e.metaKey || e.ctrlKey || e.altKey) return;
   if (PANTALLAS[e.key]) location.href = PANTALLAS[e.key];
@@ -9,7 +9,7 @@ function navegacion(actual) {
   const n = document.querySelector("nav.pantallas");
   if (!n) return;
   n.setAttribute("aria-label", "Pantallas de la demo");
-  n.innerHTML = [["1", "Sala"], ["2", "Al salir"], ["3", "Organizador"]]
+  n.innerHTML = [["1", "Sala"], ["2", "Al salir"], ["3", "Organizador"], ["4", "Logs"]]
     .map(([k, t]) => `<a href="${PANTALLAS[k]}"${k === actual ? ' aria-current="page"' : ""}><kbd>${k}</kbd>${t}</a>`)
     .join("");
 }
@@ -31,7 +31,7 @@ function aviso(texto) {
 
 // La chuleta: cada pantalla pasa sus atajos como [[tecla, qué hace], ...].
 function atajos(lista) {
-  const todas = [...lista, ["1 2 3", "Sala, Al salir y Organizador"], ["?", "Esta chuleta"], ["Esc", "Cerrar"]];
+  const todas = [...lista, ["1 2 3 4", "Sala, Al salir, Organizador y Logs"], ["?", "Esta chuleta"], ["Esc", "Cerrar"]];
   let capa = null;
   const cerrar = () => { capa?.remove(); capa = null; };
   const abrir = () => {
