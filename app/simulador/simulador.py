@@ -1,6 +1,6 @@
 """La sala simulada: las 48 personas de Madrid del kit durante una hora de evento.
 
-Emite posiciones con el mismo formato que la cámara (arquitectura.md, «Los formatos»), unas 5 por
+Emite posiciones con el mismo formato que la cámara (docs/arquitectura.md, «Los formatos»), unas 5 por
 segundo, y los anclajes de la puerta. Aparte guarda la verdad: quién estuvo en el corrillo de quién
 y cuánto rato. El detector no ve la verdad; solo sirve para medirlo.
 

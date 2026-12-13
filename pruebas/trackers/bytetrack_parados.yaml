@@ -1,4 +1,4 @@
-# ByteTrack de ultralytics para gente casi parada (ver investigacion/herramientas-vision.md).
+# ByteTrack de ultralytics para gente casi parada (ver docs/investigacion/herramientas-vision.md).
 tracker_type: bytetrack
 track_high_thresh: 0.25
 track_low_thresh: 0.1
