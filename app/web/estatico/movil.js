@@ -5,6 +5,9 @@ atajos([]);
 const hoja = document.getElementById("hoja");
 const quitados = new Set(guardado.leer("quitados-" + pid, []));
 let pres = { enviadas: [], recibidas: [] };     // presentaciones, del servidor
+const mias = new Map();     // persona -> mi recomendación sobre ella (de /api/persona/pid)
+const suyas = new Map();    // persona -> su recomendación sobre mí, solo tras el doble sí (null si no la hay)
+let yo = { nombre: pid, rol: null };
 const api = (ruta, cuerpo) => fetch(ruta, cuerpo ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(cuerpo) } : undefined)
   .then((r) => (r.ok ? r.json() : Promise.reject(r)));
 
@@ -23,6 +26,8 @@ Promise.all([fetch("/api/persona/" + encodeURIComponent(pid)).then((r) => (r.ok 
     antes = marcadas;
     const recs = [...todas].sort((a, b) => (antes.has(b.persona) - antes.has(a.persona)) || a.puesto - b.puesto);
     const nombre = r.nombre || pid, pila = nombre.split(" ")[0];
+    yo.nombre = nombre;
+    todas.forEach((x) => mias.set(x.persona, x));
     document.title = `Vision Network · ${nombre}`;
     const lado = document.getElementById("lado-1");
     if (lado) lado.textContent = `Al salir, ${pila} abre su resumen en el móvil.`;
@@ -105,14 +110,20 @@ Promise.all([fetch("/api/persona/" + encodeURIComponent(pid)).then((r) => (r.ok 
       const texto = b.closest("li").querySelector(".empezar").dataset.texto;
       try { await navigator.clipboard.writeText(texto); aviso("Copiado"); } catch { aviso("No se pudo copiar"); }
     }));
+    hoja.addEventListener("click", async (ev) => {      // el mensaje de la presentación (se repinta cada 4 s)
+      const b = ev.target.closest("[data-copiar-mensaje]"); if (!b) return;
+      const texto = b.closest(".presentada").querySelector(".mensaje p").textContent;
+      try { await navigator.clipboard.writeText(texto); aviso("Mensaje copiado"); } catch { aviso("No se pudo copiar"); }
+    });
     hoja.querySelectorAll("[data-pedir]").forEach((b) => b.addEventListener("click", async () => {
       const para = b.dataset.pedir, ya = pres.enviadas.find((x) => x.para === para);
-      if (ya?.estado === "aceptada") return;
+      if (hechas().has(para)) return;
       b.disabled = true;
       try {
         pres = await api("/api/presentacion", { de: pid, para, accion: ya ? "anular" : "pedir" });
         const ahora = pres.enviadas.find((x) => x.para === para);
-        aviso(!ahora ? "Petición retirada" : ahora.estado === "aceptada" ? `¡${b.dataset.nombre} también quería conocerte!` : `Pedida. Si ${b.dataset.nombre} acepta, os presentamos`);
+        if (hechas().has(para)) presentadas?.add(para);     // el aviso ya lo da este botón
+        aviso(hechas().has(para) ? `¡${b.dataset.nombre} también quería conocerte!` : !ahora ? "Petición retirada" : `Pedida. Si ${b.dataset.nombre} acepta, os presentamos`);
       } catch { aviso("No se pudo enviar. Prueba otra vez"); }
       b.disabled = false;
       pintarPresentaciones();
@@ -122,6 +133,7 @@ Promise.all([fetch("/api/persona/" + encodeURIComponent(pid)).then((r) => (r.ok 
       b.disabled = true;
       try {
         pres = await api("/api/presentacion", { de: pid, para: b.dataset.de, accion: b.dataset.responder });
+        presentadas?.add(b.dataset.de);
         aviso(b.dataset.responder === "aceptar" ? "Hecho: os presentamos" : "Vale. No le llegará ningún «no»");
       } catch { aviso("No se pudo enviar. Prueba otra vez"); }
       pintarPresentaciones();
@@ -159,39 +171,99 @@ function tarjeta(x, i) {
         ${x.como_empezar ? `<button class="btn linea chico" type="button" data-copiar>Copiar</button>` : ""}
       </div>
       <p class="pedida-nota" hidden></p>
+      <div class="presentada" hidden></div>
     </li>`;
 }
 
 // Presentaciones con doble sí. Pedida: le llega a la otra persona; si acepta, os presentamos.
 // Si dice que no, aquí sigue saliendo como pendiente: nadie se entera de un no.
+let presentadas = null;     // con quién había ya doble sí, para avisar solo de los nuevos
 async function actualizarPresentaciones() {
-  try { pres = await api("/api/presentaciones/" + encodeURIComponent(pid)); pintarPresentaciones(); } catch {}
+  try {
+    pres = await api("/api/presentaciones/" + encodeURIComponent(pid));
+    const ahora = hechas(), nuevas = presentadas ? [...ahora.keys()].filter((p) => !presentadas.has(p)) : [];
+    presentadas = new Set([...(presentadas || []), ...ahora.keys()]);
+    if (nuevas.length) aviso(`${ahora.get(nuevas[0]).nombre.split(" ")[0]} ha dicho que sí: os presentamos`);
+    pintarPresentaciones();
+  } catch {}
 }
+// Con quién hay doble sí: la pedí yo y aceptó, o la pidió la otra persona y acepté (o la pedimos los dos).
+function hechas() {
+  const h = new Map();
+  pres.enviadas.forEach((x) => x.estado === "aceptada" && h.set(x.para, x));
+  pres.recibidas.forEach((x) => x.estado === "aceptada" && h.set(x.de, x));
+  return h;
+}
+const pintado = new WeakMap();      // se repinta cada 4 s: solo si cambia, para no perder la selección ni el foco
+const pintar = (el, html) => { if (pintado.get(el) !== html) { pintado.set(el, html); el.innerHTML = html; } };
 function pintarPresentaciones() {
+  const h = hechas();
+  completar([...h.keys()]);
   hoja.querySelectorAll("[data-pedir]").forEach((b) => {
-    const e = pres.enviadas.find((x) => x.para === b.dataset.pedir)?.estado, li = b.closest("li"), nota = li.querySelector(".pedida-nota");
+    const para = b.dataset.pedir, e = h.has(para) ? "aceptada" : pres.enviadas.find((x) => x.para === para)?.estado;
+    const li = b.closest("li"), nota = li.querySelector(".pedida-nota"), caja = li.querySelector(".presentada");
     b.classList.toggle("pedida", e === "pendiente");
     b.classList.toggle("hecha", e === "aceptada");
     b.textContent = e === "aceptada" ? "Os presentamos ✓" : e === "pendiente" ? "Pedida · retirar" : "Pedir presentación";
-    nota.hidden = !e;
-    nota.textContent = e === "aceptada" ? `Los dos habéis dicho que sí. La organización os pondrá en contacto.`
-      : `Le ha llegado a ${b.dataset.nombre}. Si acepta, os presentamos; si no, no te llegará ningún «no».`;
+    nota.hidden = e !== "pendiente";
+    nota.textContent = `Le ha llegado a ${b.dataset.nombre}. Si acepta, os presentamos; si no, no te llegará ningún «no».`;
+    if (e === "aceptada" && caja.hidden) li.querySelector("details").open = true;     // el porqué, a la vista
+    caja.hidden = e !== "aceptada";
+    pintar(caja, e === "aceptada" ? presentacion(para, h.get(para), true) : "");
   });
   const caja = hoja.querySelector("#recibidas"), rec = pres.recibidas;
   caja.hidden = !rec.length;
   if (!rec.length) return;
   const pendientes = rec.filter((r) => r.estado === "pedida").length;
-  caja.innerHTML = `
+  pintar(caja, `
     <h2 class="etiqueta">Quieren conocerte${pendientes ? ` · ${pendientes}` : ""}</h2>
     <p>Han pedido que os presenten. Si dices que no, no se lo decimos.</p>
     <ol class="recibidas">${rec.map((r) => `
       <li class="panel ${r.estado === "aceptada" ? "" : "marcas"}">
         <h3>${esc(r.nombre)}</h3><div class="rol">${esc(r.rol)}</div>
-        ${r.estado === "aceptada" ? `<p class="hecho">Aceptada. La organización os pondrá en contacto.</p>`
+        ${r.estado === "aceptada" ? `<div class="presentada">${presentacion(r.de, r, false)}</div>`
           : `<div class="botones"><button class="btn chico" type="button" data-responder="aceptar" data-de="${esc(r.de)}">Aceptar</button>
              <button class="btn linea chico" type="button" data-responder="rechazar" data-de="${esc(r.de)}">Ahora no</button></div>`}
       </li>`).join("")}
-    </ol>`;
+    </ol>`);
+}
+
+// La presentación, tras el doble sí: lo que ya estaba calculado para la pareja y un primer mensaje
+// para copiar. Si no tengo recomendación sobre la otra persona (me pidió ella), uso la suya sobre mí,
+// entre comillas porque está escrita para ella. Sin llamadas a Claude: todo sale de lo guardado.
+function completar(ids) {
+  if (!ids.length) return;
+  if (yo.rol === null) {
+    yo.rol = "";
+    fetch("/api/figuras").then((r) => (r.ok ? r.json() : {}))
+      .then((f) => { yo.rol = f[pid]?.rol || ""; pintarPresentaciones(); }).catch(() => {});
+  }
+  ids.filter((p) => !mias.has(p) && !suyas.has(p)).forEach((p) => {
+    suyas.set(p, null);
+    fetch("/api/persona/" + encodeURIComponent(p)).then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((d) => { suyas.set(p, (d.recomendaciones || []).find((x) => x.persona === pid) || null); pintarPresentaciones(); })
+      .catch(() => {});
+  });
+}
+const enLista = (xs) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} y ${xs.at(-1)}`);
+const enMinuscula = (s) => (/^\p{Lu}\p{Ll}/u.test(s) ? s[0].toLowerCase() + s.slice(1) : s);
+function presentacion(otro, { nombre, rol }, enTarjeta) {
+  const pila = (nombre || otro).split(" ")[0], mia = mias.get(otro), suya = suyas.get(otro);
+  const comun = (mia || suya)?.en_comun_nombres || [];
+  const fila = (dt, dd, cita) => (dd ? `<dt>${dt}</dt><dd${cita ? ` class="cita"` : ""}>${cita ? `«${esc(dd)}»` : esc(dd)}</dd>` : "");
+  const filas = enTarjeta ? "" : mia
+    ? fila("Tiene lo que buscas", mia.tiene_lo_que_buscas) + fila("Tú le aportas", mia.le_aportas)
+    : suya ? fila(`Lo que le contamos a ${esc(pila)} de ti`, suya.tiene_lo_que_buscas, true) + fila(`Lo que le dijimos que te aporta`, suya.le_aportas, true) : "";
+  const comunes = !enTarjeta && comun.length ? `<dt>Conocéis los dos a</dt><dd class="comun">${comun.map((n) => `<span class="chip">${esc(n)}</span>`).join("")}</dd>` : "";
+  const mensaje = `Hola ${pila}, soy ${yo.nombre.split(" ")[0]}${yo.rol ? `, ${enMinuscula(yo.rol)}` : ""}. `
+    + `Estuvimos en Nova House sin llegar a hablar, y los dos hemos dicho que sí a conocernos.`
+    + (comun.length ? ` Conocemos los dos a ${enLista(comun).replace(/\.?$/, ".")}` : "") + ` ¿Te viene bien que hablemos esta semana?`;
+  return `
+    <div class="etiqueta">Os presentamos</div>
+    <p class="lead">${enTarjeta ? `${esc(pila)} también ha dicho que sí.` : `Los dos habéis dicho que sí.`} Ya podéis hablar.</p>
+    ${filas || comunes ? `<dl>${filas}${comunes}</dl>` : ""}
+    <div class="mensaje"><span>Tu primer mensaje a ${esc(pila)}</span><p>${esc(mensaje)}</p></div>
+    <button class="btn chico" type="button" data-copiar-mensaje>Copiar mensaje</button>`;
 }
 
 // Valorar la noche: una nota del 1 al 5, que se puede cambiar.
