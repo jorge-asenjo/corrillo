@@ -253,7 +253,7 @@ function pintarAhora() {
           <div class="quien"><span class="cara">${esc(a.iniciales)}</span>
             <div><h3>${esc(a.nombre)}</h3><div class="rol">${esc(a.rol)}${a.empresa ? " · " + esc(a.empresa) : ""}</div></div></div>
           <p>${esc(a.frase)}</p>
-          <div class="pie-ahora">Lo decide Claude con lo que ve la sala. No se le ha dicho nada a ${esc(a.nombre.split(" ")[0])}: decides tú.</div>
+          <div class="pie-ahora">Sale de lo que ve la sala. No se le ha dicho nada a ${esc(a.nombre.split(" ")[0])}: decides tú.</div>
         </div>`;
     })
     .catch(() => {})

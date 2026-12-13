@@ -311,7 +311,7 @@ if (!GRABAR) requestAnimationFrame(dibujar);
   mapa.addEventListener("dblclick", () => ESCENA.raton.volver());
 })();
 
-// El aviso en directo (tecla S; L pregunta a Claude ahora mismo). Lo que le llega al móvil a quien lleva
+// El aviso en directo (tecla S; L pregunta ahora mismo). Lo que le llega al móvil a quien lleva
 // un rato solo, con lo que hay detrás: por qué, lo que costó y si sale de lo grabado o es en directo.
 const cajaAviso = document.getElementById("aviso");
 let ultimaTarjeta = "", pensandoDesde = 0;
@@ -324,19 +324,19 @@ function pintarAviso(av) {
   const pie = `<div class="lista">${c.disparos} veces alguien llevaba 4 min solo o con un conocido · ${c.avisos} avisos · ${c.no} sin aviso · ${coma(c.dolares, 2)} $${lista ? "<br>" + lista : ""}</div>`;
   if (!t) {
     cajaAviso.className = "ver";
-    cajaAviso.innerHTML = `<div class="cab"><i></i>Aviso en directo</div><div class="sin">Encendido. Cuando alguien lleve 4 minutos solo o con alguien que ya conocía, Claude mirará la sala.</div>${pie}`;
+    cajaAviso.innerHTML = `<div class="cab"><i></i>Aviso en directo</div><div class="sin">Encendido. Cuando alguien lleve 4 minutos solo o con alguien que ya conocía, se mira la sala.</div>${pie}`;
     ultimaTarjeta = "";
     return;
   }
   const clave = `${t.tipo}-${t.t}-${t.para}-${t.estado}`;
   if (t.estado === "pensando" && !ultimaTarjeta.startsWith(`${t.tipo}-${t.t}-${t.para}-pensando`)) pensandoDesde = performance.now();
   const color = t.persona === A ? "var(--acento)" : t.persona === B ? "var(--otro)" : "#c9c5bd";
-  const cab = `<div class="cab"><i></i>${t.tipo === "directo" ? "Claude en directo" : "Aviso en directo"} · ${hora(t.t)} · para ${esc(t.para_nombre)}</div>`;
+  const cab = `<div class="cab"><i></i>${t.tipo === "directo" ? "Aviso en directo" : "Aviso en directo"} · ${hora(t.t)} · para ${esc(t.para_nombre)}</div>`;
   let cuerpo;
   if (t.estado === "pensando") {
-    cuerpo = `<div class="sin">Claude está mirando la sala… ${coma((performance.now() - pensandoDesde) / 1000, 0)} s</div>`;
+    cuerpo = `<div class="sin">Mirando la sala… ${coma((performance.now() - pensandoDesde) / 1000, 0)} s</div>`;
   } else if (!t.avisar) {
-    cuerpo = `<div class="sin">${t.estado === "listo" ? "Esta vez no avisa." : "Sin respuesta de Claude: no sale ningún aviso."}</div>
+    cuerpo = `<div class="sin">${t.estado === "listo" ? "Esta vez no avisa." : "Sin respuesta: no sale ningún aviso."}</div>
       ${t.por_que ? `<div class="porque"><span>Por qué</span>${esc(t.por_que)}</div>` : ""}`;
   } else {
     cuerpo = `<div class="noti">
