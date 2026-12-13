@@ -359,7 +359,19 @@ def valor_sala() -> dict:
             t[1] += bool(par.get("paso"))
     return {"valian": r.get("valian_la_pena"), "pasaron": r.get("pasaron"), "pct": r.get("pct"),
             "sin_ninguna": r.get("personas_sin_ninguna"), "pendientes_media": r.get("pendientes_por_persona_media"),
-            "motivos": sorted(([m, a, b] for m, (a, b) in motivos.items()), key=lambda x: -x[1])}
+            "motivos": sorted(([m, a, b] for m, (a, b) in motivos.items()), key=lambda x: -x[1]),
+            "red": red_anonima(pares, r.get("asistentes") or 0)}
+
+
+def red_anonima(pares: list, asistentes: int) -> dict:
+    """La red de la sala para el organizador: puntos sin nombre ni id (un número barajado) y,
+    por cada conversación que valía la pena, si pasó y su primer motivo."""
+    import random
+    ids = sorted({x for p in pares for x in (p["a"], p["b"])})
+    random.Random(7).shuffle(ids)
+    num = {x: i for i, x in enumerate(ids)}
+    return {"puntos": max(asistentes, len(ids)),
+            "lineas": [[num[p["a"]], num[p["b"]], bool(p.get("paso")), (p.get("motivos") or [""])[0]] for p in pares]}
 
 
 @app.get("/qr.svg")
