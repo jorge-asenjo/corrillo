@@ -5,141 +5,142 @@
   </picture>
 </p>
 
-<p align="center"><b>Una cámara ve corrillos, no caras. Claude cruza lo que cada asistente vino a buscar con lo que pasó.</b></p>
+<p align="center"><b>A camera sees huddles, not faces. Claude cross-checks what each attendee came looking for against what happened.</b></p>
 
 <p align="center">
-  <a href="https://github.com/jorge-asenjo/vision-network/actions/workflows/pruebas.yml"><img alt="Pruebas" src="https://github.com/jorge-asenjo/vision-network/actions/workflows/pruebas.yml/badge.svg"></a>
+  <a href="https://github.com/jorge-asenjo/vision-network/actions/workflows/pruebas.yml"><img alt="Tests" src="https://github.com/jorge-asenjo/vision-network/actions/workflows/pruebas.yml/badge.svg"></a>
   <img alt="Python 3.14" src="https://img.shields.io/badge/python-3.14-1D4E89">
   <img alt="Claude Opus 5.5" src="https://img.shields.io/badge/Claude-Opus%205.5-1D4E89">
-  <a href="LICENSE"><img alt="Licencia MIT" src="https://img.shields.io/badge/licencia-MIT-1D4E89"></a>
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-1D4E89"></a>
 </p>
 
 <p align="center">
-  <a href="https://jorge-asenjo.github.io/vision-network/">Web</a> ·
-  <a href="https://jorge-asenjo.github.io/vision-network/demo/">Demo en el navegador</a> ·
-  <a href="pitch/diapositivas.pdf">Diapositivas</a> (<a href="pitch/slides-en.pdf">EN</a>) ·
-  <a href="docs/arquitectura.md">Arquitectura</a> ·
-  <a href="#en-english">English</a>
+  <a href="https://jorge-asenjo.github.io/vision-network/">Website</a> ·
+  <a href="https://jorge-asenjo.github.io/vision-network/demo/">Browser demo</a> ·
+  <a href="pitch/slides-en.pdf">Slides</a> (<a href="pitch/diapositivas.pdf">ES</a>) ·
+  <a href="docs/arquitectura.md">Architecture</a> ·
+  <a href="EVALUATION.md">Evaluation: rubric → evidence</a> ·
+  <a href="README.es.md">Español</a>
 </p>
 
 ---
 
-Quien organiza un evento paga por juntar a la gente en una sala y no sabe si se ha conocido. Cuenta inscritos y encuestas, no lo que pasa dentro.
+Event organisers pay to bring people together in a room, but they don't know whether those people met. They count sign-ups and surveys, not what happens inside.
 
-**Vision Network se lo dice.** Una cámara wifi doméstica, en una esquina, saca un punto por persona y ve quién coincide con quién: sin caras, sin audio y sin vídeo guardado. Antes del evento, Claude lee lo que cada asistente escribió al inscribirse y decide qué parejas valen la pena. Al acabar:
+**Vision Network tells them.** A home wifi camera in a corner turns each person into a point and sees who spends time with whom: no faces, no audio and no stored video. Before the event, Claude reads what each attendee wrote when signing up and decides which pairs are worth meeting. Afterwards:
 
-- **al organizador** le da el número que le falta: de las parejas que valían la pena, cuántas coincidieron en un corrillo 60 s o más;
-- **a cada asistente**, a quién le faltó conocer, por qué y quién puede presentarlos;
-- **durante el evento**, a quien lleva un rato solo le puede llegar un aviso con alguien de la sala que le interesa.
+- **the organiser** gets the number they are missing: of the pairs worth meeting, how many were together in a huddle for 60 s or more;
+- **each attendee** gets who they missed, why, and who can introduce them;
+- **during the event**, someone who has been alone for a while can get a nudge about someone in the room they are interested in.
 
-Hecho en 48 horas para el hackathon **[Claude Community](https://claude.com/community) × [Nova](https://novatalent.com), «Reinventing Networking»** (Nova House, Madrid, 11-13 de diciembre de 2026).
+Built in 48 hours for the **[Claude Community](https://claude.com/community) × [Nova](https://novatalent.com) "Reinventing Networking"** hackathon (Nova House, Madrid, 11-13 December 2026).
 
-## Índice
+## Contents
 
-- [El resultado, en una noche](#el-resultado-en-una-noche)
-- [Cómo funciona](#cómo-funciona)
-- [Qué hace el código y qué hace Claude](#qué-hace-el-código-y-qué-hace-claude)
-- [Privacidad por diseño](#privacidad-por-diseño)
-- [Quién paga](#quién-paga)
-- [Arranque rápido](#arranque-rápido)
-- [Comprobaciones](#comprobaciones)
-- [Con claves: Claude, Nova y la cámara](#con-claves-claude-nova-y-la-cámara)
-- [Lo medido](#lo-medido)
-- [Qué es real y qué es simulado](#qué-es-real-y-qué-es-simulado)
-- [Estructura del repositorio](#estructura-del-repositorio)
-- [Documentación](#documentación)
-- [Cómo lo construimos](#cómo-lo-construimos)
-- [Gracias](#gracias)
-- [Equipo y licencia](#equipo-y-licencia)
+- [The result, in one night](#the-result-in-one-night)
+- [How it works](#how-it-works)
+- [What the code does and what Claude does](#what-the-code-does-and-what-claude-does)
+- [Privacy by design](#privacy-by-design)
+- [Who pays](#who-pays)
+- [Quick start](#quick-start)
+- [Checks](#checks)
+- [With keys: Claude, Nova and the camera](#with-keys-claude-nova-and-the-camera)
+- [What we measured](#what-we-measured)
+- [What is real and what is simulated](#what-is-real-and-what-is-simulated)
+- [Repository layout](#repository-layout)
+- [Documentation](#documentation)
+- [How we built it](#how-we-built-it)
+- [Thanks](#thanks)
+- [Team and license](#team-and-license)
 
-## El resultado, en una noche
+## The result, in one night
 
-Con las 48 personas de Madrid del kit de Nova, una hora en la Nova House:
+With the 48 Madrid people from the Nova kit, one hour at the Nova House:
 
 | | |
 |---|---|
-| **22 de 65** | parejas que valían la pena y coincidieron en un corrillo 60 s o más (34 %). Las 65 las eligió Claude antes del evento, con lo que cada asistente escribió al inscribirse, de 984 parejas que no se conocían |
-| **21 de 48** | personas no coincidieron con ninguna de sus parejas que valían la pena (6 de ellas no tenían ninguna) |
-| **40 de 43** | parejas que valían la pena y no coincidieron están en el «te faltó conocer» de alguno de los dos |
-| **91 %** | de acierto cuando el detector dice «no coincidisteis», que es en lo que se apoya «te faltó conocer» |
+| **22 of 65** | pairs worth meeting that were together in a huddle for 60 s or more (34 %). Claude chose the 65 before the event, from what each attendee wrote when signing up, out of 984 pairs who didn't know each other |
+| **21 of 48** | people were not together with any of their pairs worth meeting (6 of them had none) |
+| **40 of 43** | pairs worth meeting that were not together appear in the "you missed meeting" list of at least one of the two |
+| **91 %** | accuracy when the detector says "you weren't together", which is what "you missed meeting" relies on |
 
-La historia de la demo: **Ignacio**, psicólogo, viene a buscar médicos de familia que le deriven pacientes. **Andrés** es médico de familia. Tienen cuatro conocidos en común, pasan la noche cada uno con sus amigos y, según la cámara, no coinciden en toda la noche. A las 19:36 a Andrés le llega un aviso con Ignacio; al salir, Andrés es el primero de la lista de Ignacio.
+The demo story: **Ignacio**, a psychologist, is looking for family doctors who can refer patients to him. **Andrés** is a family doctor. They have four acquaintances in common, each spends the night with their own friends and, according to the camera, they are never together all night. At 19:36 Andrés gets a nudge about Ignacio; on the way out, Andrés is first on Ignacio's list.
 
-## Cómo funciona
+## How it works
 
-Una sola tubería con dos fuentes: la cámara y el simulador emiten lo mismo (puntos en metros con su hora), así que todo lo de detrás no sabe de dónde vienen. Si la cámara falla en la demo, el producto sigue.
+One single pipeline with two sources: the camera and the simulator emit the same thing (points in metres with their timestamp), so nothing downstream knows where they come from. If the camera fails during the demo, the product keeps working.
 
 ```mermaid
 flowchart LR
-    CAM["Cámara Imou<br/>(app/vision)"] --> POS
-    SIM["Noche simulada<br/>(app/simulador)"] --> POS
-    POS["Posiciones<br/>un punto por persona, en metros"] --> DET
-    TAR["Tarjeta con marcador<br/>(app/tarjetas)"] -->|nombre, solo si quiere| DET
-    DET["Detector de corrillos"] --> ENC["Encuentros<br/>parejas y segundos"]
-    KIT["Inscripción<br/>(kit de Nova)"] --> VAL["Claude, antes del evento<br/>qué conversaciones valen la pena"]
-    ENC --> MOT["Motor<br/>reglas en código + Claude"]
+    CAM["Imou camera<br/>(app/vision)"] --> POS
+    SIM["Simulated night<br/>(app/simulador)"] --> POS
+    POS["Positions<br/>one point per person, in metres"] --> DET
+    TAR["Card with marker<br/>(app/tarjetas)"] -->|name, only if they want| DET
+    DET["Huddle detector"] --> ENC["Encounters<br/>pairs and seconds"]
+    KIT["Sign-up<br/>(Nova kit)"] --> VAL["Claude, before the event<br/>which conversations are worth having"]
+    ENC --> MOT["Engine<br/>rules in code + Claude"]
     VAL --> MOT
-    DET --> AVI["Aviso en directo<br/>vigía + Claude"]
-    MOT --> MOV["Móvil del asistente<br/>te faltó conocer"]
-    MOT --> ORG["Organizador<br/>solo cifras de 5 o más"]
-    MOT --> NOV["Nova Recruiter (MCP)<br/>lo que no había en la sala"]
+    DET --> AVI["Live nudge<br/>watcher + Claude"]
+    MOT --> MOV["Attendee's phone<br/>you missed meeting"]
+    MOT --> ORG["Organiser<br/>only figures of 5 or more"]
+    MOT --> NOV["Nova Recruiter (MCP)<br/>what wasn't in the room"]
     NOV --> MOV
     AVI --> MOV
-    DET --> SALA["La sala, en directo"]
+    DET --> SALA["The room, live"]
 ```
 
-| Pantalla | Qué enseña |
+| Screen | What it shows |
 |---|---|
-| **La sala** (proyector) | La Nova House en 3D con la gente moviéndose, los corrillos, las líneas entre quienes coinciden y el aviso en directo. La tecla **D** convierte a las personas en lo que de verdad se guarda: un punto en el suelo |
-| **El móvil del asistente** | Con quién coincidió y a quién le faltó conocer: por qué, qué le aporta y cómo empezar. Debajo, lo que buscaba y no había en la sala, buscado en Nova Recruiter. Presentaciones con doble sí y valoración de la noche |
-| **El organizador** | El número, la sala como red anónima, las cifras de la noche contadas por Claude, el mapa de calor, comparar ediciones y un chat para preguntarle a los datos |
+| **The room** (projector) | The Nova House in 3D with people moving around, the huddles, the lines between people who are together and the live nudge. The **D** key turns the people into what is actually stored: a point on the floor |
+| **The attendee's phone** | Who they were together with and who they missed meeting: why, what that person offers them and how to start. Below, what they were looking for and wasn't in the room, searched in Nova Recruiter. Double-opt-in introductions and a rating of the night |
+| **The organiser** | The number, the room as an anonymous network, the figures of the night told by Claude, the heat map, comparing editions and a chat to ask questions about the data |
 
-## Qué hace el código y qué hace Claude
+## What the code does and what Claude does
 
-**Lo exacto, en código. Claude lee el texto libre, decide y explica.**
+**The exact parts, in code. Claude reads the free text, decides and explains.**
 
-| En código, sin IA | Con Claude |
+| In code, no AI | With Claude |
 |---|---|
-| Quién queda fuera: los que ya se conocen, los que ya coincidieron y, si alguien busca cambio en secreto, su empresa actual (`app/motor/reglas.py`) | Antes del evento, qué conversaciones valen la pena, leyendo la inscripción de toda la sala con su texto libre (`app/motor/valor.py`) |
-| Los hechos de cada pareja: empresa objetivo, etapas a la vez en la misma empresa y conocidos en común | Al acabar, a quién le faltó conocer a cada uno, ordenado y explicado, y la frase de su resumen (`app/motor/`) |
-| El tope: nadie sale recomendado a más de 6 personas | Durante el evento, si avisar a quien lleva un rato solo, de quién y quién puede presentarlos (`app/aviso/decidir.py`) |
-| Las cifras de personas del informe del organizador, con un mínimo de 5 | Qué buscar en Nova Recruiter y a quién elegir de lo que devuelve (`app/nova/buscar.py`) |
-| Cuándo salta un aviso y los topes para no dar la lata (`app/aviso/vigia.py`) | El informe del organizador en diez líneas y el chat sobre los datos de la noche |
+| Who is left out: people who already know each other, people who were already together and, if someone is secretly looking for a job change, their current company (`app/motor/reglas.py`) | Before the event, which conversations are worth having, reading the whole room's sign-ups with their free text (`app/motor/valor.py`) |
+| The facts about each pair: target company, overlapping periods at the same company and acquaintances in common | Afterwards, who each person missed meeting, ranked and explained, and the sentence of their summary (`app/motor/`) |
+| The cap: nobody is recommended to more than 6 people | During the event, whether to nudge someone who has been alone for a while, about whom, and who can introduce them (`app/aviso/decidir.py`) |
+| The people counts in the organiser's report, with a minimum of 5 | What to search for in Nova Recruiter and whom to pick from the results (`app/nova/buscar.py`) |
+| When a nudge fires and the caps so it doesn't nag (`app/aviso/vigia.py`) | The organiser's report in ten lines and the chat about the night's data |
 
-Cómo se hace fiable:
+How we make it reliable:
 
-- **Salida estructurada y validada.** Todo lo que devuelve Claude pasa por un esquema (pydantic) y por comprobaciones propias: ids dentro de los candidatos, sin repetidos, cifras solo las que se le dieron y nada que delate a quien busca cambio. Si falla, se reintenta explicándole el fallo; si sigue fallando, se marca y el hueco queda vacío. **Nunca se rellena a mano.**
-- **Grabado por huella.** Cada respuesta se guarda con la huella (un hash) de lo que vio. La demo se reproduce sin red y sin claves. La tecla **L** hace una llamada real a Claude, con clave y red.
-- **Repetible.** Se pidió dos veces la lista entera de parejas que valen la pena: las dos pasadas dan el mismo veredicto en 1.959 de 1.968 (99,5 %). Mide la repetibilidad, no el acierto.
-- **Coste a la vista.** Cada llamada apunta sus tokens y sus dólares en el `llamadas.jsonl` de su pieza.
+- **Structured, validated output.** Everything Claude returns goes through a schema (pydantic) and our own checks: ids within the candidates, no duplicates, only the figures it was given, and nothing that gives away someone looking for a job change. If a check fails, it retries and tells Claude what failed; if it still fails, it is flagged and the slot is left empty. **It is never filled in by hand.**
+- **Recorded by fingerprint.** Each response is stored with the fingerprint (a hash) of what it saw. The demo replays with no network and no keys. The **L** key makes a real call to Claude, with a key and network.
+- **Repeatable.** We asked twice for the whole list of pairs worth meeting: both runs give the same verdict on 1,959 of 1,968 (99.5 %). This measures repeatability, not accuracy.
+- **Cost in plain sight.** Every call logs its tokens and dollars in the `llamadas.jsonl` of its component.
 
-Modelos: `claude-opus-5-5` en el motor, el aviso y Nova; `claude-fable-5-2` en el chat del organizador.
+Models: `claude-opus-5-5` in the engine, the nudge and Nova; `claude-fable-5-2` in the organiser's chat.
 
-## Privacidad por diseño
+## Privacy by design
 
-Son reglas del código, no promesas del pitch. Salen de `docs/investigacion/legal.md`.
+These are rules in the code, not promises in the pitch. They come from `docs/investigacion/legal.md`.
 
-- **Sin caras, sin audio y sin vídeo guardado.** La visión corre en el portátil y solo emite puntos en metros. En la app de la Imou se apagan el audio, la grabación y la nube.
-- **Seguimiento solo por posición y movimiento.** Sin reconocimiento por apariencia (ReID), que el Comité Europeo de Protección de Datos trata como biometría.
-- **Nombre, solo de quien enseña su tarjeta.** Quien no la enseña es un número: no tiene trayectoria guardada ni sale en la lista de nadie.
-- **Al organizador, sin nombres ni ids.** En su informe, una cifra de menos de 5 personas sale como «menos de 5». La red de la sala va con números barajados.
-- **Claude nunca envía nada.** Propone; decide la persona. Las presentaciones piden el sí de los dos, y un «no» nunca se ve.
-- **Quien busca cambio en secreto** no recibe a nadie de su empresa actual ni se le recomienda a nadie de ella, y la validación rechaza un texto que lo insinúe.
+- **No faces, no audio and no stored video.** Vision runs on the laptop and only emits points in metres. In the Imou app, audio, recording and cloud are turned off.
+- **Tracking by position and movement only.** No appearance-based recognition (ReID), which the European Data Protection Board treats as biometrics.
+- **A name only for those who show their card.** Anyone who doesn't is a number: no stored trajectory and they don't appear on anyone's list.
+- **For the organiser, no names or ids.** In their report, any figure under 5 people shows as "fewer than 5". The room network uses shuffled numbers.
+- **Claude never sends anything.** It proposes; the person decides. Introductions need a yes from both sides, and a "no" is never shown.
+- **Someone secretly looking for a job change** gets no one from their current company and is not recommended to anyone there, and validation rejects any text that hints at it.
 
-## Quién paga
+## Who pays
 
-- **Usuario: el asistente.** Al salir recibe con quién coincidió y de 3 a 5 personas que le faltó conocer. No paga.
-- **Cliente: el organizador que vende stands.** Primero, los foros de empleo de universidad; después, ferias y congresos. Propuesta: **150 € por stand**, un 5 % sobre un stand de 3.000 €, con la cámara incluida.
-- **Nova, socio del piloto:** eventos que se repiten en más de 30 ciudades, con gente que puede decir que sí.
-- **Lo que cuesta Claude: 0,16 $ por asistente**: las dos pasadas del motor (qué vale la pena, 3,65 $, y «te faltó conocer», 4,03 $) con los 48 asistentes de Madrid.
+- **User: the attendee.** On the way out they get who they were together with and 3 to 5 people they missed meeting. They don't pay.
+- **Customer: the organiser who sells stands.** First, university job fairs; then, trade fairs and conferences. Proposal: **€150 per stand**, 5 % on a €3,000 stand, camera included.
+- **Nova, pilot partner:** recurring events in more than 30 cities, with people who can say yes.
+- **What Claude costs: $0.16 per attendee**: the two engine passes (what is worth it, $3.65, and "you missed meeting", $4.03) with the 48 Madrid attendees.
 
-Las cuentas, los precios de la competencia y las fuentes están en [`pitch/negocio.md`](pitch/negocio.md).
+The numbers, competitor prices and sources are in [`pitch/negocio.md`](pitch/negocio.md).
 
-## Arranque rápido
+## Quick start
 
-La demo funciona **sin claves y sin red**: lo que decidió Claude está grabado en el repo. Solo la tecla **L**, que llama a Claude en ese momento, necesita clave y red.
+The demo works **with no keys and no network**: what Claude decided is recorded in the repo. Only the **L** key, which calls Claude at that moment, needs a key and network.
 
-Hace falta Python 3.14 (el de la máquina de la demo y el de CI). Las versiones de `requirements.txt` están fijadas a propósito: con otro numpy, la noche simulada sale distinta y lo grabado de Claude deja de encontrarse.
+You need Python 3.14 (the one on the demo machine and in CI). The versions in `requirements.txt` are pinned on purpose: with a different numpy, the simulated night comes out different and Claude's recorded responses can no longer be found.
 
 ```bash
 python -m venv .venv
@@ -147,149 +148,149 @@ python -m venv .venv
 .venv/bin/python app/web/servidor.py          # Windows: .venv\Scripts\python app\web\servidor.py
 ```
 
-La primera vez genera la noche simulada. Después prepara la noche e imprime las direcciones:
+The first time, it generates the simulated night. Then it prepares the night and prints the addresses:
 
-| Pantalla | Dirección | Tecla |
+| Screen | Address | Key |
 |---|---|---|
-| La sala, para el proyector (1920×1080) | `http://localhost:8000/` | 1 |
-| El móvil de Ignacio al salir | `http://localhost:8000/movil?p=R066&marco=1` | 2 |
-| El organizador | `http://localhost:8000/organizador` | 3 |
-| Los logs del servidor | `http://localhost:8000/logs` | 4 |
+| The room, for the projector (1920×1080) | `http://localhost:8000/` | 1 |
+| Ignacio's phone on the way out | `http://localhost:8000/movil?p=R066&marco=1` | 2 |
+| The organiser | `http://localhost:8000/organizador` | 3 |
+| The server logs | `http://localhost:8000/logs` | 4 |
 
-Teclas de la sala: **D** personas ↔ datos, **N** vista real, **A** cámara de cine, **S** aviso, **L** llamada a Claude en ese momento (necesita clave y red), **espacio** pausa, **R** vuelve a las 19:00, **← →** salta en la noche. Las demás teclas y el orden de la demo, en [`app/web/NOTAS.md`](app/web/NOTAS.md).
+Room keys: **D** people ↔ data, **N** real view, **A** cinema camera, **S** nudge, **L** call Claude at that moment (needs a key and network), **space** pause, **R** back to 19:00, **← →** jump through the night. The other keys and the order of the demo are in [`app/web/NOTAS.md`](app/web/NOTAS.md).
 
-Opciones del servidor: `--avisos` (arranca con el aviso encendido), `--vel 50` (la hora en 72 s), `--puerto 8000` y `--camara` (espera a la cámara en vez de la noche simulada).
+Server options: `--avisos` (starts with the nudge on), `--vel 50` (the hour in 72 s), `--puerto 8000` and `--camara` (waits for the camera instead of the simulated night).
 
-## Comprobaciones
+## Checks
 
-Las mismas que pasa CI en cada push (Windows y Linux), sin claves:
+The same ones CI runs on every push (Windows and Linux), with no keys:
 
 ```bash
-python -m pytest                  # pruebas de todas las piezas (app/**/probar_*.py)
-python -m app.motor comprobar     # las reglas del motor sobre lo guardado: «todo en orden»
-python -m app.aviso comprobar     # cada aviso de la noche tiene su decisión grabada: «0 sin grabar»
+python -m pytest                  # tests for every component (app/**/probar_*.py)
+python -m app.motor comprobar     # the engine rules on the stored data: «todo en orden» (all in order)
+python -m app.aviso comprobar     # every nudge of the night has its decision recorded: «0 sin grabar» (0 unrecorded)
 ```
 
-En Windows, CI además rehace la noche simulada con la semilla 7 y comprueba que sale idéntica a la guardada. En Linux, pasa la noche guardada (`posiciones.jsonl.gz`) por el detector y comprueba que da los mismos encuentros.
+On Windows, CI also regenerates the simulated night with seed 7 and checks that it is identical to the stored one. On Linux, it runs the stored night (`posiciones.jsonl.gz`) through the detector and checks that it gives the same encounters.
 
-## Con claves: Claude, Nova y la cámara
+## With keys: Claude, Nova and the camera
 
-Copia `.env.example` como `.env` en la raíz (no se sube al repo) y rellena lo que uses.
+Copy `.env.example` to `.env` in the root (it is not committed) and fill in what you use.
 
 **Claude** (`ANTHROPIC_API_KEY`):
 
 ```bash
-python -m app.motor.valor          # antes del evento: qué conversaciones valen la pena
-python -m app.motor todo           # al acabar: perfiles, «te faltó conocer», resúmenes e informe
-python -m app.motor demo R066      # una sola llamada en directo, para Ignacio
-python -m app.aviso noche          # pasa la noche con el vigía y graba lo que decide Claude
-python -m app.aviso directo R051 37  # un aviso de verdad: la sala del minuto 37, para Andrés
-python -m app.motor coste          # lo gastado, por pasada
+python -m app.motor.valor          # before the event: which conversations are worth having
+python -m app.motor todo           # afterwards: profiles, "you missed meeting", summaries and report
+python -m app.motor demo R066      # a single live call, for Ignacio
+python -m app.aviso noche          # runs the night through the watcher and records what Claude decides
+python -m app.aviso directo R051 37  # a real nudge: the room at minute 37, for Andrés
+python -m app.motor coste          # what was spent, per pass
 ```
 
-Lo ya calculado se reutiliza por huella; `--rehacer` lo pide todo otra vez.
+Anything already computed is reused by fingerprint; `--rehacer` requests everything again.
 
-**Nova Recruiter**, por su MCP. Solo herramientas de búsqueda: nada de listas, campañas ni mensajes.
+**Nova Recruiter**, through its MCP. Search tools only: no lists, campaigns or messages.
 
 ```bash
-python -m app.nova.conectar        # una vez: inicia sesión y guarda el acceso en .env
-python -m app.nova.buscar R066     # lo que Ignacio buscaba y no había en la sala
+python -m app.nova.conectar        # once: signs in and saves the access in .env
+python -m app.nova.buscar R066     # what Ignacio was looking for and wasn't in the room
 ```
 
-**La cámara de verdad** (opcional y pesado: unos 2 GB con torch). Instala `requirements-vision.txt`, pon `IMOU_CODIGO` en `.env` y sigue [`app/vision/NOTAS.md`](app/vision/NOTAS.md):
+**The real camera** (optional and heavy: about 2 GB with torch). Install `requirements-vision.txt`, set `IMOU_CODIGO` in `.env` and follow [`app/vision/NOTAS.md`](app/vision/NOTAS.md):
 
 ```bash
-python app/web/servidor.py --camara    # 1. la web, esperando a la cámara
-python -m app.vision.vision            # 2. de la cámara a puntos en metros
+python app/web/servidor.py --camara    # 1. the web app, waiting for the camera
+python -m app.vision.vision            # 2. from the camera to points in metres
 ```
 
-## Lo medido
+## What we measured
 
-| Qué | Cifra | Detalle |
+| What | Figure | Detail |
 |---|---|---|
-| Detector de corrillos | F1 0,62 | En la sala simulada, con 48 personas en 60 m². En ConfLab, el mejor conjunto público (48 personas, 10 cámaras), el acierto medio es 0,51 |
-| «No coincidisteis» | acierta el 91 % | De cada 10 personas que el detector da como no vistas, 9 de verdad no lo fueron |
-| Visión | < 0,1 s | Del fotograma al punto en la web. Detecta unas 20 imágenes por segundo con YOLO 11n en la gráfica Intel (OpenVINO) |
-| Calibración | 20-30 cm | Error de posición junto a los pilares y en la alfombra (unos 40 cm contra la pared del fondo) |
-| Tarjetas | hasta 8 m | Distancia de lectura del marcador ArUco de 12 cm con la Imou (simulado) |
-| Qué vale la pena | 3,65 $ | La lista de las 48 personas, una vez antes del evento (49 llamadas, pruebas incluidas) |
-| «Te faltó conocer» | 4,03 $ | La pasada entera: 149 llamadas en unos 5 minutos y medio |
-| Aviso en directo | 0,03 $ por consulta | 0,99 $ la noche entera para 48 personas. Mediana de 7,4 s por decisión |
-| Llamada de la demo | 0,04 $ | Unos 12 s con la caché caliente |
+| Huddle detector | F1 0.62 | In the simulated room, with 48 people in 60 m². On ConfLab, the best public dataset (48 people, 10 cameras), the average accuracy is 0.51 |
+| "You weren't together" | 91 % correct | Of every 10 people the detector reports as not seen together, 9 really weren't |
+| Vision | < 0.1 s | From frame to point on the web app. It detects about 20 frames per second with YOLO 11n on the Intel GPU (OpenVINO) |
+| Calibration | 20-30 cm | Position error next to the pillars and on the carpet (about 40 cm against the back wall) |
+| Cards | up to 8 m | Reading distance of the 12 cm ArUco marker with the Imou (simulated) |
+| What is worth it | $3.65 | The list for the 48 people, once before the event (49 calls, tests included) |
+| "You missed meeting" | $4.03 | The whole pass: 149 calls in about 5 and a half minutes |
+| Live nudge | $0.03 per query | $0.99 for the whole night for 48 people. Median of 7.4 s per decision |
+| Demo call | $0.04 | About 12 s with a warm cache |
 
-Las fuentes y lo que no se ha podido medir están en el `NOTAS.md` de cada pieza.
+The sources, and what we could not measure, are in each component's `NOTAS.md`.
 
-## Qué es real y qué es simulado
+## What is real and what is simulated
 
-| Real | Simulado |
+| Real | Simulated |
 |---|---|
-| Lo que decide y escribe Claude | La noche: las 48 personas de Madrid moviéndose por la Nova House durante una hora |
-| El detector de corrillos, medido contra la verdad del simulador | Los perfiles: el kit de la organización, 200 perfiles con nombres y empresas inventados y respuestas simuladas |
-| La cámara de la esquina, que manda posiciones en metros por el mismo servidor | |
-| La búsqueda en Nova Recruiter | |
+| What Claude decides and writes | The night: the 48 Madrid people moving around the Nova House for one hour |
+| The huddle detector, measured against the simulator's ground truth | The profiles: the organisers' kit, 200 profiles with made-up names and companies and simulated answers |
+| The camera in the corner, which sends positions in metres through the same server | |
+| The search in Nova Recruiter | |
 
-La noche simulada sabe quién estuvo de verdad con quién, y eso es lo que permite medir cuánto acierta el detector.
+The simulated night knows who was really with whom, and that is what lets us measure how accurate the detector is.
 
 <p align="center">
-  <img alt="Subiendo la cámara Imou a la esquina de la Nova House" src="docs/fotos/subiendo-la-camara.jpg" height="320">
-  <img alt="Un portátil con la imagen de la Imou y la calibración de la sala encima" src="docs/fotos/noche.jpg" height="320">
+  <img alt="Putting the Imou camera up in the corner of the Nova House" src="docs/fotos/subiendo-la-camara.jpg" height="320">
+  <img alt="A laptop showing the Imou image with the room calibration on top" src="docs/fotos/noche.jpg" height="320">
 </p>
-<p align="center"><sub>La cámara de verdad: subiéndola a la esquina de la Nova House y, ya de noche, su imagen en el portátil con la calibración encima (la rejilla del suelo y los pilares)</sub></p>
+<p align="center"><sub>The real camera: putting it up in the corner of the Nova House and, later that night, its image on the laptop with the calibration on top (the floor grid and the pillars)</sub></p>
 
-## Estructura del repositorio
+## Repository layout
 
 ```
 app/
-├── simulador/   la noche simulada y el detector de corrillos, medido contra la verdad
-├── vision/      de la cámara Imou a puntos en metros: detección, seguimiento y calibración
-├── motor/       qué conversaciones valían la pena y a quién le faltó conocer a cada uno
-├── aviso/       el aviso en directo: el vigía (código) y la decisión (Claude)
-├── nova/        la búsqueda en Nova Recruiter por su MCP
-├── web/         el servidor (FastAPI y WebSocket) y las pantallas, sin compilación
-└── tarjetas/    las tarjetas con marcador ArUco para que la cámara ponga nombre a quien quiere
-docs/            arquitectura, cómo llegamos a la idea, investigación previa y fotos del hackathon
-kit/             los datos del hackathon (200 respuestas a la encuesta de Nova)
-pitch/           diapositivas, guion, negocio y preguntas probables (también en inglés)
-marca/           manual de marca, estilos y logos
-web-marca/       la web pública (en GitHub Pages) y la demo en el navegador
-pruebas/         las pruebas de visión de antes de llegar a la sala
+├── simulador/   the simulated night and the huddle detector, measured against the ground truth
+├── vision/      from the Imou camera to points in metres: detection, tracking and calibration
+├── motor/       which conversations were worth having and whom each person missed meeting
+├── aviso/       the live nudge: the watcher (code) and the decision (Claude)
+├── nova/        the search in Nova Recruiter through its MCP
+├── web/         the server (FastAPI and WebSocket) and the screens, no build step
+└── tarjetas/    the cards with an ArUco marker so the camera can name those who want it
+docs/            architecture, how we got to the idea, prior research and photos from the hackathon
+kit/             the hackathon data (200 answers to the Nova survey)
+pitch/           slides, script, business and likely questions (also in English)
+marca/           brand guide, styles and logos
+web-marca/       the public website (on GitHub Pages) and the browser demo
+pruebas/         the vision tests from before we got to the room
 ```
 
-Los pesos de los modelos de visión y los vídeos no están en el repo. Cómo bajarlos está en [`docs/investigacion/herramientas-vision.md`](docs/investigacion/herramientas-vision.md).
+The vision model weights and the videos are not in the repo. How to download them is in [`docs/investigacion/herramientas-vision.md`](docs/investigacion/herramientas-vision.md).
 
-## Documentación
+## Documentation
 
-| Documento | Qué cuenta |
+| Document | What it covers |
 |---|---|
-| [`docs/arquitectura.md`](docs/arquitectura.md) | Cómo encajan las piezas, los formatos que se pasan y las decisiones tomadas |
-| [`app/simulador/NOTAS.md`](app/simulador/NOTAS.md) | Cómo se mueve la gente simulada y cuánto acierta el detector |
-| [`app/vision/NOTAS.md`](app/vision/NOTAS.md) | La cámara: detección, seguimiento, calibración y lo medido |
-| [`app/motor/NOTAS.md`](app/motor/NOTAS.md) | Las reglas, los prompts, la validación y el coste |
-| [`app/aviso/NOTAS.md`](app/aviso/NOTAS.md) | El vigía, los topes, lo grabado y el coste del aviso en directo |
-| [`app/web/NOTAS.md`](app/web/NOTAS.md) | El servidor, las pantallas, las teclas y el orden de la demo |
-| [`app/tarjetas/NOTAS.md`](app/tarjetas/NOTAS.md) | A qué distancia se lee cada tarjeta |
-| [`docs/ideas.md`](docs/ideas.md) y [`docs/investigacion/`](docs/investigacion/) | Cómo llegamos a la idea: competencia, legal, foros y herramientas |
-| [`pitch/`](pitch/) | Diapositivas, guion de 5 minutos, negocio y preguntas probables. En inglés: `slides-en.html`, `slides-en.pdf`, `script-en.md` y `questions-en.md` |
+| [`docs/arquitectura.md`](docs/arquitectura.md) | How the pieces fit together, the formats they pass and the decisions taken |
+| [`app/simulador/NOTAS.md`](app/simulador/NOTAS.md) | How the simulated people move and how accurate the detector is |
+| [`app/vision/NOTAS.md`](app/vision/NOTAS.md) | The camera: detection, tracking, calibration and what was measured |
+| [`app/motor/NOTAS.md`](app/motor/NOTAS.md) | The rules, the prompts, the validation and the cost |
+| [`app/aviso/NOTAS.md`](app/aviso/NOTAS.md) | The watcher, the caps, what is recorded and the cost of the live nudge |
+| [`app/web/NOTAS.md`](app/web/NOTAS.md) | The server, the screens, the keys and the order of the demo |
+| [`app/tarjetas/NOTAS.md`](app/tarjetas/NOTAS.md) | At what distance each card can be read |
+| [`docs/ideas.md`](docs/ideas.md) and [`docs/investigacion/`](docs/investigacion/) | How we got to the idea: competition, legal, forums and tools |
+| [`pitch/`](pitch/) | Slides, 5-minute script, business and likely questions. In English: `slides-en.html`, `slides-en.pdf`, `script-en.md` and `questions-en.md` |
 
-## Cómo lo construimos
+## How we built it
 
-En 48 horas, con varias sesiones de Claude Code en paralelo, una por pieza, cada una en su rama. Las reglas comunes están en [`CLAUDE.md`](CLAUDE.md), y el `NOTAS.md` de cada pieza hace de relevo entre sesiones: cómo se ejecuta, qué se decidió y por qué, qué está medido y qué falta. Cada cambio entra por pull request con una sección «Comprobado», y lo revisan sesiones nuevas, sin el contexto de quien lo hizo, puntuando con la rúbrica del jurado.
-
-<p align="center">
-  <img alt="La mesa de trabajo con cuatro portátiles" src="docs/fotos/mesa.jpg" height="320">
-  <img alt="Comprando cinta en un bazar para sujetar la cámara" src="docs/fotos/comprando-cinta.jpg" height="320">
-</p>
-<p align="center"><sub>Cuatro portátiles y varias sesiones de Claude Code en paralelo · y lo que no hace el código: ir a por cinta para sujetar la cámara</sub></p>
-
-## Gracias
+In 48 hours, with several Claude Code sessions in parallel, one per component, each on its own branch. The shared rules are in [`CLAUDE.md`](CLAUDE.md), and each component's `NOTAS.md` works as the handover between sessions: how to run it, what was decided and why, what is measured and what is missing. Every change goes in through a pull request with a «Comprobado» (Verified) section, and is reviewed by new sessions, without the context of whoever made it, scoring it against the jury's rubric.
 
 <p align="center">
-  <img alt="El equipo colocando la cámara en la Nova House" src="docs/fotos/selfie-camara.jpg" width="640">
+  <img alt="The work table with four laptops" src="docs/fotos/mesa.jpg" height="320">
+  <img alt="Buying tape at a corner shop to hold the camera" src="docs/fotos/comprando-cinta.jpg" height="320">
+</p>
+<p align="center"><sub>Four laptops and several Claude Code sessions in parallel · and what the code doesn't do: going out for tape to hold the camera up</sub></p>
+
+## Thanks
+
+<p align="center">
+  <img alt="The team setting up the camera at the Nova House" src="docs/fotos/selfie-camara.jpg" width="640">
 </p>
 
-Gracias a **[Nova](https://novatalent.com)** ([@Nova-Talent](https://github.com/Nova-Talent)), a **[Claude Community](https://claude.com/community)** ([@anthropics](https://github.com/anthropics)) y a **[Karumi](https://karumi.ai)** ([@karumi-inc](https://github.com/karumi-inc)) por esta oportunidad: un fin de semana en la Nova House para construir algo de verdad, con créditos de Claude, buena comida y la paciencia de dejarnos subir una cámara a la pared.
+Thank you to **[Nova](https://novatalent.com)** ([@Nova-Talent](https://github.com/Nova-Talent)), **[Claude Community](https://claude.com/community)** ([@anthropics](https://github.com/anthropics)) and **[Karumi](https://karumi.ai)** ([@karumi-inc](https://github.com/karumi-inc)) for this opportunity: a weekend at the Nova House to build something real, with Claude credits, good food and the patience to let us put a camera up on the wall.
 
-## Equipo y licencia
+## Team and license
 
 <div align="center">
 <table>
@@ -302,14 +303,4 @@ Gracias a **[Nova](https://novatalent.com)** ([@Nova-Talent](https://github.com/
 </table>
 </div>
 
-Código con licencia [MIT](LICENSE). Los datos de `kit/` son del hackathon (Nova). La sala usa [force-graph](https://github.com/vasturiano/force-graph) (MIT), copiado en `app/web/estatico/vendor/` para que funcione sin internet.
-
----
-
-## In English
-
-**Vision Network** tells event organisers whether their event actually connected people. A home wifi camera in a corner turns each person into a point on the floor (no faces, no audio, no stored video) and detects who spent time with whom. Before the event, Claude reads what every attendee came looking for and decides which conversations were worth having. Afterwards, the organiser gets the number they are missing (of the conversations worth having, how many happened: 22 of 65 in our simulated night with the 48 Madrid attendees from the Nova kit), and each attendee gets who they missed, why, and who can introduce them. During the event, someone who has been alone for a while can get a nudge about someone in the room.
-
-Exact rules live in code (`app/motor/reglas.py`); Claude reads free text, decides and explains, always through validated structured output. Every Claude response is stored by a hash of what it saw, so the demo runs offline with no keys: `pip install -r requirements.txt` and `python app/web/servidor.py`, then open `http://localhost:8000/`. Built in 48 hours for the Claude Community × Nova hackathon (Madrid, December 2026). The pitch in English: [`pitch/slides-en.pdf`](pitch/slides-en.pdf), [`pitch/script-en.md`](pitch/script-en.md) and [`pitch/questions-en.md`](pitch/questions-en.md).
-
-Thank you to [Nova](https://novatalent.com) ([@Nova-Talent](https://github.com/Nova-Talent)), [Claude Community](https://claude.com/community) ([@anthropics](https://github.com/anthropics)) and [Karumi](https://karumi.ai) ([@karumi-inc](https://github.com/karumi-inc)) for the opportunity, and to the jury for their time. Photos of the weekend: [the camera going up](#qué-es-real-y-qué-es-simulado), [the table](#cómo-lo-construimos) and [the team](#gracias).
+Code under the [MIT](LICENSE) license. The data in `kit/` belongs to the hackathon (Nova). The room uses [force-graph](https://github.com/vasturiano/force-graph) (MIT), copied into `app/web/estatico/vendor/` so it works offline.
