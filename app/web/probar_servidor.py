@@ -177,6 +177,30 @@ class Validacion(Base):
 
 
 class Privacidad(Base):
+    def test_presentacion_solo_con_doble_si_y_solo_de_esa_pareja(self):
+        pedir = lambda de, para, accion: self.c.post("/api/presentacion", json={"de": de, "para": para, "accion": accion})
+        ver = lambda pid: self.c.get(f"/api/presentaciones/{pid}").json()
+        pedir("R066", "R051", "pedir")
+        self.assertNotIn("presentacion", ver("R066")["enviadas"][0])         # pedida: aún no hay nada
+        self.assertNotIn("presentacion", ver("R051")["recibidas"][0])
+        pedir("R051", "R066", "aceptar")
+        recs = servidor.leer(servidor.MOTOR / "recomendaciones.json", [])
+        pareja = next(r for r in recs if r["para"] == "R066" and r["persona"] == "R051")
+        campos = {"voz", "tiene_lo_que_buscas", "le_aportas", "en_comun", "mensaje"}
+        ignacio, andres = ver("R066")["enviadas"][0]["presentacion"], ver("R051")["recibidas"][0]["presentacion"]
+        for p in (ignacio, andres):
+            self.assertEqual(set(p), campos)
+            self.assertEqual(p["tiene_lo_que_buscas"], pareja["tiene_lo_que_buscas"])
+            self.assertEqual(len(p["en_comun"]), len(pareja["en_comun"]))
+        self.assertEqual((ignacio["voz"], andres["voz"]), ("mia", "suya"))
+        self.assertTrue(andres["mensaje"].startswith("Hola Ignacio, soy Andrés"))
+        # Nada de otras parejas ni del resto del resumen de nadie.
+        texto = json.dumps(ver("R051"), ensure_ascii=False)
+        otras = [r for r in recs if {r["para"], r["persona"]} != {"R066", "R051"}]
+        self.assertFalse([r["persona"] for r in otras if r["tiene_lo_que_buscas"] in texto or r["le_aportas"] in texto])
+        for fuera in ("te_contestaria", "como_empezar", "coincidiste", "frase", pareja["te_contestaria"]):
+            self.assertNotIn(fuera, texto)
+
     def test_figuras_solo_de_quien_tiene_tarjeta(self):
         self.assertEqual(self.c.get("/api/figuras").json(), {})
         servidor.noche.det.anclar({"persona": "R066", "pista": 3})
