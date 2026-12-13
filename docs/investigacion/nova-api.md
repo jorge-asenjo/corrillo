@@ -31,7 +31,7 @@ Causa Prima, 2-4 oct 2026, mismos organizadores. Lo sé por el repo público de 
 - Errores con código, y «A refused request costs nothing».
 - Cada equipo tenía su organización en GitHub (`claude-hackaton-madrid-team-N`).
 
-Inferencia, no confirmada: el viernes puede haber un kit parecido, con clave por equipo, SDK, reglas y límites de uso. Causa Prima era un juego con puntuación automática; aquí el reto es abierto (`ficha-jurado.md`).
+Inferencia, no confirmada: el viernes puede haber un kit parecido, con clave por equipo, SDK, reglas y límites de uso. Causa Prima era un juego con puntuación automática; aquí el reto es abierto.
 
 ## 3. Nova Recruiter, el buscador de talento
 
@@ -147,8 +147,8 @@ Fuentes no enlazadas arriba: [novarecruiter.ai](https://www.novarecruiter.ai/), 
 
 ## El MCP, conectado (12-dic-2026, noche)
 
-- Cuenta de staging de Jorge, empresa «Vision Network» (web vision-network.space), plan Growth con la tarjeta de prueba de Stripe. No se cobra.
-- URL del servidor MCP: https://staging-parallax.preview.novatalent.com/recruiter/mcp. Está en Claude Code como `nova-recruiter`, en local, en centro y en esta carpeta. Se inicia sesión con `/mcp`.
+- Cuenta de staging, empresa «Vision Network» (web vision-network.space), plan Growth con la tarjeta de prueba de Stripe. No se cobra.
+- URL del servidor MCP: https://staging-parallax.preview.novatalent.com/recruiter/mcp. Está en Claude Code como `nova-recruiter`. Se inicia sesión con `/mcp`.
 - Tiene muchas más herramientas que las 10 de la web: búsquedas, listas cortas, campañas, conversaciones, ATS (vacantes, candidatos, pipeline), CRM, contexto de empresa y créditos.
 - Prueba: «AI engineers en Madrid, 2-6 años, Python, startups» da 500 perfiles. Vienen anonimizados (id `anon-…` y nombre con inicial, p. ej. «Fabián U.») con puesto, empresa, formación y un % de encaje.
 - En Configuración › API se pueden crear claves para llamar a Nova sin MCP.

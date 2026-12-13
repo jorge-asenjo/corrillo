@@ -351,5 +351,4 @@ Cómo lo cerramos
 - **ConcordApp.** El artículo no abrió.
 - **Humanyze.** La venta a LiveChain, vista vía buscador.
 - **Detección de corrillos en 2023-2025.** No encontré resultados más nuevos que los de ConfLab.
-- **El Ramón del jurado.** Que sea Ramón Rodrigáñez, cofundador de Nova.
 - **Precios de Converve.** Son de un competidor y son estimaciones.
