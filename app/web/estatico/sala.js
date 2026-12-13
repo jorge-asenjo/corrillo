@@ -354,3 +354,21 @@ function pintarAviso(av) {
   cajaAviso.innerHTML = cab + cuerpo + medida + pie;
   ultimaTarjeta = clave;
 }
+
+// ?vivo=1: debajo de las cifras de la sala, cuántas de las conversaciones que valían la pena han pasado
+// ya, contadas en directo con lo que lleva el detector (/api/vivo). Sin ?vivo=1 la sala no cambia.
+if (q.get("vivo") === "1") {
+  const fila = document.createElement("div");
+  fila.className = "kpis kpi-vivo";
+  fila.innerHTML = `<div><b id="n-valian">–</b><span>valían la pena y ya han pasado, en directo</span></div>`;
+  document.querySelector(".kpis").after(fila);
+  const cifra = fila.querySelector("b");
+  const pedir = async () => {
+    try {
+      const r = await (await fetch("/api/vivo")).json();
+      if (r.valian) cifra.innerHTML = `${r.pasaron}<small> de ${r.valian}</small>`;
+    } catch {}
+  };
+  pedir();
+  setInterval(pedir, 2000);
+}
