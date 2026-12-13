@@ -1,7 +1,7 @@
 {
  "cifras": {
   "Asistentes": "48",
-  "Conversaciones que valían la pena (las eligió Claude antes del evento) y pasaron": "22 de 65",
+  "Conversaciones que valían la pena (marcadas antes del evento) y pasaron": "22 de 65",
   "Personas que se fueron sin ninguna de las conversaciones que valían la pena": "21 de 48",
   "De las conversaciones que valían la pena y no pasaron, las que están en el «te faltó conocer» de alguno de los dos": "40 de 43",
   "Parejas que coincidieron un minuto o más": "397",
@@ -25,15 +25,15 @@
   "Venían a: contratar talento": "5 de 48"
  },
  "lineas": [
-  "De las 397 parejas que coincidieron un minuto o más, 305 eran parejas nuevas, así que la mayoría de las coincidencias fueron entre personas que no se conocían.",
-  "Nadie se quedó sin coincidir con alguien nuevo: 0 de 48 personas.",
-  "Aun así, 92 de 144 parejas que ya se conocían antes del evento acabaron coincidiendo, de modo que buena parte de los conocidos también se reencontraron.",
-  "De las conversaciones que valían la pena, elegidas antes del evento, pasaron 22 de 65.",
-  "21 de 48 personas se fueron sin ninguna de esas conversaciones que valían la pena.",
-  "De las que no pasaron, 40 de 43 aparecen en el «te faltó conocer» de alguno de los dos, así que casi todas pueden producirse todavía después del evento.",
-  "30 de 48 personas tenían en la sala a alguien de una empresa donde quieren entrar sin conocerlo, y solo 13 de 30 llegaron a coincidir con esa persona.",
-  "Se enviaron 103 recomendaciones de «te faltó conocer», que llegaron a más de 43 de 48 personas; 9 de 48 recibieron 4 o 5, y en 14 parejas la recomendación va en los dos sentidos.",
-  "Como el motivo más repetido fue cambiar de trabajo (25 de 48) y 19 de 48 venían a preparar entrevistas con alguien de dentro, en el próximo evento convendría presentar activamente a quienes quieren entrar en una empresa con la gente de esa empresa que asista.",
-  "También ayudaría alguna dinámica que mezcle a los grupos de conocidos, como rondas cortas por objetivos, para que más conversaciones que valían la pena lleguen a pasar en la propia sala."
+  "De las 397 parejas que coincidieron un minuto o más en el mismo corrillo, 305 fueron parejas nuevas que no se conocían antes del evento.",
+  "Ninguna persona se fue sin coincidir con alguien nuevo: 0 de 48 asistentes se quedaron sin una pareja nueva.",
+  "Aun así, 92 de las 144 parejas que ya se conocían antes del evento acabaron coincidiendo, así que parte del tiempo se fue con caras conocidas.",
+  "De las conversaciones que valían la pena, marcadas antes del evento, solo pasaron 22 de 65, y 21 de 48 personas se fueron sin ninguna de ellas.",
+  "De las conversaciones que valían la pena y no pasaron, 40 de 43 quedaron en el «te faltó conocer» de al menos uno de los dos, así que pueden retomarse después.",
+  "30 de 48 asistentes tenían en la sala a alguien de una empresa donde quieren entrar sin conocerlo, y solo 13 de 30 llegaron a coincidir con esa persona.",
+  "Se enviaron 103 recomendaciones de «te faltó conocer», más de 43 de 48 personas recibieron alguna, 9 de 48 recibieron 4 o 5, y en 14 parejas la recomendación va en los dos sentidos.",
+  "Los motivos más repetidos fueron cambiar de trabajo (25 de 48), encontrar mentor/a (21 de 48) y preparar entrevistas con alguien de dentro (19 de 48), mientras que contratar talento solo lo marcaron 5 de 48.",
+  "Para el próximo evento, conviene presentar de forma activa las conversaciones marcadas como valiosas, por ejemplo con rondas o mesas asignadas, para que no se queden sin pasar.",
+  "También ayudaría señalar en la sala a quienes vienen de empresas buscadas, porque muchos asistentes vienen a cambiar de trabajo o preparar entrevistas y menos de la mitad lo consiguió."
  ]
 }

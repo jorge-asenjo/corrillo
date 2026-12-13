@@ -250,7 +250,7 @@ def cifras_valor(sala: Sala, vistos: Vistos, recomendaciones: list[Recomendacion
     con_alguna = {x for p in pares if p["paso"] for x in (p["a"], p["b"])}
     total = len(sala.ids)
     return {
-        "Conversaciones que valían la pena (las eligió Claude antes del evento) y pasaron": (
+        "Conversaciones que valían la pena (marcadas antes del evento) y pasaron": (
             f"{l['pasaron']} de {l['valian']}"),
         "Personas que se fueron sin ninguna de las conversaciones que valían la pena": agregado(
             total - len(con_alguna), total),
