@@ -192,7 +192,7 @@ Hechos
 - Cuota: 79 € en un solo pago, «no renewals, forever». Gravity y la mentoría entran solo los 3 primeros meses.
 - «Hundreds of members have gotten their membership sponsored by their employer.»
 - City Leaders (nov-2024): a tiempo parcial y pagados según «the engagement and growth of their local sub-communities». Eventos presenciales «once or twice a month» por mercado. [Talent First](https://talentfirst.substack.com/p/nova-expands-through-europe-launching).
-- Sus fundadores, en oct-2024: la IA «will not be able to network the way humans do» y «Quality beats quantity». [Talent First](https://talentfirst.substack.com/p/ai-will-never-be-able-to-network). Lo firma Ramón Rodrigáñez. En el jurado hay un Ramón de Nova: que sea el mismo, sin comprobar.
+- Sus fundadores, en oct-2024: la IA «will not be able to network the way humans do» y «Quality beats quantity». [Talent First](https://talentfirst.substack.com/p/ai-will-never-be-able-to-network). Lo firma Ramón Rodrigáñez.
 
 Lo que saco de ahí (inferencia mía)
 - Con pago único no hay renovación que le diga a Nova si el miembro recibe valor. Necesita otra señal.
