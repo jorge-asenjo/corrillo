@@ -259,6 +259,11 @@ def cifras_valor(sala: Sala, vistos: Vistos, recomendaciones: list[Recomendacion
     }
 
 
+# La leen «Comparar ediciones» (servidor.py) y las ideas del organizador con /tiempo de coincidencia.*conocidos/i.
+TIEMPO_CON_CONOCIDOS = ("Parte del tiempo de coincidencia que fue con conocidos, según los encuentros que detectó la "
+                        "cámara (se queda corta: cuenta de más a desconocidos del corrillo de al lado)")
+
+
 def cifras_informe(
     sala: Sala, encuentros: list[Encuentro], vistos: Vistos, recomendaciones: list[Recomendacion],
     valor: dict | None = None,
@@ -267,17 +272,21 @@ def cifras_informe(
 
     Primero, el número de la pantalla del organizador (cifras_valor), para que el texto diga lo mismo.
 
-    Solo cifras que la cámara mide bien. Lo que el detector se inventa casi siempre es un desconocido
-    del corrillo de al lado (app/simulador/NOTAS.md, punto 2), así que no van ni el tiempo con
-    conocidos (35 % con el detector frente al 54 % de la verdad del simulador) ni las personas que
-    coincidieron con 3 o más nuevas (48 de 48): las dos dicen que la mezcla fue mejor de lo que fue y
-    contradicen el número del organizador. En su lugar va la que menos se desvía: de las parejas que
-    ya se conocían, cuántas coincidieron (92 de 144 con el detector, 105 en la verdad).
+    Todo sale de los encuentros que detectó la cámara. Lo que el detector se inventa casi siempre es un
+    desconocido del corrillo de al lado (app/simulador/NOTAS.md, punto 2), así que exagera lo nuevo:
+    - el tiempo con conocidos sale bajo (35 % con el detector, 54 % en la verdad del simulador): va,
+      porque lo leen «Comparar ediciones» y las ideas del organizador, pero su etiqueta dice que es lo
+      que midió la cámara y que se queda corta;
+    - «3 o más personas nuevas» (48 de 48) no va: dice que la mezcla fue mejor de lo que fue;
+    - va la que menos se desvía: de las parejas que ya se conocían, cuántas coincidieron (92 de 144 con
+      el detector, 105 en la verdad).
     """
     total = len(sala.ids)
     conocidas = [e for e in encuentros if e.b in sala.conoce[e.a]]
     nuevas = [e for e in encuentros if e.b not in sala.conoce[e.a]]
     conocidas_en_sala = sum(len(sala.conoce[p]) for p in sala.ids) // 2
+    seg_conocidas = sum(e.segundos for e in conocidas)
+    seg_total = sum(e.segundos for e in encuentros)
     nuevos_por_persona = {p: sum(1 for q in vistos[p] if q not in sala.conoce[p]) for p in sala.ids}
 
     # Alguien de una empresa de su P26 en la sala, sin conocerlo
@@ -301,6 +310,7 @@ def cifras_informe(
         "Parejas que coincidieron un minuto o más": str(len(encuentros)),
         "Parejas que ya se conocían antes del evento y coincidieron": f"{len(conocidas)} de {conocidas_en_sala}",
         "Parejas nuevas": str(len(nuevas)),
+        TIEMPO_CON_CONOCIDOS: f"{round(100 * seg_conocidas / seg_total)} %" if seg_total else "sin datos",
         "Personas que no coincidieron con nadie nuevo": agregado(
             sum(1 for n in nuevos_por_persona.values() if n == 0), total),
         "Personas que tenían en la sala a alguien de una empresa donde quieren entrar, sin conocerlo": agregado(

@@ -7,6 +7,7 @@
   "Parejas que coincidieron un minuto o más": "397",
   "Parejas que ya se conocían antes del evento y coincidieron": "92 de 144",
   "Parejas nuevas": "305",
+  "Parte del tiempo de coincidencia que fue con conocidos, según los encuentros que detectó la cámara (se queda corta: cuenta de más a desconocidos del corrillo de al lado)": "35 %",
   "Personas que no coincidieron con nadie nuevo": "0 de 48",
   "Personas que tenían en la sala a alguien de una empresa donde quieren entrar, sin conocerlo": "30 de 48",
   "De esas, las que coincidieron con esa persona": "13 de 30",
@@ -25,15 +26,15 @@
   "Venían a: contratar talento": "5 de 48"
  },
  "lineas": [
-  "De las 397 parejas que coincidieron un minuto o más en el mismo corrillo, 305 fueron parejas nuevas que no se conocían antes del evento.",
-  "Ninguna persona se fue sin coincidir con alguien nuevo: 0 de 48 asistentes se quedaron sin una pareja nueva.",
-  "Aun así, 92 de las 144 parejas que ya se conocían antes del evento acabaron coincidiendo, así que parte del tiempo se fue con caras conocidas.",
+  "De los 48 asistentes, 0 de 48 se fueron sin coincidir con alguien nuevo, y en total hubo 397 parejas que coincidieron un minuto o más, de las cuales 305 fueron parejas nuevas.",
+  "Aun así, una parte de la gente se quedó con quien ya conocía: coincidieron 92 de las 144 parejas que ya se conocían antes del evento.",
+  "Según los encuentros que detectó la cámara, el 35 % del tiempo de coincidencia fue con conocidos, y esa cifra se queda corta, porque cuenta de más a desconocidos del corrillo de al lado.",
   "De las conversaciones que valían la pena, marcadas antes del evento, solo pasaron 22 de 65, y 21 de 48 personas se fueron sin ninguna de ellas.",
-  "De las conversaciones que valían la pena y no pasaron, 40 de 43 quedaron en el «te faltó conocer» de al menos uno de los dos, así que pueden retomarse después.",
-  "30 de 48 asistentes tenían en la sala a alguien de una empresa donde quieren entrar sin conocerlo, y solo 13 de 30 llegaron a coincidir con esa persona.",
-  "Se enviaron 103 recomendaciones de «te faltó conocer», más de 43 de 48 personas recibieron alguna, 9 de 48 recibieron 4 o 5, y en 14 parejas la recomendación va en los dos sentidos.",
-  "Los motivos más repetidos fueron cambiar de trabajo (25 de 48), encontrar mentor/a (21 de 48) y preparar entrevistas con alguien de dentro (19 de 48), mientras que contratar talento solo lo marcaron 5 de 48.",
-  "Para el próximo evento, conviene presentar de forma activa las conversaciones marcadas como valiosas, por ejemplo con rondas o mesas asignadas, para que no se queden sin pasar.",
-  "También ayudaría señalar en la sala a quienes vienen de empresas buscadas, porque muchos asistentes vienen a cambiar de trabajo o preparar entrevistas y menos de la mitad lo consiguió."
+  "De las conversaciones que valían la pena y no pasaron, 40 de 43 aparecen en el «te faltó conocer» de alguno de los dos, así que siguen teniendo una segunda oportunidad después del evento.",
+  "30 de 48 personas tenían en la sala a alguien de una empresa donde quieren entrar sin conocerlo, pero solo 13 de 30 llegaron a coincidir con esa persona.",
+  "Se enviaron 103 recomendaciones de «te faltó conocer», que llegaron a más de 43 de 48 personas; 9 de 48 recibieron 4 o 5, y en 14 parejas la recomendación va en los dos sentidos.",
+  "La mayoría venía a cambiar de trabajo (25 de 48), a encontrar mentor/a (21 de 48) o a preparar entrevistas con alguien de dentro (19 de 48), mientras que solo 5 de 48 venían a contratar talento.",
+  "Para el próximo evento, podría organizar presentaciones dirigidas al principio para las conversaciones que valían la pena y para quien tiene en la sala a alguien de una empresa donde quiere entrar, ya que ahí es donde más se quedó sin pasar.",
+  "También podría sumar más gente que venga a contratar o a ejercer de mentor/a y separar a los grupos de conocidos con alguna dinámica de rotación, porque la demanda de cambiar de trabajo y de mentoría superó con creces a quien venía a ofrecerlo."
  ]
 }
