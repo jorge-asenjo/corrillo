@@ -9,3 +9,10 @@ pruebas/modelos/
 preparacion-jorge/
 prompts/
 __pycache__/
+*.py[cod]
+.pytest_cache/
+.venv*/
+venv/
+# Otros .env con claves; el de ejemplo sí va al repo.
+.env.*
+!.env.example

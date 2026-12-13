@@ -91,6 +91,9 @@ def resumen(cmp: dict, cmp_enlace: dict, cf: dict, ev: dict, args) -> str:
 
 
 def main() -> None:
+    import sys
+    for flujo in (sys.stdout, sys.stderr):
+        flujo.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--semilla", type=int, default=7)
     ap.add_argument("--ruido", type=float, default=0.1, help="error de posición en metros (la cámara)")
