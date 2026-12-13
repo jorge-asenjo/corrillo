@@ -12,7 +12,7 @@ python -m venv .venv
 .venv/bin/python app/web/servidor.py             # Windows: .venv\Scripts\python app\web\servidor.py
 ```
 
-Si falta `posiciones.jsonl`, el servidor la genera al arrancar (menos de un minuto). Imprime las tres direcciones:
+Si falta `posiciones.jsonl`, el servidor la genera al arrancar (menos de un minuto). Antes de abrir el puerto prepara la noche (los saltos en el tiempo y el mapa de calor): «Preparando la noche…» y, a los 25-35 s, «Noche lista en N s». Hasta entonces no responde, así que el día de la demo se arranca unos minutos antes y no se reinicia. Imprime las tres direcciones:
 
 | Pantalla | Dirección | Tecla |
 |---|---|---|
@@ -300,8 +300,15 @@ Desde el 13-dic la demo lleva la marca Vision Network (`marca/manual.html`): fon
 ## Lo nuevo del rediseño (dic 2026)
 
 - **Logs** (`/logs`, tecla 4): todo lo que registra el servidor (`registro.py`) en directo por `/ws/logs`: peticiones HTTP con su tiempo, conexiones, órdenes, corrillos que duran 30 s o más, quién enseña su tarjeta, la pareja que se sigue, avisos al anfitrión, presentaciones, valoraciones, el chat y los errores de Python. Arriba, cómo va el servidor (vueltas del bucle por segundo, la vuelta más lenta, pistas, pantallas abiertas, hilos). Filtros por nivel y fuente (alt + clic: solo esa fuente), búsqueda (`/`), pausa (espacio), exportar a JSONL (`E`) y «Borrar datos de la demo» (presentaciones y valoraciones; dos pulsaciones).
-- **Saltar en la noche:** pulsar o arrastrar la línea de tiempo de la sala, o ← →. Al arrancar, un hilo recorre la noche (unos 25 s) y guarda el estado del detector cada minuto; hasta entonces la línea está bloqueada. Con la cámara no se puede.
+- **Saltar en la noche:** pulsar o arrastrar la línea de tiempo de la sala, o ← →. Al arrancar, antes de abrir el puerto, el servidor recorre la noche (unos 25 s) y guarda el estado del detector cada minuto. Antes lo hacía un hilo, que se repartía el GIL con el bucle de la sala: la sala iba a 1-2 fotos por segundo durante más de un minuto. Ahora va a 12 desde la primera; hasta entonces la línea está bloqueada. Con la cámara no se puede.
 - **Avisos al anfitrión:** quien lleva `--solo-min` minutos sin corrillo (3 por defecto, porque en la noche simulada nadie pasa de 4; en un evento real, unos 15).
 - **Presentaciones con doble sí** (móvil): se piden, le llegan a la otra persona en «Quieren conocerte» y solo si acepta se hace. Un «no» nunca se ve: queda como pendiente. En `salida/presentaciones.json`.
 - **Valorar la noche** (móvil), de 1 a 5. El organizador solo ve la media, el reparto y los comentarios con 5 o más. En `salida/valoraciones.json`.
 - **Organizador:** mapa de calor (dónde se habló y dónde se estuvo sin hablar, por celdas de medio metro y sin pistas), valoraciones y presentaciones, y comparar ediciones (se guardan en `salida/ediciones.json`).
+
+## Lo nuevo del 13 de diciembre
+
+- **La huella de la noche que se reproduce.** Cuando la noche está preparada, el servidor pasa el detector por las posiciones que va a reproducir (en otro proceso, unos 30 s) y compara la huella con la de la demo (`2767177f19db`). Si cuadra, lo dice en los logs. Si no, avisa en la consola y en los logs de qué archivo borrar: pasa cuando en la máquina queda un `posiciones.jsonl` generado con otras versiones de numpy.
+- **El chat cuesta lo que apunta.** Cada respuesta del chat del organizador va a `salida/llamadas.jsonl` con sus tokens (también los de caché), el modelo que respondió y los dólares.
+- **Logs sin ruido.** Lo que las pantallas piden cada pocos segundos (`/api/vivo`, `/api/avisos/`, `/api/presentaciones/` y `/api/organizador`) no se apunta si va bien. `/api/logs` trae también el ritmo del bucle.
+- **Escrituras con cerrojo.** Presentaciones, valoraciones, ediciones y el coste del chat se leen, cambian y escriben con un cerrojo, para que dos peticiones a la vez no se pisen.
