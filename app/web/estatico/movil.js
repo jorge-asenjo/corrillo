@@ -11,13 +11,13 @@ fetch("/api/persona/" + encodeURIComponent(pid))
   .then((r) => (r.ok ? r.json() : Promise.reject()))
   .then(({ resumen: r, recomendaciones: recs }) => {
     const nombre = r.nombre || pid;
-    document.title = `Corrillo · ${nombre}`;
+    document.title = `Vision Network · ${nombre}`;
     const lado = document.getElementById("lado-1");
     if (lado) lado.textContent = `Al salir, ${nombre.split(" ")[0]} abre su resumen en el móvil.`;
     const nuevos = (r.coincidiste || []).filter((c) => !c.ya_os_conociais).length;
     const conocidos = (r.coincidiste || []).length - nuevos;
     hoja.innerHTML = `
-      <div class="arriba"><span class="marca">corrillo<i>.</i></span><span class="etiqueta">Tu noche</span></div>
+      <div class="arriba"><img class="logo chico" src="/estatico/logo/logo-blanco.svg" alt="Vision Network"><span class="etiqueta">Tu noche</span></div>
       <div class="hola">
         <div class="etiqueta">Hola, ${esc(nombre.split(" ")[0])}</div>
         <h1>Esto es lo que vio la sala.</h1>
@@ -57,7 +57,7 @@ fetch("/api/persona/" + encodeURIComponent(pid))
         </li>`).join("")}
       </ul>
 
-      <p class="pie">Corrillo solo sabe dónde estaba cada uno, no lo que se dijo. Nada de vídeo ni de fotos: la cámara da puntos y tu nombre aparece porque enseñaste tu tarjeta. Nadie recibe un mensaje tuyo si no lo envías tú.</p>`;
+      <p class="pie">Vision Network solo sabe dónde estaba cada uno, no lo que se dijo. Nada de vídeo ni de fotos: la cámara da puntos y tu nombre aparece porque enseñaste tu tarjeta. Nadie recibe un mensaje tuyo si no lo envías tú.</p>`;
     pintarNova();
     hoja.querySelectorAll("ul.visto button").forEach((b) => b.addEventListener("click", () => {
       const li = b.closest("li"), p = li.dataset.p;
@@ -69,7 +69,7 @@ fetch("/api/persona/" + encodeURIComponent(pid))
   })
   .catch(() => { hoja.innerHTML = `<p class="error">No hay resumen para ${esc(pid)}.</p>`; });
 
-// Lo que no estaba en la sala, en Nova Recruiter (lo busca Claude con el MCP de Nova).
+// Lo que no estaba en la sala, buscado en Nova Recruiter.
 function pintarNova() {
   const caja = document.getElementById("nova");
   fetch("/api/nova/" + encodeURIComponent(pid) + (q.get("nova") === "nueva" ? "?nueva=1" : ""))
@@ -86,7 +86,7 @@ function pintarNova() {
             <p>${esc(x.por_que)}</p>
           </li>`).join("")}
         </ol>
-        <p class="nova-pie">${Number(n.total).toLocaleString("es-ES")}${n.total >= 500 ? "+" : ""} perfiles así en Nova Recruiter. Los elige Claude entre los que encontró Nova.</p>`;
+        <p class="nova-pie">${Number(n.total).toLocaleString("es-ES")}${n.total >= 500 ? "+" : ""} perfiles así en Nova Recruiter. Estos son los que mejor encajan con lo que buscabas.</p>`;
     })
     .catch(() => {});
 }

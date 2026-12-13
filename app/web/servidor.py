@@ -21,8 +21,8 @@ from io import BytesIO
 from pathlib import Path
 
 import uvicorn
-from fastapi import FastAPI, WebSocket, WebSocketDisconnect
-from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
+from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
 RAIZ = Path(__file__).resolve().parents[2]
@@ -343,6 +343,79 @@ def api_organizador():
     cifras = leer(SIM / "cifras.json", {})
     return {"cifras": informe.get("cifras", {}), "lineas": informe.get("lineas", []),
             "evento": cifras.get("evento", {}), "valor": valor_sala()}
+
+
+MODELO_CHAT = "claude-fable-5-2"   # si no está disponible, la API pasa a otro modelo
+SISTEMA_CHAT = """Eres el analista de Vision Network para el organizador de un evento de networking.
+Vision Network detecta con una cámara quién coincide con quién en un corrillo (solo posiciones, ni caras ni audio)
+y lo cruza con lo que cada asistente dijo que venía a buscar. Responde en español, claro y breve,
+a las preguntas del organizador sobre lo que pasó en el evento y qué podría hacer distinto la próxima vez.
+
+Reglas:
+- Usa solo los datos de abajo. Si algo no está en ellos, dilo; no inventes cifras.
+- Al dar una cifra, di de dónde sale (p. ej. «41 de 135 conversaciones que valían la pena»).
+- Privacidad: no hay nombres ni ids y no debes intentar identificar a nadie. Cualquier cifra de menos
+  de 5 personas se dice «menos de 5».
+- Se sabe con quién coincidió cada uno en un corrillo, no de qué se habló.
+- Distingue lo que dicen los datos de tus interpretaciones o recomendaciones.
+- Escribe como una persona del equipo que conoce los datos: frases normales y directas, como en un correo.
+- Nada de formato: sin negritas, sin títulos, sin tablas, sin emojis y sin guiones largos. Una lista
+  corta solo si de verdad hay varias cosas en paralelo.
+- Ve al grano. No empieces alabando la pregunta ni repitiéndola, no cierres con un resumen ni ofreciendo
+  más ayuda, y no hables de ti ni de cómo funcionas."""
+
+
+def datos_chat() -> str:
+    """Lo mismo que ve el organizador (cifras agregadas, sin nombres), para el chat."""
+    informe, cifras, v = leer(MOTOR / "informe.json", {}), leer(SIM / "cifras.json", {}), valor_sala()
+    v = {k: x for k, x in v.items() if k != "red"}
+    if v.get("motivos"):
+        v["motivos"] = [{"motivo": m, "valian_la_pena": t, "pasaron": p} for m, t, p in v["motivos"]]
+    return json.dumps({
+        "cifras_del_informe": informe.get("cifras", {}),
+        "lectura_del_informe": informe.get("lineas", []),
+        "lo_que_vio_el_detector": cifras.get("detector", {}),
+        "dinamica_de_la_sala": cifras.get("evento", {}),
+        "conversaciones_que_valian_la_pena": v,
+        "glosario": {
+            "valian_la_pena": "parejas que no se conocían y donde uno busca lo que el otro tiene",
+            "pasaron": "de esas, las que coincidieron en un corrillo al menos un minuto",
+            "pendientes_media": "conversaciones que valían la pena y no pasaron, por persona («te faltó conocer»)",
+        },
+    }, ensure_ascii=False, indent=1)
+
+
+@app.post("/api/preguntar")
+async def api_preguntar(request: Request):
+    """Chat del organizador: le pasa al modelo las cifras del evento y la conversación, y devuelve
+    la respuesta en texto según se escribe."""
+    cuerpo = await request.json()
+    mensajes = [{"role": m["role"], "content": str(m["content"])[:4000]}
+                for m in cuerpo.get("mensajes", [])[-20:] if m.get("role") in ("user", "assistant") and m.get("content")]
+    if not mensajes or mensajes[-1]["role"] != "user":
+        return JSONResponse({"error": "falta la pregunta"}, 400)
+    import anthropic
+    from app.motor.llm import cliente
+
+    def generar():
+        try:
+            with cliente().beta.messages.stream(
+                model=MODELO_CHAT, max_tokens=16000,
+                betas=["server-side-fallback-2026-07-01"], fallbacks="default",
+                output_config={"effort": "high"},
+                system=[{"type": "text", "text": SISTEMA_CHAT},
+                        {"type": "text", "text": "Datos del evento:\n" + datos_chat(), "cache_control": {"type": "ephemeral"}}],
+                messages=mensajes,
+            ) as s:
+                yield from s.text_stream
+                if s.get_final_message().stop_reason == "refusal":
+                    yield "\n\n(A esto no se puede responder.)"
+        except anthropic.AuthenticationError:
+            yield "\n\n(La clave de la API no vale: revisa ANTHROPIC_API_KEY en .env.)"
+        except anthropic.APIError as e:
+            yield f"\n\n(No se ha podido responder: {str(e)[:200]})"
+
+    return StreamingResponse(generar(), media_type="text/plain; charset=utf-8")
 
 
 def valor_sala() -> dict:
