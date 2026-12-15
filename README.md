@@ -278,9 +278,8 @@ In 48 hours, with several Claude Code sessions in parallel, one per component, e
 
 <p align="center">
   <img alt="The work table with four laptops" src="docs/fotos/mesa.jpg" height="320">
-  <img alt="Buying tape at a corner shop to hold the camera" src="docs/fotos/comprando-cinta.jpg" height="320">
 </p>
-<p align="center"><sub>Four laptops and several Claude Code sessions in parallel · and what the code doesn't do: going out for tape to hold the camera up</sub></p>
+<p align="center"><sub>Four laptops and several Claude Code sessions in parallel</sub></p>
 
 ## Thanks
 

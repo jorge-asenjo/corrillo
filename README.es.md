@@ -278,9 +278,8 @@ En 48 horas, con varias sesiones de Claude Code en paralelo, una por pieza, cada
 
 <p align="center">
   <img alt="La mesa de trabajo con cuatro portátiles" src="docs/fotos/mesa.jpg" height="320">
-  <img alt="Comprando cinta en un bazar para sujetar la cámara" src="docs/fotos/comprando-cinta.jpg" height="320">
 </p>
-<p align="center"><sub>Cuatro portátiles y varias sesiones de Claude Code en paralelo · y lo que no hace el código: ir a por cinta para sujetar la cámara</sub></p>
+<p align="center"><sub>Cuatro portátiles y varias sesiones de Claude Code en paralelo</sub></p>
 
 ## Gracias
 
